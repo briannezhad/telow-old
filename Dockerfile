@@ -15,7 +15,7 @@ COPY . .
 RUN yarn build
 
 # Bundle static assets with nginx
-FROM nginx:latest as production
+FROM nginx:latest
 
 # Copy built assets from builder
 COPY --from=builder /app/build /usr/share/nginx/html

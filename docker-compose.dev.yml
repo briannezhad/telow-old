@@ -1,8 +1,10 @@
 version: '3.8'
 services:
   app:
-    build: .
-    container_name: Telow_App
+    build: 
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: Telow_Dev
     ports:
       - 3000:3000
     stdin_open: true
