@@ -13,7 +13,13 @@ import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
 
 function App() {
-  const { user } = useAuthorizer()
+  const { user, loading } = useAuthorizer()
+
+  if (loading) {
+    return (
+      <h1>Loading...</h1>
+    )
+  }
   
   return (
     <>
