@@ -1,28 +1,19 @@
-# pull the base image
-FROM node:alpine
+# Pull the base image
+FROM node:18-alpine
 
-# set the working direction
+# Set the working direction
 WORKDIR /app
 
-# add `/app/node_modules/.bin` to $PATH
-ENV PATH /app/node_modules/.bin:$PATH
-
-# install app dependencies
+# Install app dependencies
 COPY package.json ./
-
 COPY yarn.lock ./
 
-# rebuild node-sass
-RUN yarn add node-sass
+RUN yarn install
 
-RUN yarn
+# Add App
+COPY . .
 
-# add app
-COPY . ./
+# Expose React App
+EXPOSE 3000
 
-# Build
-CMD ["yarn", "build"]
-
-# Start The App
-CMD ["yarn", "global", "add", "serve"]
-CMD ["serve", "-s", "build"]
+CMD ["yarn", "start"]
