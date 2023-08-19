@@ -1,5 +1,5 @@
 # Pull the base image
-FROM node:18-alpine
+FROM node:18-alpine as builder
 ENV NODE_ENV production
 
 # Set the working direction
