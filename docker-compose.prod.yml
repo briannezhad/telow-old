@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  app:
+    build: 
+      context: .
+      target: production
+    container_name: Telow_App
+    image: telow-prod

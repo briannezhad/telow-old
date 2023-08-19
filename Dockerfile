@@ -1,5 +1,6 @@
 # Pull the base image
 FROM node:18-alpine
+ENV NODE_ENV production
 
 # Set the working direction
 WORKDIR /app
@@ -13,7 +14,20 @@ RUN yarn install
 # Add App
 COPY . .
 
-# Expose React App
-EXPOSE 3000
+RUN yarn build
 
-CMD ["yarn", "start"]
+#Serve Content with NGINX
+FROM nginx:latest as production
+ENV NODE_ENV production
+
+#Copy Build App to NGNIX
+COPY --from=builder /app/build /usr/share/nginx/html
+
+# Add your nginx.conf
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Expose React App
+EXPOSE 80
+
+# Start NGNIX
+CMD ["nginx", "-g", "daemon off;"]
