@@ -16,6 +16,11 @@ const Dahsboard: FC<DahsboardProps> = () => {
 
    return (
       <DahsboardWrapper>
+         {user ? (
+           <p>{user.email}</p>
+         ):(
+            <h1>No User</h1>
+         )}
          <Button onClick={logout}>Logout</Button>
       </DahsboardWrapper>
    )
