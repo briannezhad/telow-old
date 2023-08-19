@@ -2,24 +2,28 @@
 FROM node:18-alpine AS builder
 
 # Add a work directory
+RUN mkdir -p /app
 WORKDIR /app
 
 # Cache and Install dependencies
-COPY package.json .
-COPY yarn.lock .
+COPY package.json /app
+COPY yarn.lock /app
 RUN yarn install
 
 # Copy app files
-COPY . .
+COPY . /app
 
 # Build the app
 RUN yarn build
 
 # Add Serve
-RUN yarn global add serve
+FROM nginx:latest
 
-# Set up entrypoint script
-CMD ["serve", "-s", "build"]
+#Transfer Build Files to NGINX
+COPY --from=builder /app/build /usr/share/nginx/html
 
-# Expose port
+#Open Port 80
 EXPOSE 80
+
+# Start NGINX
+CMD ["nginx", "-g", "daemon off;"]
