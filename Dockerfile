@@ -15,9 +15,11 @@ COPY . .
 # Build the app
 RUN yarn build
 
+# Add Serve
+RUN yarn global add serve
 
 # Set up entrypoint script
-CMD ["docker", "compose", "up"]
+CMD ["serve", "-s", "build"]
 
 # Expose port
 EXPOSE 80
