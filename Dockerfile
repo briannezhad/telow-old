@@ -1,27 +1,24 @@
-# Fetching the latest node image on apline linux
-FROM node:alpine AS builder
+# pull the base image
+FROM node:alpine
 
-# Declaring env
-ENV NODE_ENV production
-
-# Setting up the work directory
+# set the working direction
 WORKDIR /app
 
-# Installing dependencies
-COPY ./package.json ./
-RUN npm install
+# add `/app/node_modules/.bin` to $PATH
+ENV PATH /app/node_modules/.bin:$PATH
 
-# Copying all the files in our project
-COPY . .
+# install app dependencies
+COPY package.json ./
 
-# Building our application
-RUN yarn build
+COPY yarn.lock ./
 
-# Fetching the latest nginx image
-FROM nginx
+# rebuild node-sass
+RUN yarn add node-sass
 
-# Copying built assets from builder
-COPY --from=builder /app/build /usr/share/nginx/html
+RUN yarn
 
-# Copying our nginx.conf
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# add app
+COPY . ./
+
+# start app
+CMD ["yarn", "build"]
