@@ -20,5 +20,9 @@ RUN yarn
 # add app
 COPY . ./
 
-# start app
+# Build
 CMD ["yarn", "build"]
+
+# Start The App
+CMD ["yarn", "global", "add", "serve"]
+CMD ["serve", "-s", "build"]
