@@ -5,6 +5,8 @@ import {
   useAuthorizer,
 } from '@authorizerdev/authorizer-react';
 
+import { Center, Container, Spinner, position } from '@chakra-ui/react';
+
 
 /**
  * Routers
@@ -17,7 +19,11 @@ function App() {
 
   if (loading) {
     return (
-      <h1>Loading...</h1>
+      <div style={{width: '100%', height: '100%', position: 'fixed'}}>
+        <Center w='100%' h='100%' bg='white' color='#000'>
+          <Spinner margin={'auto'} size='md' />
+        </Center>
+      </div>
     )
   }
   
