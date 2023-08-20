@@ -1,17 +1,29 @@
-FROM node:alpine as build
+# Install Node
+FROM node:18-alpine AS builder
 
+# Add a work directory
+RUN mkdir -p /app
 WORKDIR /app
 
+# Cache and Install dependencies
 COPY package.json /app
-
+COPY yarn.lock /app
 RUN yarn install
 
+# Copy app files
 COPY . /app
 
-RUN yarn run build
+# Build the app
+RUN yarn build
 
-FROM nginx:stable-alpine
+# Add Serve
+FROM nginx:latest
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+#Transfer Build Files to NGINX
+COPY --from=builder /app/build /usr/share/nginx/html
 
-COPY --from=build /app/build /usr/share/nginx/html
+#Open Port 80
+EXPOSE 80
+
+# Start NGINX
+CMD ["nginx", "-g", "daemon off;"]
