@@ -5,7 +5,7 @@ import Dahsboard from '../Pages/Dahsboard/Dahsboard';               // Dashboard
 const MainRouter = createBrowserRouter([
     {
         path: "/",
-        element: <><Dahsboard /></>,
+        element: <Dahsboard />,
     }
 ]);
 

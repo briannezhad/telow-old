@@ -5,7 +5,7 @@ import {
   useAuthorizer,
 } from '@authorizerdev/authorizer-react';
 
-import { Center, Container, Spinner, position } from '@chakra-ui/react';
+import { Center, Spinner} from '@chakra-ui/react';
 
 
 /**
