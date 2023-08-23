@@ -1,7 +1,6 @@
 import { FC } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import Sidebar from '../../Components/Sidebar/Sidebar';
 import { Box, Card, CardBody, Grid, GridItem, SimpleGrid } from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { Link } from 'react-router-dom';
@@ -13,14 +12,8 @@ const Dahsboard: FC<DahsboardProps> = () => {
       <div>
          <Header title="Dashboard | Telow" />
          <Grid templateColumns='repeat(6, 1fr)' gap={15}>
-            <GridItem colSpan={{base: 6, md: 1}} as={'aside'} 
-               bg={'#fff'} 
-               minHeight={{md: '100vh'}} 
-               borderRight={'1px solid #e8e8e8'}
-               p={'30px'}>
-               <Sidebar />
-            </GridItem>
-            <GridItem colSpan={{base: 6, md: 5}} as={'main'} 
+            
+            <GridItem colSpan={{base: 6, md: 6}} as={'main'} 
                p={'40px'}>
                <Box mb={3} textAlign={'end'}>
                   <AddInstance />
