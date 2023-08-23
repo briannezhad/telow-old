@@ -2,7 +2,9 @@ import { FC } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
 import Sidebar from '../../Components/Sidebar/Sidebar';
-import { Card, CardBody, Container, Grid, GridItem, SimpleGrid } from '@chakra-ui/react';
+import { Box, Card, CardBody, Grid, GridItem, SimpleGrid } from '@chakra-ui/react';
+import AddInstance from '../../Components/AddInstance/AddInstance';
+import { Link } from 'react-router-dom';
 
 interface DahsboardProps {}
 
@@ -20,17 +22,17 @@ const Dahsboard: FC<DahsboardProps> = () => {
             </GridItem>
             <GridItem colSpan={{base: 6, md: 5}} as={'main'} 
                p={'40px'}>
+               <Box mb={3} textAlign={'end'}>
+                  <AddInstance />
+               </Box>
                <SimpleGrid columns={4} columnGap={15} minChildWidth={'200px'} spacingY={15}>
-                  <Card>
-                     <CardBody>
-                        Example.com 
-                     </CardBody>
-                  </Card>
-                  <Card>
-                     <CardBody>
-                        Example.com 
-                     </CardBody>
-                  </Card>
+                  <Link to={'/instance'}>
+                     <Card>
+                        <CardBody>
+                           Example.com 
+                        </CardBody>
+                     </Card>
+                  </Link>
                </SimpleGrid>
             </GridItem>
          </Grid>
