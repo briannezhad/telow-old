@@ -21,7 +21,7 @@ const Nav: FC<NavProps> = () => {
   }
 
   return(
-    <Flex as={"nav"} className='navigation' px={3} py={3}>
+    <Flex as={"nav"} className='navigation' px={3} py={1}>
         <Link to="/">
             <Heading className='logo'>
                 /Telow

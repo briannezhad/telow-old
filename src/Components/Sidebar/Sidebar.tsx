@@ -1,13 +1,28 @@
 import React, { FC } from 'react';
 import './Sidebar.scss';
+import { List, ListIcon, ListItem } from '@chakra-ui/react';
+import {IoIosApps} from 'react-icons/io'
+import {LiaBugSolid} from 'react-icons/lia'
+import { NavLink } from 'react-router-dom';
 
 interface SidebarProps {}
 
 const Sidebar: FC<SidebarProps> = () => {
   return (
-    <div>
-      Sidebar Component
-    </div>
+    <List spacing={4} >
+      <ListItem>
+        <NavLink to={'/'}>
+          <ListIcon as={IoIosApps} />
+          Applications
+        </NavLink>
+      </ListItem>
+      <ListItem>
+        <NavLink to={'/bugs'}>
+          <ListIcon as={LiaBugSolid} />
+          Bugs
+        </NavLink>
+      </ListItem>
+    </List>
   )
 };
 

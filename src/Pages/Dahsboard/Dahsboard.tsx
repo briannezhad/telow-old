@@ -2,7 +2,7 @@ import { FC } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
 import Sidebar from '../../Components/Sidebar/Sidebar';
-import { Container, Grid, GridItem } from '@chakra-ui/react';
+import { Card, CardBody, Container, Grid, GridItem, SimpleGrid } from '@chakra-ui/react';
 
 interface DahsboardProps {}
 
@@ -20,7 +20,18 @@ const Dahsboard: FC<DahsboardProps> = () => {
             </GridItem>
             <GridItem colSpan={{base: 6, md: 5}} as={'main'} 
                p={'40px'}>
-               Main Content
+               <SimpleGrid columns={4} columnGap={15} minChildWidth={'200px'} spacingY={15}>
+                  <Card>
+                     <CardBody>
+                        Example.com 
+                     </CardBody>
+                  </Card>
+                  <Card>
+                     <CardBody>
+                        Example.com 
+                     </CardBody>
+                  </Card>
+               </SimpleGrid>
             </GridItem>
          </Grid>
       </div>
