@@ -1,0 +1,22 @@
+.navigation {
+    background: #000;
+    align-items: center;
+}
+
+.logo {
+    color: #fff;
+    font-size: 18px !important;
+}
+
+.user-menu {
+    background: none !important;
+    align-items: center;
+    color: white !important;
+    border-radius: 0;
+    &:hover {
+        background-color: #1b1b1b !important;
+    }
+    &:active {
+        background-color: #1b1b1b !important;
+    }
+}
