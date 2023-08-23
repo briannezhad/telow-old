@@ -8,6 +8,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
    return (
       <div>
          <Header title="Dashboard | Telow" />
+         Dashboard
       </div>
    )
 };

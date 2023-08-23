@@ -9,6 +9,7 @@ const Settings: FC<SettingsProps> = () => {
   return (
     <div>
       <Header title='Settings | Telow' />
+      Settings
     </div>
   )
 };

@@ -10,7 +10,7 @@ interface HeaderProps {
 }
 
 const Header: FC<HeaderProps> = (props) => {
-    document.title = props.title
+        document.title = props.title
     const route = useNavigate();
 
     const {user, setUser, setToken, authorizerRef } = useAuthorizer()
@@ -24,16 +24,18 @@ const Header: FC<HeaderProps> = (props) => {
 
     return (
         <Flex as={"nav"} className='navigation' px={3}>
-            <Heading as={'h1'} color={'white'}>
-                /Telow
-            </Heading>
+            <Link to="/">
+                <Heading className='logo'>
+                    /Telow
+                </Heading>
+            </Link>
             <Spacer />
             {user ? (
                 <>
                     <Menu>
                         <MenuButton as={Button} rightIcon={<ChevronDownIcon />} className='user-menu'>
                             <Box alignItems={'center'} display={'flex'}>
-                                <Avatar size={'sm'} marginRight={3} name={`${user.given_name} ${user.family_name}`} src={user.picture ? user.picture : ''}/>
+                                <Avatar size={'xs'} marginRight={3} name={`${user.given_name} ${user.family_name}`} src={user.picture ? user.picture : ''}/>
                                 <Text fontSize={'small'}>
                                     {user.given_name} {user.family_name}
                                 </Text>

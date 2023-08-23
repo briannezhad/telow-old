@@ -6,7 +6,7 @@ import './Auth.scss'
 interface AuthProps {}
 
 const Auth: FC<AuthProps> = () => {
-   document.title = "Authentication | Telow"
+   document.title = "Login / Sign-Up | Telow"
    return (
       <div>
          <Box maxW='sm' borderWidth='1px' borderRadius='lg' overflow='hidden' margin={'auto'} marginTop={'10%'}>
