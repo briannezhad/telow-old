@@ -1,12 +1,18 @@
 import React, { FC } from 'react';
-import './Header.scss'
 import { Flex, Heading, Spacer, Avatar, Menu, MenuList, MenuItem, MenuButton, Button, Text, Box  } from '@chakra-ui/react';
 import { ChevronDownIcon } from '@chakra-ui/icons';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
+import './Header.scss'
+import { useNavigate} from 'react-router-dom';
 
-interface HeaderProps {}
+interface HeaderProps {
+    title: string;
+}
 
-const Header: FC<HeaderProps> = () => {
+const Header: FC<HeaderProps> = (props) => {
+    document.title = props.title
+    const route = useNavigate();
+
     const {user, setUser, setToken, authorizerRef } = useAuthorizer()
 
     function logout(event: any): void {
@@ -16,7 +22,7 @@ const Header: FC<HeaderProps> = () => {
     }
 
     return (
-        <Flex as={"nav"} sx={navigationStyle}>
+        <Flex as={"nav"} className='navigation' px={3}>
             <Heading as={'h1'} color={'white'}>
                 Telow
             </Heading>
@@ -24,15 +30,16 @@ const Header: FC<HeaderProps> = () => {
             {user ? (
                 <>
                     <Menu>
-                        <MenuButton as={Button} rightIcon={<ChevronDownIcon />} sx={userButtonStyles}>
+                        <MenuButton as={Button} rightIcon={<ChevronDownIcon />} className='user-menu'>
                             <Box alignItems={'center'} display={'flex'}>
                                 <Avatar size={'sm'} marginRight={3} name={`${user.given_name} ${user.family_name}`} src={user.picture ? user.picture : ''}/>
-                                <Text>
+                                <Text fontSize={'small'}>
                                     {user.given_name} {user.family_name}
                                 </Text>
                             </Box>
                         </MenuButton>
                         <MenuList>
+                            <MenuItem onClick={()=>{route('/settings')}}>Settings</MenuItem>
                             <MenuItem onClick={logout}>Logout</MenuItem>
                         </MenuList>
                     </Menu>
@@ -44,27 +51,5 @@ const Header: FC<HeaderProps> = () => {
     )
 };
 
-/**
- * Styles
- */
-
-const navigationStyle: any = {
-    py: 1,
-    px: 3,
-    bg: '#000',
-    alignItems: 'center'
-}
-
-const userButtonStyles: any  = {
-    alignItems: 'center',
-    bg: 'none',
-    color: 'white',
-    ':hover': {
-        bg: '#000'
-    },
-    ':active' : {
-        bg: '#000'
-    }
-}
 
 export default Header;
