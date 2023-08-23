@@ -3,7 +3,7 @@ import { Flex, Heading, Spacer, Avatar, Menu, MenuList, MenuItem, MenuButton, Bu
 import { ChevronDownIcon } from '@chakra-ui/icons';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import './Header.scss'
-import { useNavigate} from 'react-router-dom';
+import { Link, useNavigate} from 'react-router-dom';
 
 interface HeaderProps {
     title: string;
@@ -19,12 +19,13 @@ const Header: FC<HeaderProps> = (props) => {
        authorizerRef.logout()
        setUser(null)
        setToken(null)
+       route('/')
     }
 
     return (
         <Flex as={"nav"} className='navigation' px={3}>
             <Heading as={'h1'} color={'white'}>
-                Telow
+                /Telow
             </Heading>
             <Spacer />
             {user ? (
@@ -39,7 +40,7 @@ const Header: FC<HeaderProps> = (props) => {
                             </Box>
                         </MenuButton>
                         <MenuList>
-                            <MenuItem onClick={()=>{route('/settings')}}>Settings</MenuItem>
+                            <Link to={'/settings'}><MenuItem>Settings</MenuItem></Link>
                             <MenuItem onClick={logout}>Logout</MenuItem>
                         </MenuList>
                     </Menu>

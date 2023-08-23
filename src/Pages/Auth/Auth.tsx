@@ -5,14 +5,17 @@ import './Auth.scss'
 
 interface AuthProps {}
 
-const Auth: FC<AuthProps> = () => (
- <div>
-   <Box maxW='sm' borderWidth='1px' borderRadius='lg' overflow='hidden' margin={'auto'} marginTop={'10%'}>
-      <Box p='6'>
-         <Authorizer />
-      </Box>
-   </Box>
- </div>
-);
+const Auth: FC<AuthProps> = () => {
+   document.title = "Authentication | Telow"
+   return (
+      <div>
+         <Box maxW='sm' borderWidth='1px' borderRadius='lg' overflow='hidden' margin={'auto'} marginTop={'10%'}>
+            <Box p='6'>
+               <Authorizer />
+            </Box>
+         </Box>
+      </div>
+   )
+}
 
 export default Auth;
