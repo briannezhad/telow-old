@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import './Instance.scss'
 import Header from '../../Shared/Header/Header';
-import {Route, Routes} from 'react-router-dom';
+import {Route, Routes, useParams} from 'react-router-dom';
 import { Grid, GridItem } from '@chakra-ui/react';
 import {GrOverview} from 'react-icons/gr'
 import {LiaBugSolid} from 'react-icons/lia'
@@ -15,8 +15,10 @@ interface InstanceProps {}
 
 const Instance: FC<InstanceProps> = () => {
 
+  const {id} = useParams()
+
   const menu = [
-    {name: 'Overview', icon: GrOverview, route: '/instance'},
+    {name: 'Overview', icon: GrOverview, route: `/instance/${id}`},
     {name: 'Bugs', icon: LiaBugSolid, route: 'bugs'},
     {name: 'Settings', icon: PiGear, route: 'settings'}
   ]

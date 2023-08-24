@@ -5,7 +5,7 @@ import Dahsboard from '../Pages/Dahsboard/Dahsboard';               // Dashboard
 import Instance from '../Pages/Instance/Instance';
 import Bugs from '../Pages/Instance/Bugs/Bugs';
 import InstanceSettings from '../Pages/Instance/InstanceSettings/InstanceSettings';
-import Settings from '../Pages/Settingss/Settings';
+import Settings from '../Pages/Settings/Settings';
 
 const MainRouter = createBrowserRouter([
     {
@@ -17,7 +17,7 @@ const MainRouter = createBrowserRouter([
         element: <Settings />,
     },
     {
-        path: "/instance",
+        path: "/instance/:id",
         element: <Instance />,
         children: [
             {
