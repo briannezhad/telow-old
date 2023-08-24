@@ -7,15 +7,35 @@ import {
 
 import { Center, Spinner} from '@chakra-ui/react';
 
-
 /**
  * Routers
  */
 import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
+import { ApolloClient, ApolloProvider, InMemoryCache, createHttpLink } from '@apollo/client';
+import { setContext } from '@apollo/client/link/context';
 
 function App() {
-  const { user, loading } = useAuthorizer()
+  const { user, loading, token } = useAuthorizer()
+
+  const httpLink = createHttpLink({
+      uri: 'https://api.telow.com/v1/graphql'
+  });
+
+  const authLink = setContext((_, { headers }) => {
+      return {
+          headers: {
+          ...headers,
+          authorization: token ? `Bearer ${token?.id_token}` : "",
+          }
+      }
+  });
+
+  const client = new ApolloClient({
+      link: authLink.concat(httpLink),
+      cache: new InMemoryCache(),
+  });
+
 
   if (loading) {
     return (
@@ -28,15 +48,15 @@ function App() {
   }
   
   return (
-    <>
-      {
-        user ? (
-          <RouterProvider router={MainRouter}/>
-        ):(
-          <RouterProvider router={AuthRouter}/>
-        )
-      }
-    </>
+      <ApolloProvider client={client}>
+        {
+          user ? (
+            <RouterProvider router={MainRouter}/>
+          ):(
+            <RouterProvider router={AuthRouter}/>
+          )
+        }
+      </ApolloProvider>
   );
 }
 

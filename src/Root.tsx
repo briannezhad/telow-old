@@ -15,9 +15,9 @@ function Root() {
           clientID: '6384ca63-5ddf-4200-9ff5-bace48dee69f',
       }}
       >
-          <ChakraProvider>
-              <App />
-          </ChakraProvider>
+        <ChakraProvider>
+            <App />
+        </ChakraProvider>
       </AuthorizerProvider>
   );
 }
