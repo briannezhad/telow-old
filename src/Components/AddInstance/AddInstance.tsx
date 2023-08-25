@@ -70,7 +70,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
           <IconButton aria-label='Add to friends' icon={<AddIcon />} />
       </ButtonGroup>
       <Modal isOpen={isOpen} onClose={onClose} size={'lg'}>
-          <ModalOverlay  backdropFilter='auto' backdropInvert='10%' backdropBlur='6px' />
+          <ModalOverlay  bg='blackAlpha.300' backdropFilter='blur(10px) hue-rotate(90deg)' />
           {loading && (
             <Spinner />
           )}
