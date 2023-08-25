@@ -48,3 +48,18 @@ export const Create_Instance = gql`
         }
     }
 `
+
+export const Delete_Instance = gql`
+    mutation DeleteInstance($id: Int!) {
+        delete_instances(where: {id: {_eq: $id}}) {
+            returning {
+                id
+                updated_at
+                user_id
+                created_at
+                domain
+                domain_screenshot
+            }
+        }
+    }
+`
