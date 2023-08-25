@@ -1,0 +1,50 @@
+import { gql} from "@apollo/client";
+
+
+
+/**
+ * Queries
+ */
+
+export const GET_Instances = gql`
+    query GetInstances{
+        instances {
+            domain
+            domain_screenshot
+            id
+            user_id
+            updated_at
+            created_at
+        }
+    }
+    
+`
+
+export const GET_Single_Instance = gql`
+    query GetSingleInstance($id: Int!){
+        instances(where: {id: {_eq: $id}}) {
+            domain
+            domain_screenshot
+            id
+            user_id
+            updated_at
+            created_at
+        }
+    }
+`
+
+
+
+/**
+ * Mutation
+ */
+export const Create_Instance = gql`
+    mutation CreateInstance($domain: String!, $domain_screenshot: String!, $user_id: String!) {
+        insert_instances(objects: {domain: $domain, domain_screenshot: $domain_screenshot, user_id: $user_id}) {
+            returning {
+                id
+                domain
+            }
+        }
+    }
+`

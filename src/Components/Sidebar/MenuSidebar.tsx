@@ -12,7 +12,7 @@ const MenuSidebar: FC<MenuSidebarProps> = (props) => {
     <List spacing={6} >
       {props.menuItems && props.menuItems.map((item)=>{
         return (
-          <ListItem>
+          <ListItem key={item.name}>
             <NavLink to={item.route}>
               <ListIcon as={item.icon} />
               {item.name}

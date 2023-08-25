@@ -14,9 +14,7 @@ import Overview from './Overview/Overview';
 interface InstanceProps {}
 
 const Instance: FC<InstanceProps> = () => {
-
   const {id} = useParams()
-
   const menu = [
     {name: 'Overview', icon: GrOverview, route: `/instance/${id}`},
     {name: 'Bugs', icon: LiaBugSolid, route: 'bugs'},

@@ -1,12 +1,23 @@
 import { AddIcon } from '@chakra-ui/icons';
-import { Button, Text, ButtonGroup, FormControl, FormHelperText, IconButton, Input, Modal, ModalBody, ModalContent, ModalOverlay, useDisclosure, Spinner } from '@chakra-ui/react';
-import React, { FC, useState } from 'react';
+import { 
+  Button, 
+  Text, 
+  useToast, 
+  ButtonGroup, 
+  FormControl, 
+  FormHelperText, 
+  IconButton, 
+  Input, Modal, 
+  ModalBody, 
+  ModalContent, 
+  ModalOverlay, 
+  useDisclosure, 
+  Spinner
+ } from '@chakra-ui/react';import React, { FC, useState } from 'react';
 import { Form } from 'react-router-dom';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
-import { Create_Instance } from '../../API/GraphQL/Instances/CreateInstance.ql';
-import { GET_Instances } from '../../API/GraphQL/Instances/Instances.ql';
-
+import { Create_Instance, GET_Instances } from '../../API/GraphQL/Instances.ql';
 
 interface AddInstanceProps {}
 
@@ -18,6 +29,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
   const [formSubmitted, setFormSubmitted] = useState(false)
 
   const { user } = useAuthorizer()
+  const toast = useToast()
 
   const onSubmit = (e: any) => {
     setFormSubmitted(true)
@@ -33,6 +45,14 @@ const AddInstance: FC<AddInstanceProps> = () => {
           setDomain('')
           setDomainScreenshot('')
           setFormSubmitted(false)
+
+          toast({
+            title: 'Site Added',
+            description: "You have successfully added your site.",
+            status: 'success',
+            duration: 9000,
+            isClosable: true,
+          })
         }
     }, onError(error, clientOptions) {
       console.error(error)
@@ -59,7 +79,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
               <Form onSubmit={(e)=>(onSubmit(e))}>
                 <FormControl>
                   <Input disabled={formSubmitted} type='url' placeholder='https://example.com' height={50} onChange={(event)=>(setDomain(event.target.value))} />
-                  <FormHelperText position={'fixed'} color={'white'}>Press <Text as='b'>enter</Text> once you're done. or <Text as='b'>esc</Text> to dismiss.</FormHelperText>
+                  <FormHelperText position={'fixed'} color={'white'}><Text as='b'>Enter</Text> once you're done. or <Text as='b'>esc</Text> to dismiss. Please include "https" or "http".</FormHelperText>
                 </FormControl>
               </Form>
             </ModalBody>

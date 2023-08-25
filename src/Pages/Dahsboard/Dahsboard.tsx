@@ -1,11 +1,12 @@
 import { FC } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import { Box, Card, CardBody, Grid, GridItem, Image, Heading, Divider } from '@chakra-ui/react';
+import { Box, Card, CardBody, Grid, GridItem, Image, Heading, Divider, Flex, Text } from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { Link } from 'react-router-dom';
-import { useGetInstances } from '../../API/Hooks/Instances/Instances';
-import { Instances } from '../../API/Model/Instances/Instances.model';
+import { useGetInstances } from '../../API/Hooks/Instances';
+import { Instances } from '../../API/Model/Instances.model';
+import {BsHddNetwork} from 'react-icons/bs'
 
 interface DahsboardProps {}
 
@@ -27,16 +28,14 @@ const Dahsboard: FC<DahsboardProps> = () => {
                <Grid templateColumns='repeat(12, 1fr)' gap={10}>
                   {instances &&  instances.map((instance: Instances)=>{
                      return (
-                        <GridItem key={instance.id} colSpan={3}>
+                        <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
                            <Link to={`/instance/${instance.id}`}>
-                              <Card>
-                                 <Image
-                                    objectFit='cover'
-                                    src='https://cdn.dribbble.com/userupload/4060585/file/original-50196bd74b183260e276052e0204e14f.png?resize=1504x1128'
-                                    alt={instance.domain}
-                                 />
+                              <Card borderTop={'4px solid'}>
                                  <CardBody>
-                                    {instance.domain}
+                                    <Flex alignItems={'center'}>
+                                       <BsHddNetwork />
+                                       <Text marginLeft={3}>{instance.domain}</Text>
+                                    </Flex>
                                  </CardBody>
                               </Card>
                            </Link>
