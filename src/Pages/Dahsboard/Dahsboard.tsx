@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import { Box, Card, CardBody, Grid, GridItem, Image, Heading, Divider, Flex, Text } from '@chakra-ui/react';
+import { Box, Card, CardBody, Grid, GridItem, Image, Heading, Divider, Flex, Text, StatLabel, StatGroup, Stat, StatNumber, StatArrow, StatHelpText } from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { Link } from 'react-router-dom';
 import { useGetInstances } from '../../API/Hooks/Instances';
@@ -35,6 +35,17 @@ const Dahsboard: FC<DahsboardProps> = () => {
                                  <BsHddNetwork />
                                  <Text marginLeft={3}>{instance.domain}</Text>
                               </Flex>
+                              <Divider py={2} />
+                              <StatGroup>
+                                 <Stat>
+                                    <StatLabel>Bugs</StatLabel>
+                                    <StatNumber>345,670</StatNumber>
+                                    <StatHelpText>
+                                       <StatArrow type='increase' />
+                                       23.36%
+                                    </StatHelpText>
+                                 </Stat>
+                              </StatGroup>
                            </CardBody>
                         </Card>
                      </Link>

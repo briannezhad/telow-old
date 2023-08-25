@@ -70,11 +70,11 @@ const AddInstance: FC<AddInstanceProps> = () => {
           <IconButton aria-label='Add to friends' icon={<AddIcon />} />
       </ButtonGroup>
       <Modal isOpen={isOpen} onClose={onClose} size={'lg'}>
-          <ModalOverlay />
+          <ModalOverlay  backdropFilter='auto' backdropInvert='10%' backdropBlur='6px' />
           {loading && (
             <Spinner />
           )}
-          <ModalContent>
+          <ModalContent mx={5}>
             <ModalBody p={0}>
               <Form onSubmit={(e)=>(onSubmit(e))}>
                 <FormControl>
