@@ -21,7 +21,7 @@ export const GET_Instances = gql`
 `
 
 export const GET_Single_Instance = gql`
-    query GetSingleInstance($id: Int!){
+    query GetSingleInstance($id: uuid!){
         instances(where: {id: {_eq: $id}}) {
             domain
             domain_screenshot
@@ -50,7 +50,7 @@ export const Create_Instance = gql`
 `
 
 export const Delete_Instance = gql`
-    mutation DeleteInstance($id: Int!) {
+    mutation DeleteInstance($id: uuid!) {
         delete_instances(where: {id: {_eq: $id}}) {
             returning {
                 id

@@ -7,7 +7,7 @@ export const useGetInstances = (): Instances[] | undefined => {
     return data?.instances
 }
 
-export const useGetSingleInstance = (id: number): Instances | undefined => {
+export const useGetSingleInstance = (id: string): Instances | undefined => {
     const {data } = useQuery(GET_Single_Instance, {variables: {id: id}})
     return data?.instances[0]
 }

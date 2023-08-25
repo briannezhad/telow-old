@@ -11,7 +11,7 @@ interface InstanceSettingsProps {}
 
 const InstanceSettings: FC<InstanceSettingsProps> = () => {
   const {id} = useParams()
-  const instance: Instances | undefined = useGetSingleInstance(Number(id));
+  const instance: Instances | undefined = useGetSingleInstance(id as string);
   
   return (
     <Box>

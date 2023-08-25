@@ -9,7 +9,7 @@ interface OverviewProps {}
 
 const Overview: FC<OverviewProps> = () => {
   const {id} = useParams()
-  const instance: Instances | undefined = useGetSingleInstance(Number(id));
+  const instance: Instances | undefined = useGetSingleInstance(id as string);
   console.log(instance)
   return (
     <Box>
