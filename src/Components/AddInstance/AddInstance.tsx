@@ -1,34 +1,70 @@
 import { AddIcon } from '@chakra-ui/icons';
-import { Button, Text, ButtonGroup, FormControl, FormHelperText, IconButton, Input, Modal, ModalBody, ModalContent, ModalOverlay, useDisclosure } from '@chakra-ui/react';
-import React, { FC } from 'react';
+import { Button, Text, ButtonGroup, FormControl, FormHelperText, IconButton, Input, Modal, ModalBody, ModalContent, ModalOverlay, useDisclosure, Spinner } from '@chakra-ui/react';
+import React, { FC, useState } from 'react';
 import { Form } from 'react-router-dom';
+import { useAuthorizer } from '@authorizerdev/authorizer-react';
+import { useMutation } from '@apollo/client';
+import { Create_Instance } from '../../API/GraphQL/Instances/CreateInstance.ql';
+import { GET_Instances } from '../../API/GraphQL/Instances/Instances.ql';
 
 
 interface AddInstanceProps {}
 
 const AddInstance: FC<AddInstanceProps> = () => {
-  
   const { isOpen, onOpen, onClose } = useDisclosure()
+  const [domain, setDomain] = useState<string>()
+  const [domainScreenshot, setDomainScreenshot] = useState<string>('')
+  const [createInstance, {loading}]  = useMutation(Create_Instance)
+  const [formSubmitted, setFormSubmitted] = useState(false)
+
+  const { user } = useAuthorizer()
+
+  const onSubmit = (e: any) => {
+    setFormSubmitted(true)
+    e.preventDefault();
+
+    createInstance({variables: {
+        domain: domain,
+        domain_screenshot: domainScreenshot,
+        user_id: user?.id
+    }, onCompleted(data, clientOptions) {
+        if(data) {
+          onClose()
+          setDomain('')
+          setDomainScreenshot('')
+          setFormSubmitted(false)
+        }
+    }, onError(error, clientOptions) {
+      console.error(error)
+    }, refetchQueries: [
+        {
+          query: GET_Instances,
+        }
+    ]})
+  }
 
   return (
     <>
-    <ButtonGroup size='sm' isAttached variant='outline' onClick={onOpen}>
-        <Button>Add Site</Button>
-        <IconButton aria-label='Add to friends' icon={<AddIcon />} />
-    </ButtonGroup>
-    <Modal isOpen={isOpen} onClose={onClose} size={'lg'}>
-        <ModalOverlay />
-        <ModalContent>
-          <ModalBody p={0}>
-            <Form>
-              <FormControl>
-                <Input type='url' placeholder='https://example.com' height={50} />
-                <FormHelperText position={'fixed'} color={'white'}>Press <Text as='b'>enter</Text> once you're done. or <Text as='b'>esc</Text> to dismiss.</FormHelperText>
-              </FormControl>
-            </Form>
-          </ModalBody>
-        </ModalContent>
-      </Modal>
+      <ButtonGroup size='sm' isAttached variant='outline' onClick={onOpen}>
+          <Button>Add Site</Button>
+          <IconButton aria-label='Add to friends' icon={<AddIcon />} />
+      </ButtonGroup>
+      <Modal isOpen={isOpen} onClose={onClose} size={'lg'}>
+          <ModalOverlay />
+          {loading && (
+            <Spinner />
+          )}
+          <ModalContent>
+            <ModalBody p={0}>
+              <Form onSubmit={(e)=>(onSubmit(e))}>
+                <FormControl>
+                  <Input disabled={formSubmitted} type='url' placeholder='https://example.com' height={50} onChange={(event)=>(setDomain(event.target.value))} />
+                  <FormHelperText position={'fixed'} color={'white'}>Press <Text as='b'>enter</Text> once you're done. or <Text as='b'>esc</Text> to dismiss.</FormHelperText>
+                </FormControl>
+              </Form>
+            </ModalBody>
+          </ModalContent>
+        </Modal>
     </>
   )
 }

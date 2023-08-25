@@ -4,14 +4,13 @@ import Header from '../../Shared/Header/Header';
 import { Box, Card, CardBody, Grid, GridItem, Image, Heading, Divider } from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { Link } from 'react-router-dom';
-import { useGetInstances } from '../../API/Services/Instances/Instances';
+import { useGetInstances } from '../../API/Hooks/Instances/Instances';
 import { Instances } from '../../API/Model/Instances/Instances.model';
 
 interface DahsboardProps {}
 
 const Dahsboard: FC<DahsboardProps> = () => {
    const instances: Instances[] | undefined = useGetInstances();
-
    return (
       <div>
          <Header title="Dashboard | Telow" />
@@ -28,7 +27,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                <Grid templateColumns='repeat(12, 1fr)' gap={10}>
                   {instances &&  instances.map((instance: Instances)=>{
                      return (
-                        <GridItem colSpan={3}>
+                        <GridItem key={instance.id} colSpan={3}>
                            <Link to={`/instance/${instance.id}`}>
                               <Card>
                                  <Image
