@@ -33,17 +33,14 @@ const Dahsboard: FC<DahsboardProps> = () => {
                            <CardBody>
                               <Flex alignItems={'center'}>
                                  <BsHddNetwork />
-                                 <Text marginLeft={3}>{instance.domain}</Text>
+                                 <Text marginLeft={3} fontSize={'13px'}>{instance.domain}</Text>
                               </Flex>
                               <Divider py={2} />
-                              <StatGroup>
+                              <StatGroup mt={2}>
                                  <Stat>
-                                    <StatLabel>Bugs</StatLabel>
-                                    <StatNumber>345,670</StatNumber>
-                                    <StatHelpText>
-                                       <StatArrow type='increase' />
-                                       23.36%
-                                    </StatHelpText>
+                                    <StatLabel>Bugs Reported</StatLabel>
+                                    <StatNumber>0</StatNumber>
+                                    
                                  </Stat>
                               </StatGroup>
                            </CardBody>

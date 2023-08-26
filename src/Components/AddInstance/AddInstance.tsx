@@ -1,4 +1,5 @@
 import { AddIcon } from '@chakra-ui/icons';
+import './AddInstance.scss'
 import { 
   Button, 
   Text, 
@@ -13,7 +14,7 @@ import {
   ModalOverlay, 
   useDisclosure, 
   Spinner
- } from '@chakra-ui/react';import React, { FC, useState } from 'react';
+ } from '@chakra-ui/react';import React, { FC, useEffect, useState } from 'react';
 import { Form } from 'react-router-dom';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
@@ -31,10 +32,13 @@ const AddInstance: FC<AddInstanceProps> = () => {
   const { user } = useAuthorizer()
   const toast = useToast()
 
+
   const onSubmit = (e: any) => {
     setFormSubmitted(true)
     e.preventDefault();
 
+
+    // Enter it into Database
     createInstance({variables: {
         domain: domain,
         domain_screenshot: domainScreenshot,
@@ -78,7 +82,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
             <ModalBody p={0}>
               <Form onSubmit={(e)=>(onSubmit(e))}>
                 <FormControl>
-                  <Input disabled={formSubmitted} type='url' placeholder='https://example.com' height={50} onChange={(event)=>(setDomain(event.target.value))} />
+                  <Input disabled={formSubmitted} type='url' placeholder='Enter your site URL' height={50} onChange={(event)=>(setDomain(event.target.value))} />
                   <FormHelperText position={'fixed'} color={'white'}><Text as='b'>Enter</Text> once you're done. or <Text as='b'>esc</Text> to dismiss. Please include "https" or "http".</FormHelperText>
                 </FormControl>
               </Form>

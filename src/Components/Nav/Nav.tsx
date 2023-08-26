@@ -1,9 +1,10 @@
 import React, { FC } from 'react';
-import { Flex, Heading, Spacer, Avatar, Menu, MenuList, MenuItem, MenuButton, Button, Text, Box  } from '@chakra-ui/react';
+import { Flex, Image, Spacer, Avatar, Menu, MenuList, MenuItem, MenuButton, Button, Text, Box  } from '@chakra-ui/react';
 import { ChevronDownIcon } from '@chakra-ui/icons';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { Link, useNavigate} from 'react-router-dom';
 import './Nav.scss'
+import Logo from '../../assets/images/telow-logo.svg'
 
 interface NavProps {}
 
@@ -23,9 +24,7 @@ const Nav: FC<NavProps> = () => {
   return(
     <Flex as={"nav"} className='navigation' px={3} py={1}>
         <Link to="/">
-            <Heading className='logo'>
-                /Telow
-            </Heading>
+            <Image maxWidth={'120px'} src={Logo} />
         </Link>
         <Spacer />
         {user ? (
