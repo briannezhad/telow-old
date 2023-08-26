@@ -1,7 +1,7 @@
 .navigation {
-    background: white;
+    background: #A1FE01;
     align-items: center;
-    border-bottom: 1px solid #e8e8e8;
+    border-bottom: 1px solid #81cb01;
 }
 
 .logo {
@@ -13,9 +13,9 @@
     align-items: center;
     border-radius: 0;
     &:hover {
-        background-color: white !important;
+        background-color: #A1FE01 !important;
     }
     &:active {
-        background-color: white !important;
+        background-color: #A1FE01 !important;
     }
 }

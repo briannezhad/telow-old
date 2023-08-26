@@ -29,7 +29,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                return (
                   <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
                      <Link to={`/instance/${instance.id}`}>
-                        <Card borderTop={'4px solid'}>
+                        <Card borderTop={'5px solid #1a1a1a'}>
                            <CardBody>
                               <Flex alignItems={'center'}>
                                  <BsHddNetwork />
