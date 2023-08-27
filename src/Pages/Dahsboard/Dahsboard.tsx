@@ -39,7 +39,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                               <StatGroup mt={2}>
                                  <Stat>
                                     <StatLabel>Bugs Reported</StatLabel>
-                                    <StatNumber>0</StatNumber>
+                                    <StatNumber>{instance.bugs.length}</StatNumber>
                                     
                                  </Stat>
                               </StatGroup>

@@ -15,6 +15,14 @@ export const GET_Instances = gql`
             user_id
             updated_at
             created_at
+            bugs {
+                URL
+                domain
+                created_at
+                message
+                type
+                user_id
+            }
         }
     }
     
