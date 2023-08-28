@@ -9,15 +9,13 @@ import{PiGear} from 'react-icons/pi'
 import MenuSidebar from '../../Components/Sidebar/MenuSidebar';
 import Bugs from './Bugs/Bugs';
 import InstanceSettings from './InstanceSettings/InstanceSettings';
-import Overview from './Overview/Overview';
 
 interface InstanceProps {}
 
 const Instance: FC<InstanceProps> = () => {
   const {id} = useParams()
   const menu = [
-    {name: 'Overview', icon: GrOverview, route: `/instance/${id}`},
-    {name: 'Bugs', icon: LiaBugSolid, route: 'bugs'},
+    {name: 'Bugs', icon: LiaBugSolid, route: `/instance/${id}`},
     {name: 'Settings', icon: PiGear, route: 'settings'}
   ]
 
@@ -35,8 +33,7 @@ const Instance: FC<InstanceProps> = () => {
         <GridItem colSpan={{base: 6, md: 5}} as={'main'} 
             p={'40px'}>
               <Routes>
-                <Route path="/" element={<Overview />}></Route>
-                <Route path="/bugs" element={<Bugs />}></Route>
+                <Route path="/" element={<Bugs />}></Route>
                 <Route path="/settings" element={<InstanceSettings />}></Route>
               </Routes>
         </GridItem>
