@@ -9,8 +9,10 @@ export interface Instances {
         URL: string
         domain: string
         created_at: string
+        instance_id: string
         message: string
         type: string
         user_id: string
+        language: string
     }]
 }

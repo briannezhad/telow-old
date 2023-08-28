@@ -10,18 +10,20 @@ export const GET_Instances = gql`
     query GetInstances{
         instances {
             domain
+            created_at
             domain_screenshot
             id
-            user_id
             updated_at
-            created_at
+            user_id
             bugs {
                 URL
                 domain
                 created_at
+                instance_id
                 message
                 type
                 user_id
+                language
             }
         }
     }
@@ -37,6 +39,16 @@ export const GET_Single_Instance = gql`
             user_id
             updated_at
             created_at
+            bugs {
+                URL
+                domain
+                created_at
+                instance_id
+                message
+                type
+                user_id
+                language
+            }
         }
     }
 `
