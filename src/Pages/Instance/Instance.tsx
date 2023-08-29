@@ -5,7 +5,7 @@ import {Route, Routes, useParams} from 'react-router-dom';
 import { Grid, GridItem } from '@chakra-ui/react';
 import {LiaBugSolid} from 'react-icons/lia'
 import{PiGear} from 'react-icons/pi'
-import MenuSidebar from '../../Components/Sidebar/MenuSidebar';
+import MenuSidebar from '../../Components/MenuSidebar/MenuSidebar';
 import Bugs from './Bugs/Bugs';
 import InstanceSettings from './InstanceSettings/InstanceSettings';
 
@@ -21,15 +21,15 @@ const Instance: FC<InstanceProps> = () => {
   return (
     <div>
       <Header title="Instance | Telow" />
-      <Grid templateColumns='repeat(6, 1fr)' gap={15}>
-        <GridItem colSpan={{base: 6, md: 1}} as={'aside'} 
+      <Grid templateColumns='repeat(12, 1fr)' gap={15}>
+        <GridItem colSpan={{base: 12, md: 1}} maxWidth={'80px'} as={'aside'} 
             bg={'#fff'} 
             minHeight={{md: '100vh'}} 
             borderRight={'1px solid #e8e8e8'}
             p={'30px'}>
             <MenuSidebar menuItems={menu} />
         </GridItem>
-        <GridItem colSpan={{base: 6, md: 5}} as={'main'} 
+        <GridItem colSpan={{base: 12, md: 11}} as={'main'} 
             p={'40px'}>
               <Routes>
                 <Route path="/" element={<Bugs />}></Route>

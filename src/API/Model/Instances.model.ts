@@ -14,5 +14,7 @@ export interface Instances {
         type: string
         user_id: string
         language: string
+        ai_suggestion: string
+        resolved: string
     }]
 }

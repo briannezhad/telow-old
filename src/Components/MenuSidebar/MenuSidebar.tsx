@@ -14,8 +14,7 @@ const MenuSidebar: FC<MenuSidebarProps> = (props) => {
         return (
           <ListItem key={item.name}>
             <NavLink to={item.route}>
-              <ListIcon as={item.icon} />
-              {item.name}
+              <ListIcon as={item.icon} fontSize={'22px'}/>
             </NavLink>
           </ListItem>
         )

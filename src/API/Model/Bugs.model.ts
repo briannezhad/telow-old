@@ -8,4 +8,6 @@ export interface Bug {
     message: string
     language: string
     instance_id: string
+    ai_suggestion: string
+    resolved: string
 }

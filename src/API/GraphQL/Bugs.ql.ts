@@ -19,6 +19,8 @@ export const GET_Bugs_Per_Instance = gql`
             message
             language
             instance_id
+            ai_suggestion
+            resolved
         }
     }
 `
