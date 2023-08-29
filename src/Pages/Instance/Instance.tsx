@@ -3,7 +3,6 @@ import './Instance.scss'
 import Header from '../../Shared/Header/Header';
 import {Route, Routes, useParams} from 'react-router-dom';
 import { Grid, GridItem } from '@chakra-ui/react';
-import {GrOverview} from 'react-icons/gr'
 import {LiaBugSolid} from 'react-icons/lia'
 import{PiGear} from 'react-icons/pi'
 import MenuSidebar from '../../Components/Sidebar/MenuSidebar';

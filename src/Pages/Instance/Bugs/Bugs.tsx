@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
-import { Avatar, Text, Box, Button, Card, CardBody, Code, Divider, Flex, Grid, Heading, Stat, StatGroup, StatLabel, StatNumber, Table, TableContainer, Tbody, Td, Tfoot, Th, Thead, Tr, GridItem } from '@chakra-ui/react';
+import { Box, Button, Card, CardBody, Code, Flex, Grid, Heading, Table, TableContainer, Tbody, Td, Th, Thead, Tr, GridItem } from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import { useParams } from 'react-router-dom';
 import { MdReplay } from 'react-icons/md';

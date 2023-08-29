@@ -3,13 +3,12 @@ import { Alert, AlertIcon, AlertTitle, Button, Flex, useToast } from '@chakra-ui
 import { useNavigate, useParams } from 'react-router-dom';
 import { useMutation } from '@apollo/client';
 import { Delete_Instance, GET_Instances } from '../../API/GraphQL/Instances.ql';
-import { useAuthorizer } from '@authorizerdev/authorizer-react';
 
 interface DangerZoneProps {}
 
 const DangerZone: FC<DangerZoneProps> = () => {
   const {id} = useParams()
-  const [deleteInstance, {loading}]  = useMutation(Delete_Instance)
+  const [deleteInstance]  = useMutation(Delete_Instance)
   const toast = useToast()
   const route = useNavigate();
   

@@ -14,7 +14,7 @@ import {
   ModalOverlay, 
   useDisclosure, 
   Spinner
- } from '@chakra-ui/react';import React, { FC, useEffect, useState } from 'react';
+ } from '@chakra-ui/react';import React, { FC, useState } from 'react';
 import { Form } from 'react-router-dom';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
