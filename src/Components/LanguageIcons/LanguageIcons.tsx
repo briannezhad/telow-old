@@ -33,3 +33,19 @@ const LanguageIcons: FC<LanguageIconsProps> = (props) => {
 };
 
 export default LanguageIcons;
+
+
+export const LanguageColor = (language: string) => {
+  switch (language) {
+    case "PHP":
+      return "#474A8A"
+    case "JS":
+      return "#F0DB4F"
+    case "PYTHON":
+      return "#4B8BBE"
+    case "HTML":
+      return "#E34C26"
+    default:
+      return "#CCC"
+  }
+}
