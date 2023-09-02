@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import './Instance.scss'
 import Header from '../../Shared/Header/Header';
-import {Route, Routes, useParams} from 'react-router-dom';
+import {Route, Routes, useParams, useLocation} from 'react-router-dom';
 import { Grid, GridItem } from '@chakra-ui/react';
 import {LiaBugSolid} from 'react-icons/lia'
 import{PiGear} from 'react-icons/pi'
@@ -11,8 +11,11 @@ import InstanceSettings from './InstanceSettings/InstanceSettings';
 
 interface InstanceProps {}
 
-const Instance: FC<InstanceProps> = () => {
+const Instance: FC<InstanceProps> = (props) => {
   const {id} = useParams()
+  const location = useLocation()
+  const { instance } = location.state
+
   const menu = [
     {name: 'Bugs', icon: LiaBugSolid, route: `/instance/${id}`},
     {name: 'Settings', icon: PiGear, route: 'settings'}
@@ -32,7 +35,7 @@ const Instance: FC<InstanceProps> = () => {
         <GridItem colSpan={{base: 12, md: 11}} as={'main'} 
             p={'40px'}>
               <Routes>
-                <Route path="/" element={<Bugs />}></Route>
+                <Route path="/" element={<Bugs instance={instance} />}></Route>
                 <Route path="/settings" element={<InstanceSettings />}></Route>
               </Routes>
         </GridItem>

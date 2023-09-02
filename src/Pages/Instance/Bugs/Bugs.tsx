@@ -8,11 +8,14 @@ import { MdReplay } from 'react-icons/md';
 import { GiArtificialIntelligence } from 'react-icons/gi';
 import LanguageIcons, {LanguageColor} from '../../../Components/LanguageIcons/LanguageIcons';
 import _ from 'lodash';
-import { AgGridReact } from 'ag-grid-react';
+import moment from 'moment';
+import { Instances } from '../../../API/Model/Instances.model';
 
-interface BugsProps {}
+interface BugsProps {
+  instance?: Instances
+}
 
-const Bugs: FC<BugsProps> = () => {
+const Bugs: FC<BugsProps> = (props) => {
   const params = useParams()
   const bugs: Bug[] | undefined = useGetInstanceBugs(useParams() ? params.id : '');
 
@@ -34,7 +37,7 @@ const Bugs: FC<BugsProps> = () => {
   return (
     <Box>
       <Heading mb={4} size={'md'}>
-        {bugs ? bugs[0].domain : ""} ({bugs?.length})
+        {props.instance?.domain ? props.instance?.domain : ""} ({bugs ? bugs?.length : '0'})
       </Heading>
       <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'} px={0} pb={8}>
         {bugLanguagesFound &&  bugLanguagesFound.map((l: any)=>{
@@ -58,6 +61,7 @@ const Bugs: FC<BugsProps> = () => {
           <Thead>
             <Tr>
               <Th></Th>
+              <Th></Th>
               <Th>Bug</Th>
               <Th>URL</Th>
               <Th></Th>
@@ -69,6 +73,9 @@ const Bugs: FC<BugsProps> = () => {
                 <Tr key={bug.id}>
                   <Td width={'30px'}>
                     <LanguageIcons iconSize='xs' language={bug.language} />
+                  </Td>
+                  <Td>
+                    {moment(bug.created_at).format('MMM Do, YYYY @ h:mm:ss a')}
                   </Td>
                   <Td>
                     <Flex>
