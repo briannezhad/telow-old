@@ -33,7 +33,7 @@ const errorLanguagePopularity = _.orderBy(Object.keys(groupLanguages).map(key=>{
                 <Text marginLeft={3} fontSize={'13px'}>{props.instance!.domain}</Text>
               </Flex>
               <AvatarGroup size='xs' max={1}>
-                {errorLanguagePopularity.map((l: any)=> <LanguageIcons iconSize='xs' language={l.language} />)}
+                {errorLanguagePopularity.map((l: any)=> <LanguageIcons key={l.language} iconSize='xs' language={l.language} />)}
               </AvatarGroup>
           </Flex>
           <Divider py={2} />

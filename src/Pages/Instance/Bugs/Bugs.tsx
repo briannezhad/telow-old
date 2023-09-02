@@ -1,7 +1,7 @@
-import React, { FC } from 'react';
+import React, { FC, useRef } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
-import { Box, Button, Card, CardBody, Code, Flex, Grid, Heading, Table, TableContainer, Tbody, Td, Th, Thead, Tr, GridItem } from '@chakra-ui/react';
+import { Box, Button, Card, CardBody, Code, Flex, Grid, Heading, Table, TableContainer, Tbody, Td, Th, Thead, Tr, GridItem, AvatarGroup, Divider, Stat, StatGroup, StatLabel, StatNumber } from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import { useParams } from 'react-router-dom';
 import { MdReplay } from 'react-icons/md';
@@ -9,6 +9,7 @@ import { GiArtificialIntelligence } from 'react-icons/gi';
 import LanguageIcons, {LanguageColor} from '../../../Components/LanguageIcons/LanguageIcons';
 import _ from 'lodash';
 import moment from 'moment';
+import HistoryChart from '../../../Components/HistoryChart/HistoryChart';
 
 interface BugsProps {}
 
@@ -16,35 +17,15 @@ const Bugs: FC<BugsProps> = (props) => {
   const params = useParams()
   const bugs: Bug[] | undefined = useGetInstanceBugs(useParams() ? params.id : '');
 
-  const groupLanguages: any = _.groupBy(bugs, (x)=>{
-    return x.language
-  })
-  
-  const bugLanguagesFound = _.orderBy(Object.keys(groupLanguages).map(key=>{
-    return {
-      language: key,
-      bugs: groupLanguages[key],
-      count: groupLanguages[key].length
-    }
-  }), 'count', ['desc', 'asc'])
 
   return (
     <Box>
       <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'} px={0} pb={8}>
-        {bugLanguagesFound &&  bugLanguagesFound.map((l: any)=>{
-            return (
-              <GridItem key={l.language} colSpan={{base: 12, md: 4, lg: 3, xl: 2}}>
-                <Card borderTop={`5px solid ${LanguageColor(l.language)}`}>
-                    <CardBody py={2} px={2}>
-                      <Flex gap={2} verticalAlign={'middle'} alignItems={'center'}>
-                        <LanguageIcons language={l.language} iconSize='sm' />
-                        <Heading size={'xs'}>{l.language} ({l.count})</Heading>
-                      </Flex>
-                    </CardBody>
-                </Card>
-              </GridItem>
-            )
-        })}
+          {bugs?.length != 0 && (
+            <GridItem colSpan={4}>
+              <HistoryChart data={bugs} />
+            </GridItem>
+          )}
       </Grid>
       {bugs?.length != 0 ? (
         <TableContainer>

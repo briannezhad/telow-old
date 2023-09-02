@@ -24,6 +24,8 @@
     "axios": "^1.4.0",
     "framer-motion": "^10.16.0",
     "graphql": "^16.8.0",
+    "highcharts": "^11.1.0",
+    "highcharts-react-official": "^3.2.0",
     "lodash": "^4.17.21",
     "moment": "^2.29.4",
     "puppeteer": "^21.1.0",

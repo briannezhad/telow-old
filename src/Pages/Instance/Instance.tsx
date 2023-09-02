@@ -25,15 +25,15 @@ const Instance: FC<InstanceProps> = (props) => {
   return (
     <div>
       <Header title="Instance | Telow" />
-      <Grid templateColumns='repeat(12, 1fr)' gap={15}>
-        <GridItem colSpan={{base: 12, md: 1}} maxWidth={'80px'} as={'aside'} 
+      <Grid templateColumns='repeat(18, 10fr)'>
+        <GridItem colSpan={{base: 18, md: 1}} maxWidth={'80px'} as={'aside'} 
             bg={'#fff'} 
             minHeight={{md: '100vh'}} 
             borderRight={'1px solid #e8e8e8'}
             p={'30px'}>
             <MenuSidebar menuItems={menu} />
         </GridItem>
-        <GridItem colSpan={{base: 12, md: 11}} as={'main'} 
+        <GridItem colSpan={{base: 18, md: 17}} as={'main'} 
             p={'40px'}>
               <Heading mb={4} size={'md'}>
                 {instance?.domain ? instance?.domain : ""}

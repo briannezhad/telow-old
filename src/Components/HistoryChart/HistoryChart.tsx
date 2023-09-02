@@ -1,0 +1,101 @@
+import React, { FC, useEffect, useRef, useState } from 'react';
+import * as Highcharts from 'highcharts';
+import HighchartsReact from 'highcharts-react-official';
+import { Card, CardBody, Divider } from '@chakra-ui/react';
+import { Bug } from '../../API/Model/Bugs.model';
+import _ from 'lodash';
+import moment from 'moment';
+import { LanguageColor } from '../LanguageIcons/LanguageIcons';
+
+interface HistoryChartProps {
+  data?: Bug[]
+}
+
+const HistoryChart: FC<HistoryChartProps> = (props) => {
+  const chartComponentRef = useRef<HighchartsReact.RefObject>(null);
+  const [datasets, setDatasets] = useState<any>([])
+
+  useEffect(()=>{
+    const groupbyLanguagesDates: any = _(props.data).groupBy((x:Bug)=>x.language)
+      .map((items: any, language: any)=>{
+        return {
+          type: "spline",
+          name: language,
+          color: LanguageColor(language),
+          data: _(items).groupBy((d: Bug)=> moment(d.created_at).format("MM/DD/YYYY")).map((i, date)=>{
+            return [new Date(date).getTime(), i.length]
+          }).value()
+        }
+    }).value()
+    setDatasets(groupbyLanguagesDates)
+
+  }, [])
+
+  
+  const options: Highcharts.Options = {
+    chart: {
+        type: 'spline',
+        height: '300px'
+    },
+    title: {
+        text: 'Bugs History',
+        align: 'left',
+        margin: 25
+    },
+    subtitle: {
+        text: 'This chart tracks the history of bugs.',
+        align: 'left',
+        
+    },
+    xAxis: {
+        type: 'datetime',
+        dateTimeLabelFormats: {
+            // don't display the year
+            month: '%e. %b',
+            year: '%b'
+        },
+        title: {
+            text: 'Date'
+        }
+    },
+    yAxis: {
+      title: {
+          text: 'Number of Bugs'
+      },
+      min: 0
+    },
+    tooltip: {
+        headerFormat: '<b>{series.name}</b><br>',
+        pointFormat: '{point.x:%e. %b}: {point.y} Bugs'
+    },
+    plotOptions: {
+        series: {
+            marker: {
+                symbol: 'circle',
+                fillColor: '#FFFFFF',
+                enabled: true,
+                radius: 2.5,
+                lineWidth: 1,
+            }
+        }
+    },
+    colors: ['#6CF', '#39F', '#06C', '#036', '#000'],
+    series: datasets
+  };
+
+
+  return (
+    <Card borderTop={'5px solid #1a1a1a'} p={0}>
+        <CardBody p={0}>
+          <HighchartsReact
+            highcharts={Highcharts}
+            options={options}
+            ref={chartComponentRef}
+            {...props}
+          />
+        </CardBody>
+    </Card>
+  )
+}
+
+export default HistoryChart;
