@@ -29,7 +29,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
             {instances &&  instances.map((instance: Instances)=>{
                return (
                   <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
-                     <Link to={`/instance/${instance.id}`} state={{instance: instance}}>
+                     <Link to={`/instance/${instance.id}`}>
                         <InstanceCards instance={instance} />
                      </Link>
                   </GridItem>

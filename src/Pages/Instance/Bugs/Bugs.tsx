@@ -9,17 +9,12 @@ import { GiArtificialIntelligence } from 'react-icons/gi';
 import LanguageIcons, {LanguageColor} from '../../../Components/LanguageIcons/LanguageIcons';
 import _ from 'lodash';
 import moment from 'moment';
-import { Instances } from '../../../API/Model/Instances.model';
 
-interface BugsProps {
-  instance?: Instances
-}
+interface BugsProps {}
 
 const Bugs: FC<BugsProps> = (props) => {
   const params = useParams()
   const bugs: Bug[] | undefined = useGetInstanceBugs(useParams() ? params.id : '');
-
-
 
   const groupLanguages: any = _.groupBy(bugs, (x)=>{
     return x.language
@@ -32,13 +27,9 @@ const Bugs: FC<BugsProps> = (props) => {
       count: groupLanguages[key].length
     }
   }), 'count', ['desc', 'asc'])
-  
 
   return (
     <Box>
-      <Heading mb={4} size={'md'}>
-        {props.instance?.domain ? props.instance?.domain : ""} ({bugs ? bugs?.length : '0'})
-      </Heading>
       <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'} px={0} pb={8}>
         {bugLanguagesFound &&  bugLanguagesFound.map((l: any)=>{
             return (
@@ -55,47 +46,50 @@ const Bugs: FC<BugsProps> = (props) => {
             )
         })}
       </Grid>
-      
-      <TableContainer>
-        <Table size='sm'>
-          <Thead>
-            <Tr>
-              <Th></Th>
-              <Th></Th>
-              <Th>Bug</Th>
-              <Th>URL</Th>
-              <Th></Th>
-            </Tr>
-          </Thead>
-          <Tbody>
-            {bugs?.map((bug)=>{
-              return (
-                <Tr key={bug.id}>
-                  <Td width={'30px'}>
-                    <LanguageIcons iconSize='xs' language={bug.language} />
-                  </Td>
-                  <Td>
-                    {moment(bug.created_at).format('MMM Do, YYYY @ h:mm:ss a')}
-                  </Td>
-                  <Td>
-                    <Flex>
-                      <Box fontSize={'11px'} border={'1px solid #ccc'} px={2} marginRight={3} borderRadius={5}>{bug.type}</Box>
-                      <Code>{bug.message}</Code>
+      {bugs?.length != 0 ? (
+        <TableContainer>
+          <Table size='sm'>
+            <Thead>
+              <Tr>
+                <Th></Th>
+                <Th></Th>
+                <Th>Bug</Th>
+                <Th>URL</Th>
+                <Th></Th>
+              </Tr>
+            </Thead>
+            <Tbody>
+              {bugs?.map((bug)=>{
+                return (
+                  <Tr key={bug.id}>
+                    <Td width={'30px'}>
+                      <LanguageIcons iconSize='xs' language={bug.language} />
+                    </Td>
+                    <Td>
+                      {moment(bug.created_at).format('MMM Do, YYYY @ h:mm:ss a')}
+                    </Td>
+                    <Td>
+                      <Flex>
+                        <Box fontSize={'11px'} border={'1px solid #ccc'} px={2} marginRight={3} borderRadius={5}>{bug.type}</Box>
+                        <Code>{bug.message}</Code>
+                      </Flex>
+                    </Td>
+                    <Td fontSize={'12px'}>{bug.URL}s</Td>
+                    <Td>
+                    <Flex gap={2}>
+                      <Button  size='xs' backgroundColor={'white'} border={'1px solid #ccc'}><GiArtificialIntelligence /></Button>
+                      <Button size='xs'><MdReplay /></Button>
                     </Flex>
-                  </Td>
-                  <Td fontSize={'12px'}>{bug.URL}s</Td>
-                  <Td>
-                   <Flex gap={2}>
-                    <Button  size='xs' backgroundColor={'white'} border={'1px solid #ccc'}><GiArtificialIntelligence /></Button>
-                    <Button size='xs'><MdReplay /></Button>
-                   </Flex>
-                  </Td>
-                </Tr>
-              )
-            })}
-          </Tbody>
-        </Table>
-      </TableContainer>
+                    </Td>
+                  </Tr>
+                )
+              })}
+            </Tbody>
+          </Table>
+        </TableContainer> 
+      ):(
+        <>No Bugs</>
+      )}
     </Box>
   )
 };

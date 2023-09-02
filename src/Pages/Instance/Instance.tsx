@@ -2,20 +2,21 @@ import React, { FC } from 'react';
 import './Instance.scss'
 import Header from '../../Shared/Header/Header';
 import {Route, Routes, useParams, useLocation} from 'react-router-dom';
-import { Grid, GridItem } from '@chakra-ui/react';
+import { Grid, GridItem, Heading } from '@chakra-ui/react';
 import {LiaBugSolid} from 'react-icons/lia'
 import{PiGear} from 'react-icons/pi'
 import MenuSidebar from '../../Components/MenuSidebar/MenuSidebar';
 import Bugs from './Bugs/Bugs';
+import { useGetSingleInstance } from '../../API/Hooks/Instances'
 import InstanceSettings from './InstanceSettings/InstanceSettings';
+import { Instances } from '../../API/Model/Instances.model';
 
 interface InstanceProps {}
 
 const Instance: FC<InstanceProps> = (props) => {
   const {id} = useParams()
-  const location = useLocation()
-  const { instance } = location.state
-
+  const instance: Instances | undefined = useGetSingleInstance(id!);
+  
   const menu = [
     {name: 'Bugs', icon: LiaBugSolid, route: `/instance/${id}`},
     {name: 'Settings', icon: PiGear, route: 'settings'}
@@ -34,8 +35,11 @@ const Instance: FC<InstanceProps> = (props) => {
         </GridItem>
         <GridItem colSpan={{base: 12, md: 11}} as={'main'} 
             p={'40px'}>
+              <Heading mb={4} size={'md'}>
+                {instance?.domain ? instance?.domain : ""}
+              </Heading>
               <Routes>
-                <Route path="/" element={<Bugs instance={instance} />}></Route>
+                <Route path="/" element={<Bugs/>}></Route>
                 <Route path="/settings" element={<InstanceSettings />}></Route>
               </Routes>
         </GridItem>
@@ -45,3 +49,7 @@ const Instance: FC<InstanceProps> = (props) => {
 }
 
 export default Instance;
+function useGetSingleInstances(): Instances | undefined {
+  throw new Error('Function not implemented.');
+}
+
