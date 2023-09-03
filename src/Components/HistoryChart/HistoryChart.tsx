@@ -21,6 +21,9 @@ const HistoryChart: FC<HistoryChartProps> = (props) => {
         return {
           type: "spline",
           name: language,
+          marker: {
+            fillColor: LanguageColor(language)
+          },
           color: LanguageColor(language),
           data: _(items).groupBy((d: Bug)=> moment(d.created_at).format("MM/DD/YYYY")).map((i, date)=>{
             return [new Date(date).getTime(), i.length]
@@ -66,20 +69,22 @@ const HistoryChart: FC<HistoryChartProps> = (props) => {
     },
     tooltip: {
         headerFormat: '<b>{series.name}</b><br>',
-        pointFormat: '{point.x:%e. %b}: {point.y} Bugs'
+        pointFormat: '{point.x:%b. %e }: {point.y} Bugs'
     },
     plotOptions: {
         series: {
             marker: {
                 symbol: 'circle',
-                fillColor: '#FFFFFF',
+                fillColor: '#000',
                 enabled: true,
                 radius: 2.5,
                 lineWidth: 1,
             }
         }
     },
-    colors: ['#6CF', '#39F', '#06C', '#036', '#000'],
+    credits: {
+      enabled: false
+    },
     series: datasets
   };
 

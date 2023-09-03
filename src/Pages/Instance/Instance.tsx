@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import './Instance.scss'
 import Header from '../../Shared/Header/Header';
 import {Route, Routes, useParams, useLocation} from 'react-router-dom';
-import { Grid, GridItem, Heading } from '@chakra-ui/react';
+import { Box, Grid, GridItem, Heading } from '@chakra-ui/react';
 import {LiaBugSolid} from 'react-icons/lia'
 import{PiGear} from 'react-icons/pi'
 import MenuSidebar from '../../Components/MenuSidebar/MenuSidebar';
@@ -25,19 +25,20 @@ const Instance: FC<InstanceProps> = (props) => {
   return (
     <div>
       <Header title="Instance | Telow" />
-      <Grid templateColumns='repeat(18, 10fr)'>
-        <GridItem colSpan={{base: 18, md: 1}} maxWidth={'80px'} as={'aside'} 
+      <Grid templateColumns='repeat(18, 1fr)'>
+        <GridItem colSpan={{base: 18, md: 1}} as={'aside'} 
             bg={'#fff'} 
             minHeight={{md: '100vh'}} 
             borderRight={'1px solid #e8e8e8'}
             p={'30px'}>
             <MenuSidebar menuItems={menu} />
         </GridItem>
-        <GridItem colSpan={{base: 18, md: 17}} as={'main'} 
-            p={'40px'}>
-              <Heading mb={4} size={'md'}>
-                {instance?.domain ? instance?.domain : ""}
-              </Heading>
+        <GridItem colSpan={{base: 18, md: 17}} as={'main'}>
+              <Box width={'100%'} px={'25px'} py={5}>
+                <Heading size={'md'}>
+                  {instance?.domain ? instance?.domain : ""}
+                </Heading>
+              </Box>
               <Routes>
                 <Route path="/" element={<Bugs/>}></Route>
                 <Route path="/settings" element={<InstanceSettings />}></Route>
