@@ -10,7 +10,6 @@ import LanguageIcons, {LanguageColor} from '../../../Components/LanguageIcons/La
 import _ from 'lodash';
 import moment from 'moment';
 import HistoryChart from '../../../Components/HistoryChart/HistoryChart';
-import { Rnd } from 'react-rnd';
 
 interface BugsProps {}
 
@@ -21,7 +20,6 @@ const Bugs: FC<BugsProps> = (props) => {
 
   return (
     <Box>
-      
       <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'} px={5} py={10} background={'#f6f6f6'}>
         {bugs?.length != 0 && (
           <GridItem colSpan={4}>

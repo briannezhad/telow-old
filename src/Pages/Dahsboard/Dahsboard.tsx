@@ -1,18 +1,19 @@
 import { FC } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import { Box, Grid, GridItem, Heading, Divider, Flex } from '@chakra-ui/react';
+import { Box, Grid, GridItem, Heading, Divider, Flex, Button, Editable, EditableInput, EditablePreview, Input } from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { Link } from 'react-router-dom';
 import { useGetInstances } from '../../API/Hooks/Instances';
 import { Instances } from '../../API/Model/Instances.model';
 import InstanceCards from '../../Components/InstanceCards/InstanceCards';
+import CopyAccountID from '../../Components/CopyAccountID/CopyAccountID';
 
 interface DahsboardProps {}
 
 const Dahsboard: FC<DahsboardProps> = () => {
    const instances: Instances[] | undefined = useGetInstances();
-
+   
    return (
       <div>
          <Header title="Dashboard | Telow" />
@@ -20,9 +21,10 @@ const Dahsboard: FC<DahsboardProps> = () => {
             <Heading m={0} size={'lg'}>
                Instances
             </Heading>
-            <Box mb={3} textAlign={'end'}>
+            <Flex mb={3} textAlign={'end'} >
+               <CopyAccountID />
                <AddInstance />
-            </Box>
+            </Flex>
          </Flex>
          <Divider borderColor={'blackAlpha.200'} />
          <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'}>

@@ -24,7 +24,7 @@ const Instance: FC<InstanceProps> = (props) => {
 
   return (
     <div>
-      <Header title="Instance | Telow" />
+      <Header title={`${instance?.domain ? instance?.domain : "Instance"} | Telow`} />
       <Grid templateColumns='repeat(18, 1fr)'>
         <GridItem colSpan={{base: 18, md: 1}} as={'aside'} 
             bg={'#fff'} 
