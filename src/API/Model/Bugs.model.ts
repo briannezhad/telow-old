@@ -10,4 +10,5 @@ export interface Bug {
     instance_id: string
     ai_suggestion: string
     resolved: string
+    error_code: string
 }

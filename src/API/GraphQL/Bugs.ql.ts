@@ -21,6 +21,7 @@ export const GET_Bugs_Per_Instance = gql`
             instance_id
             ai_suggestion
             resolved
+            error_code
         }
     }
 `
