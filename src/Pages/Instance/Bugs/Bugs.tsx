@@ -15,6 +15,7 @@ import {AgGridReact} from 'ag-grid-react'
 import 'ag-grid-community/styles/ag-grid.css'; // Core grid CSS, always needed
 import 'ag-grid-community/styles/ag-theme-alpine.css'; // Optional theme CSS
 import { ColDef, ColGroupDef, Column} from 'ag-grid-community';
+import BugInfo from '../../../Components/BugInfo/BugInfo';
 
 interface BugsProps {}
 
@@ -23,6 +24,7 @@ const Bugs: FC<BugsProps> = (props) => {
   const bugs: Bug[] | undefined = useGetInstanceBugs(useParams() ? params.id : '');
   const [rowData, setRowData] = useState<Bug[]>();
   const gridRef = useRef<AgGridReact<Bug>>(null);
+  const [selectedRow, setSelectedRow] = useState<Bug[]>()
 
   useEffect(()=>{
     setRowData(bugs)
@@ -49,12 +51,10 @@ const Bugs: FC<BugsProps> = (props) => {
     }
   ]);
 
-  const gridOptions = {
-    columnDefs: columnDefs,
-    defaultColDef: {
-      resizable: true,
-    },
-  };
+  const onSelectionChanged = () => {
+    const selectedRow = gridRef.current?.api.getSelectedRows();
+    setSelectedRow(selectedRow)
+  }
 
   return (
     <Box>
@@ -73,12 +73,19 @@ const Bugs: FC<BugsProps> = (props) => {
                 <AgGridReact
                   ref={gridRef}
                   rowData={rowData}
-                  gridOptions={gridOptions}
+                  columnDefs={columnDefs}
+                  defaultColDef={{resizable: true}}
+                  rowSelection='single'
+                  onSelectionChanged={onSelectionChanged}
                 />
               </Box>
             </GridItem>
-            <GridItem colSpan={4}>
-              
+            <GridItem colSpan={8}>
+              <Box style={{height: '100vh'}} background={'white'}>
+                {selectedRow && (
+                  <BugInfo bug={selectedRow[0]}  />
+                )}
+              </Box>
             </GridItem>
           </>
         ): (
