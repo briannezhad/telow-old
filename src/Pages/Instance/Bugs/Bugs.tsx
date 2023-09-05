@@ -85,53 +85,6 @@ const Bugs: FC<BugsProps> = (props) => {
          <>No Bugs</>
         )}
       </Grid>
-        
- 
-       {/* <TableContainer>
-       <Table size='sm'>
-         <Thead>
-           <Tr>
-             <Th></Th>
-             <Th></Th>
-             <Th width={'300px'}>Bug</Th>
-             <Th>URL</Th>
-             <Th></Th>
-           </Tr>
-         </Thead>
-         <Tbody>
-           {bugs?.map((bug)=>{
-             return (
-               <Tr key={bug.id}>
-                 <Td>
-                   <LanguageIcons iconSize='xs' language={bug.language} />
-                 </Td>
-                 <Td>
-                   {moment(bug.created_at).format('MMM Do, YYYY @ h:mm:ss a')}
-                 </Td>
-                 <Td>
-                   <Flex>
-                     <Box fontSize={'11px'} border={'1px solid #ccc'} px={2} marginRight={3} borderRadius={5}>{bug.type}</Box>
-                     <Box fontSize={'11px'} border={'1px solid #ccc'} px={2} marginRight={3} borderRadius={5}>Code: {bug.error_code}</Box>
-                     <Box fontSize={12}>{bug.message}</Box>
-                   </Flex>
-                 </Td>
-                 <Td fontSize={'12px'}>
-                   <Link target='_blank' to={bug.URL}>{bug.URL}</Link>
-                 </Td>
-                 <Td>
-                 <Flex gap={2}>
-                   <Button  size='xs' backgroundColor={'white'} border={'1px solid #ccc'}><GiArtificialIntelligence /></Button>
-                   <Button size='xs'><MdReplay /></Button>
-                   <Button size='xs'><BiTrashAlt /></Button>
-                 </Flex>
-                 </Td>
-               </Tr>
-             )
-           })}
-         </Tbody>
-       </Table>
-     </TableContainer>  */}
-
     </Box>
   )
 };
