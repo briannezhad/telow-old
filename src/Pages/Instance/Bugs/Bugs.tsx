@@ -1,20 +1,16 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
-import { Box, Button, Text, Card, CardBody, Code, Flex, Grid, Heading, Table, TableContainer, Tbody, Td, Th, Thead, Tr, GridItem, AvatarGroup, Divider, Stat, StatGroup, StatLabel, StatNumber } from '@chakra-ui/react';
+import { Box, Text, Flex, Grid, GridItem} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
-import { Link, useParams } from 'react-router-dom';
-import { MdReplay } from 'react-icons/md';
-import { GiArtificialIntelligence } from 'react-icons/gi';
-import LanguageIcons, {LanguageColor} from '../../../Components/LanguageIcons/LanguageIcons';
+import { useParams } from 'react-router-dom';
+import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
 import _ from 'lodash';
-import moment from 'moment';
 import HistoryChart from '../../../Components/HistoryChart/HistoryChart';
-import { BiTrashAlt } from 'react-icons/bi';
 import {AgGridReact} from 'ag-grid-react'
 import 'ag-grid-community/styles/ag-grid.css'; // Core grid CSS, always needed
 import 'ag-grid-community/styles/ag-theme-alpine.css'; // Optional theme CSS
-import { ColDef, ColGroupDef, Column} from 'ag-grid-community';
+import { ColDef, ColGroupDef} from 'ag-grid-community';
 import BugInfo from '../../../Components/BugInfo/BugInfo';
 
 interface BugsProps {}
@@ -25,10 +21,23 @@ const Bugs: FC<BugsProps> = (props) => {
   const [rowData, setRowData] = useState<Bug[]>();
   const gridRef = useRef<AgGridReact<Bug>>(null);
   const [selectedRow, setSelectedRow] = useState<Bug[]>()
+  const [selectRow, setSelectRow] = useState<number | null>(null)
 
   useEffect(()=>{
     setRowData(bugs)
-  })
+    
+  }, [rowData, selectRow])
+
+  const selectFirstRow = async () => {
+    if(gridRef.current?.api){
+      await gridRef.current.api.forEachNode((node)=>{
+          if (node.rowIndex === 0) {
+            node.setSelected(true);
+            setSelectRow(0)
+          }
+      })
+    }
+  }
 
 
 
@@ -37,16 +46,22 @@ const Bugs: FC<BugsProps> = (props) => {
       field: 'message',
       filter: true,
       headerName: 'Error Message',
+      suppressNavigable: true,
+      cellClass: 'no-border',
       cellRenderer: (data: any)=>(<Text fontSize={12} fontFamily={'monospace'}>{data.value}</Text>)
     },
     {
       field: 'type',
       filter: true,
+      suppressNavigable: true,
+      cellClass: 'no-border',
       cellRenderer: (data: any)=>(<Box display={'inline'} fontFamily={'monospace'} fontSize={'11px'} border={'1px solid #ccc'} px={2} py={1} marginRight={3} borderRadius={5}>{data.value}</Box>)
     },
     {
       field: 'error_code',
       headerName: 'Language Code',
+      suppressNavigable: true,
+      cellClass: 'no-border',
       cellRenderer: (data: any)=>(<Flex alignItems={'center'} fontSize={'11px'} px={2} py={1} marginRight={3} borderRadius={5}><LanguageIcons language={data.data.language} iconSize='xs' /><Text ml={2}>{data.value}</Text></Flex>)
     }
   ]);
@@ -77,6 +92,7 @@ const Bugs: FC<BugsProps> = (props) => {
                   defaultColDef={{resizable: true}}
                   rowSelection='single'
                   onSelectionChanged={onSelectionChanged}
+                  onFirstDataRendered={selectFirstRow}
                 />
               </Box>
             </GridItem>
@@ -97,3 +113,4 @@ const Bugs: FC<BugsProps> = (props) => {
 };
 
 export default Bugs;
+
