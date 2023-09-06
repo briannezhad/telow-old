@@ -19,7 +19,7 @@ export const GET_Bugs_Per_Instance = gql`
             message
             language
             instance_id
-            ai_suggestion
+            ai_response_id
             resolved
             error_code
         }
