@@ -26,6 +26,23 @@ export const GET_Bugs_Per_Instance = gql`
     }
 `
 
+export const GET_Single_Bug = gql`
+    query GetSingleBug($id: Int!){
+        bugs(where: {id: {_eq: $id}}) {
+            user_id
+            type
+            message
+            language
+            instance_id
+            id
+            error_code
+            domain
+            created_at
+            ai_response_id
+        }
+    }
+`
+
 
 
 /**

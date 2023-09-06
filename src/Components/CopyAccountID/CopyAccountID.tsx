@@ -1,4 +1,4 @@
-import { Flex, Input, Button, Editable, EditablePreview, EditableInput, useClipboard, ButtonGroup, IconButton, useToast } from '@chakra-ui/react';
+import { Flex, Button, useClipboard, ButtonGroup, IconButton, useToast } from '@chakra-ui/react';
 import React, { FC, useEffect } from 'react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { IoClipboard, IoClipboardOutline } from 'react-icons/io5';

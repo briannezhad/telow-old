@@ -3,15 +3,15 @@ import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
 import { Box, Text, Flex, Grid, GridItem} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
-import { useParams } from 'react-router-dom';
+import { Route, Routes, useParams, useNavigate, Link, Outlet, Navigate } from 'react-router-dom';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
-import _ from 'lodash';
 import HistoryChart from '../../../Components/HistoryChart/HistoryChart';
 import {AgGridReact} from 'ag-grid-react'
-import 'ag-grid-community/styles/ag-grid.css'; // Core grid CSS, always needed
-import 'ag-grid-community/styles/ag-theme-alpine.css'; // Optional theme CSS
+import 'ag-grid-community/styles/ag-grid.css';
+import 'ag-grid-community/styles/ag-theme-alpine.css';
 import { ColDef, ColGroupDef} from 'ag-grid-community';
 import BugInfo from '../../../Components/BugInfo/BugInfo';
+import BugDetails from '../../../Components/BugInfo/BugDetails/BugDetails';
 
 interface BugsProps {}
 
@@ -22,10 +22,10 @@ const Bugs: FC<BugsProps> = (props) => {
   const gridRef = useRef<AgGridReact<Bug>>(null);
   const [selectedRow, setSelectedRow] = useState<Bug[]>()
   const [selectRow, setSelectRow] = useState<number | null>(null)
+  let navigate = useNavigate();
 
   useEffect(()=>{
     setRowData(bugs)
-    
   }, [rowData, selectRow])
 
   const selectFirstRow = async () => {
@@ -66,7 +66,7 @@ const Bugs: FC<BugsProps> = (props) => {
     }
   ]);
 
-  const onSelectionChanged = () => {
+  const onSelectionChanged = (data: any) => {
     const selectedRow = gridRef.current?.api.getSelectedRows();
     setSelectedRow(selectedRow)
   }
@@ -99,8 +99,9 @@ const Bugs: FC<BugsProps> = (props) => {
             <GridItem colSpan={8}>
               <Box style={{height: '100vh'}} background={'white'}>
                 {selectedRow && (
-                  <BugInfo bug={selectedRow[0]}  />
+                  <Navigate to={`item/${selectedRow[0].id}`} replace={true}  />
                 )}
+                <Outlet />
               </Box>
             </GridItem>
           </>

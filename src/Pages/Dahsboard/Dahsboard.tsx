@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import { Box, Grid, GridItem, Heading, Divider, Flex, Button, Editable, EditableInput, EditablePreview, Input } from '@chakra-ui/react';
+import { Grid, GridItem, Heading, Divider, Flex} from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { Link } from 'react-router-dom';
 import { useGetInstances } from '../../API/Hooks/Instances';
@@ -31,7 +31,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
             {instances &&  instances.map((instance: Instances)=>{
                return (
                   <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
-                     <Link to={`/instance/${instance.id}`}>
+                     <Link to={`/instance/${instance.id}/bugs`}>
                         <InstanceCards instance={instance} />
                      </Link>
                   </GridItem>

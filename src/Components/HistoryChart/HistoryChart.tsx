@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
-import { Card, CardBody, Divider } from '@chakra-ui/react';
+import { Card, CardBody } from '@chakra-ui/react';
 import { Bug } from '../../API/Model/Bugs.model';
 import _ from 'lodash';
 import moment from 'moment';

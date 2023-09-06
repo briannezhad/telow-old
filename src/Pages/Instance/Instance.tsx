@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import './Instance.scss'
 import Header from '../../Shared/Header/Header';
-import {Route, Routes, useParams, useLocation} from 'react-router-dom';
+import {Route, Routes, useParams} from 'react-router-dom';
 import { Box, Grid, GridItem, Heading } from '@chakra-ui/react';
 import {LiaBugSolid} from 'react-icons/lia'
 import{PiGear} from 'react-icons/pi'
@@ -10,6 +10,9 @@ import Bugs from './Bugs/Bugs';
 import { useGetSingleInstance } from '../../API/Hooks/Instances'
 import InstanceSettings from './InstanceSettings/InstanceSettings';
 import { Instances } from '../../API/Model/Instances.model';
+import BugInfo from '../../Components/BugInfo/BugInfo';
+import BugDetails from '../../Components/BugInfo/BugDetails/BugDetails';
+import BugAI from '../../Components/BugInfo/BugAI/BugAI';
 
 interface InstanceProps {}
 
@@ -18,7 +21,7 @@ const Instance: FC<InstanceProps> = (props) => {
   const instance: Instances | undefined = useGetSingleInstance(id!);
   
   const menu = [
-    {name: 'Bugs', icon: LiaBugSolid, route: `/instance/${id}`},
+    {name: 'Bugs', icon: LiaBugSolid, route: `bugs`},
     {name: 'Settings', icon: PiGear, route: 'settings'}
   ]
 
@@ -40,8 +43,15 @@ const Instance: FC<InstanceProps> = (props) => {
                 </Heading>
               </Box>
               <Routes>
-                <Route path="/" element={<Bugs/>}></Route>
+                <Route path="*" element={<Bugs />}>
+                  <Route path={`item`} element={<BugInfo />}>
+                    <Route path=':id' element={<BugDetails />}>
+                      <Route path='AI' element={<BugAI />} />
+                    </Route>
+                  </Route>
+                </Route>
                 <Route path="/settings" element={<InstanceSettings />}></Route>
+
               </Routes>
         </GridItem>
       </Grid>
@@ -50,7 +60,4 @@ const Instance: FC<InstanceProps> = (props) => {
 }
 
 export default Instance;
-function useGetSingleInstances(): Instances | undefined {
-  throw new Error('Function not implemented.');
-}
 
