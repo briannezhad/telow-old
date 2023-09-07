@@ -14,7 +14,7 @@ RUN yarn install
 COPY . /app
 
 # Build the app
-RUN yarn build
+RUN yarn build --ignore-engines
 
 # Add Serve
 FROM nginx:latest
