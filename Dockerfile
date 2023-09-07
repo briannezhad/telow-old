@@ -15,18 +15,14 @@ COPY . /app
 
 ENV GENERATE_SOURCEMAP=false
 
+# Install Server
+RUN yarn global add serve
 
 # Build the app
 RUN yarn build
-
-# Add Serve
-FROM nginx:latest
-
-#Transfer Build Files to NGINX
-COPY --from=builder /app/build /usr/share/nginx/html
 
 #Open Port 80
 EXPOSE 80
 
 # Start NGINX
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["serve", "-s", "build"]
