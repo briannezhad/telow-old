@@ -18,7 +18,7 @@ const MainRouter = createBrowserRouter([
         element: <Settings />,
     },
     {
-        path: "/instance/:id",
+        path: "/instance/:id/*",
         element: <Instance />,
         children: [
             {

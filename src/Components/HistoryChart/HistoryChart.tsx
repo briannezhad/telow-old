@@ -45,6 +45,9 @@ const HistoryChart: FC<HistoryChartProps> = (props) => {
         align: 'left',
         margin: 25
     },
+    accessibility: {
+      enabled: false
+    },
     subtitle: {
         text: 'This chart tracks the history of bugs.',
         align: 'left',
