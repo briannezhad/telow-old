@@ -45,9 +45,7 @@ const Instance: FC<InstanceProps> = (props) => {
               <Routes>
                 <Route path="bugs" element={<Bugs />}>
                   <Route path={`item`} element={<BugInfo />}>
-                    <Route path=':id' element={<BugDetails />}>
-                      <Route path='AI' element={<BugAI />} />
-                    </Route>
+                    <Route path=':id' element={<BugDetails />} />
                   </Route>
                 </Route>
                 <Route path="/settings" element={<InstanceSettings />}></Route>

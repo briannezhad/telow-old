@@ -1,4 +1,4 @@
-import { TabPanels, Text, TabPanel, Heading, Divider, TableContainer, Table, Tbody, Tr, Td, Box } from '@chakra-ui/react';
+import { TabPanels, Text, TabPanel, Heading, Divider, TableContainer, Table, Tbody, Tr, Td, Box, Button } from '@chakra-ui/react';
 import moment from 'moment';
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
@@ -72,7 +72,22 @@ const BugDetails: FC<BugDetailsProps> = (props) => {
             </Tbody>
           </Table>
         </TableContainer>
+        <Heading as="h4" fontSize={'sm'} color={'white'} mt={5}>
+          AI
+        </Heading>
+        <Box margin={'auto'} mt={10} width={{base: '50%'}} textAlign={'center'}>
+          <Heading color={'white'}>
+            Artificial Intelligence (AI)
+          </Heading>
+          <Box mt={3} color={'white'}>
+            <p>Telow AI can now find a solution to your bug by generating steps to resolve your issue.</p>
+            <Button mt={3} backgroundColor={'#A1FE01'} color={'#000'} size='sm'>
+              Find A Solution Now
+            </Button>
+          </Box>
         </Box>
+        </Box>
+        
       </TabPanel>
   )
 }
