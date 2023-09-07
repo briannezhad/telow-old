@@ -13,8 +13,11 @@ RUN yarn install
 # Copy app files
 COPY . /app
 
+ENV GENERATE_SOURCEMAP=false
+
+
 # Build the app
-RUN yarn build --ignore-engines
+RUN yarn build
 
 # Add Serve
 FROM nginx:latest
