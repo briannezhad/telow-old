@@ -25,4 +25,4 @@ RUN yarn build
 EXPOSE 80
 
 # Start NGINX
-CMD ["serve", "-s", "build"]
+CMD serve -s build
