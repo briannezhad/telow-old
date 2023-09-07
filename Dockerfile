@@ -15,7 +15,6 @@ COPY . /app
 
 ENV GENERATE_SOURCEMAP=false
 
-
 # Build the app
 RUN yarn build
 
@@ -25,8 +24,12 @@ FROM nginx:latest
 #Transfer Build Files to NGINX
 COPY --from=builder /app/build /usr/share/nginx/html
 
-#Open Port 80
+
+# Set up entrypoint script
+COPY docker-entrypoint.sh /usr/app/docker-entrypoint.sh
+RUN chmod +x /usr/app/docker-entrypoint.sh
+ENTRYPOINT [ "/usr/app/docker-entrypoint.sh" ]
+
+# Expose port
 EXPOSE 80
 
-# Start NGINX
-CMD ["nginx", "-g", "daemon off;"]
