@@ -13,7 +13,6 @@ interface BugDetailsProps {
 
 const BugDetails: FC<BugDetailsProps> = (props) => {
   return (
-    <TabPanels>
       <TabPanel backgroundColor={'rgb(43 43 43)'} height={'100vh'}>
         <Box mb={5}>
           <Heading as="h4" fontSize={'sm'} color={'white'}>
@@ -74,12 +73,7 @@ const BugDetails: FC<BugDetailsProps> = (props) => {
           </Table>
         </TableContainer>
         </Box>
-
       </TabPanel>
-      <TabPanel>
-        <p>two!</p>
-      </TabPanel>
-    </TabPanels>
   )
 }
 

@@ -43,7 +43,7 @@ const Instance: FC<InstanceProps> = (props) => {
                 </Heading>
               </Box>
               <Routes>
-                <Route path="*" element={<Bugs />}>
+                <Route path="bugs" element={<Bugs />}>
                   <Route path={`item`} element={<BugInfo />}>
                     <Route path=':id' element={<BugDetails />}>
                       <Route path='AI' element={<BugAI />} />
@@ -51,7 +51,6 @@ const Instance: FC<InstanceProps> = (props) => {
                   </Route>
                 </Route>
                 <Route path="/settings" element={<InstanceSettings />}></Route>
-
               </Routes>
         </GridItem>
       </Grid>

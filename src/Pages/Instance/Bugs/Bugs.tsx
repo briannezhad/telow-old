@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
-import { Box, Text, Flex, Grid, GridItem} from '@chakra-ui/react';
+import { Box, Text, Flex, Grid, GridItem, Spinner} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import { Route, Routes, useParams, useNavigate, Link, Outlet, Navigate } from 'react-router-dom';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
@@ -10,8 +10,6 @@ import {AgGridReact} from 'ag-grid-react'
 import 'ag-grid-community/styles/ag-grid.css';
 import 'ag-grid-community/styles/ag-theme-alpine.css';
 import { ColDef, ColGroupDef} from 'ag-grid-community';
-import BugInfo from '../../../Components/BugInfo/BugInfo';
-import BugDetails from '../../../Components/BugInfo/BugDetails/BugDetails';
 
 interface BugsProps {}
 
@@ -20,9 +18,8 @@ const Bugs: FC<BugsProps> = (props) => {
   const bugs: Bug[] | undefined = useGetInstanceBugs(useParams() ? params.id : '');
   const [rowData, setRowData] = useState<Bug[]>();
   const gridRef = useRef<AgGridReact<Bug>>(null);
-  const [selectedRow, setSelectedRow] = useState<Bug[]>()
   const [selectRow, setSelectRow] = useState<number | null>(null)
-  let navigate = useNavigate();
+  const [selectedRow, setSelectedRow] = useState<Bug[]>()
 
   useEffect(()=>{
     setRowData(bugs)
@@ -38,8 +35,6 @@ const Bugs: FC<BugsProps> = (props) => {
       })
     }
   }
-
-
 
   const [columnDefs, setColumnDefs] = useState<(ColDef<Bug, any> | ColGroupDef<Bug>)[] | null | undefined>([
     {
@@ -68,7 +63,9 @@ const Bugs: FC<BugsProps> = (props) => {
 
   const onSelectionChanged = (data: any) => {
     const selectedRow = gridRef.current?.api.getSelectedRows();
-    setSelectedRow(selectedRow)
+    if(selectedRow){
+      setSelectedRow(selectedRow)
+    }
   }
 
   return (
@@ -99,14 +96,16 @@ const Bugs: FC<BugsProps> = (props) => {
             <GridItem colSpan={8}>
               <Box style={{height: '100vh'}} background={'white'}>
                 {selectedRow && (
-                  <Navigate to={`item/${selectedRow[0].id}`} replace={true}  />
+                  <>
+                    <Navigate to={`item/${selectedRow[0].id}`} />
+                    <Outlet />
+                  </>
                 )}
-                <Outlet />
               </Box>
             </GridItem>
           </>
         ): (
-         <>No Bugs</>
+         <Spinner />
         )}
       </Grid>
     </Box>

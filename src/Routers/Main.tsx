@@ -26,26 +26,26 @@ const MainRouter = createBrowserRouter([
                 element: <InstanceSettings />
             },
             {
-                path: '*',
+                path: 'bugs',
                 element: <Bugs />,
-                children: [
-                    {
-                        path: 'item', 
-                        element: <BugInfo />,
-                        children: [
-                            {
-                                path: ':id', 
-                                element: <BugDetails />,
-                                children: [
-                                    {
-                                        path: 'AI',
-                                        element: <BugAI />
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ]
+                // children: [
+                //     {
+                //         path: 'item', 
+                //         element: <BugInfo />,
+                //         children: [
+                //             {
+                //                 path: ':id', 
+                //                 element: <BugDetails />,
+                //                 children: [
+                //                     {
+                //                         path: 'AI',
+                //                         element: <BugAI />
+                //                     }
+                //                 ]
+                //             }
+                //         ]
+                //     }
+                // ]
             }
         ]
     }
