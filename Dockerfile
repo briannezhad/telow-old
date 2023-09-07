@@ -1,5 +1,5 @@
 # Install Node
-FROM node:19.5.0-alpine AS builder
+FROM node:18.12.1 AS builder
 
 # Add a work directory
 RUN mkdir -p /app
