@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import './Instance.scss'
 import Header from '../../Shared/Header/Header';
-import {Route, Routes, useParams} from 'react-router-dom';
+import {Route, Routes} from 'react-router-dom';
 import { Box, Grid, GridItem, Heading } from '@chakra-ui/react';
 import {LiaBugSolid} from 'react-icons/lia'
 import{PiGear} from 'react-icons/pi'
@@ -13,12 +13,13 @@ import { Instances } from '../../API/Model/Instances.model';
 import BugInfo from '../../Components/BugInfo/BugInfo';
 import BugDetails from '../../Components/BugInfo/BugDetails/BugDetails';
 import BugAI from '../../Components/BugInfo/BugAI/BugAI';
+import { useActiveInstanceStore } from '../../States/instancesStore';
 
 interface InstanceProps {}
 
 const Instance: FC<InstanceProps> = (props) => {
-  const {id} = useParams()
-  const instance: Instances | undefined = useGetSingleInstance(id!);
+  const activeInstance = useActiveInstanceStore((state) => state.instance)
+  const instance: Instances | undefined = useGetSingleInstance(activeInstance?.id);
   
   const menu = [
     {name: 'Bugs', icon: LiaBugSolid, route: `bugs`},

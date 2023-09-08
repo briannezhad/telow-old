@@ -8,12 +8,15 @@ import { useGetInstances } from '../../API/Hooks/Instances';
 import { Instances } from '../../API/Model/Instances.model';
 import InstanceCards from '../../Components/InstanceCards/InstanceCards';
 import CopyAccountID from '../../Components/CopyAccountID/CopyAccountID';
+import {useActiveInstanceStore}from '../../States/instancesStore';
+
 
 interface DahsboardProps {}
 
 const Dahsboard: FC<DahsboardProps> = () => {
    const instances: Instances[] | undefined = useGetInstances();
-   
+   const addActiveInstance = useActiveInstanceStore((state) => state.addInstance)
+
    return (
       <div>
          <Header title="Dashboard | Telow" />
@@ -31,7 +34,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
             {instances &&  instances.map((instance: Instances)=>{
                return (
                   <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
-                     <Link to={`/instance/${instance.id}/bugs`}>
+                     <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
                         <InstanceCards instance={instance} />
                      </Link>
                   </GridItem>

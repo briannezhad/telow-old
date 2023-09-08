@@ -8,7 +8,7 @@ export const useGetInstanceBugs = (instance_id?: string): Bug[] | undefined => {
 }
 
 
-export const useGetSingleBug = (id: number): Bug | undefined => {
+export const useGetSingleBug = (id: number): Bug => {
     const {data } = useQuery(GET_Single_Bug, {variables: {id: id}})
     return data?.bugs[0]
 }

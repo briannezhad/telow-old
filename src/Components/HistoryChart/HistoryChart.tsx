@@ -32,7 +32,7 @@ const HistoryChart: FC<HistoryChartProps> = (props) => {
     }).value()
     setDatasets(groupbyLanguagesDates)
 
-  }, [])
+  }, [props.data])
 
   
   const options: Highcharts.Options = {
@@ -93,16 +93,20 @@ const HistoryChart: FC<HistoryChartProps> = (props) => {
 
 
   return (
-    <Card borderTop={'5px solid #1a1a1a'} p={0}>
-        <CardBody p={0}>
-          <HighchartsReact
-            highcharts={Highcharts}
-            options={options}
-            ref={chartComponentRef}
-            {...props}
-          />
-        </CardBody>
-    </Card>
+    <>
+      {props.data && (
+        <Card borderTop={'5px solid #1a1a1a'} p={0}>
+            <CardBody p={0}>
+              <HighchartsReact
+                highcharts={Highcharts}
+                options={options}
+                ref={chartComponentRef}
+                {...props}
+              />
+            </CardBody>
+        </Card>
+      )}
+    </>
   )
 }
 

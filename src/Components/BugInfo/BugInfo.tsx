@@ -22,6 +22,7 @@ const BugInfo: FC<BugInfoProps> = () => {
           <Tabs>
             <TabList>
               <Tab>Details</Tab>
+
             </TabList>
             <TabPanels>
               <BugDetails bug={bug} />

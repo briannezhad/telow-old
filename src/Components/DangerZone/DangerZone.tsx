@@ -1,19 +1,21 @@
 import React, { FC } from 'react';
 import { Alert, AlertIcon, AlertTitle, Button, Flex, useToast } from '@chakra-ui/react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate} from 'react-router-dom';
 import { useMutation } from '@apollo/client';
 import { Delete_Instance, GET_Instances } from '../../API/GraphQL/Instances.ql';
+import { useActiveInstanceStore } from '../../States/instancesStore';
 
 interface DangerZoneProps {}
 
 const DangerZone: FC<DangerZoneProps> = () => {
-  const {id} = useParams()
+  const activeInstance = useActiveInstanceStore((state) => state.instance)
+  
   const [deleteInstance]  = useMutation(Delete_Instance)
   const toast = useToast()
   const route = useNavigate();
   
   const onDeleteInstance = () => {
-    deleteInstance({variables: {id: id}, onCompleted(data, clientOptions) {
+    deleteInstance({variables: {id: activeInstance.id}, onCompleted(data, clientOptions) {
       if(data) {
         toast({
           title: 'Instance Removed',

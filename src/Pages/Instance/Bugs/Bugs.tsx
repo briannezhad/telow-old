@@ -3,34 +3,35 @@ import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
 import { Box, Text, Flex, Grid, GridItem, Spinner} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
-import { Route, Routes, useParams, useNavigate, Link, Outlet, Navigate } from 'react-router-dom';
+import { Outlet, Navigate} from 'react-router-dom';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
 import HistoryChart from '../../../Components/HistoryChart/HistoryChart';
 import {AgGridReact} from 'ag-grid-react'
 import 'ag-grid-community/styles/ag-grid.css';
 import 'ag-grid-community/styles/ag-theme-alpine.css';
 import { ColDef, ColGroupDef} from 'ag-grid-community';
+import { useActiveInstanceStore } from '../../../States/instancesStore';
 
 interface BugsProps {}
 
 const Bugs: FC<BugsProps> = (props) => {
-  const params = useParams()
-  const bugs: Bug[] | undefined = useGetInstanceBugs(useParams() ? params.id : '');
-  const [rowData, setRowData] = useState<Bug[]>();
+  const activeInstance = useActiveInstanceStore((state) => state.instance)
+  const getBugs: Bug[] | undefined = useGetInstanceBugs(activeInstance?.id);
   const gridRef = useRef<AgGridReact<Bug>>(null);
   const [selectRow, setSelectRow] = useState<number | null>(null)
   const [selectedRow, setSelectedRow] = useState<Bug[]>()
+  const [bugs, setBugs] = useState<Bug[]>()
 
   useEffect(()=>{
-    setRowData(bugs)
-  }, [rowData, selectRow])
+    setBugs(getBugs)
+  }, [selectRow, bugs, getBugs])
 
   const selectFirstRow = async () => {
     if(gridRef.current?.api){
       await gridRef.current.api.forEachNode((node)=>{
           if (node.rowIndex === 0) {
             node.setSelected(true);
-            setSelectRow(0)
+            setSelectRow(node.rowIndex)
           }
       })
     }
@@ -78,13 +79,13 @@ const Bugs: FC<BugsProps> = (props) => {
         )}
       </Grid>
       <Grid templateColumns='repeat(12, 1fr)'>
-        {bugs?.length != 0 ? (
+        {bugs?.length != 0 && activeInstance ? (
           <>
             <GridItem colSpan={4}>
               <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'}>
                 <AgGridReact
                   ref={gridRef}
-                  rowData={rowData}
+                  rowData={bugs}
                   columnDefs={columnDefs}
                   defaultColDef={{resizable: true}}
                   rowSelection='single'
