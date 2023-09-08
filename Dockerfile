@@ -24,6 +24,8 @@ FROM nginx:latest
 #Transfer Build Files to NGINX
 COPY --from=builder /app/build /usr/share/nginx/html
 
+# NGINX Configuration
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Set up entrypoint script
 COPY docker-entrypoint.sh /usr/app/docker-entrypoint.sh
