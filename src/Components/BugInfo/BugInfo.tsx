@@ -20,15 +20,14 @@ const BugInfo: FC<BugInfoProps> = () => {
           <Tabs>
             <TabList backgroundColor={'white'}>
               <Tab>Details</Tab>
-
             </TabList>
             <TabPanels>
               <BugDetails bug={bug} />
+              <Box p={4}>
+                <BugAI bug={bug} />
+              </Box>
             </TabPanels>
           </Tabs>
-          <Box p={4}>
-            <BugAI bug={bug} />
-          </Box>
         </Box>
       ):(
         <Spinner />

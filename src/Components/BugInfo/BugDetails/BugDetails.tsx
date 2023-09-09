@@ -65,12 +65,6 @@ const BugDetails: FC<BugDetailsProps> = (props) => {
                 <Td fontSize={12}>{props.bug.instance_id}</Td>
               </Tr>
             }
-            {props.bug?.ai_response_id &&
-              <Tr>
-                <Td fontSize={12}>AI Response ID</Td>
-                <Td fontSize={12}>{props.bug.ai_response_id}</Td>
-              </Tr>
-            }
             </Tbody>
           </Table>
         </TableContainer>

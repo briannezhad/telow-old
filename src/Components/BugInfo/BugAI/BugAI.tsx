@@ -1,10 +1,14 @@
-import { Box, Button, Heading, TabPanel, Text } from '@chakra-ui/react';
+import { Box, Button, Heading, TabPanel, Text, useToast } from '@chakra-ui/react';
 import React, { FC, useEffect, useState } from 'react';
 import { Bug } from '../../../API/Model/Bugs.model';
 import OpenAI from 'openai';
 import { useActiveInstanceStore } from '../../../States/instancesStore';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import ReactMarkdown from 'react-markdown';
+import { Create_AI_Response } from '../../../API/GraphQL/AI.ql';
+import { GET_Single_Bug } from '../../../API/GraphQL/Bugs.ql';
+import { useMutation } from '@apollo/client';
+import { useAuthorizer } from '@authorizerdev/authorizer-react';
 
 
 interface BugAIProps {
@@ -18,6 +22,9 @@ const BugAI: FC<BugAIProps> = (props) => {
   let relativeBugs: any = useState<Bug[]>()
   const [openAIAskPrompt, setOpenAIAskPromot] = useState<any[]>()
   const [aiResponse, setAIResponse] = useState('')
+  const [createAIResponse, {loading}]  = useMutation(Create_AI_Response)
+  const { user } = useAuthorizer()
+  const toast = useToast()
 
   const openai = new OpenAI({
     apiKey: process.env.REACT_APP_OPENAI_API_KEY,
@@ -51,10 +58,16 @@ const BugAI: FC<BugAIProps> = (props) => {
         },
       ])
     }
-    
+  
+    if(props.bug?.ai_responses[0]){
+      setAIResponse(props.bug.ai_responses[0].response)
+    }else {
+      setAIResponse('')
+    }
     setBug(props.bug)
+   
 
-  }, [bug, aiResponse])
+  }, [bug, props.bug])
 
   const generateAISolution = async (bug: Bug | undefined) =>{
    if(bug && openAIAskPrompt){
@@ -62,26 +75,58 @@ const BugAI: FC<BugAIProps> = (props) => {
       model: 'gpt-4',
       messages: openAIAskPrompt,
       stream: true,
-      temperature: 0.1
-    });
+      temperature: 0.1,
+    })
 
+
+    let AIWrite = ""
     for await (const part of stream) {
-      setAIResponse(v => v + part.choices[0]?.delta?.content || '')
+      AIWrite += part.choices[0]?.delta?.content || ''
+      setAIResponse(AIWrite)
     }
+
+    await onSaveAIResponse(AIWrite, Number(bug.id))
+    
    }
+  }
+
+  const onSaveAIResponse = (response: string, bug_id: number) => {
+    createAIResponse({variables: {
+        response: response,
+        bug_id: bug_id,
+        user_id: user?.id
+    }, onCompleted(data: any) {
+        if(data) {
+          toast({
+            title: 'AI Completed',
+            description: "Respond Attached to Bug.",
+            status: 'success',
+            duration: 9000,
+            isClosable: true,
+          })
+        }
+    }, onError(error: any) {
+      console.error(error)
+    }, refetchQueries: [
+        {
+          query: GET_Single_Bug,
+        }
+    ]})
   }
 
   return(
     <Box>
-        {bug?.ai_response_id || aiResponse ? (
+        {aiResponse ? (
           <>
             <Heading as="h4" fontSize={'sm'}  color={'white'} mt={5}>
               AI Response
             </Heading>
             <Box margin={'auto'} mt={5} color={'white'} p={'35px'} pt={0}>
-              <ReactMarkdown>
-                {aiResponse}
-              </ReactMarkdown>
+              {aiResponse && (
+                <ReactMarkdown>
+                  {aiResponse}
+                </ReactMarkdown>
+              )}
             </Box>
           </>
         ): (
@@ -106,5 +151,6 @@ const BugAI: FC<BugAIProps> = (props) => {
     </Box>
   )
 }
+
 
 export default BugAI;

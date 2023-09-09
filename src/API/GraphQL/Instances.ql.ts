@@ -24,7 +24,6 @@ export const GET_Instances = gql`
                 type
                 user_id
                 language
-                ai_response_id
                 resolved
             }
         }
@@ -50,7 +49,6 @@ export const GET_Single_Instance = gql`
                 type
                 user_id
                 language
-                ai_response_id
                 resolved
             }
         }

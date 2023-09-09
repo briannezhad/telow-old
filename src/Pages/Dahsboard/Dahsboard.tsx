@@ -10,7 +10,6 @@ import InstanceCards from '../../Components/InstanceCards/InstanceCards';
 import CopyAccountID from '../../Components/CopyAccountID/CopyAccountID';
 import {useActiveInstanceStore}from '../../States/instancesStore';
 
-
 interface DahsboardProps {}
 
 const Dahsboard: FC<DahsboardProps> = () => {

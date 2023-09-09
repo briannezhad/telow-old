@@ -8,7 +8,11 @@ export interface Bug {
     message: string
     language: string
     instance_id: string
-    ai_response_id: string
     resolved: string
     error_code: string
+    ai_responses: [{
+        response: string
+        user_id: string
+        id: string
+    }]
 }

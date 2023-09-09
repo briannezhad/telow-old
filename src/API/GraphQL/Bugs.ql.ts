@@ -19,9 +19,13 @@ export const GET_Bugs_Per_Instance = gql`
             message
             language
             instance_id
-            ai_response_id
             resolved
             error_code
+            ai_responses {
+                response
+                user_id
+                id
+            }
         }
     }
 `
@@ -39,7 +43,11 @@ export const GET_Single_Bug = gql`
             error_code
             domain
             created_at
-            ai_response_id
+            ai_responses {
+                response
+                user_id
+                id
+            }
         }
     }
 `

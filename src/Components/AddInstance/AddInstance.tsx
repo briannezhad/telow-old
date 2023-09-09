@@ -43,7 +43,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
         domain: domain,
         domain_screenshot: domainScreenshot,
         user_id: user?.id
-    }, onCompleted(data, clientOptions) {
+    }, onCompleted(data) {
         if(data) {
           onClose()
           setDomain('')
@@ -58,7 +58,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
             isClosable: true,
           })
         }
-    }, onError(error, clientOptions) {
+    }, onError(error) {
       console.error(error)
     }, refetchQueries: [
         {
