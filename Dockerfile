@@ -14,7 +14,6 @@ RUN yarn install
 COPY . /app
 
 ENV GENERATE_SOURCEMAP=false
-ENV REACT_APP_OPENAI_SECRET_KEY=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
 
 # Build the app
 RUN yarn build

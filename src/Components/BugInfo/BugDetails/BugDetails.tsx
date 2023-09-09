@@ -15,7 +15,7 @@ interface BugDetailsProps {
 const BugDetails: FC<BugDetailsProps> = (props) => {
   
   return (
-      <TabPanel backgroundColor={'rgb(43 43 43)'} height={'100vh'}>
+      <TabPanel>
         <Box mb={5}>
           <Heading as="h4" fontSize={'sm'} color={'white'}>
             {props.bug?.type.toLocaleLowerCase()}
@@ -74,9 +74,7 @@ const BugDetails: FC<BugDetailsProps> = (props) => {
             </Tbody>
           </Table>
         </TableContainer>
-        <BugAI bug={props.bug} />
         </Box>
-        
       </TabPanel>
   )
 }

@@ -94,8 +94,8 @@ const Bugs: FC<BugsProps> = (props) => {
                 />
               </Box>
             </GridItem>
-            <GridItem colSpan={8}>
-              <Box style={{height: '100vh'}} background={'white'}>
+            <GridItem colSpan={8} backgroundColor={'rgb(43 43 43)'}>
+              <Box>
                 {selectedRow && (
                   <>
                     <Navigate to={`item/${selectedRow[0].id}`} />

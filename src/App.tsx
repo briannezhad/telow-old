@@ -19,8 +19,6 @@ import { setContext } from '@apollo/client/link/context';
 function App() {
   const { user, loading, token } = useAuthorizer()
 
-  console.log(process.env.REACT_APP_OPENAI_SECRET_KEY)
-
   const httpLink = createHttpLink({
       uri: 'https://api.telow.com/v1/graphql'
   });

@@ -6,18 +6,19 @@ import { Tabs, TabList, Tab } from '@chakra-ui/react'
 import BugDetails from './BugDetails/BugDetails';
 import { useParams, useLocation, Route, Routes } from 'react-router-dom';
 import { useGetSingleBug } from '../../API/Hooks/Bugs';
+import BugAI from './BugAI/BugAI';
 
 interface BugInfoProps {}
 
 const BugInfo: FC<BugInfoProps> = () => {
   const params = useParams()
-  const bug:  Bug | undefined = useGetSingleBug(Number(params.id));
+  const bug:  Bug = useGetSingleBug(Number(params.id));
   return(
     <>
       {bug ? (
         <Box>
           <Tabs>
-            <TabList>
+            <TabList backgroundColor={'white'}>
               <Tab>Details</Tab>
 
             </TabList>
@@ -25,6 +26,9 @@ const BugInfo: FC<BugInfoProps> = () => {
               <BugDetails bug={bug} />
             </TabPanels>
           </Tabs>
+          <Box p={4}>
+            <BugAI bug={bug} />
+          </Box>
         </Box>
       ):(
         <Spinner />
