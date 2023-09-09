@@ -35,6 +35,7 @@ export const GET_Single_Bug = gql`
             language
             instance_id
             id
+            URL
             error_code
             domain
             created_at

@@ -11,29 +11,33 @@ const BugAI: FC<BugAIProps> = (props) => {
   const [bug, setBug] = useState<Bug>()
 
   useEffect(()=>{
+    console.log(process.env.OPENAI_SECRET_KEY)
     setBug(props.bug)
   }, [])
 
   return(
-    <TabPanel>
-      <Box height={'100vh'}>
+    <Box>
         {bug?.ai_response_id ? (
           <></>
         ): (
-          <Box margin={'auto'} mt={8} width={{base: '50%'}} textAlign={'center'}>
-            <Heading>
-              Artificial Intelligence (AI)
+          <>
+            <Heading as="h4" fontSize={'sm'} color={'white'} mt={5}>
+              AI
             </Heading>
-            <Box mt={3}>
-              <p>Telow AI can now find a solution to your bug by generating steps to resolve your issue. <br />Press the button below.</p>
-              <Button mt={3} backgroundColor={'#A1FE01'} color={'#000'} size='sm'>
-                Generate Solution
-              </Button>
+            <Box margin={'auto'} mt={10} width={{base: '50%'}} textAlign={'center'}>
+              <Heading color={'white'}>
+                Artificial Intelligence (AI)
+              </Heading>
+              <Box mt={3} color={'white'}>
+                <p>Telow AI can now find a solution to your bug by generating steps to resolve your issue.</p>
+                <Button mt={3} backgroundColor={'#A1FE01'} color={'#000'} size='sm'>
+                  Find A Solution Now
+                </Button>
+              </Box>
             </Box>
-          </Box>
+          </>
         )}
-      </Box>
-    </TabPanel>
+    </Box>
   )
 }
 

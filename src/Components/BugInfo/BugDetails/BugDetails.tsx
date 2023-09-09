@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { a11yDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 import { Bug } from '../../../API/Model/Bugs.model';
+import BugAI from '../BugAI/BugAI';
 
 
 interface BugDetailsProps {
@@ -12,6 +13,7 @@ interface BugDetailsProps {
 }
 
 const BugDetails: FC<BugDetailsProps> = (props) => {
+  
   return (
       <TabPanel backgroundColor={'rgb(43 43 43)'} height={'100vh'}>
         <Box mb={5}>
@@ -72,20 +74,7 @@ const BugDetails: FC<BugDetailsProps> = (props) => {
             </Tbody>
           </Table>
         </TableContainer>
-        <Heading as="h4" fontSize={'sm'} color={'white'} mt={5}>
-          AI
-        </Heading>
-        <Box margin={'auto'} mt={10} width={{base: '50%'}} textAlign={'center'}>
-          <Heading color={'white'}>
-            Artificial Intelligence (AI)
-          </Heading>
-          <Box mt={3} color={'white'}>
-            <p>Telow AI can now find a solution to your bug by generating steps to resolve your issue.</p>
-            <Button mt={3} backgroundColor={'#A1FE01'} color={'#000'} size='sm'>
-              Find A Solution Now
-            </Button>
-          </Box>
-        </Box>
+        <BugAI bug={props.bug} />
         </Box>
         
       </TabPanel>

@@ -5,16 +5,14 @@ import { Box, Spinner, TabPanels} from '@chakra-ui/react';
 import { Tabs, TabList, Tab } from '@chakra-ui/react'
 import BugDetails from './BugDetails/BugDetails';
 import { useParams, useLocation, Route, Routes } from 'react-router-dom';
-import { useGetSingleInstance } from '../../API/Hooks/Instances';
 import { useGetSingleBug } from '../../API/Hooks/Bugs';
-import BugAI from './BugAI/BugAI';
 
 interface BugInfoProps {}
 
 const BugInfo: FC<BugInfoProps> = () => {
   const params = useParams()
   const bug:  Bug | undefined = useGetSingleBug(Number(params.id));
-
+  
   return(
     <>
       {bug ? (
