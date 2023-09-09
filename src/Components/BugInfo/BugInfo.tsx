@@ -12,7 +12,6 @@ interface BugInfoProps {}
 const BugInfo: FC<BugInfoProps> = () => {
   const params = useParams()
   const bug:  Bug | undefined = useGetSingleBug(Number(params.id));
-  console.log(process.env.REACT_APP_OPENAI_SECRET_KEY)
   return(
     <>
       {bug ? (
