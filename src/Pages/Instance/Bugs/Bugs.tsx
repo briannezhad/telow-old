@@ -20,11 +20,11 @@ const Bugs: FC<BugsProps> = (props) => {
   const gridRef = useRef<AgGridReact<Bug>>(null);
   const [selectRow, setSelectRow] = useState<number | null>(null)
   const [selectedRow, setSelectedRow] = useState<Bug[]>()
-  const [bugs, setBugs] = useState<Bug[]>()
 
+  
   useEffect(()=>{
-    setBugs(getBugs)
-  }, [selectRow, bugs, getBugs])
+
+  }, [selectRow, getBugs])
 
   const selectFirstRow = async () => {
     if(gridRef.current?.api){
@@ -72,20 +72,20 @@ const Bugs: FC<BugsProps> = (props) => {
   return (
     <Box>
       <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'} px={5} py={5} background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
-        {bugs?.length != 0 && (
+        {getBugs?.length != 0 && (
           <GridItem colSpan={4}>
-            <HistoryChart data={bugs} />
+            <HistoryChart data={getBugs} />
           </GridItem>
         )}
       </Grid>
       <Grid templateColumns='repeat(12, 1fr)'>
-        {bugs?.length != 0 && activeInstance ? (
+        {getBugs?.length != 0 && activeInstance ? (
           <>
             <GridItem colSpan={4}>
               <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'}>
                 <AgGridReact
                   ref={gridRef}
-                  rowData={bugs}
+                  rowData={getBugs}
                   columnDefs={columnDefs}
                   defaultColDef={{resizable: true}}
                   rowSelection='single'

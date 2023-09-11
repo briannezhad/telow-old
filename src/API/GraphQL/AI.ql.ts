@@ -16,6 +16,15 @@ export const GET_Single_AI_Response = gql`
     }
 `
 
+export const GET_Single_AI_Response_By_Bug_ID = gql`
+    query GetSingleAIResponse($bug_id: Int!){
+        ai_responses(where: {bug_id: {_eq: $bug_id}}) {
+            response
+            id
+            bug_id
+        }
+    }
+`
 
 
 /**
