@@ -3,10 +3,15 @@ import React, { FC, useEffect, useState } from 'react';
 import { Bug } from '../../../API/Model/Bugs.model';
 import OpenAI from 'openai';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm'
 import { Create_AI_Response } from '../../../API/GraphQL/AI.ql';
-import { GET_Bugs_Per_Instance, GET_Single_Bug } from '../../../API/GraphQL/Bugs.ql';
+import { GET_Single_Bug } from '../../../API/GraphQL/Bugs.ql';
 import { useMutation } from '@apollo/client';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
+import SyntaxHighlighter from 'react-syntax-highlighter';
+import {dark} from 'react-syntax-highlighter/dist/esm/styles/prism'
+import markdownStyle from './Markdown.module.scss'
+
 interface BugAIProps {
   bug?: Bug
 }
@@ -91,9 +96,29 @@ const BugAI: FC<BugAIProps> = (props) => {
               AI Response
             </Heading>
             <Box margin={'auto'} mt={5} color={'white'} p={'35px'} pt={0} >
-              <ReactMarkdown>
-                {AIResponse}
-              </ReactMarkdown>
+              <ReactMarkdown 
+                className={markdownStyle.markdownbody}
+                children={AIResponse} 
+                remarkPlugins={[remarkGfm]} 
+                components={{
+                  code({node, inline, className, children, ...props}) {
+                    const match = /language-(\w+)/.exec(className || '')
+                    return !inline && match ? (
+                      <SyntaxHighlighter
+                        {...props}
+                        children={String(children).replace(/\n$/, '')}
+                        style={dark}
+                        PreTag="div"
+                      />
+                    ) : (
+                      <code {...props} className={className}>
+                        {children}
+                      </code>
+                    )
+                  }
+                }}
+              
+              />
           </Box>
           </>
         ): (
