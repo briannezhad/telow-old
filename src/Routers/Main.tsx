@@ -7,6 +7,9 @@ import Bugs from '../Pages/Instance/Bugs/Bugs';
 import BugInfo from '../Components/BugInfo/BugInfo';
 import BugDetails from '../Components/BugInfo/BugDetails/BugDetails';
 import BugAI from '../Components/BugInfo/BugAI/BugAI';
+import Profile from '../Pages/Settings/Profile/Profile';
+import Advanced from '../Pages/Settings/Advanced/Advanced';
+import Billing from '../Pages/Settings/Billing/Billing';
 
 const MainRouter = createBrowserRouter([
     {
@@ -14,8 +17,13 @@ const MainRouter = createBrowserRouter([
         element: <Dahsboard />,
     },
     {
-        path: "/settings",
+        path: "/settings/*",
         element: <Settings />,
+        children: [
+            {path: 'profile', element: <Profile />},
+            {path: 'billing', element: <Billing />},
+            {path: 'advanced', element: <Advanced />}
+        ]
     },
     {
         path: "/instance/:id/*",
