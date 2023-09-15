@@ -11,19 +11,29 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import {dark} from 'react-syntax-highlighter/dist/esm/styles/prism'
 import markdownStyle from './Markdown.module.scss'
+import { useGetUserOptions } from '../../../API/Hooks/UserOptions';
+import { UserOptions } from '../../../API/Model/UserOptions.model';
 
 interface BugAIProps {
   bug?: Bug
 }
 
 const BugAI: FC<BugAIProps> = (props) => {
-  const [AIResponse, setAIResponse] = useState<string>('')
+  const [AIResponse, setAIResponse] = useState<string | undefined>('')
   const [createAIResponse]  = useMutation(Create_AI_Response)
+  const userOptions: UserOptions | undefined = useGetUserOptions();
+  const [openAIKey, setOpenAIKey] = useState<string>('API KEY')
   const { user } = useAuthorizer()
   const toast = useToast()
 
+  useEffect(()=>{
+    if(userOptions?.openAI){
+      setOpenAIKey(userOptions?.openAI)
+    }
+  }, [userOptions?.openAI])
+
   const openai = new OpenAI({
-    apiKey: process.env.REACT_APP_OPENAI_API_KEY,
+    apiKey: openAIKey,
     dangerouslyAllowBrowser: true 
   });
 
