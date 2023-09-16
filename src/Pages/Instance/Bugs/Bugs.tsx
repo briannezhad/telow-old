@@ -86,6 +86,7 @@ const Bugs: FC<BugsProps> = (props) => {
                 <AgGridReact
                   ref={gridRef}
                   rowData={getBugs}
+                  suppressCellFocus={true}
                   columnDefs={columnDefs}
                   defaultColDef={{resizable: true}}
                   rowSelection='single'

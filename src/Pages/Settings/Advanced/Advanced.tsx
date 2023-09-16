@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { UserOptions } from '../../../API/Model/UserOptions.model';
 import { useGetUserOptions } from '../../../API/Hooks/UserOptions';
 import { useMutation } from '@apollo/client';
-import { GET_User_Options, UPDATE_User_Options } from '../../../API/GraphQL/UserOptions.ql';
+import { GET_User_Options, UPDATE_User_Options_OpenAI} from '../../../API/GraphQL/UserOptions.ql';
 import { update } from 'lodash';
 
 
@@ -15,7 +15,7 @@ interface AdvancedProps {}
 const Advanced: FC<AdvancedProps> = () => {
   const userOptions: UserOptions | undefined = useGetUserOptions();
   const [openAIKey, setOpenAIKey] = useState<string>('OpenAI Key')
-  const [updateUserOptions]  = useMutation(UPDATE_User_Options)
+  const [updateUserOptions]  = useMutation(UPDATE_User_Options_OpenAI)
   const { user } = useAuthorizer()
   const toast = useToast()
 

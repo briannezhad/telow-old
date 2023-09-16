@@ -10,6 +10,7 @@ export const GET_User_Options = gql`
     query GetUserOptions{
         user_options {
             openAI
+            stripeId
             user_id
         }
     }
@@ -17,7 +18,7 @@ export const GET_User_Options = gql`
 `
 
 
-export const UPDATE_User_Options = gql`
+export const UPDATE_User_Options_OpenAI = gql`
     mutation UpdateUserOptions($user_id: String!, $openAIKey: String!) {
         update_user_options(where: {user_id: {_eq: $user_id}}, _set: {
                 openAI: $openAIKey
@@ -28,6 +29,17 @@ export const UPDATE_User_Options = gql`
             }
         }
     }
+`
 
-    
+export const UPDATE_User_Options_StripeID = gql`
+    mutation UpdateUserOptions($user_id: String!, $stripeId: String!) {
+        update_user_options(where: {user_id: {_eq: $user_id}}, _set: {
+                stripeId: $stripeId
+            }) {
+            returning {
+                user_id
+                stripeId
+            }
+        }
+    }
 `
