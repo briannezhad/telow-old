@@ -2,7 +2,6 @@ import React, { FC, useState } from 'react';
 import {PaymentElement} from '@stripe/react-stripe-js';
 import {useStripe, useElements} from '@stripe/react-stripe-js'
 import { Button, useToast } from '@chakra-ui/react';
-import { redirect } from 'react-router-dom';
 
 
 interface CheckoutFormProps {}
@@ -64,7 +63,7 @@ const CheckoutForm: FC<CheckoutFormProps> = () => {
         isLoading={isProcessing}
         type='submit'
       >
-         {isProcessing ? "Processing ... " : "Update"}
+         {isProcessing ? "Processing ... " : "Add Payment Method"}
       </Button>
       {/* Show any error or success messages */}
       {message && <div id="payment-message">{message}</div>}
