@@ -47,7 +47,7 @@ const Billing: FC<BillingProps> = () => {
 
   return (
     <Grid templateColumns='repeat(12, 1fr)' mt={5} gap={5} px={5}>
-      <GridItem colSpan={{base: 12, md: 6}}>
+      <GridItem colSpan={{base: 12, md: 5}}>
         <Box>
           {stripePromise && clientSecret && (
             <Elements stripe={stripePromise} options={{clientSecret}}>
@@ -56,7 +56,7 @@ const Billing: FC<BillingProps> = () => {
           )}
         </Box>
       </GridItem>
-      <GridItem colSpan={{base: 12, md: 6}}>
+      <GridItem colSpan={{base: 12, md: 4}}>
         <Box>
           <PaymentMethods />
         </Box>
