@@ -21,18 +21,23 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
       setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
           apiVersion: '2023-08-16',
       }))
-      if(userOptions?.stripeId){
-        getpaymentMethodList()
-      }
     }
   }, [userOptions, methodRemoveRequest])
 
+  useEffect(()=>{
+    getpaymentMethodList()
+}, [userOptions, methodRemoveRequest, stripe])
+
   const getpaymentMethodList = async () => {
-    if(stripe){
-      const paymentMethods = await stripe.paymentMethods.list({
-        customer: 'cus_OeftYYmRbRKWZt',
+    if(userOptions?.stripeId && stripe){
+      const paymentMethods = await stripe?.paymentMethods.list({
+        customer: userOptions.stripeId,
       });
-      setPaymentMethodList(paymentMethods.data as PaymentMethod[])
+
+      if(paymentMethods){
+        setPaymentMethodList(paymentMethods?.data as PaymentMethod[])
+      }
+
     }
   }
 

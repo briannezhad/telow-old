@@ -17,7 +17,7 @@ const Billing: FC<BillingProps> = () => {
   const [stripe, setStripe] = useState<Stripe>() 
 
 
-  const createPaymentSetup  = async () => {
+  const createPaymentSetup = async () => {
     try {
       const setuptIntent = await stripe?.setupIntents.create({
         customer: userOptions.stripeId,
