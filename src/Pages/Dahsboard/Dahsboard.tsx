@@ -29,8 +29,8 @@ const Dahsboard: FC<DahsboardProps> = () => {
 
    useEffect(()=>{
       if(!userOptions?.stripeId){
-         if(process.env.REACT_APP_STRIPE_TEST_KEY){
-            setStripe(new Stripe(process.env.REACT_APP_STRIPE_TEST_KEY, {
+         if(process.env.REACT_APP_STRIPE_SECRET_KEY){
+            setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
                apiVersion: '2023-08-16',
             }))
             if(user){
