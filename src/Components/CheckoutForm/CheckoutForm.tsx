@@ -6,7 +6,7 @@ import { Button, useToast } from '@chakra-ui/react';
 
 interface CheckoutFormProps {}
 
-const CheckoutForm: FC<CheckoutFormProps> = () => {
+const CheckoutForm: FC<CheckoutFormProps> = (props) => {
   const stripe = useStripe()
   const elements = useElements()
   const [message, setMessage] = useState<string>()
@@ -46,6 +46,7 @@ const CheckoutForm: FC<CheckoutFormProps> = () => {
         duration: 9000,
         isClosable: true,
       })
+      window.location.reload()
       setIsProcessing(false)
     }else{
       setMessage('Unexpected Status.')
