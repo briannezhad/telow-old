@@ -12,6 +12,7 @@ export const GET_Instances = gql`
             domain
             created_at
             domain_screenshot
+            subscription_id
             id
             updated_at
             user_id
@@ -37,6 +38,7 @@ export const GET_Single_Instance = gql`
             domain
             domain_screenshot
             id
+            subscription_id
             user_id
             updated_at
             created_at
@@ -61,11 +63,12 @@ export const GET_Single_Instance = gql`
  * Mutation
  */
 export const Create_Instance = gql`
-    mutation CreateInstance($domain: String!, $domain_screenshot: String!, $user_id: String!) {
-        insert_instances(objects: {domain: $domain, domain_screenshot: $domain_screenshot, user_id: $user_id}) {
+    mutation CreateInstance($domain: String!, $domain_screenshot: String!, $user_id: String!, $subscription_id: String!) {
+        insert_instances(objects: {domain: $domain, domain_screenshot: $domain_screenshot, user_id: $user_id, subscription_id: $subscription_id}) {
             returning {
                 id
                 domain
+                subscription_id
             }
         }
     }
@@ -81,6 +84,7 @@ export const Delete_Instance = gql`
                 created_at
                 domain
                 domain_screenshot
+                subscription_id
             }
         }
     }

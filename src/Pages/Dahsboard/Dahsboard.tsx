@@ -1,7 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import { Grid, GridItem, Heading, Divider, Flex} from '@chakra-ui/react';
+import { Grid, GridItem, Heading, Divider, Flex, useToast} from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { Link } from 'react-router-dom';
 import { useGetInstances } from '../../API/Hooks/Instances';
@@ -13,37 +13,34 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import Stripe from 'stripe';
 import { useMutation } from '@apollo/client';
 import { GET_User_Options, UPDATE_User_Options_StripeID } from '../../API/GraphQL/UserOptions.ql';
-import { UserOptions } from '../../API/Model/UserOptions.model';
-import { useGetUserOptions } from '../../API/Hooks/UserOptions';
 
 interface DahsboardProps {}
 
 const Dahsboard: FC<DahsboardProps> = () => {
    const instances: Instances[] | undefined = useGetInstances();
-   const userOptions: UserOptions = useGetUserOptions();
    const addActiveInstance = useActiveInstanceStore((state) => state.addInstance)
    const { user } = useAuthorizer()
-   const [updateUserOptions]  = useMutation(UPDATE_User_Options_StripeID)
+   const [updateUserOptionsStripeID]  = useMutation(UPDATE_User_Options_StripeID)
    const [stripe, setStripe] = useState<Stripe>() 
+   const toast = useToast()
 
 
    useEffect(()=>{
-      if(!userOptions?.stripeId){
-         if(process.env.REACT_APP_STRIPE_SECRET_KEY){
-            setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
-               apiVersion: '2023-08-16',
-            }))
-            if(user){
-               createStriperCustomer(user)
-            }
+      if(process.env.REACT_APP_STRIPE_SECRET_KEY){
+         setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
+            apiVersion: '2023-08-16',
+         }))
+         
+         if(user && stripe){
+            createStriperCustomer(user)
          }
       }
-   }, [userOptions])
+   }, [])
 
    const createStriperCustomer = async (user: any) => {
       if(user){
          const checkStripeUser = await stripe?.customers.list({email: user?.email})
-         if(checkStripeUser?.data){
+         if(checkStripeUser?.data.length == 0){
             const params: Stripe.CustomerCreateParams = {
                metadata: {
                   user_id: user.id,
@@ -57,12 +54,17 @@ const Dahsboard: FC<DahsboardProps> = () => {
             if(stripe){
                const customer: Stripe.Customer = await stripe.customers.create(params);
                if(customer){
-                  updateUserOptions({variables: {
+                  updateUserOptionsStripeID({variables: {
                      stripeId: customer.id,
                      user_id: user?.id
                }, onCompleted(data: any) {
                      if(data) {
-                     console.log(data)
+                        toast({
+                           title: 'Welcome to Telow!',
+                           status: 'success',
+                           duration: 9000,
+                           isClosable: true,
+                         })
                      }
                }, onError(error: any) {
                   console.error(error)

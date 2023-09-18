@@ -3,7 +3,7 @@ import Stripe from 'stripe';
 import { useGetUserOptions } from '../../API/Hooks/UserOptions';
 import { UserOptions } from '../../API/Model/UserOptions.model';
 import { PaymentMethod } from '@stripe/stripe-js';
-import { Box, Card, CardBody, Flex, Heading, Text, Button } from '@chakra-ui/react';
+import { Box, Card, CardBody, Flex, Heading, Text, Button, useToast } from '@chakra-ui/react';
 import { BsCreditCard2Back } from 'react-icons/bs';
 import {MdCreditCardOff} from 'react-icons/md'
 
@@ -14,7 +14,9 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
   const [stripe, setStripe] = useState<Stripe>() 
   const [paymentMethodList, setPaymentMethodList] = useState<PaymentMethod[]>([])
   const [methodRemoveRequest, setMethodRemoveRequest] = useState<any>()
-
+  const [stripeCustomer, setStripeCustomer] = useState<any>()
+  const [defaultPaymentTo, setDefaultPaymentTo] = useState<any>()
+  const toast = useToast()
   
   useEffect(()=>{
     if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
@@ -26,7 +28,7 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
 
   useEffect(()=>{
     getpaymentMethodList()
-}, [userOptions, methodRemoveRequest, stripe])
+  }, [userOptions, methodRemoveRequest, stripe, defaultPaymentTo])
 
   const getpaymentMethodList = async () => {
     if(userOptions?.stripeId && stripe){
@@ -34,10 +36,40 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
         customer: userOptions.stripeId,
       });
 
+      const sCustomer = await stripe.customers.retrieve(userOptions.stripeId)
+      setStripeCustomer(sCustomer)
+
       if(paymentMethods){
         setPaymentMethodList(paymentMethods?.data as PaymentMethod[])
       }
 
+    }
+  }
+
+  const setDefaultPayment = async (id: string) => {
+    if(stripe){
+      try {
+        await stripe.customers.update(
+          userOptions.stripeId,
+          {
+            invoice_settings: {
+              default_payment_method: id,
+            },
+          }
+        ).then((data: any)=>{
+          if(data){
+            setDefaultPaymentTo(data)
+            toast({
+              title: 'Default Payment Changed.',
+              status: 'success',
+              duration: 9000,
+              isClosable: true,
+            })
+          }
+        });
+      } catch (error: any) {
+        console.log(error.message)
+      }
     }
   }
 
@@ -59,7 +91,9 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
         <Box mt={4}>
           {paymentMethodList?.map((method: PaymentMethod)=>{
               return(
-                <Card key={method.id} mb={3}>
+                <Card key={method.id} mb={3} style={{
+                  backgroundColor: stripeCustomer.invoice_settings.default_payment_method == method.id ? '#A1FE01' : 'white'
+                }}>
                   <CardBody>
                     <Flex alignItems={'center'} justifyContent={'space-between'}>
                       <Box>
@@ -74,6 +108,13 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
                       <Button size={'sm'} variant={'outline'} onClick={()=>{deAttachedPaymentMethod(method.id)}}>
                         <MdCreditCardOff />
                       </Button>
+                      {stripeCustomer.invoice_settings.default_payment_method == method.id?(
+                        <></>
+                      ): (
+                        <Button size={'sm'} variant={'outline'} onClick={()=>{setDefaultPayment(method.id)}}>
+                          Make Default
+                        </Button>
+                      )}
                     </Flex>
                   </CardBody>
                 </Card>
