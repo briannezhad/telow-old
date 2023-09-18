@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
-import { Box, Text, Flex, Grid, GridItem, Spinner, Heading} from '@chakra-ui/react';
+import { Box, Text, Flex, Grid, GridItem, Spinner, Heading, Divider} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import { Outlet, Navigate} from 'react-router-dom';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
@@ -13,6 +13,7 @@ import { ColDef, ColGroupDef} from 'ag-grid-community';
 import { useActiveInstanceStore } from '../../../States/instancesStore';
 import Lottie from "lottie-react";
 import DataTraffic from '../../../assets/lotties/data-traffic.json'
+import CopyAccountID from '../../../Components/CopyAccountID/CopyAccountID';
 
 interface BugsProps {}
 
@@ -120,14 +121,18 @@ const Bugs: FC<BugsProps> = (props) => {
              <Heading fontSize={'xl'} fontWeight={'600'} mt={4}>
               No Bug!
             </Heading>
-            <Text mt={2}>We're are monitoring your instance for bugs. Make sure you install the tracker on your app.</Text>
+            <Text mt={2}>We're are monitoring your instance for bugs. Make sure you install Telow.</Text>
+            <Divider mt={5} />
+            <Box my={1} pt={8}>
+              <CopyAccountID />
+            </Box>
             <Lottie
             style={{
               width: '100%',
               zIndex: -1,
               overflow: "hidden",
               display: 'inline-block',
-              marginTop: '25%'
+              marginTop: '10%'
             }}
             animationData={DataTraffic} loop={true} />
           </Box>

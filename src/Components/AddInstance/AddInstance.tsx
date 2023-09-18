@@ -138,7 +138,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
           <IconButton aria-label='Add New Instance' icon={<AddIcon />} />
       </ButtonGroup>
       <Modal isOpen={isOpen} onClose={onClose} size={'lg'}>
-          <ModalOverlay  bg='blackAlpha.300' backdropFilter='blur(10px) hue-rotate(90deg)' />
+          <ModalOverlay  bg='blackAlpha.300' backdropFilter='blur(10px)' />
           {loading && (
             <Spinner />
           )}

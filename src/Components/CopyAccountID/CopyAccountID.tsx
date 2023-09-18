@@ -28,7 +28,7 @@ const CopyAccountID: FC<CopyAccountIDProps> = () => {
   
   return (
     <>
-    <Flex mb={2} p={0}>
+    <Flex mb={2} p={0} justifyContent={'center'}>
       <ButtonGroup size='sm' isAttached variant='outline' onClick={accountIDCopied}>
           <Button fontSize={13} fontWeight={'400'} fontFamily={'monospace'}>{value}</Button>
           <IconButton aria-label='Add to friends' icon={hasCopied ? <IoClipboard /> : <IoClipboardOutline />} />

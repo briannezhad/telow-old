@@ -1,18 +1,19 @@
 import { FC, useEffect, useState } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import { Grid, GridItem, Heading, Divider, Flex, useToast} from '@chakra-ui/react';
+import { Grid, GridItem, Heading, Divider, Flex, useToast, Box, Text} from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { Link } from 'react-router-dom';
 import { useGetInstances } from '../../API/Hooks/Instances';
 import { Instances } from '../../API/Model/Instances.model';
 import InstanceCards from '../../Components/InstanceCards/InstanceCards';
-import CopyAccountID from '../../Components/CopyAccountID/CopyAccountID';
 import {useActiveInstanceStore}from '../../States/instancesStore';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import Stripe from 'stripe';
 import { useMutation } from '@apollo/client';
 import { GET_User_Options, UPDATE_User_Options_StripeID } from '../../API/GraphQL/UserOptions.ql';
+import Lottie from 'lottie-react';
+import RobotSwing from '../../assets/lotties/robot-swing.json'
 
 interface DahsboardProps {}
 
@@ -35,6 +36,8 @@ const Dahsboard: FC<DahsboardProps> = () => {
             createStriperCustomer(user)
          }
       }
+
+      console.log(instances)
    }, [])
 
    const createStriperCustomer = async (user: any) => {
@@ -79,30 +82,57 @@ const Dahsboard: FC<DahsboardProps> = () => {
    }
 
    return (
-      <div>
+      <Box>
          <Header title="Dashboard | Telow" />
-         <Flex gap={15} p={'15px'} justifyContent={'space-between'} pb={0}>
+         <Flex gap={15} p={'15px'} justifyContent={'space-between'} pb={0} borderBottom={'solid 1px #e8e8e8'}>
             <Heading m={0} size={'lg'}>
                Instances
             </Heading>
             <Flex mb={3} textAlign={'end'} >
-               <CopyAccountID />
                <AddInstance />
             </Flex>
          </Flex>
          <Divider borderColor={'blackAlpha.200'} />
-         <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'}>
-            {instances &&  instances.map((instance: Instances)=>{
-               return (
-                  <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
-                     <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
-                        <InstanceCards instance={instance} />
-                     </Link>
-                  </GridItem>
-               )
-            })}
+         <Grid templateColumns='repeat(12, 1fr)' gap={5} style={{backgroundColor: '#f7f7f7'}} height={'100vh'} p={'25px'}>
+            {instances && instances?.length > 0 ? (
+               <>
+               {instances &&  instances.map((instance: Instances)=>{
+                  return (
+                     <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
+                        <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
+                           <InstanceCards instance={instance} />
+                        </Link>
+                     </GridItem>
+                  )
+               })}
+               </>
+            ):(
+               <GridItem colSpan={{base: 12}}>
+               <Box height={'100vh'} style={{
+                  textAlign: 'center',
+                  display: 'inline-block',
+                  width: '100%',
+                }}>
+                  <Box height={'100%'} width={'30%'} display={'inline-block'} mt={10}>
+                     <Lottie
+                        style={{
+                           width: '60%',
+                           zIndex: -1,
+                           overflow: "hidden",
+                           display: 'inline-block',
+                        }}
+                    animationData={RobotSwing} loop={true} />
+                     <Heading fontSize={'xl'} fontWeight={'600'}>
+                      No Instance Added.
+                    </Heading>
+                    <Text mt={2}>Add your first Telow Instance to start tracking bugs.</Text>
+                  </Box>
+               </Box>
+               </GridItem>
+            )}
+            
          </Grid>
-      </div>
+      </Box>
    )
 };
 
