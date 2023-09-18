@@ -81,7 +81,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
    return (
       <div>
          <Header title="Dashboard | Telow" />
-         <Flex gap={15} p={'15px'} justifyContent={'space-between'}>
+         <Flex gap={15} p={'15px'} justifyContent={'space-between'} pb={0}>
             <Heading m={0} size={'lg'}>
                Instances
             </Heading>

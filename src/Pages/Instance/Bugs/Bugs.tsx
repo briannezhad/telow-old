@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
-import { Box, Text, Flex, Grid, GridItem, Spinner} from '@chakra-ui/react';
+import { Box, Text, Flex, Grid, GridItem, Spinner, Heading} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import { Outlet, Navigate} from 'react-router-dom';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
@@ -11,6 +11,8 @@ import 'ag-grid-community/styles/ag-grid.css';
 import 'ag-grid-community/styles/ag-theme-alpine.css';
 import { ColDef, ColGroupDef} from 'ag-grid-community';
 import { useActiveInstanceStore } from '../../../States/instancesStore';
+import Lottie from "lottie-react";
+import DataTraffic from '../../../assets/lotties/data-traffic.json'
 
 interface BugsProps {}
 
@@ -71,45 +73,66 @@ const Bugs: FC<BugsProps> = (props) => {
 
   return (
     <Box>
-      <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'} px={5} py={5} background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
-        {getBugs?.length != 0 && (
-          <GridItem colSpan={4}>
-            <HistoryChart data={getBugs} />
-          </GridItem>
-        )}
-      </Grid>
-      <Grid templateColumns='repeat(12, 1fr)'>
-        {getBugs?.length != 0 && activeInstance ? (
-          <>
-            <GridItem colSpan={4}>
-              <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'}>
-                <AgGridReact
-                  ref={gridRef}
-                  rowData={getBugs}
-                  suppressCellFocus={true}
-                  columnDefs={columnDefs}
-                  defaultColDef={{resizable: true}}
-                  rowSelection='single'
-                  onSelectionChanged={onSelectionChanged}
-                  onFirstDataRendered={selectFirstRow}
-                />
-              </Box>
-            </GridItem>
-            <GridItem colSpan={8} backgroundColor={'rgb(43 43 43)'}>
-              <Box>
-                {selectedRow && (
-                  <>
-                    <Navigate to={`item/${selectedRow[0].id}`} />
-                    <Outlet />
-                  </>
-                )}
-              </Box>
-            </GridItem>
-          </>
-        ): (
-         <Spinner />
-        )}
-      </Grid>
+      {getBugs?.length != 0 && activeInstance ? (
+        <>
+          <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'} px={5} py={5} background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
+            {getBugs?.length != 0 && (
+              <GridItem colSpan={4}>
+                <HistoryChart data={getBugs} />
+              </GridItem>
+            )}
+          </Grid>
+          <Grid templateColumns='repeat(12, 1fr)'>
+              <GridItem colSpan={4}>
+                <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'}>
+                  <AgGridReact
+                    ref={gridRef}
+                    rowData={getBugs}
+                    suppressCellFocus={true}
+                    columnDefs={columnDefs}
+                    defaultColDef={{resizable: true}}
+                    rowSelection='single'
+                    onSelectionChanged={onSelectionChanged}
+                    onFirstDataRendered={selectFirstRow}
+                  />
+                </Box>
+              </GridItem>
+              <GridItem colSpan={8} backgroundColor={'rgb(43 43 43)'}>
+                <Box>
+                  {selectedRow && (
+                    <>
+                      <Navigate to={`item/${selectedRow[0].id}`} />
+                      <Outlet />
+                    </>
+                  )}
+                </Box>
+              </GridItem>
+          </Grid>
+        </>
+      ): (
+        <Box height={'100vh'} style={{
+          textAlign: 'center',
+          display: 'inline-block',
+          width: '100%',
+          backgroundColor: '#f7f7f7'
+        }}>
+          <Box height={'100%'} width={'30%'} display={'inline-block'} mt={10}>
+             <Heading fontSize={'xl'} fontWeight={'600'} mt={4}>
+              No Bug!
+            </Heading>
+            <Text mt={2}>We're are monitoring your instance for bugs. Make sure you install the tracker on your app.</Text>
+            <Lottie
+            style={{
+              width: '100%',
+              zIndex: -1,
+              overflow: "hidden",
+              display: 'inline-block',
+              marginTop: '25%'
+            }}
+            animationData={DataTraffic} loop={true} />
+          </Box>
+        </Box>
+       )}
     </Box>
   )
 };
