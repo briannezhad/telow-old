@@ -3,7 +3,7 @@ import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
 import { Box, Text, Flex, Grid, GridItem, Spinner, Heading, Divider} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
-import { Outlet, Navigate} from 'react-router-dom';
+import { Outlet, Navigate, Link} from 'react-router-dom';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
 import HistoryChart from '../../../Components/HistoryChart/HistoryChart';
 import {AgGridReact} from 'ag-grid-react'
@@ -14,6 +14,7 @@ import { useActiveInstanceStore } from '../../../States/instancesStore';
 import Lottie from "lottie-react";
 import DataTraffic from '../../../assets/lotties/data-traffic.json'
 import CopyAccountID from '../../../Components/CopyAccountID/CopyAccountID';
+import { BsWordpress } from 'react-icons/bs';
 
 interface BugsProps {}
 
@@ -121,10 +122,16 @@ const Bugs: FC<BugsProps> = (props) => {
              <Heading fontSize={'xl'} fontWeight={'600'} mt={4}>
               No Bug!
             </Heading>
-            <Text mt={2}>We're are monitoring your instance for bugs. Make sure you install Telow.</Text>
+            <Text mt={2}>We're are monitoring your instance for bugs. <br />Make sure you install Telow.</Text>
             <Divider mt={5} />
             <Box my={1} pt={8}>
               <CopyAccountID />
+              <Box mt={5} style={{padding: '20px', borderRadius: '5px', backgroundColor: '#efefef'}}>
+                <Heading size={'sm'} mb={3}>Tracking Support</Heading>
+                <Flex justifyContent={'center'}>
+                  <Link style={{display: 'inline-block'}} target='_blank' to={'https://docs.telow.com/s/start/doc/telow-wordpress-plugin-zip-BzBHQ93p26'}><BsWordpress /></Link>
+                </Flex>
+              </Box>
             </Box>
             <Lottie
             style={{
