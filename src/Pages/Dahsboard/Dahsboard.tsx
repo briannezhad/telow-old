@@ -28,6 +28,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
 
    useEffect(()=>{
       if(process.env.REACT_APP_STRIPE_SECRET_KEY){
+         console.log(process.env.REACT_APP_STRIPE_SECRET_KEY)
          setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
             apiVersion: '2023-08-16',
          }))
@@ -36,8 +37,6 @@ const Dahsboard: FC<DahsboardProps> = () => {
             createStriperCustomer(user)
          }
       }
-
-      console.log(instances)
    }, [])
 
    const createStriperCustomer = async (user: any) => {

@@ -34,7 +34,6 @@ const BugAI: FC<BugAIProps> = (props) => {
 
   const openai = new OpenAI({
     apiKey: openAIKey,
-    dangerouslyAllowBrowser: true 
   });
 
   useEffect(()=>{
