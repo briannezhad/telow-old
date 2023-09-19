@@ -25,10 +25,10 @@ const Dahsboard: FC<DahsboardProps> = () => {
    const [stripe, setStripe] = useState<Stripe>() 
    const toast = useToast()
 
-
+   console.log(process.env.REACT_APP_STRIPE_SECRET_KEY)
    useEffect(()=>{
+      console.log(process.env.REACT_APP_STRIPE_SECRET_KEY)
       if(process.env.REACT_APP_STRIPE_SECRET_KEY){
-         console.log(process.env.REACT_APP_STRIPE_SECRET_KEY)
          setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
             apiVersion: '2023-08-16',
          }))
