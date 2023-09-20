@@ -51,7 +51,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
           customer: stripeCustomer,
           items: [
             {
-              price: 'price_1NrffPIcYhff35iP64s5CpHT'},
+              price: 'price_1NsEXXIcYhff35iPahDSX1hI'},
           ],
           payment_settings: {
             save_default_payment_method: 'on_subscription',
