@@ -51,7 +51,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
           customer: stripeCustomer,
           items: [
             {
-              price: 'price_1NsEXXIcYhff35iPahDSX1hI'},
+              price: 'price_1NrffPIcYhff35iP64s5CpHT'},
           ],
           payment_settings: {
             save_default_payment_method: 'on_subscription',
@@ -77,7 +77,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
                 setFormSubmitted(false)
                 toast({
                   title: 'Site Added',
-                  description: "You have successfully added your site.",
+                  description: "You have successfully added your instance.",
                   status: 'success',
                   duration: 9000,
                   isClosable: true,
@@ -110,8 +110,8 @@ const AddInstance: FC<AddInstanceProps> = () => {
         setFormSubmitted(false)
         if(error.code == "resource_missing"){
           toast({
-            title: 'Add Default Payment Method.',
-            description: 'You must add a default payment method.',
+            title: 'Payment Issue',
+            description: error.message,
             status: 'error',
             duration: 9000,
             isClosable: true,

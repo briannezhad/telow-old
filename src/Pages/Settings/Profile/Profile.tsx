@@ -157,24 +157,6 @@ const Profile: FC<ProfileProps> = () => {
           </Formik>
         </Box>
       </GridItem>
-      <GridItem colSpan={{base: 12, md: 6}}>
-        <Box mt={10} backgroundColor={'#f7f7f7'} borderRadius={5} p={5}>
-          <Heading size={'sm'}>
-            Security
-          </Heading>
-          <Button size={'sm'} onClick={onOpen} mt={4} backgroundColor={'#000'} color={'white'}>Reset Password</Button>
-          <Modal isOpen={isOpen} onClose={onClose}>
-            <ModalOverlay />
-            <ModalContent>
-              <ModalHeader>Reset Password</ModalHeader>
-              <ModalCloseButton />
-              <ModalBody mb={4}>
-                <AuthorizerResetPassword onReset={(response) => {console.log(response)}} />
-              </ModalBody>
-            </ModalContent>
-          </Modal>
-        </Box>
-      </GridItem>
     </Grid>
 
   )
