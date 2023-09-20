@@ -3,7 +3,7 @@ import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
 import { Grid, GridItem, Heading, Divider, Flex, useToast, Box, Text} from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useGetInstances } from '../../API/Hooks/Instances';
 import { Instances } from '../../API/Model/Instances.model';
 import InstanceCards from '../../Components/InstanceCards/InstanceCards';
@@ -25,6 +25,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
    const { user } = useAuthorizer()
    const [updateUserOptionsStripeID]  = useMutation(UPDATE_User_Options_StripeID)
    const [stripe, setStripe] = useState<Stripe>() 
+   const [delinquent, setDelinquent] = useState<boolean>(false)
    const toast = useToast()
 
    useEffect(()=>{
@@ -32,12 +33,25 @@ const Dahsboard: FC<DahsboardProps> = () => {
          setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
             apiVersion: '2023-08-16',
          }))
-         
          if(user && stripe){
             createStriperCustomer(user)
          }
       }
    }, [])
+
+   useEffect(()=>{
+      if(user && stripe){
+         checkStripeAccountStatus();
+      }
+   }, [stripe])
+
+   const checkStripeAccountStatus = async () => {
+      const checkStripeUser = await stripe?.customers.list({email: user?.email})
+      if(checkStripeUser){
+         setDelinquent(checkStripeUser?.data[0]?.delinquent as boolean)
+      }
+   }
+
 
    const createStriperCustomer = async (user: any) => {
       if(user){
@@ -87,50 +101,58 @@ const Dahsboard: FC<DahsboardProps> = () => {
             <Heading m={0} size={'lg'}>
                Instances
             </Heading>
-            <Flex mb={3} textAlign={'end'} >
-               <AddInstance />
-            </Flex>
+            {!delinquent && (
+               <Flex mb={3} textAlign={'end'} >
+                  <AddInstance />
+               </Flex>
+            )}
          </Flex>
          <Divider borderColor={'blackAlpha.200'} />
+         {!delinquent ? (
          <Grid templateColumns='repeat(12, 1fr)' gap={5} style={{backgroundColor: '#f7f7f7'}} height={'100vh'} p={'25px'}>
-            {instances && instances?.length > 0 ? (
-               <>
-               {instances &&  instances.map((instance: Instances)=>{
-                  return (
-                     <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
-                        <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
-                           <InstanceCards instance={instance} />
-                        </Link>
-                     </GridItem>
-                  )
-               })}
-               </>
-            ):(
-               <GridItem colSpan={{base: 12}}>
-               <Box height={'100vh'} style={{
-                  textAlign: 'center',
-                  display: 'inline-block',
-                  width: '100%',
-                }}>
-                  <Box height={'100%'} width={'30%'} display={'inline-block'} mt={10}>
-                     <Lottie
-                        style={{
-                           width: '60%',
-                           zIndex: -1,
-                           overflow: "hidden",
-                           display: 'inline-block',
-                        }}
-                    animationData={RobotSwing} loop={true} />
-                     <Heading fontSize={'xl'} fontWeight={'600'}>
-                      No Instance Added.
-                    </Heading>
-                    <Text mt={2}>Add your first Telow Instance to start tracking bugs.</Text>
+         {instances && instances?.length > 0 ? (
+            <>
+            {instances &&  instances.map((instance: Instances)=>{
+               return (
+                  <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
+                     <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
+                        <InstanceCards instance={instance} />
+                     </Link>
+                  </GridItem>
+               )
+            })}
+            </>
+         ):(
+            <GridItem colSpan={{base: 12}}>
+                  <Box height={'100vh'} style={{
+                     textAlign: 'center',
+                     display: 'inline-block',
+                     width: '100%',
+                  }}>
+                     <Box height={'100%'} width={'30%'} display={'inline-block'} mt={10}>
+                        <Lottie
+                           style={{
+                              width: '60%',
+                              zIndex: -1,
+                              overflow: "hidden",
+                              display: 'inline-block',
+                           }}
+                     animationData={RobotSwing} loop={true} />
+                        <Heading fontSize={'xl'} fontWeight={'600'}>
+                        No Instance Added.
+                     </Heading>
+                     <Text mt={2}>Add your first Telow Instance to start tracking bugs.</Text>
+                     </Box>
                   </Box>
-               </Box>
-               </GridItem>
-            )}
-            
-         </Grid>
+                  </GridItem>
+               )}
+               
+            </Grid>
+         ):(
+            <>
+               <Navigate to={'settings/billing'} />
+            </>
+         )}
       </Box>
    )
 };

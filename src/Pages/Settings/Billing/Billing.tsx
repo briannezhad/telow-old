@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
-import { Box, Grid, GridItem } from '@chakra-ui/react';
+import { Box, Divider, Grid, GridItem } from '@chakra-ui/react';
 import Stripe from 'stripe';
 import { UserOptions } from '../../../API/Model/UserOptions.model';
 import { useGetUserOptions } from '../../../API/Hooks/UserOptions';
@@ -7,27 +7,34 @@ import {Elements} from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import CheckoutForm from '../../../Components/CheckoutForm/CheckoutForm';
 import PaymentMethods from '../../../Components/PaymentMethods/PaymentMethods';
+import { useAuthorizer } from '@authorizerdev/authorizer-react';
+import AccountBalance from '../../../Components/AccountBalance/AccountBalance';
 
 interface BillingProps {}
 
 const Billing: FC<BillingProps> = () => {
-  const userOptions: UserOptions = useGetUserOptions();
   const [stripePromise, setStripePromise] = useState<any>(null);
   const [clientSecret, setClientSecret] = useState('');
+  const [stripeCustomer, setStripeCustomer] = useState<Stripe.Customer>()
   const [stripe, setStripe] = useState<Stripe>() 
+  const { user } = useAuthorizer()
 
 
-  const createPaymentSetup = async () => {
-    try {
-      const setuptIntent = await stripe?.setupIntents.create({
-        customer: userOptions.stripeId,
-        automatic_payment_methods: { enabled: true },
-      })
-      if(setuptIntent){
-        setClientSecret(setuptIntent.client_secret as string);
+  const createPaymentSetupGetBalance = async () => {
+    const checkStripeUser = await stripe?.customers.list({email: user?.email})
+    if(checkStripeUser){
+      setStripeCustomer(checkStripeUser?.data[0])
+      try {
+        const setuptIntent = await stripe?.setupIntents.create({
+          customer: checkStripeUser?.data[0]?.id,
+          automatic_payment_methods: { enabled: true },
+        })
+        if(setuptIntent){
+          setClientSecret(setuptIntent.client_secret as string);
+        }
+      } catch (error) {
+        console.log(error)
       }
-    } catch (error) {
-      console.log(error)
     }
   }
 
@@ -38,10 +45,10 @@ const Billing: FC<BillingProps> = () => {
         }))
         setStripePromise(loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY))
       }
-  }, [userOptions])
+  }, [])
 
   useEffect(()=>{
-    createPaymentSetup()
+    createPaymentSetupGetBalance()
   }, [stripePromise])
   
 
@@ -58,6 +65,8 @@ const Billing: FC<BillingProps> = () => {
       </GridItem>
       <GridItem colSpan={{base: 12, md: 4}}>
         <Box>
+          <AccountBalance customer={stripeCustomer} />
+          <Divider my={6} />
           <PaymentMethods />
         </Box>
       </GridItem>
