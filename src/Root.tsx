@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   AuthorizerProvider,
 } from '@authorizerdev/authorizer-react';
@@ -7,12 +7,14 @@ import App from './App';
 
 function Root() {
 
+  console.log(process.env.REACT_APP_AUTH_URL)
+
   return (
       <AuthorizerProvider
       config={{
-          authorizerURL: 'https://auth.telow.com',
+          authorizerURL: process.env.REACT_APP_AUTH_URL as string,
           redirectURL: window.location.origin,
-          clientID: '6384ca63-5ddf-4200-9ff5-bace48dee69f',
+          clientID: process.env.REACT_APP_AUTH_CLIENT_ID,
       }}
       >
         <ChakraProvider>
