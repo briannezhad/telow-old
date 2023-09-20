@@ -1,5 +1,5 @@
-import { AuthorizerResetPassword, useAuthorizer } from '@authorizerdev/authorizer-react';
-import { Grid, Box, GridItem, Avatar, FormControl, FormLabel, Input, FormErrorMessage, Button, Heading, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, FormHelperText, useToast } from '@chakra-ui/react';
+import { useAuthorizer } from '@authorizerdev/authorizer-react';
+import { Grid, Box, GridItem, FormControl, FormLabel, Input, FormErrorMessage, Button, FormHelperText, useToast } from '@chakra-ui/react';
 import { Field, Form, Formik } from 'formik';
 import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -7,7 +7,6 @@ import { UserOptions } from '../../../API/Model/UserOptions.model';
 import { useGetUserOptions } from '../../../API/Hooks/UserOptions';
 import { useMutation } from '@apollo/client';
 import { GET_User_Options, UPDATE_User_Options_OpenAI} from '../../../API/GraphQL/UserOptions.ql';
-import { update } from 'lodash';
 
 
 interface AdvancedProps {}

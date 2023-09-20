@@ -1,5 +1,5 @@
-import React, { FC, useEffect } from 'react';
-import { Authorizer, useAuthorizer } from '@authorizerdev/authorizer-react';
+import React, { FC } from 'react';
+import { Authorizer} from '@authorizerdev/authorizer-react';
 import { Box, Flex, Image } from '@chakra-ui/react';
 import './Auth.scss'
 import Logo from '../../assets/images/telow-logo.svg'

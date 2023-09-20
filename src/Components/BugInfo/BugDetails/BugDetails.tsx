@@ -1,11 +1,10 @@
-import { TabPanels, Text, TabPanel, Heading, Divider, TableContainer, Table, Tbody, Tr, Td, Box, Button } from '@chakra-ui/react';
+import { Text, TabPanel, Heading, Divider, TableContainer, Table, Tbody, Tr, Td, Box } from '@chakra-ui/react';
 import moment from 'moment';
 import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { a11yDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 import { Bug } from '../../../API/Model/Bugs.model';
-import BugAI from '../BugAI/BugAI';
 
 
 interface BugDetailsProps {

@@ -39,7 +39,4 @@ const CopyAccountID: FC<CopyAccountIDProps> = () => {
 };
 
 export default CopyAccountID;
-function toast(arg0: { title: string; description: string; status: string; duration: number; isClosable: boolean; }): any {
-  throw new Error('Function not implemented.');
-}
 

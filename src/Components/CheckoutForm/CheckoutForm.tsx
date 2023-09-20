@@ -1,10 +1,7 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useState } from 'react';
 import {PaymentElement} from '@stripe/react-stripe-js';
 import {useStripe, useElements} from '@stripe/react-stripe-js'
 import { Button, useToast } from '@chakra-ui/react';
-import Stripe from 'stripe';
-import { UserOptions } from '../../API/Model/UserOptions.model';
-import { useGetUserOptions } from '../../API/Hooks/UserOptions';
 
 interface CheckoutFormProps {}
 
@@ -13,17 +10,7 @@ const CheckoutForm: FC<CheckoutFormProps> = (props) => {
   const elements = useElements()
   const [message, setMessage] = useState<string>()
   const [isProcessing, setIsProcessing] = useState<boolean>()
-  const [s, setS] = useState<Stripe>() 
   const toast = useToast()
-  const userOptions: UserOptions = useGetUserOptions();
-
-  useEffect(()=>{
-    if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
-      setS(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
-          apiVersion: '2023-08-16',
-      }))
-    }
-  }, [userOptions])
   
   const handleSubmit = async (e: any) => {
     e.preventDefault()

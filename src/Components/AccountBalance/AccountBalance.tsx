@@ -1,8 +1,6 @@
-import { Box, Button, Card, CardBody, Flex, Heading, Text } from '@chakra-ui/react';
-import { method } from 'lodash';
+import { Box, Card, CardBody, Flex, Heading, Text } from '@chakra-ui/react';
 import React, { FC } from 'react';
-import { BsBox } from 'react-icons/bs';
-import { MdCreditCardOff, MdOutlineAttachMoney } from 'react-icons/md';
+import { MdOutlineAttachMoney } from 'react-icons/md';
 import Stripe from 'stripe';
 
 

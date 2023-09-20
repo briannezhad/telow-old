@@ -1,8 +1,6 @@
 import React, { FC, useEffect, useState } from 'react';
 import { Box, Divider, Grid, GridItem } from '@chakra-ui/react';
 import Stripe from 'stripe';
-import { UserOptions } from '../../../API/Model/UserOptions.model';
-import { useGetUserOptions } from '../../../API/Hooks/UserOptions';
 import {Elements} from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import CheckoutForm from '../../../Components/CheckoutForm/CheckoutForm';

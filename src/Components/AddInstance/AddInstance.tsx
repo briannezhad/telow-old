@@ -20,8 +20,6 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
 import { Create_Instance, GET_Instances } from '../../API/GraphQL/Instances.ql';
 import Stripe from 'stripe';
-import { useGetUserOptions } from '../../API/Hooks/UserOptions';
-import { UserOptions } from '../../API/Model/UserOptions.model';
 
 interface AddInstanceProps {}
 
@@ -34,8 +32,6 @@ const AddInstance: FC<AddInstanceProps> = () => {
   const [stripe, setStripe] = useState<Stripe>() 
   const { user } = useAuthorizer()
   const toast = useToast()
-  const userOptions: UserOptions = useGetUserOptions();
-
 
   useEffect(()=>{
     if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
@@ -43,7 +39,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
           apiVersion: '2023-08-16',
       }))
     }
-  }, [userOptions])
+  }, [])
 
   const createInstanceSubscription = async (stripeCustomer: string) => {
     if(stripe && domain){
@@ -108,7 +104,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
         setDomain('')
         setDomainScreenshot('')
         setFormSubmitted(false)
-        if(error.code == "resource_missing"){
+        if(error.code === "resource_missing"){
           toast({
             title: 'Payment Issue',
             description: error.message,
@@ -126,8 +122,9 @@ const AddInstance: FC<AddInstanceProps> = () => {
   const onSubmit = async (e: any) => {
     setFormSubmitted(true)
     e.preventDefault();
-    if(userOptions?.stripeId){
-      createInstanceSubscription(userOptions.stripeId)
+    const checkStripeUser = await stripe?.customers.list({email: user?.email})
+    if(checkStripeUser){
+      createInstanceSubscription(checkStripeUser?.data[0].id)
     }
   }
 

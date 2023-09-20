@@ -1,7 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
 import Stripe from 'stripe';
-import { useGetUserOptions } from '../../API/Hooks/UserOptions';
-import { UserOptions } from '../../API/Model/UserOptions.model';
 import { PaymentMethod } from '@stripe/stripe-js';
 import { Box, Card, CardBody, Flex, Heading, Text, Button, useToast } from '@chakra-ui/react';
 import { BsCreditCard2Back } from 'react-icons/bs';
@@ -28,31 +26,32 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
   }, [methodRemoveRequest])
 
   useEffect(()=>{
-    getpaymentMethodList()
-  }, [methodRemoveRequest, stripe, defaultPaymentTo])
-
-  const getpaymentMethodList = async () => {
-    const checkStripeUser = await stripe?.customers.list({email: user?.email})
-    if(checkStripeUser){
-      try {
-        if(stripe){
-          const paymentMethods = await stripe?.paymentMethods.list({
-            customer: checkStripeUser?.data[0]?.id,
-          });
-    
-          const sCustomer = await stripe.customers.retrieve(checkStripeUser?.data[0]?.id)
-          setStripeCustomer(sCustomer)
-    
-          if(paymentMethods){
-            setPaymentMethodList(paymentMethods?.data as PaymentMethod[])
+    if(stripe && user){
+      const getpaymentMethodList = async () => {
+        const checkStripeUser = await stripe?.customers.list({email: user?.email})
+        if(checkStripeUser){
+          try {
+            if(stripe){
+              const paymentMethods = await stripe?.paymentMethods.list({
+                customer: checkStripeUser?.data[0]?.id,
+              });
+        
+              const sCustomer = await stripe.customers.retrieve(checkStripeUser?.data[0]?.id)
+              setStripeCustomer(sCustomer)
+        
+              if(paymentMethods){
+                setPaymentMethodList(paymentMethods?.data as PaymentMethod[])
+              }
+        
+            }
+          } catch (error) {
+            console.log(error)
           }
-    
         }
-      } catch (error) {
-        console.log(error)
       }
+      getpaymentMethodList()
     }
-  }
+  }, [methodRemoveRequest, stripe, defaultPaymentTo, user])
 
   const setDefaultPayment = async (id: string) => {
     const checkStripeUser = await stripe?.customers.list({email: user?.email})
@@ -106,7 +105,7 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
           {paymentMethodList?.map((method: PaymentMethod)=>{
               return(
                 <Card key={method.id} mb={3} style={{
-                  backgroundColor: stripeCustomer.invoice_settings.default_payment_method == method.id ? '#A1FE01' : 'white'
+                  backgroundColor: stripeCustomer.invoice_settings.default_payment_method === method.id ? '#A1FE01' : 'white'
                 }}>
                   <CardBody>
                     <Flex alignItems={'center'} justifyContent={'space-between'}>
@@ -122,7 +121,7 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
                       <Button size={'sm'} variant={'outline'} onClick={()=>{deAttachedPaymentMethod(method.id)}}>
                         <MdCreditCardOff />
                       </Button>
-                      {stripeCustomer.invoice_settings.default_payment_method == method.id?(
+                      {stripeCustomer.invoice_settings.default_payment_method === method.id?(
                         <></>
                       ): (
                         <Button size={'sm'} variant={'outline'} onClick={()=>{setDefaultPayment(method.id)}}>

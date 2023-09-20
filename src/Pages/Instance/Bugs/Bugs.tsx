@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
-import { Box, Text, Flex, Grid, GridItem, Spinner, Heading, Divider} from '@chakra-ui/react';
+import { Box, Text, Flex, Grid, GridItem, Heading, Divider} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import { Outlet, Navigate, Link} from 'react-router-dom';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
@@ -24,10 +24,33 @@ const Bugs: FC<BugsProps> = (props) => {
   const gridRef = useRef<AgGridReact<Bug>>(null);
   const [selectRow, setSelectRow] = useState<number | null>(null)
   const [selectedRow, setSelectedRow] = useState<Bug[]>()
-
+  const [columnDefs, setColumnDefs] = useState<(ColDef<Bug, any> | ColGroupDef<Bug>)[] | null | undefined>([]);
   
   useEffect(()=>{
-
+    setColumnDefs([
+      {
+        field: 'message',
+        filter: true,
+        headerName: 'Error Message',
+        suppressNavigable: true,
+        cellClass: 'no-border',
+        cellRenderer: (data: any)=>(<Text fontSize={12} fontFamily={'monospace'}>{data.value}</Text>)
+      },
+      {
+        field: 'type',
+        filter: true,
+        suppressNavigable: true,
+        cellClass: 'no-border',
+        cellRenderer: (data: any)=>(<Box display={'inline'} fontFamily={'monospace'} fontSize={'11px'} border={'1px solid #ccc'} px={2} py={1} marginRight={3} borderRadius={5}>{data.value}</Box>)
+      },
+      {
+        field: 'error_code',
+        headerName: 'Language Code',
+        suppressNavigable: true,
+        cellClass: 'no-border',
+        cellRenderer: (data: any)=>(<Flex alignItems={'center'} fontSize={'11px'} px={2} py={1} marginRight={3} borderRadius={5}><LanguageIcons language={data.data.language} iconSize='xs' /><Text ml={2}>{data.value}</Text></Flex>)
+      }
+    ])
   }, [selectRow, getBugs])
 
   const selectFirstRow = async () => {
@@ -41,31 +64,6 @@ const Bugs: FC<BugsProps> = (props) => {
     }
   }
 
-  const [columnDefs, setColumnDefs] = useState<(ColDef<Bug, any> | ColGroupDef<Bug>)[] | null | undefined>([
-    {
-      field: 'message',
-      filter: true,
-      headerName: 'Error Message',
-      suppressNavigable: true,
-      cellClass: 'no-border',
-      cellRenderer: (data: any)=>(<Text fontSize={12} fontFamily={'monospace'}>{data.value}</Text>)
-    },
-    {
-      field: 'type',
-      filter: true,
-      suppressNavigable: true,
-      cellClass: 'no-border',
-      cellRenderer: (data: any)=>(<Box display={'inline'} fontFamily={'monospace'} fontSize={'11px'} border={'1px solid #ccc'} px={2} py={1} marginRight={3} borderRadius={5}>{data.value}</Box>)
-    },
-    {
-      field: 'error_code',
-      headerName: 'Language Code',
-      suppressNavigable: true,
-      cellClass: 'no-border',
-      cellRenderer: (data: any)=>(<Flex alignItems={'center'} fontSize={'11px'} px={2} py={1} marginRight={3} borderRadius={5}><LanguageIcons language={data.data.language} iconSize='xs' /><Text ml={2}>{data.value}</Text></Flex>)
-    }
-  ]);
-
   const onSelectionChanged = (data: any) => {
     const selectedRow = gridRef.current?.api.getSelectedRows();
     if(selectedRow){
@@ -75,10 +73,10 @@ const Bugs: FC<BugsProps> = (props) => {
 
   return (
     <Box>
-      {getBugs?.length != 0 && activeInstance ? (
+      {getBugs?.length !== 0 && activeInstance ? (
         <>
           <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'} px={5} py={5} background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
-            {getBugs?.length != 0 && (
+            {getBugs?.length !== 0 && (
               <GridItem colSpan={4}>
                 <HistoryChart data={getBugs} />
               </GridItem>

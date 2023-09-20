@@ -10,7 +10,6 @@ import BugAI from '../Components/BugInfo/BugAI/BugAI';
 import Profile from '../Pages/Settings/Profile/Profile';
 import Advanced from '../Pages/Settings/Advanced/Advanced';
 import Billing from '../Pages/Settings/Billing/Billing';
-import Subscription from '../Pages/Instance/Subscription/Subscription';
 
 const MainRouter = createBrowserRouter([
     {
@@ -33,10 +32,6 @@ const MainRouter = createBrowserRouter([
             {
                 path: 'settings',
                 element: <InstanceSettings />
-            },
-            {
-                path: 'subscription',
-                element: <Subscription />
             },
             {
                 path: '*',

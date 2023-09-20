@@ -1,7 +1,7 @@
-import React, { FC, useEffect, useState } from 'react';
-import { Field, FieldInputProps, Form, Formik, FormikProps, useFormik } from 'formik';
-import { FormControl, useToast, FormLabel, Input, FormErrorMessage, Button, Box, GridItem, Grid, Heading, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, useDisclosure, Avatar, Center, AvatarBadge, InputGroup, InputLeftElement } from '@chakra-ui/react';
-import { Authorizer, AuthorizerResetPassword, useAuthorizer } from '@authorizerdev/authorizer-react';
+import React, { FC, useState } from 'react';
+import { Field, Form, Formik } from 'formik';
+import { FormControl, useToast, FormLabel, Input, FormErrorMessage, Button, Box, GridItem, Grid, Avatar } from '@chakra-ui/react';
+import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import './Profile.scss'
 import 'react-phone-number-input/style.css'
 import PhoneInput from 'react-phone-number-input'
@@ -9,8 +9,7 @@ import PhoneInput from 'react-phone-number-input'
 interface ProfileProps {}
 
 const Profile: FC<ProfileProps> = () => {
-  const { user, loading, authorizerRef, token } = useAuthorizer()
-  const { isOpen, onOpen, onClose } = useDisclosure()
+  const { user, authorizerRef, token } = useAuthorizer()
   const [phoneValue, setPhoneValue] = useState(user?.phone_number)
 
   const toast = useToast()
