@@ -100,6 +100,7 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
       <Heading size={'sm'}>
         Active Payments
       </Heading>
+      <small>Default payment is required on account to create instances.</small>
       {paymentMethodList ? (
         <Box mt={4}>
           {paymentMethodList?.map((method: PaymentMethod)=>{
