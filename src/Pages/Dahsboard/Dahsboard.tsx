@@ -15,6 +15,8 @@ import { GET_User_Options, UPDATE_User_Options_StripeID } from '../../API/GraphQ
 import Lottie from 'lottie-react';
 import RobotSwing from '../../assets/lotties/robot-swing.json'
 
+
+
 interface DahsboardProps {}
 
 const Dahsboard: FC<DahsboardProps> = () => {
@@ -25,9 +27,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
    const [stripe, setStripe] = useState<Stripe>() 
    const toast = useToast()
 
-   console.log(process.env.REACT_APP_STRIPE_SECRET_KEY)
    useEffect(()=>{
-      console.log(process.env.REACT_APP_STRIPE_SECRET_KEY)
       if(process.env.REACT_APP_STRIPE_SECRET_KEY){
          setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
             apiVersion: '2023-08-16',
