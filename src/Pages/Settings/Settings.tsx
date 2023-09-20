@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import Header from '../../Shared/Header/Header';
-import{Link, Route, Routes, useLocation, matchPath} from 'react-router-dom'
+import{Route, Routes, useLocation} from 'react-router-dom'
 import { Box, Grid, GridItem, Heading, Text } from '@chakra-ui/react';
 import Profile from './Profile/Profile';
 import Advanced from './Advanced/Advanced';
@@ -34,14 +34,16 @@ const Settings: FC<SettingsProps> = () => {
         <GridItem colSpan={{base: 18, md: 17}} as={'main'}>
                 <Box width={'100%'} px={'25px'} py={5}>
                   <Heading size={'md'}>
-                    {location.pathname == `/settings` && (
+                    {location.pathname === `/settings` && (
                       <Text>Profile</Text>
                     )}
                     {menu.map((i)=>{
-                      if(location.pathname == `/settings/${i.route}`){
+                      if(location.pathname === `/settings/${i.route}`){
                         return (
                           <Text key={i.name}>{i.name}</Text>
                         )
+                      }else{
+                        return <Box key={i.route}></Box>
                       }
                     })}
                   </Heading>
