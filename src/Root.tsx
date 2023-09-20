@@ -6,9 +6,6 @@ import { ChakraProvider } from '@chakra-ui/react'
 import App from './App';
 
 function Root() {
-
-  console.log(process.env.REACT_APP_AUTH_URL)
-
   return (
       <AuthorizerProvider
       config={{
