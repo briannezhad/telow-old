@@ -16,26 +16,8 @@ import MainRouter from './Routers/Main';
 import { ApolloClient, ApolloProvider, InMemoryCache, createHttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 
-declare global {
-  interface Window {
-      Intercom: any;
-  }
-}
-
 function App() {
   const { user, loading, token } = useAuthorizer()
-
-  useEffect(()=>{
-    if(user){
-      window.Intercom("boot", {
-        api_base: "https://api-iam.intercom.io",
-        app_id: "bnc534hm",
-        name: `${user.given_name} ${user.family_name}`, // Full name
-        email: user.email, // Email address
-        created_at: user.created_at // Signup date as a Unix timestamp
-      });
-    }
-  }, [])
 
   const httpLink = createHttpLink({
       uri: 'https://api.telow.com/v1/graphql'
