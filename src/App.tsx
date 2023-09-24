@@ -6,6 +6,7 @@ import {
 } from '@authorizerdev/authorizer-react';
 
 import { Center, Spinner} from '@chakra-ui/react';
+import LiveSupport from './Components/LiveSupport/LiveSupport';
 
 
 /**
@@ -52,7 +53,10 @@ function App() {
       <ApolloProvider client={client}>
         {
           user ? (
+            <>
             <RouterProvider router={MainRouter}/>
+            <LiveSupport />
+            </>
           ):(
             <RouterProvider router={AuthRouter}/>
           )
