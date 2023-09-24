@@ -24,7 +24,7 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
         darkMode: "auto",
       };
   
-      window.$chatwoot.setUser(props.user?.id as string, {
+      window.$chatwoot?.setUser(props.user?.id as string, {
         email: props.user?.email as string,
         name: `${props.user?.given_name} ${props.user?.family_name}`,
         avatar_url: props.user?.picture as string,
