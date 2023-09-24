@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { RouterProvider} from 'react-router-dom';
 import './App.scss';
 import {
@@ -55,7 +55,9 @@ function App() {
           user ? (
             <>
             <RouterProvider router={MainRouter}/>
-            <LiveSupport />
+            {user && (
+              <LiveSupport user={user} />
+            )}
             </>
           ):(
             <RouterProvider router={AuthRouter}/>
