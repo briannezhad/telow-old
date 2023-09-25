@@ -52,7 +52,7 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
         locale: "en", 
         type: "standard",
       };
-      
+
       window.addEventListener("chatwoot:ready", () => {
 
         // Set User
@@ -61,7 +61,7 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
           name: `${props.user?.given_name} ${props.user?.family_name}`,
           avatar_url: props.user?.picture,
           phone_number: props.user?.phone_number,
-          identifier_hash: 'szHuJHjqFmo7WrKMZP21CuYh'
+          identifier_hash: process.env.REACT_APP_HMAC
         });
 
         // Custom Attribute
