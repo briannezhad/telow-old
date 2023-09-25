@@ -64,6 +64,8 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
           identifier_hash: process.env.REACT_APP_HMAC
         });
 
+        console.log(stripeAccount.id)
+        console.log(process.env.REACT_APP_HMAC)
         // Custom Attribute
         window.$chatwoot.setCustomAttributes({
           stripe_id: stripeAccount.id,
