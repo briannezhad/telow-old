@@ -29,6 +29,7 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
           name: `${props.user?.given_name} ${props.user?.family_name}`,
           avatar_url: props.user?.picture,
           phone_number: props.user?.phone_number,
+          identifier_hash: 'szHuJHjqFmo7WrKMZP21CuYh'
         });
       });
 
