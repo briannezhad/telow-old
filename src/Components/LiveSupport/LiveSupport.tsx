@@ -1,8 +1,7 @@
 import React, { FC, useEffect, useState } from 'react';
 import Stripe from 'stripe';
-import sha256 from 'crypto-js/sha256';
-import hmacSHA512 from 'crypto-js/hmac-sha512';
-import Base64 from 'crypto-js/enc-base64';
+import Hex from 'crypto-js/enc-hex'
+import { HmacSHA256 } from 'crypto-js';
 
 
 interface LiveSupportProps {
@@ -61,9 +60,10 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
 
       window.addEventListener("chatwoot:ready", () => {
 
-        if(props.user?.id && process.env.REACT_APP_HMAC){
-          const hashDigest = sha256(props.user?.id);
-          const hmacDigest = Base64.stringify(hmacSHA512(hashDigest, process.env.REACT_APP_HMAC));
+        if(process.env.REACT_APP_HMAC && props.user?.id){
+          const identifierHash = HmacSHA256(props.user!.id, process.env.REACT_APP_HMAC as string)
+          const hmacDigest = Hex.stringify(identifierHash);
+  
           // Set User
           window.$chatwoot.setUser(props.user?.id, {
             email: props.user?.email,
@@ -72,11 +72,14 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
             phone_number: props.user?.phone_number,
             identifier_hash: hmacDigest
           });
+
+          // Custom Attribute
+          window.$chatwoot.setCustomAttributes({
+            stripe_id: stripeAccount.id,
+          });
+          
         }
-        // Custom Attribute
-        window.$chatwoot.setCustomAttributes({
-          stripe_id: stripeAccount.id,
-        });
+
       });
 
         
