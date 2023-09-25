@@ -97,19 +97,19 @@ const Dahsboard: FC<DahsboardProps> = () => {
    return (
       <Box>
          <Header title="Dashboard | Telow" />
-         <Flex gap={15} p={'15px'} justifyContent={'space-between'} pb={0} borderBottom={'solid 1px #e8e8e8'}>
+         <Flex gap={15} p={'15px'} justifyContent={'space-between'} pb={0} borderBottom={'solid 1px #e8e8e8'} >
             <Heading m={0} size={'lg'}>
                Instances
             </Heading>
             {!delinquent && (
-               <Flex mb={3} textAlign={'end'} >
+               <Flex mb={3} textAlign={'end'}>
                   <AddInstance />
                </Flex>
             )}
          </Flex>
          <Divider borderColor={'blackAlpha.200'} />
          {!delinquent ? (
-         <Grid templateColumns='repeat(12, 1fr)' gap={5} style={{backgroundColor: '#f7f7f7'}} height={'100vh'} p={'25px'}>
+         <Grid templateColumns='repeat(12, 1fr)' gap={5} style={{backgroundColor: '#f7f7f7'}} height={'100vh'} p={'25px'} gridTemplateRows={'min-content'}>
          {instances && instances?.length > 0 ? (
             <>
             {instances &&  instances.map((instance: Instances)=>{
