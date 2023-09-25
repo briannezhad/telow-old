@@ -55,9 +55,7 @@ function App() {
           user ? (
             <>
             <RouterProvider router={MainRouter}/>
-            {user && (
-              <LiveSupport user={user} />
-            )}
+            <LiveSupport user={user} />
             </>
           ):(
             <RouterProvider router={AuthRouter}/>

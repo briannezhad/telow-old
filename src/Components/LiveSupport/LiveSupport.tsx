@@ -15,47 +15,45 @@ declare global {
 
 
 const LiveSupport: FC<LiveSupportProps> = (props) => {
-  const [stripe, setStripe] = useState<Stripe>() 
+  const [s, setS] = useState<Stripe>() 
   const [stripeAccount, setStripeAccount] = useState<any>()
 
   useEffect(()=>{
     if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
-      setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
+      setS(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
           apiVersion: '2023-08-16',
       }))
-      if(stripe && props.user){
-        const getpaymentMethodList = async () => {
-          const checkStripeUser = await stripe?.customers.list({email: props.user?.email})
-          if(checkStripeUser){
-            try {
-              if(stripe){
-                const sCustomer = await stripe.customers.retrieve(checkStripeUser?.data[0]?.id)
-                setStripeAccount(sCustomer)
-              }
-            } catch (error) {
-              console.log(error)
-            }
+    }
+  }, [])
+
+  useEffect(()=>{
+    const getStripeAccount = async () => {
+      const checkStripeUser = await s?.customers.list({email: props.user?.email})
+      if(checkStripeUser){
+        try {
+          if(s){
+            const sCustomer = await s.customers.retrieve(checkStripeUser?.data[0]?.id)
+            setStripeAccount(sCustomer)
           }
+        } catch (error) {
+          console.log(error)
         }
-        getpaymentMethodList()
       }
     }
-  }, [props.user])
+
+    getStripeAccount()
+  }, [s])
 
   useEffect(() => {
     if(props.user && stripeAccount){
-      console.log(props.user)
-      console.log(stripeAccount)
-
       window.chatwootSettings = {
         hideMessageBubble: false,
         position: "right", 
         locale: "en", 
         type: "standard",
-        darkMode: "auto",
       };
-
-      window.addEventListener("chatwoot:ready", function () {
+      
+      window.addEventListener("chatwoot:ready", () => {
 
         // Set User
         window.$chatwoot.setUser(props.user?.id, {
