@@ -1,5 +1,5 @@
-import React, { FC, useEffect } from 'react';
-
+import React, { FC, useEffect, useState } from 'react';
+import Stripe from 'stripe';
 
 interface LiveSupportProps {
   user?: User
@@ -13,8 +13,45 @@ declare global {
   }
 }
 
+
 const LiveSupport: FC<LiveSupportProps> = (props) => {
+  const [stripe, setStripe] = useState<Stripe>() 
+  const [stripeAccount, setStripeAccount] = useState<any>()
+
+  useEffect(()=>{
+    if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
+      setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
+          apiVersion: '2023-08-16',
+      }))
+    }
+  }, [])
+
   useEffect(() => {
+
+    if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
+      setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
+          apiVersion: '2023-08-16',
+      }))
+      if(stripe && props.user){
+        const getpaymentMethodList = async () => {
+          const checkStripeUser = await stripe?.customers.list({email: props.user?.email})
+          if(checkStripeUser){
+            try {
+              if(stripe){
+                const sCustomer = await stripe.customers.retrieve(checkStripeUser?.data[0]?.id)
+                setStripeAccount(sCustomer)
+              }
+            } catch (error) {
+              console.log(error)
+            }
+          }
+        }
+        getpaymentMethodList()
+      }
+    }
+
+
+
     if(props.user){
       window.chatwootSettings = {
         hideMessageBubble: false,
@@ -23,13 +60,21 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
         type: "standard",
         darkMode: "auto",
       };
+
       window.addEventListener("chatwoot:ready", function () {
+
+        // Set User
         window.$chatwoot.setUser(props.user?.id, {
           email: props.user?.email,
           name: `${props.user?.given_name} ${props.user?.family_name}`,
           avatar_url: props.user?.picture,
           phone_number: props.user?.phone_number,
           identifier_hash: 'szHuJHjqFmo7WrKMZP21CuYh'
+        });
+
+        // Custom Attribute
+        window.$chatwoot.setCustomAttributes({
+          stripe_id: stripeAccount.id,
         });
       });
 
