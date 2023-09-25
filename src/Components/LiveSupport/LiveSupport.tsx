@@ -40,11 +40,13 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
         getpaymentMethodList()
       }
     }
-  }, [])
+  }, [props.user])
 
   useEffect(() => {
-
     if(props.user && stripeAccount){
+      console.log(props.user)
+      console.log(stripeAccount)
+
       window.chatwootSettings = {
         hideMessageBubble: false,
         position: "right", 
@@ -87,7 +89,7 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
         }
       })(document, "script");
     }
-  }, [stripeAccount])
+  }, [stripeAccount, props.user])
 
   return null;
 }
