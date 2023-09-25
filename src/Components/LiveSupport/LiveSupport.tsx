@@ -1,5 +1,7 @@
 import React, { FC, useEffect, useState } from 'react';
 import Stripe from 'stripe';
+var CryptoJS = require("crypto-js");
+
 
 interface LiveSupportProps {
   user?: User
@@ -17,6 +19,7 @@ declare global {
 const LiveSupport: FC<LiveSupportProps> = (props) => {
   const [s, setS] = useState<Stripe>() 
   const [stripeAccount, setStripeAccount] = useState<any>()
+
 
   useEffect(()=>{
     if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
@@ -53,19 +56,22 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
         type: "standard",
       };
 
-      window.addEventListener("chatwoot:ready", () => {
 
+      window.addEventListener("chatwoot:ready", (data) => {
+        console.log(data)
+        var hash = CryptoJS.HmacSHA256(data, "Secret Passphrase");
+        console.log(hash.toString(CryptoJS.enc.Base64))
+        
+        
         // Set User
         window.$chatwoot.setUser(props.user?.id, {
           email: props.user?.email,
           name: `${props.user?.given_name} ${props.user?.family_name}`,
           avatar_url: props.user?.picture,
           phone_number: props.user?.phone_number,
-          identifier_hash: process.env.REACT_APP_HMAC
+          identifier_hash: hash.toString(CryptoJS.enc.Base64)
         });
 
-        console.log(stripeAccount.id)
-        console.log(process.env.REACT_APP_HMAC)
         // Custom Attribute
         window.$chatwoot.setCustomAttributes({
           stripe_id: stripeAccount.id,
