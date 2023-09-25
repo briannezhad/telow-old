@@ -57,12 +57,10 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
       };
 
 
-      window.addEventListener("chatwoot:ready", (data) => {
-        console.log(data)
-        var hash = CryptoJS.HmacSHA256(data, "Secret Passphrase");
-        console.log(hash.toString(CryptoJS.enc.Base64))
-        
-        
+      window.addEventListener("chatwoot:ready", () => {
+
+        var hash = CryptoJS.HmacSHA256(props.user?.id, process.env.REACT_APP_HMAC);
+
         // Set User
         window.$chatwoot.setUser(props.user?.id, {
           email: props.user?.email,
