@@ -23,15 +23,6 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
       setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
           apiVersion: '2023-08-16',
       }))
-    }
-  }, [])
-
-  useEffect(() => {
-
-    if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
-      setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
-          apiVersion: '2023-08-16',
-      }))
       if(stripe && props.user){
         const getpaymentMethodList = async () => {
           const checkStripeUser = await stripe?.customers.list({email: props.user?.email})
@@ -49,8 +40,9 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
         getpaymentMethodList()
       }
     }
+  }, [])
 
-
+  useEffect(() => {
 
     if(props.user && stripeAccount){
       window.chatwootSettings = {
@@ -95,7 +87,7 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
         }
       })(document, "script");
     }
-  }, [])
+  }, [stripeAccount])
 
   return null;
 }
