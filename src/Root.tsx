@@ -4,6 +4,8 @@ import {
 } from '@authorizerdev/authorizer-react';
 import { ChakraProvider } from '@chakra-ui/react'
 import App from './App';
+import ReactGA from "react-ga4";
+ReactGA.initialize("G-N52YVK2TTP");
 
 function Root() {
   return (
