@@ -10,15 +10,18 @@ import BugAI from '../Components/BugInfo/BugAI/BugAI';
 import Profile from '../Pages/Settings/Profile/Profile';
 import Advanced from '../Pages/Settings/Advanced/Advanced';
 import Billing from '../Pages/Settings/Billing/Billing';
+import NotFound from '../Pages/NotFound/NotFound';
 
 const MainRouter = createBrowserRouter([
     {
         path: "/",
         element: <Dahsboard />,
+        errorElement: <NotFound />
     },
     {
         path: "/settings/*",
         element: <Settings />,
+        errorElement: <NotFound />,
         children: [
             {path: 'profile', element: <Profile />},
             {path: 'billing', element: <Billing />},
@@ -27,15 +30,17 @@ const MainRouter = createBrowserRouter([
     },
     {
         path: "/instance/:id/*",
+        errorElement: <NotFound />,
         element: <Instance />,
         children: [
             {
                 path: 'settings',
-                element: <InstanceSettings />
+                element: <InstanceSettings />,
             },
             {
                 path: '*',
                 element: <Bugs />,
+                errorElement: <NotFound />,
                 children: [
                     {
                         path: 'item', 
