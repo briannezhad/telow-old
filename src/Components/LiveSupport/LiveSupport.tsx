@@ -1,5 +1,6 @@
 import React, { FC, useEffect, useState } from 'react';
 import Stripe from 'stripe';
+import './LiveSupport.scss'
 import Hex from 'crypto-js/enc-hex'
 import { HmacSHA256 } from 'crypto-js';
 
