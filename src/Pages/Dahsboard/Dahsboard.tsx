@@ -68,6 +68,8 @@ const Dahsboard: FC<DahsboardProps> = () => {
          };
 
          const customer: Stripe.Customer | undefined = await stripe?.customers.create(params);
+         console.log(customer)
+
          if(customer){
             updateUserOptionsStripeID({variables: {
                stripeId: customer.id,
