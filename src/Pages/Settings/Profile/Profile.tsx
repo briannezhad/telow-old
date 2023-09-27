@@ -155,6 +155,11 @@ const Profile: FC<ProfileProps> = () => {
             )}
           </Formik>
         </Box>
+
+      </GridItem>
+      <GridItem colSpan={{base: 12, md: 6}}>
+        
+        
       </GridItem>
     </Grid>
 

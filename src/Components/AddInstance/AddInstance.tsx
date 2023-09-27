@@ -42,88 +42,110 @@ const AddInstance: FC<AddInstanceProps> = () => {
   }, [])
 
   const createInstanceSubscription = async (stripeCustomer: string) => {
-    if(stripe && domain){
-      const products = await stripe?.products.list({limit: 5});
-      const currentPrice = products?.data.map((product)=>{
-         if(product.metadata.current){
-            return product.default_price
-         }
-      }).filter((i)=>{return i !== undefined})[0]
-      if(currentPrice){
-        await stripe.subscriptions.create({
-          customer: stripeCustomer,
-          items: [
-            {
-              price: currentPrice as string},
-          ],
-          payment_settings: {
-            save_default_payment_method: 'on_subscription',
-            payment_method_types: ['card'],
-          },
-          proration_behavior: 'create_prorations',
-          trial_period_days: 7,
-          metadata: {
-            domain: domain
-          }
-        }).then((data: any)=>{
-          try {
-            createInstance({variables: {
-              domain: domain,
-              domain_screenshot: domainScreenshot,
-              user_id: user?.id,
-              subscription_id: data.id
-          }, async onCompleted(data) {
-              if(data) {
+    console.log(stripeCustomer)
+    try {
+      await stripe?.customers.retrieve(stripeCustomer).then(async (customer: any)=>{
+        console.log(customer)
+        if(customer.invoice_settings.default_payment_method){
+          if(stripe && domain){
+            const products = await stripe?.products.list({limit: 5});
+            const currentPrice = products?.data.map((product)=>{
+              if(product.metadata.current){
+                  return product.default_price
+              }
+            }).filter((i)=>{return i !== undefined})[0]
+            if(currentPrice){
+              await stripe.subscriptions.create({
+                customer: stripeCustomer,
+                items: [
+                  {
+                    price: currentPrice as string},
+                ],
+                payment_settings: {
+                  save_default_payment_method: 'on_subscription',
+                  payment_method_types: ['card'],
+                },
+                proration_behavior: 'create_prorations',
+                trial_period_days: 7,
+                metadata: {
+                  domain: domain
+                }
+              }).then((data: any)=>{
+                try {
+                  createInstance({variables: {
+                    domain: domain,
+                    domain_screenshot: domainScreenshot,
+                    user_id: user?.id,
+                    subscription_id: data.id
+                }, async onCompleted(data) {
+                    if(data) {
+                      onClose()
+                      setDomain('')
+                      setDomainScreenshot('')
+                      setFormSubmitted(false)
+                      toast({
+                        title: 'Site Added',
+                        description: "You have successfully added your instance.",
+                        status: 'success',
+                        duration: 9000,
+                        isClosable: true,
+                      })
+                    }
+                }, onError(error) {
+                  console.error(error)
+                }, refetchQueries: [
+                    {
+                      query: GET_Instances,
+                    }
+                ]})
+                } catch (error: any) {
+                  onClose()
+                  setDomain('')
+                  setDomainScreenshot('')
+                  setFormSubmitted(false)
+                  toast({
+                    title: 'Failed to Add Instance.',
+                    description: error.message,
+                    status: 'error',
+                    duration: 9000,
+                    isClosable: true,
+                  })
+                }
+              }).catch((error: any)=>{
                 onClose()
                 setDomain('')
                 setDomainScreenshot('')
                 setFormSubmitted(false)
-                toast({
-                  title: 'Site Added',
-                  description: "You have successfully added your instance.",
-                  status: 'success',
-                  duration: 9000,
-                  isClosable: true,
-                })
-              }
-          }, onError(error) {
-            console.error(error)
-          }, refetchQueries: [
-              {
-                query: GET_Instances,
-              }
-          ]})
-          } catch (error: any) {
-            onClose()
-            setDomain('')
-            setDomainScreenshot('')
-            setFormSubmitted(false)
-            toast({
-              title: 'Failed to Add Instance.',
-              description: error.message,
-              status: 'error',
-              duration: 9000,
-              isClosable: true,
-            })
+                if(error.code === "resource_missing"){
+                  toast({
+                    title: 'Payment Issue',
+                    description: error.message,
+                    status: 'error',
+                    duration: 9000,
+                    isClosable: true,
+                  })
+                }
+              });
+            }
+          }else {
+            return null;
           }
-        }).catch((error: any)=>{
+        }else {
           onClose()
           setDomain('')
           setDomainScreenshot('')
           setFormSubmitted(false)
-          if(error.code === "resource_missing"){
-            toast({
-              title: 'Payment Issue',
-              description: error.message,
-              status: 'error',
-              duration: 9000,
-              isClosable: true,
-            })
-          }
-        });
-      }
-    }else {
-      return null;
+          toast({
+            title: 'Set Default Payment',
+            description: 'Please go to billing and set your default payment before creating an instance.',
+            status: 'error',
+            duration: 9000,
+            isClosable: true,
+          })
+        }
+      })
+    } catch (error) {
+      console.log(error)
     }
  }
 
