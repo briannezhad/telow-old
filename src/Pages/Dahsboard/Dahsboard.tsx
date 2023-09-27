@@ -56,7 +56,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
    const createStriperCustomer = async (user: any) => {
       const checkStripeUser = await stripe?.customers.list({email: user.email})
       console.log(checkStripeUser)
-      if(checkStripeUser?.data.length == 0){
+      if(checkStripeUser?.data.length == 0 || checkStripeUser == undefined){
          const params: Stripe.CustomerCreateParams = {
             metadata: {
                user_id: user.id,
@@ -67,27 +67,29 @@ const Dahsboard: FC<DahsboardProps> = () => {
             email: user.email
          };
 
-         const customer: Stripe.Customer | undefined = await stripe?.customers.create(params);
-         console.log(customer)
-
-         if(customer){
-            updateUserOptionsStripeID({variables: {
-               stripeId: customer.id,
-               user_id: user?.id
-         }, onCompleted(data: any) {
-               if(data) {
-                  toast({
-                     title: 'Welcome to Telow!',
-                     status: 'success',
-                     duration: 9000,
-                     isClosable: true,
-                     })
-               }
-         }, onError(error: any) {
-            console.error(error)
-         }, refetchQueries: [
-               { query: GET_User_Options}
-            ]})
+         if(stripe){
+            const customer: Stripe.Customer = await stripe?.customers.create(params);
+            if(customer){
+               console.log(customer)
+               updateUserOptionsStripeID({variables: {
+                  stripeId: customer.id,
+                  user_id: user?.id
+               }, onCompleted(data: any) {
+                  if(data) {
+                     toast({
+                        title: 'Welcome to Telow!',
+                        status: 'success',
+                        duration: 9000,
+                        isClosable: true,
+                        })
+                  }
+               }, onError(error: any) {
+                  console.error(error)
+               }, refetchQueries: [
+                     { query: GET_User_Options}
+                  ]
+               })
+            }
          }
       }
    }
