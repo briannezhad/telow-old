@@ -1,5 +1,5 @@
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
-import { Grid, Box, GridItem, FormControl, FormLabel, Input, FormErrorMessage, Button, FormHelperText, useToast } from '@chakra-ui/react';
+import { Grid, Box, GridItem, FormControl, FormLabel, Input, FormErrorMessage, Button, FormHelperText, useToast, Heading, useDisclosure, Modal, ModalBody, ModalContent, ModalOverlay, Spinner, ModalFooter, ModalCloseButton, ModalHeader,  } from '@chakra-ui/react';
 import { Field, Form, Formik } from 'formik';
 import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -7,7 +7,7 @@ import { UserOptions } from '../../../API/Model/UserOptions.model';
 import { useGetUserOptions } from '../../../API/Hooks/UserOptions';
 import { useMutation } from '@apollo/client';
 import { GET_User_Options, UPDATE_User_Options_OpenAI} from '../../../API/GraphQL/UserOptions.ql';
-
+import Stripe from 'stripe';
 
 interface AdvancedProps {}
 
@@ -15,14 +15,38 @@ const Advanced: FC<AdvancedProps> = () => {
   const userOptions: UserOptions | undefined = useGetUserOptions();
   const [openAIKey, setOpenAIKey] = useState<string>('OpenAI Key')
   const [updateUserOptions]  = useMutation(UPDATE_User_Options_OpenAI)
-  const { user } = useAuthorizer()
+  const [stripe, setStripe] = useState<Stripe>()
+  const { user, authorizerRef } = useAuthorizer()
   const toast = useToast()
+  const { isOpen, onOpen, onClose } = useDisclosure()
 
   useEffect(()=>{
     if(userOptions?.openAI){
       setOpenAIKey(userOptions.openAI)
     }
+    if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
+      setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
+          apiVersion: '2023-08-16',
+      }))
+    }
   }, [userOptions?.openAI])
+
+  const onDeleteAccount = async () => {
+    const checkStripeUser = await stripe?.customers.list({email: user?.email})
+    if(checkStripeUser?.data){
+      const deleteStripe = await stripe?.customers.del(checkStripeUser.data[0].id)
+      if(deleteStripe){
+        // authorizerRef.
+        onClose()
+        toast({
+          title: 'Account Deleted.',
+          status: 'success',
+          duration: 9000,
+          isClosable: true,
+        })
+      }
+    }
+  }
 
   return (
     <Grid templateColumns='repeat(12, 1fr)' mt={5} gap={5} px={5}>
@@ -86,6 +110,36 @@ const Advanced: FC<AdvancedProps> = () => {
               </Form>
             )}
           </Formik>
+        </Box>    
+        <Box  mt={'8%'} backgroundColor={'red.100'} p={5} borderRadius={5} borderWidth={1} borderColor={'red.200'}>
+          <Heading size={'sm'}>Account Termination</Heading>
+          <small>By deleting your account, you will lose all your account data, including instances, bugs, and settings.</small>
+          <br />
+          <Button
+            mt={5}
+            backgroundColor={'#000'}
+            color={'white'}
+            size={'sm'}
+            onClick={onOpen}
+          >
+            Delete Account
+          </Button>
+          <Modal isOpen={isOpen} onClose={onClose}>
+            <ModalOverlay />
+            <ModalContent>
+              <ModalHeader>Permanent Action</ModalHeader>
+              <ModalCloseButton />
+              <ModalBody>
+                Are you sure about this action? You will not be able to access your account anymore.
+              </ModalBody>
+              <ModalFooter>
+                <Button size={'sm'}  color={'black'} mr={3} onClick={onClose}>
+                  Cancel
+                </Button>
+                <Button onClick={onDeleteAccount} size={'sm'} backgroundColor={'red'} color={'white'}>Delete Account</Button>
+              </ModalFooter>
+            </ModalContent>
+          </Modal>
         </Box>
       </GridItem>
     </Grid>
