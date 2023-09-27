@@ -55,6 +55,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
 
    const createStriperCustomer = async (user: any) => {
       const checkStripeUser = await stripe?.customers.list({email: user.email})
+      console.log(checkStripeUser)
       if(checkStripeUser?.data.length == 0){
          const params: Stripe.CustomerCreateParams = {
             metadata: {
