@@ -33,11 +33,11 @@ const Dahsboard: FC<DahsboardProps> = () => {
          setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
             apiVersion: '2023-08-16',
          }))
-         createStriperCustomer(user)
       }
    }, [user])
 
    useEffect(()=>{
+      createStriperCustomer(user)
       if(user && stripe){
          checkStripeAccountStatus();
       }
