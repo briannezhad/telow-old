@@ -37,8 +37,8 @@ const Dahsboard: FC<DahsboardProps> = () => {
    }, [user])
 
    useEffect(()=>{
-      createStriperCustomer(user)
       if(user && stripe){
+         createStriperCustomer(user)
          checkStripeAccountStatus();
       }
    }, [stripe, user])
