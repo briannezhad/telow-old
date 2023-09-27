@@ -67,27 +67,25 @@ const Dahsboard: FC<DahsboardProps> = () => {
             email: user.email
          };
 
-         if(stripe){
-            const customer: Stripe.Customer = await stripe.customers.create(params);
-            if(customer){
-               updateUserOptionsStripeID({variables: {
-                  stripeId: customer.id,
-                  user_id: user?.id
-            }, onCompleted(data: any) {
-                  if(data) {
-                     toast({
-                        title: 'Welcome to Telow!',
-                        status: 'success',
-                        duration: 9000,
-                        isClosable: true,
-                        })
-                  }
-            }, onError(error: any) {
-               console.error(error)
-            }, refetchQueries: [
-                  { query: GET_User_Options}
+         const customer: Stripe.Customer | undefined = await stripe?.customers.create(params);
+         if(customer){
+            updateUserOptionsStripeID({variables: {
+               stripeId: customer.id,
+               user_id: user?.id
+         }, onCompleted(data: any) {
+               if(data) {
+                  toast({
+                     title: 'Welcome to Telow!',
+                     status: 'success',
+                     duration: 9000,
+                     isClosable: true,
+                     })
+               }
+         }, onError(error: any) {
+            console.error(error)
+         }, refetchQueries: [
+               { query: GET_User_Options}
             ]})
-            }
          }
       }
    }
