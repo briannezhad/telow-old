@@ -34,7 +34,7 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
   useEffect(()=>{
     const getStripeAccount = async () => {
       const checkStripeUser = await s?.customers.list({email: props.user?.email})
-      if(checkStripeUser){
+      if(checkStripeUser?.data.length){
         try {
           if(s){
             const sCustomer = await s.customers.retrieve(checkStripeUser?.data[0]?.id)
