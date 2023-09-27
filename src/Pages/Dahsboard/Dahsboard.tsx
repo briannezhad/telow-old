@@ -54,7 +54,9 @@ const Dahsboard: FC<DahsboardProps> = () => {
    const createStriperCustomer = async (user: any) => {
       try {
          await stripe?.customers.list({email: user.email}).then(async (list)=>{
+            console.log(list)
             if(list.data.length == 0){
+               console.log(list.data)
                const params: Stripe.CustomerCreateParams = {
                   metadata: {
                      user_id: user.id,
@@ -65,10 +67,12 @@ const Dahsboard: FC<DahsboardProps> = () => {
                   email: user.email
                };
       
-               const customer: Stripe.Customer = await stripe?.customers.create(params);
-               if(customer){
+               const createdCustomer: Stripe.Customer = await stripe?.customers.create(params);
+               console.log(createdCustomer)
+
+               if(createdCustomer){
                   updateUserOptionsStripeID({variables: {
-                     stripeId: customer.id,
+                     stripeId: createdCustomer.id,
                      user_id: user?.id
                   }, onCompleted(data: any) {
                      if(data) {
