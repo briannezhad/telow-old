@@ -33,9 +33,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
          setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
             apiVersion: '2023-08-16',
          }))
-         if(user){
-            createStriperCustomer(user)
-         }
+         createStriperCustomer(user)
       }
    }, [user])
 
@@ -54,44 +52,53 @@ const Dahsboard: FC<DahsboardProps> = () => {
 
 
    const createStriperCustomer = async (user: any) => {
-      const checkStripeUser = await stripe?.customers.list({email: user.email})
-      console.log(checkStripeUser)
-      if(checkStripeUser?.data.length == 0 || checkStripeUser == undefined){
-         const params: Stripe.CustomerCreateParams = {
-            metadata: {
-               user_id: user.id,
-               phone: user.phone_number,
-               user_method: user.signup_methods
-            },
-            name: `${user.given_name} ${user.family_name}`,
-            email: user.email
-         };
-
-         if(stripe){
-            const customer: Stripe.Customer = await stripe?.customers.create(params);
-            if(customer){
-               console.log(customer)
-               updateUserOptionsStripeID({variables: {
-                  stripeId: customer.id,
-                  user_id: user?.id
-               }, onCompleted(data: any) {
-                  if(data) {
-                     toast({
-                        title: 'Welcome to Telow!',
-                        status: 'success',
-                        duration: 9000,
-                        isClosable: true,
-                        })
-                  }
-               }, onError(error: any) {
-                  console.error(error)
-               }, refetchQueries: [
-                     { query: GET_User_Options}
-                  ]
-               })
+      try {
+         await stripe?.customers.list({email: user.email}).then(async (list)=>{
+            if(list.data.length == 0){
+               const params: Stripe.CustomerCreateParams = {
+                  metadata: {
+                     user_id: user.id,
+                     phone: user.phone_number,
+                     user_method: user.signup_methods
+                  },
+                  name: `${user.given_name} ${user.family_name}`,
+                  email: user.email
+               };
+      
+               const customer: Stripe.Customer = await stripe?.customers.create(params);
+               if(customer){
+                  updateUserOptionsStripeID({variables: {
+                     stripeId: customer.id,
+                     user_id: user?.id
+                  }, onCompleted(data: any) {
+                     if(data) {
+                        toast({
+                           title: 'Welcome to Telow!',
+                           status: 'success',
+                           duration: 9000,
+                           isClosable: true,
+                           })
+                     }
+                  }, onError(error: any) {
+                     console.error(error)
+                  }, refetchQueries: [
+                        { query: GET_User_Options}
+                     ]
+                  })
+               }
             }
-         }
+         }).catch((error)=>{
+            console.error(error)
+         })
+      } catch (error) {
+         
       }
+      const checkStripeUser = await stripe?.customers.list({email: user.email}).then((data)=>{
+
+      })
+      // if(user){
+      //    
+      // }
    }
 
    return (
