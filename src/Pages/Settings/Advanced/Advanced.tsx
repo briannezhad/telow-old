@@ -111,9 +111,9 @@ const Advanced: FC<AdvancedProps> = () => {
             )}
           </Formik>
         </Box>    
-        <Box  mt={'8%'} backgroundColor={'red.100'} p={5} borderRadius={5} borderWidth={1} borderColor={'red.200'}>
-          <Heading size={'sm'}>Account Termination</Heading>
-          <small>By deleting your account, you will lose all your account data, including instances, bugs, and settings.</small>
+        {/* <Box  mt={'8%'} backgroundColor={'red.100'} p={5} borderRadius={5} borderWidth={1} borderColor={'red.200'}>
+          <Heading size={'sm'}>Billing & Instances Termination</Heading>
+          <small>By deleting these features, you will lose billing account, all your instances data, including bugs and settings.</small>
           <br />
           <Button
             mt={5}
@@ -140,7 +140,7 @@ const Advanced: FC<AdvancedProps> = () => {
               </ModalFooter>
             </ModalContent>
           </Modal>
-        </Box>
+        </Box> */}
       </GridItem>
     </Grid>
   )

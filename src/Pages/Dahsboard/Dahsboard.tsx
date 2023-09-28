@@ -93,12 +93,6 @@ const Dahsboard: FC<DahsboardProps> = () => {
       } catch (error) {
          
       }
-      const checkStripeUser = await stripe?.customers.list({email: user.email}).then((data)=>{
-
-      })
-      // if(user){
-      //    
-      // }
    }
 
    return (
@@ -144,7 +138,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                               overflow: "hidden",
                               display: 'inline-block',
                            }}
-                     animationData={RobotSwing} loop={true} />
+                           animationData={RobotSwing} loop={true} />
                         <Heading fontSize={'xl'} fontWeight={'600'}>
                         No Instance Added.
                      </Heading>

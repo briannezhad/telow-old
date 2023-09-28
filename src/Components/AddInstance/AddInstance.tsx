@@ -42,10 +42,8 @@ const AddInstance: FC<AddInstanceProps> = () => {
   }, [])
 
   const createInstanceSubscription = async (stripeCustomer: string) => {
-    console.log(stripeCustomer)
     try {
       await stripe?.customers.retrieve(stripeCustomer).then(async (customer: any)=>{
-        console.log(customer)
         if(customer.invoice_settings.default_payment_method){
           if(stripe && domain){
             const products = await stripe?.products.list({limit: 5});
