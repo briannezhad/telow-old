@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
-import { Box, Text, Flex, Grid, GridItem, Heading, Divider} from '@chakra-ui/react';
+import { Box, Text, Flex, Grid, GridItem, Heading, Divider, useClipboard, ButtonGroup, Button, IconButton, useToast} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import { Outlet, Navigate, Link} from 'react-router-dom';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
@@ -15,6 +15,7 @@ import Lottie from "lottie-react";
 import DataTraffic from '../../../assets/lotties/data-traffic.json'
 import CopyAccountID from '../../../Components/CopyAccountID/CopyAccountID';
 import { BsWordpress } from 'react-icons/bs';
+import { IoClipboard, IoClipboardOutline } from 'react-icons/io5';
 
 interface BugsProps {}
 
@@ -24,7 +25,13 @@ const Bugs: FC<BugsProps> = (props) => {
   const gridRef = useRef<AgGridReact<Bug>>(null);
   const [selectRow, setSelectRow] = useState<number | null>(null)
   const [selectedRow, setSelectedRow] = useState<Bug[]>()
+  const { onCopy, value, setValue, hasCopied } = useClipboard("");
+  const toast = useToast()
   const [columnDefs, setColumnDefs] = useState<(ColDef<Bug, any> | ColGroupDef<Bug>)[] | null | undefined>([]);
+
+  useEffect(()=>{
+    setValue(activeInstance.id)
+  })
   
   useEffect(()=>{
     setColumnDefs([
@@ -69,6 +76,16 @@ const Bugs: FC<BugsProps> = (props) => {
     if(selectedRow){
       setSelectedRow(selectedRow)
     }
+  }
+
+  const InstanceIDCopied = () => {
+    onCopy()
+    toast({
+      title: 'Instance ID Copied.',
+      status: 'success',
+      duration: 9000,
+      isClosable: true,
+    })
   }
 
   return (
@@ -123,7 +140,12 @@ const Bugs: FC<BugsProps> = (props) => {
             <Text mt={2}>We're are monitoring your instance for bugs. <br />Make sure you install Telow.</Text>
             <Divider mt={5} />
             <Box my={1} pt={8}>
-              <CopyAccountID />
+              <Flex mb={2} p={0} justifyContent={'center'}>
+                <ButtonGroup size='sm' isAttached variant='outline' onClick={InstanceIDCopied}>
+                    <Button fontSize={13} fontWeight={'400'} fontFamily={'monospace'}>{value}</Button>
+                    <IconButton aria-label='Add to friends' icon={hasCopied ? <IoClipboard /> : <IoClipboardOutline />} />
+                </ButtonGroup>
+              </Flex>
               <Box mt={5} style={{padding: '20px', borderRadius: '5px', backgroundColor: '#efefef'}}>
                 <Heading size={'sm'} mb={3}>Tracking Support</Heading>
                 <Flex justifyContent={'center'}>
