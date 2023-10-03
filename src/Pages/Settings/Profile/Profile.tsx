@@ -1,6 +1,8 @@
 import React, { FC, useState } from 'react';
 import { Field, Form, Formik } from 'formik';
-import { FormControl, useToast, FormLabel, Input, FormErrorMessage, Button, Box, GridItem, Grid, Avatar } from '@chakra-ui/react';
+import * as Yup from 'yup';
+import "yup-phone-lite";
+import { FormControl, useToast, FormLabel, Input, FormErrorMessage, Button, Box, GridItem, Grid, Avatar, FormHelperText } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import './Profile.scss'
 import 'react-phone-number-input/style.css'
@@ -14,21 +16,18 @@ const Profile: FC<ProfileProps> = () => {
 
   const toast = useToast()
 
-  const validateName = (value: string) => {
-    let error
-    if (!value) {
-      error = 'Name is required'
-    }
-    return error
-  }
-
-  const validateEmail = (value: string) =>{
-
-  }
-
-  const validatePhone = (value: string) =>{
-
-  }
+  const ProfileSchema = Yup.object().shape({
+    firstName: Yup.string()
+      .min(2, 'Too Short!')
+      .max(50, 'Too Long!')
+      .required('Required'),
+    lastName: Yup.string()
+      .min(2, 'Too Short!')
+      .max(50, 'Too Long!')
+      .required('Required'),
+    email: Yup.string().email('Invalid email').required('Required'),
+  });
+  
 
   return (
     <Grid templateColumns='repeat(12, 1fr)' mt={5} gap={5} px={5}>
@@ -42,6 +41,7 @@ const Profile: FC<ProfileProps> = () => {
             </Avatar>
           </Box>
           <Formik
+            validationSchema={ProfileSchema}
             initialValues={{ 
               firstName: user?.given_name ,
               lastName: user?.family_name,
@@ -70,6 +70,14 @@ const Profile: FC<ProfileProps> = () => {
                       isClosable: true,
                     })
                   }
+                }).catch((error)=>{
+                  toast({
+                    title: 'Something is wrong!',
+                    description: error.message,
+                    status: 'error',
+                    duration: 9000,
+                    isClosable: true,
+                  })
                 })
 
                 actions.setSubmitting(false)
@@ -80,51 +88,58 @@ const Profile: FC<ProfileProps> = () => {
               <Form>
                 <Grid templateColumns='repeat(12, 1fr)' gap={5}>
                   <GridItem colSpan={{base: 6}}>
-                    <Field name='firstName' validate={validateName}>
-                      {({ field, form }: FieldProps) => (
+                    <Field name='firstName'>
+                      {({field, form }: FieldProps) => (
                         <>
                         <FormControl>
                           <FormLabel>First Name</FormLabel>
                           <Input border={'2px solid #d2e0f1'} {...field} variant='filled' size={'lg'} />
-                          <FormErrorMessage>{form.errors.firstName}</FormErrorMessage>
+                          <FormHelperText color={'red.800'}>
+                            {form.errors.firstName}
+                          </FormHelperText>
                         </FormControl>
                         </>
                       )}
                     </Field>
                   </GridItem>
                   <GridItem colSpan={{base: 6}}>
-                    <Field name='lastName' validate={validateName}>
+                    <Field name='lastName'>
                       {({ field, form }: FieldProps) => (
                         <>
                         <FormControl>
                           <FormLabel>Last Name</FormLabel>
                           <Input border={'2px solid #d2e0f1'} {...field} variant='filled' size={'lg'}  />
-                          <FormErrorMessage>{form.errors.lastName}</FormErrorMessage>
+                          <FormHelperText color={'red.800'}>
+                            {form.errors.lastName}
+                          </FormHelperText>
                         </FormControl>
                         </>
                       )}
                     </Field>
                   </GridItem>
                   <GridItem colSpan={{base: 12}}>
-                    <Field name='email' validate={validateEmail}>
+                    <Field name='email'>
                       {({ field, form }: FieldProps) => (
                         <>
                         <FormControl>
                           <FormLabel>Email</FormLabel>
                           <Input border={'2px solid #d2e0f1'} {...field} variant='filled' size={'lg'}  />
-                          <FormErrorMessage>{form.errors.email}</FormErrorMessage>
+                          <FormHelperText color={'red.800'}>
+                            {form.errors.email}
+                          </FormHelperText>
                         </FormControl>
                         </>
                       )}
                     </Field>
                   </GridItem>
                   <GridItem colSpan={{base: 12}}>
-                    <Field name='phone' validate={validatePhone}>
+                    <Field name='phone'>
                       {({ field, form }: FieldProps) => (
                         <>
                         <FormControl>
                           <FormLabel>Phone</FormLabel>
                           <PhoneInput
+                            countries={['US', 'CA', 'MX']}
                             className='phoneField'
                             style={{
                               border: '2px solid #d2e0f1',
@@ -135,7 +150,6 @@ const Profile: FC<ProfileProps> = () => {
                             onChange={(data: any)=>{
                               setPhoneValue(data)
                             }} />
-                          <FormErrorMessage>{form.errors.phone}</FormErrorMessage>
                         </FormControl>
                         </>
                       )}
