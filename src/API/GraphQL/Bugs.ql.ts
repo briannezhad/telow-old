@@ -9,10 +9,10 @@ import { gql} from "@apollo/client";
 
 export const GET_Bugs_Per_Instance = gql`
     query GetBugsPerInstance($instance_id: uuid!){
-        bugs(where: {instance_id: {_eq: $instance_id}}) {
+        reports(where: {instance_id: {_eq: $instance_id}}) {
             id
             domain
-            URL
+            url
             created_at
             updated_at
             type
@@ -32,14 +32,13 @@ export const GET_Bugs_Per_Instance = gql`
 
 export const GET_Single_Bug = gql`
     query GetSingleBug($id: Int!){
-        bugs(where: {id: {_eq: $id}}) {
-            user_id
+        reports(where: {id: {_eq: $id}}) {
             type
             message
             language
             instance_id
             id
-            URL
+            url
             error_code
             domain
             created_at
@@ -52,8 +51,3 @@ export const GET_Single_Bug = gql`
     }
 `
 
-
-
-/**
- * Mutation
- */

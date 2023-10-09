@@ -31,11 +31,9 @@ export const UPDATE_User_Options_OpenAI = gql`
     }
 `
 
-export const UPDATE_User_Options_StripeID = gql`
-    mutation UpdateUserOptions($user_id: String!, $stripeId: String!) {
-        update_user_options(where: {user_id: {_eq: $user_id}}, _set: {
-                stripeId: $stripeId
-            }) {
+export const CREATE_User_Options_With_StripeID = gql`
+    mutation InsertUserOptions($user_id: String!, $stripeId: String!) {
+        insert_user_options(objects: {user_id: $user_id, stripeId: $stripeId}) {
             returning {
                 user_id
                 stripeId

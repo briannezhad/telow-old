@@ -19,7 +19,7 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
   const [cycleRemaining, setCycleRemaining] = useState<number>()
   const todayDate = moment()
 
-  const groupLanguages: any = _.groupBy(props.instance?.bugs, (x)=>{
+  const groupLanguages: any = _.groupBy(props.instance?.reports, (x)=>{
     return x.language
   })
 
@@ -79,7 +79,7 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
           <StatGroup mt={2}>
               <Stat>
                 <StatLabel>Bugs Reported</StatLabel>
-                <StatNumber>{props.instance!.bugs.length}</StatNumber>
+                <StatNumber>{props.instance!.reports.length}</StatNumber>
               </Stat>
           </StatGroup>
           <Divider my={3} />

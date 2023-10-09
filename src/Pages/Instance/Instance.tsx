@@ -19,7 +19,7 @@ interface InstanceProps {}
 const Instance: FC<InstanceProps> = (props) => {
   const activeInstance = useActiveInstanceStore((state) => state.instance)
   const instance: Instances | undefined = useGetSingleInstance(activeInstance?.id);
-  
+
   const menu = [
     {name: 'Bugs', icon: LiaBugSolid, route: `bugs`},
     // {name: 'Subscription', icon: LiaFileInvoiceSolid, route: 'subscription'},

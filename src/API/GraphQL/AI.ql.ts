@@ -11,17 +11,17 @@ export const GET_Single_AI_Response = gql`
         ai_responses(where: {id: {_eq: $id}}) {
             response
             id
-            bug_id
+            report_id
         }
     }
 `
 
 export const GET_Single_AI_Response_By_Bug_ID = gql`
     query GetSingleAIResponse($bug_id: Int!){
-        ai_responses(where: {bug_id: {_eq: $bug_id}}) {
+        ai_responses(where: {report_id: {_eq: $bug_id}}) {
             response
             id
-            bug_id
+            report_id
         }
     }
 `
@@ -33,11 +33,11 @@ export const GET_Single_AI_Response_By_Bug_ID = gql`
 
 export const Create_AI_Response = gql`
     mutation CreateAIResponse($response: String!, $bug_id: Int!, $user_id: String!) {
-        insert_ai_responses(objects: {response: $response, bug_id: $bug_id, user_id: $user_id}) {
+        insert_ai_responses(objects: {response: $response, report_id: $bug_id, user_id: $user_id}) {
             returning {
                 id
                 response
-                bug_id
+                report_id
             }
         }
     }

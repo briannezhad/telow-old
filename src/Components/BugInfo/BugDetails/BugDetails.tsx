@@ -34,10 +34,10 @@ const BugDetails: FC<BugDetailsProps> = (props) => {
         <TableContainer>
           <Table size='sm' color={'white'} className='specification-table'>
             <Tbody>
-            {props.bug?.URL &&
+            {props.bug?.url &&
               <Tr>
                 <Td fontSize={12}>URL</Td>
-                <Td fontSize={12}><Link target='_blank' to={props.bug.URL}>{props.bug.URL}</Link></Td>
+                <Td fontSize={12}><Link target='_blank' to={props.bug.url}>{props.bug.url}</Link></Td>
               </Tr>
             }
             {props.bug?.language &&

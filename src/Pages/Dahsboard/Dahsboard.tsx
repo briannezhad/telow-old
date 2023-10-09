@@ -11,7 +11,7 @@ import {useActiveInstanceStore}from '../../States/instancesStore';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import Stripe from 'stripe';
 import { useMutation } from '@apollo/client';
-import { GET_User_Options, UPDATE_User_Options_StripeID } from '../../API/GraphQL/UserOptions.ql';
+import { GET_User_Options, CREATE_User_Options_With_StripeID } from '../../API/GraphQL/UserOptions.ql';
 import Lottie from 'lottie-react';
 import RobotSwing from '../../assets/lotties/robot-swing.json'
 
@@ -23,7 +23,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
    const instances: Instances[] | undefined = useGetInstances();
    const addActiveInstance = useActiveInstanceStore((state) => state.addInstance)
    const { user } = useAuthorizer()
-   const [updateUserOptionsStripeID]  = useMutation(UPDATE_User_Options_StripeID)
+   const [updateUserOptionsStripeID]  = useMutation(CREATE_User_Options_With_StripeID)
    const [stripe, setStripe] = useState<Stripe>() 
    const [delinquent, setDelinquent] = useState<boolean>(false)
    const toast = useToast()

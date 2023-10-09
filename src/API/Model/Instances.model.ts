@@ -6,14 +6,13 @@ export interface Instances {
     user_id: string
     updated_at: string
     created_at: string
-    bugs: [{
-        URL: string
+    reports: [{
+        url: string
         domain: string
         created_at: string
         instance_id: string
         message: string
         type: string
-        user_id: string
         language: string
         ai_suggestion: string
         resolved: string

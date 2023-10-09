@@ -16,14 +16,13 @@ export const GET_Instances = gql`
             id
             updated_at
             user_id
-            bugs {
-                URL
+            reports {
+                url
                 domain
                 created_at
                 instance_id
                 message
                 type
-                user_id
                 language
                 resolved
             }
@@ -42,14 +41,13 @@ export const GET_Single_Instance = gql`
             user_id
             updated_at
             created_at
-            bugs {
-                URL
+            reports {
+                url
                 domain
                 created_at
                 instance_id
                 message
                 type
-                user_id
                 language
                 resolved
             }

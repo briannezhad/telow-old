@@ -4,11 +4,11 @@ import {GET_Bugs_Per_Instance, GET_Single_Bug} from '../GraphQL/Bugs.ql'
 
 export const useGetInstanceBugs = (instance_id?: string): Bug[] | undefined => {
     const { data }  = useQuery(GET_Bugs_Per_Instance, {variables: {instance_id: instance_id}})
-    return data?.bugs
+    return data?.reports
 }
 
 
 export const useGetSingleBug = (id: number): Bug => {
     const {data } = useQuery(GET_Single_Bug, {variables: {id: id}})
-    return data?.bugs[0]
+    return data?.reports[0]
 }

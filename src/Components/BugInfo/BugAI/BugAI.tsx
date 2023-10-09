@@ -46,33 +46,53 @@ const BugAI: FC<BugAIProps> = (props) => {
   }, [props.bug])
 
   const generateAISolution = async (bug: Bug | undefined) =>{
-   if(bug){
-    const stream = await openai.chat.completions.create({
-      model: 'gpt-3.5-turbo',
-      messages: [
-        {
-          role: 'system',
-          content: `You are a Senior ${props.bug!.language} developer with a lot of knowledge, capable of solving any ${props.bug!.language} problem you see. Your knowledge of ${props.bug!.language} is the highest, and you can solve all code issues related to ${props.bug!.language}.`
-        },
-        { 
-          role: 'user', 
-          content: `Find solution for ${props.bug!.type}, code ${props.bug!.error_code} in ${props.bug!.language} language with ${props.bug!.type} message of ${props.bug!.message}. Response back in Markdown format with heading and sections.`
-        },
-      ],
-      stream: true,
-      temperature: 0.1,
-    })
+    if(openAIKey == "API KEY"){
+      toast({
+        title: 'OpenAI Key required.',
+        description: `Please add your OpenAI key in Settings -> Advanced.`,
+        status: 'info',
+        duration: 9000,
+        isClosable: true,
+      })
+      return
+    }
+    try {
+      // sk-KQzRO2yxmBoiN30onQONT3BlbkFJDmjSNEvMoBM1VpHbeLz
+      const stream = await openai.chat.completions.create({
+        model: 'gpt-3.5-turbo',
+        messages: [
+          {
+            role: 'system',
+            content: `You are a Senior ${props.bug!.language} developer with a lot of knowledge, capable of solving any ${props.bug!.language} problem you see. Your knowledge of ${props.bug!.language} is the highest, and you can solve all code issues related to ${props.bug!.language}.`
+          },
+          { 
+            role: 'user', 
+            content: `Find solution for ${props.bug!.type}, code ${props.bug!.error_code} in ${props.bug!.language} language with ${props.bug!.type} message of ${props.bug!.message}. Response back in Markdown format with heading and sections.`
+          },
+        ],
+        stream: true,
+        temperature: 0.1,
+      })
 
 
-    let AIWrite = ""
-    for await (const part of stream) {
-      AIWrite += part.choices[0]?.delta?.content || ''
-      setAIResponse(AIWrite)
+      let AIWrite = ""
+      for await (const part of stream) {
+        AIWrite += part.choices[0]?.delta?.content || ''
+        setAIResponse(AIWrite)
+      }
+      if(props.bug) {
+        onSaveAIResponse(AIWrite, Number(props.bug.id))
+      }
+    } catch (error: any) {
+      toast({
+        title: 'OpenAI',
+        description: error?.message,
+        status: 'error',
+        duration: 9000,
+        isClosable: true,
+      })
     }
-    if(props.bug) {
-      onSaveAIResponse(AIWrite, Number(props.bug.id))
-    }
-   }
+
   }
 
   const onSaveAIResponse = (response: string, bug_id: number) => {

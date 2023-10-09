@@ -13,7 +13,6 @@ import { ColDef, ColGroupDef} from 'ag-grid-community';
 import { useActiveInstanceStore } from '../../../States/instancesStore';
 import Lottie from "lottie-react";
 import DataTraffic from '../../../assets/lotties/data-traffic.json'
-import CopyAccountID from '../../../Components/CopyAccountID/CopyAccountID';
 import { BsWordpress } from 'react-icons/bs';
 import { IoClipboard, IoClipboardOutline } from 'react-icons/io5';
 
@@ -93,11 +92,9 @@ const Bugs: FC<BugsProps> = (props) => {
       {getBugs?.length !== 0 && activeInstance ? (
         <>
           <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'} px={5} py={5} background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
-            {getBugs?.length !== 0 && (
-              <GridItem colSpan={4}>
-                <HistoryChart data={getBugs} />
-              </GridItem>
-            )}
+            <GridItem colSpan={4}>
+              <HistoryChart data={getBugs} />
+            </GridItem>
           </Grid>
           <Grid templateColumns='repeat(12, 1fr)'>
               <GridItem colSpan={4}>

@@ -1,7 +1,7 @@
 export interface Bug {
     id: string
     domain: string
-    URL: string
+    url: string
     created_at: string
     updated_at: string
     type: string
