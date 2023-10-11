@@ -5,6 +5,7 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { Link, useNavigate} from 'react-router-dom';
 import './Nav.scss'
 import Logo from '../../assets/images/telow-logo.svg'
+import Notifications from '../Notifications/Notifications';
 
 interface NavProps {}
 
@@ -28,7 +29,7 @@ const Nav: FC<NavProps> = () => {
         </Link>
         <Spacer />
         {user ? (
-            <>
+            <Box>
                 <Menu>
                     <MenuButton as={Button} rightIcon={<ChevronDownIcon />} className='user-menu'>
                         <Box alignItems={'center'} display={'flex'}>
@@ -43,7 +44,7 @@ const Nav: FC<NavProps> = () => {
                         <MenuItem onClick={logout}>Logout</MenuItem>
                     </MenuList>
                 </Menu>
-            </>
+            </Box>
         ):(
             <Text>No User</Text>
         )}

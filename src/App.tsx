@@ -6,6 +6,7 @@ import {
 
 import { Center, Spinner} from '@chakra-ui/react';
 import LiveSupport from './Components/LiveSupport/LiveSupport';
+import AWS from 'aws-sdk';
 
 
 /**
@@ -15,6 +16,7 @@ import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
 import { ApolloClient, ApolloProvider, InMemoryCache, createHttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
+import { useEffect } from 'react';
 
 function App() {
   const { user, loading, token } = useAuthorizer()
@@ -23,7 +25,11 @@ function App() {
       uri: 'https://api.telow.com/v1/graphql'
   });
 
-
+  AWS.config.update({
+    region: 'us-east-1',
+    accessKeyId: process.env.REACT_APP_AWS_ACCESS_KEY,
+    secretAccessKey: process.env.REACT_APP_AWS_SECRET_KEY
+  })
 
   const authLink = setContext((_, { headers }) => {
       return {

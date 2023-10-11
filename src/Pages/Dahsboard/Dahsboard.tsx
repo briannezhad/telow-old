@@ -14,6 +14,7 @@ import { useMutation } from '@apollo/client';
 import { GET_User_Options, CREATE_User_Options_With_StripeID } from '../../API/GraphQL/UserOptions.ql';
 import Lottie from 'lottie-react';
 import RobotSwing from '../../assets/lotties/robot-swing.json'
+import Notifications from '../../Components/Notifications/Notifications';
 
 
 
@@ -98,57 +99,77 @@ const Dahsboard: FC<DahsboardProps> = () => {
    return (
       <Box>
          <Header title="Dashboard | Telow" />
-         <Flex gap={15} p={'15px'} justifyContent={'space-between'} pb={0} borderBottom={'solid 1px #e8e8e8'} >
-            <Heading m={0} size={'lg'}>
-               Instances
-            </Heading>
-            {!delinquent && (
-               <Flex mb={3} textAlign={'end'}>
-                  <AddInstance />
+         <Grid templateColumns='repeat(12, 1fr)' gridTemplateRows={'min-content'} boxShadow={'0px 3px 4px #cccccc30'} borderBottom={'1px solid #d8d8d8'}>
+            <GridItem  colSpan={{base: 12, md: 6, lg: 3}} borderRight={'solid 1px #e8e8e8'}>
+               <Flex  px={'25px'} justifyContent={'space-between'} height={'100%'} alignItems={'center'}>
+                  <Heading m={0} size={'sm'}>
+                     All Notifications
+                  </Heading>
+                  
                </Flex>
-            )}
-         </Flex>
+            </GridItem>
+            <GridItem  colSpan={{base: 12, md: 6, lg: 9}}>
+               <Flex  px={'25px'} justifyContent={'space-between'} py={5} height={'100%'} alignItems={'center'}>
+                  <Heading m={0} size={'sm'}>
+                     Instances
+                  </Heading>
+                  {!delinquent && (
+                     <Flex textAlign={'end'}>
+                        <AddInstance />
+                     </Flex>
+                  )}
+               </Flex>
+            </GridItem>
+         </Grid>
          <Divider borderColor={'blackAlpha.200'} />
          {!delinquent ? (
-         <Grid templateColumns='repeat(12, 1fr)' gap={5} style={{backgroundColor: '#f7f7f7'}} height={'100vh'} p={'25px'} gridTemplateRows={'min-content'}>
-         {instances && instances?.length > 0 ? (
-            <>
-            {instances &&  instances.map((instance: Instances)=>{
-               return (
-                  <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
-                     <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
-                        <InstanceCards instance={instance} />
-                     </Link>
-                  </GridItem>
-               )
-            })}
-            </>
-         ):(
-            <GridItem colSpan={{base: 12}}>
-                  <Box height={'100vh'} style={{
-                     textAlign: 'center',
-                     display: 'inline-block',
-                     width: '100%',
-                  }}>
-                     <Box height={'100%'} width={'30%'} display={'inline-block'} mt={10}>
-                        <Lottie
-                           style={{
-                              width: '60%',
-                              zIndex: -1,
-                              overflow: "hidden",
-                              display: 'inline-block',
-                           }}
-                           animationData={RobotSwing} loop={true} />
-                        <Heading fontSize={'xl'} fontWeight={'600'}>
-                        No Instance Added.
-                     </Heading>
-                     <Text mt={2}>Add your first Telow Instance to start tracking bugs.</Text>
+         <Grid templateColumns='repeat(12, 1fr)' style={{backgroundColor: '#e8eaf0'}} height={'100vh'} gridTemplateRows={'min-content'}>
+            <GridItem colSpan={{base: 12, md: 6, lg: 3}} backgroundColor={'#f3f7ff'} height={'100vh'} overflowY={'scroll'} borderRight={'solid 1px #e8e8e8'}>
+               <Notifications />
+            </GridItem>
+            <GridItem colSpan={{base: 12, md: 6, lg: 9}}>
+               <Grid templateColumns='repeat(12, 1fr)' gap={5} gridTemplateRows={'min-content'} padding={'25px'}>
+      
+               {instances && instances?.length > 0 ? (
+                  <>
+                  {instances &&  instances.map((instance: Instances)=>{
+                     return (
+                        <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 4}}>
+                           <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
+                              <InstanceCards instance={instance} />
+                           </Link>
+                        </GridItem>
+                     )
+                  })}
+                  </>
+               ):(
+                  <GridItem colSpan={{base: 12}}>
+                     <Box height={'100vh'} style={{
+                        textAlign: 'center',
+                        display: 'inline-block',
+                        width: '100%',
+                     }}>
+                        <Box height={'100%'} width={'30%'} display={'inline-block'} mt={10}>
+                           <Lottie
+                              style={{
+                                 width: '60%',
+                                 zIndex: -1,
+                                 overflow: "hidden",
+                                 display: 'inline-block',
+                              }}
+                              animationData={RobotSwing} loop={true} />
+                           <Heading fontSize={'xl'} fontWeight={'600'}>
+                           No Instance Added.
+                        </Heading>
+                        <Text mt={2}>Add your first Telow Instance to start tracking bugs.</Text>
+                        </Box>
                      </Box>
-                  </Box>
                   </GridItem>
-               )}
+                  )}
+               </Grid>
+            </GridItem>
                
-            </Grid>
+         </Grid>
          ):(
             <>
                <Navigate to={'settings/billing'} />
