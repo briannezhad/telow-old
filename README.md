@@ -1,19 +1,11 @@
 # Telow
 
 ## Requirements
-    - Docker
     - Node
     - Yarn
 
-## Start Local Dev
-
-In the project directory, you can run:
-
-### With Docker
-1. run `yarn` in root
-2. run `docker compose -f docker-compose.dev.yml up` in root
-
-### Without Docker
+### Start
+2. Instal all dependencies by running `yarn install` in root
 1. run `yarn start` in root
 
 Runs the app in the development mode.\
