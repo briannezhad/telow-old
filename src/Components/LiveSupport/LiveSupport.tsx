@@ -58,7 +58,6 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
         type: "standard",
       };
 
-
       window.addEventListener("chatwoot:ready", () => {
 
         if(process.env.REACT_APP_HMAC && props.user?.id){
@@ -82,8 +81,7 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
         }
 
       });
-
-        
+      
       (function(d: any, t: any ) {
         var BASE_URL="https://support.telow.com";
         var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
