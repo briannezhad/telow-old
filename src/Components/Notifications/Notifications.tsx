@@ -22,6 +22,13 @@ const Notifications: FC<NotificationsProps> = () => {
         <NotificationItem />
         <NotificationItem />
         <NotificationItem />
+        <NotificationItem />
+        <NotificationItem />
+        <NotificationItem />
+        <NotificationItem />
+        <NotificationItem />
+        <NotificationItem />
+        
       </OrderedList>
     </>
   )

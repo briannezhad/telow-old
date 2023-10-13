@@ -1,7 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import { Grid, GridItem, Heading, Divider, Flex, useToast, Box, Text} from '@chakra-ui/react';
+import { Grid, GridItem, Heading, Divider, Flex, useToast, Box, Text, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, useDisclosure} from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { Link, Navigate } from 'react-router-dom';
 import { useGetInstances } from '../../API/Hooks/Instances';
@@ -15,6 +15,9 @@ import { GET_User_Options, CREATE_User_Options_With_StripeID } from '../../API/G
 import Lottie from 'lottie-react';
 import RobotSwing from '../../assets/lotties/robot-swing.json'
 import Notifications from '../../Components/Notifications/Notifications';
+import MenuSidebar from '../../Components/MenuSidebar/MenuSidebar';
+import { IoIosNotificationsOutline } from 'react-icons/io';
+import { size } from 'lodash';
 
 
 
@@ -28,6 +31,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
    const [stripe, setStripe] = useState<Stripe>() 
    const [delinquent, setDelinquent] = useState<boolean>(false)
    const toast = useToast()
+   const { isOpen, onOpen, onClose } = useDisclosure()
 
    useEffect(()=>{
       if(process.env.REACT_APP_STRIPE_SECRET_KEY){
@@ -96,15 +100,17 @@ const Dahsboard: FC<DahsboardProps> = () => {
       }
    }
 
+   const notificationMenu = () => {
+      isOpen ? onClose() : onOpen()
+   }
+
    return (
       <Box>
          <Header title="Dashboard | Telow" />
          <Grid templateColumns='repeat(12, 1fr)' gridTemplateRows={'min-content'} boxShadow={'0px 3px 4px #cccccc30'} borderBottom={'1px solid #d8d8d8'}>
             <GridItem  colSpan={{base: 12, md: 6, lg: 3}} borderRight={'solid 1px #e8e8e8'}>
                <Flex  px={'25px'} justifyContent={'space-between'} height={'100%'} alignItems={'center'}>
-                  <Heading m={0} size={'sm'}>
-                     All Notifications
-                  </Heading>
+                  
                   
                </Flex>
             </GridItem>
@@ -123,18 +129,35 @@ const Dahsboard: FC<DahsboardProps> = () => {
          </Grid>
          <Divider borderColor={'blackAlpha.200'} />
          {!delinquent ? (
-         <Grid templateColumns='repeat(12, 1fr)' style={{backgroundColor: '#e8eaf0'}} height={'100vh'} gridTemplateRows={'min-content'}>
-            <GridItem colSpan={{base: 12, md: 6, lg: 3}} backgroundColor={'#f3f7ff'} height={'100vh'} overflowY={'scroll'} borderRight={'solid 1px #e8e8e8'}>
-               <Notifications />
+         <Grid templateColumns='repeat(18, 1fr)' style={{backgroundColor: '#e8eaf0'}} height={'100vh'} gridTemplateRows={'min-content'}>
+            <GridItem colSpan={{base: 18, md: 1}} backgroundColor={'#f3f7ff'} height={'100vh'} overflowY={'scroll'}
+               as={'aside'} 
+               bg={'#fff'} 
+               minHeight={{md: '100vh'}} 
+               borderRight={'1px solid #e8e8e8'}
+               p={'30px'}>
+               <MenuSidebar menuItems={[
+                  {name: 'notifications', icon: IoIosNotificationsOutline, route: '#', handler: notificationMenu}
+               ]} />
+               <Drawer placement={'left'} onClose={onClose} isOpen={isOpen} size={'sm'}>
+                  <DrawerOverlay />
+                  <DrawerContent>
+                     <DrawerCloseButton />
+                     <DrawerHeader>All Notifications</DrawerHeader>
+                     <DrawerBody p={0}>
+                        <Notifications />
+                     </DrawerBody>
+                  </DrawerContent>
+               </Drawer>
             </GridItem>
-            <GridItem colSpan={{base: 12, md: 6, lg: 9}}>
+            <GridItem colSpan={{base: 18, md: 17}}>
                <Grid templateColumns='repeat(12, 1fr)' gap={5} gridTemplateRows={'min-content'} padding={'25px'}>
       
                {instances && instances?.length > 0 ? (
                   <>
                   {instances &&  instances.map((instance: Instances)=>{
                      return (
-                        <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 4}}>
+                        <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
                            <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
                               <InstanceCards instance={instance} />
                            </Link>

@@ -21,9 +21,9 @@ const Instance: FC<InstanceProps> = (props) => {
   const instance: Instances | undefined = useGetSingleInstance(activeInstance?.id);
 
   const menu = [
-    {name: 'Bugs', icon: LiaBugSolid, route: `bugs`},
+    {name: 'Bugs', icon: LiaBugSolid, route: `bugs`, handler: null},
     // {name: 'Subscription', icon: LiaFileInvoiceSolid, route: 'subscription'},
-    {name: 'Settings', icon: PiGear, route: 'settings'}
+    {name: 'Settings', icon: PiGear, route: 'settings', handler: null}
   ]
 
   return (
