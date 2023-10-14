@@ -17,8 +17,6 @@ import RobotSwing from '../../assets/lotties/robot-swing.json'
 import Notifications from '../../Components/Notifications/Notifications';
 import MenuSidebar from '../../Components/MenuSidebar/MenuSidebar';
 import { IoIosNotificationsOutline } from 'react-icons/io';
-import { size } from 'lodash';
-
 
 
 interface DahsboardProps {}
@@ -55,7 +53,6 @@ const Dahsboard: FC<DahsboardProps> = () => {
       }
    }
 
-
    const createStriperCustomer = async (user: any) => {
       try {
          await stripe?.customers.list({email: user.email}).then(async (list)=>{
@@ -82,7 +79,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                            status: 'success',
                            duration: 9000,
                            isClosable: true,
-                           })
+                        })
                      }
                   }, onError(error: any) {
                      console.error(error)

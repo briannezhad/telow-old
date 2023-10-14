@@ -16,7 +16,6 @@ import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
 import { ApolloClient, ApolloProvider, InMemoryCache, createHttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
-import { useEffect } from 'react';
 
 function App() {
   const { user, loading, token } = useAuthorizer()
@@ -26,7 +25,7 @@ function App() {
   });
 
   AWS.config.update({
-    region: 'us-east-1',
+    region: process.env.REACT_APP_AWS_ACCESS_REGION,
     accessKeyId: process.env.REACT_APP_AWS_ACCESS_KEY,
     secretAccessKey: process.env.REACT_APP_AWS_SECRET_KEY
   })
