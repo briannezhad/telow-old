@@ -9,12 +9,12 @@ interface MenuSidebarProps {
 
 const MenuSidebar: FC<MenuSidebarProps> = (props) => {
   return (
-    <List spacing={6} >
+    <List spacing={6} textAlign={'center'}>
       {props.menuItems && props.menuItems.map((item)=>{
         return (
-          <ListItem key={item.name} onClick={item.handler}>
+          <ListItem key={item.name} onClick={item.handler} cursor={'pointer'}>
             <NavLink to={item.route}>
-              <ListIcon as={item.icon} fontSize={'22px'}/>
+              <ListIcon margin={0} as={item.icon} fontSize={'22px'}/>
             </NavLink>
           </ListItem>
         )
