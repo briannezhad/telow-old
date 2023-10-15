@@ -13,6 +13,7 @@
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
     "@novu/headless": "^0.20.0-alpha.1",
+    "@novu/node": "^0.20.0-alpha.1",
     "@novu/notification-center": "^0.20.0-alpha.1",
     "@stripe/react-stripe-js": "^2.3.0",
     "@stripe/stripe-js": "^2.1.5",
