@@ -24,11 +24,11 @@ function App() {
       uri: 'https://api.telow.com/v1/graphql'
   });
 
-  AWS.config.update({
-    region: process.env.REACT_APP_AWS_ACCESS_REGION,
-    accessKeyId: process.env.REACT_APP_AWS_ACCESS_KEY,
-    secretAccessKey: process.env.REACT_APP_AWS_SECRET_KEY
-  })
+  // AWS.config.update({
+  //   region: process.env.REACT_APP_AWS_ACCESS_REGION,
+  //   accessKeyId: process.env.REACT_APP_AWS_ACCESS_KEY,
+  //   secretAccessKey: process.env.REACT_APP_AWS_SECRET_KEY
+  // })
 
   const authLink = setContext((_, { headers }) => {
       return {
