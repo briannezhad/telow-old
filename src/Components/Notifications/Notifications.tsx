@@ -1,74 +1,107 @@
 import './Notifications.scss'
-import { OrderedList, useToast } from '@chakra-ui/react';
+import { Button, DrawerBody, DrawerCloseButton, DrawerHeader, Flex, Grid, GridItem, ListItem, OrderedList, useToast } from '@chakra-ui/react';
 import React, { FC, useEffect, useState } from 'react';
 import NotificationItem from './NotificationItem/NotificationItem';
-import AWS from 'aws-sdk';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
-
+import { HeadlessService, FetchResult, ISession, } from '@novu/headless';
+import { IMessage } from '@novu/notification-center';
 import { Novu } from "@novu/node";
-import { set } from 'lodash';
-import { Bug } from '../../API/Model/Bugs.model';
-
-const novu = new Novu(process.env.REACT_APP_NOVU_API_KEY as string, {
-  backendUrl: 'https://api-notifications.telow.com'
-});
-
+import { AiOutlineDelete } from 'react-icons/ai';
 
 interface NotificationsProps {}
 
 const Notifications: FC<NotificationsProps> = () => {
   const { user } = useAuthorizer()
-  const [messages, setMessages] = useState<any>()
+  const [messages, setMessages] = useState<any>([])
+  const [unseenCount, setUnseenCount] = useState<number>()
   const toast = useToast()
+  const novu = new Novu(process.env.REACT_APP_NOVU_API_KEY as string, {
+    backendUrl: 'https://api-notifications.telow.com'
+  });
+
+  const headlessService = new HeadlessService({
+    applicationIdentifier: process.env.REACT_APP_NOVU_IDENTIFIER as string,
+    subscriberId: user?.id,
+    backendUrl: 'https://api-notifications.telow.com',
+    socketUrl: 'https://ws-notifications.telow.com'
+  });
 
   useEffect(()=>{
-    if(user){
-      const createNovuIdentifier = async () =>{
-        await novu.subscribers.identify(user.id, {
-          email: user.email,
-          firstName: user.given_name as string,
-          lastName: user.family_name as string,
-          phone: user.phone_number as string,
-        });
-      }
-      createNovuIdentifier()
-    }
-  }, [user])
+    headlessService.initializeSession({
+      listener: (res: FetchResult<ISession>) => {},
+      onSuccess: (session: ISession) => {
+        if(session){
+          // Fetch First Unseen
+          headlessService.fetchUnseenCount({
+            listener: (result: FetchResult<{ count: number }>) => {},
+            onSuccess: (data: { count: number }) => {
+              setUnseenCount(data.count)
+            }
+          });
+          // Update Unseen Number Real-Time
+          headlessService.listenUnseenCountChange({
+            listener: (unseenCount: number) => {
+              setUnseenCount(unseenCount)
+            },
+          });
+          // Fetch All Notifications
+          headlessService.fetchNotifications({
+            listener: (result: FetchResult<any>) => {},
+            onSuccess: (response: any) => {
+              setMessages(response.data)
+            },
+          });
+          // Update UI when New Notification is recieved
+          headlessService.listenNotificationReceive({
+            listener: (message: any) => {
+              setMessages((messages: any)=>([message,...messages]))
+            },
+          });
+  
+        }
+      },
+      onError: (error) => {
+        console.error(error);
+        toast({
+          title: 'Notifications',
+          description: error as string,
+          status: 'error',
+          duration: 9000,
+          isClosable: true,
+       })
+      },
+    });
+  }, [])
 
-  useEffect(()=>{
-    const getAllMessages = async() =>{
-      if(user){
-        const { data: inAppMessages } = await novu.subscribers.getNotificationsFeed(
-          user?.id,
-          {
-            page: 0,
-            limit: 100,
-            seen: true,
-            read: true,
-          }
-        );
-
-        console.log(inAppMessages)
-        setMessages(inAppMessages)
-      }
-    }
-    getAllMessages()
-  }, [novu])
-
+  const deleteNotification = async (id: string) =>{
+    await novu.messages.deleteById(id);
+    const removingArr = [...messages];
+    removingArr.splice(removingArr.findIndex(item => item.id === id), 1)
+    setMessages(removingArr)
+  }
 
   return(
     <>
-      <OrderedList listStyleType={'none'} margin={0}>
-        {messages && messages.data.map((message: any)=>{
-          return(
-            <>
-              {message.payload?.url &&  message.payload?.message &&  message.payload?.language &&
-                <NotificationItem key={message.id} payload={message.payload} />
-              }
-            </>
-          )
-        })}
-      </OrderedList>
+      <DrawerCloseButton />
+      <DrawerHeader>All Notifications {unseenCount && unseenCount > 0 ? `(${unseenCount})` : ''}</DrawerHeader>
+      <DrawerBody p={0}>
+        <OrderedList listStyleType={'none'} margin={0}>
+          {messages && messages.map((message: any)=>{
+            return(
+              <ListItem borderBottom={'1px solid #e7e7e7'} background={message.read ? 'white' : '#fafbfd'} p={'25px'} backgroundColor={message.active?'#f0f4fc':'none'}>
+                <Grid templateColumns='repeat(12, 1fr)' gridTemplateRows={'min-content'}>
+                    <NotificationItem key={message.id} message={message} />
+                    <GridItem  colSpan={12}>
+                      <Flex justifyContent={'flex-end'} width={'100%'}>
+                        <Button backgroundColor={'white'} mt={5} onClick={()=>{deleteNotification(message.id)}}><AiOutlineDelete /></Button>
+                      </Flex>
+                    </GridItem>
+                </Grid>
+              </ListItem>
+            )
+          })}
+        </OrderedList>
+      </DrawerBody>
     </>
   )
 }

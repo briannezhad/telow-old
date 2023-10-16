@@ -1,37 +1,59 @@
-import { Flex, Grid, GridItem, Heading, ListItem, Text} from '@chakra-ui/react';
+import { Button, Flex, Grid, GridItem, Heading, ListItem, Text, useToast} from '@chakra-ui/react';
 import React, { FC } from 'react';
 import LanguageIcons from '../../LanguageIcons/LanguageIcons';
 import { bool } from 'aws-sdk/clients/signer';
-import { NotificationPayload } from '../../../API/Model/NotificationPayload.model';
+import {AiOutlineDelete} from 'react-icons/ai'
+import { Novu } from "@novu/node";
+import { useAuthorizer } from '@authorizerdev/authorizer-react';
+import moment from 'moment'
 var Lorem = require('react-lorem-component');
 
 interface NotificationItemProps {
-  payload?: NotificationPayload,
+  message?: any,
   active?: bool
 }
 
 const NotificationItem: FC<NotificationItemProps> = (props) => {
+  const { user } = useAuthorizer()
+  const toast = useToast()
+  const novu = new Novu(process.env.REACT_APP_NOVU_API_KEY as string, {
+    backendUrl: 'https://api-notifications.telow.com'
+  });
+
+  const deleteNotification = async (id: string) =>{
+    await novu.messages.deleteById(id);
+  }
+
+  const goToBug = async (message: any) => {
+    if(user){
+      const { data: markMessageAsRead } = await novu.subscribers.markMessageRead(
+        user.id,
+        message.id
+      );
+
+      console.log(markMessageAsRead)
+    }
+  }
+
   return(
     <>
-      {props.payload && 
-        <ListItem borderBottom={'1px solid #e7e7e7'} background={'#fafbfd'} p={'25px'} backgroundColor={props.active?'#f0f4fc':'none'}>
-          <Grid templateColumns='repeat(12, 1fr)' gridTemplateRows={'min-content'}>
-            <GridItem  colSpan={1}>
-              <LanguageIcons iconSize='sm' language='JS' />
-            </GridItem>
-            <GridItem  colSpan={11} pl={3}>
-                  <Flex justifyContent={'space-between'}>
-                    <Heading m={0} size={'sm'}>
-                        {props.payload.domain}
-                    </Heading>
-                    <small color='#ccc'>3d</small>
-                  </Flex>
-                  <Text fontSize={'13px'} mt={2}>
-                    {props.payload.message}
-                  </Text>
-            </GridItem>
-          </Grid>
-        </ListItem>
+      {props.message && 
+        <>
+          <GridItem  colSpan={1}>
+            <LanguageIcons iconSize='sm' language={props.message.payload.language} />
+          </GridItem>
+          <GridItem  colSpan={11} pl={3}>
+                <Flex justifyContent={'space-between'}>
+                  <Heading m={0} size={'sm'}>
+                      {props.message.payload?.domain}
+                  </Heading>
+                  <small color='#ccc'>{moment(props.message.payload.created_at).fromNow()}</small>
+                </Flex>
+                <Text fontSize={'13px'} mt={2}>
+                  {props.message.payload?.message}
+                </Text>
+          </GridItem>
+        </>
       }
     </>
   )

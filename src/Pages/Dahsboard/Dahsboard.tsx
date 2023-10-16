@@ -139,11 +139,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                <Drawer placement={'left'} onClose={onClose} isOpen={isOpen} size={'sm'}>
                   <DrawerOverlay />
                   <DrawerContent>
-                     <DrawerCloseButton />
-                     <DrawerHeader>All Notifications</DrawerHeader>
-                     <DrawerBody p={0}>
-                        <Notifications />
-                     </DrawerBody>
+                     <Notifications />
                   </DrawerContent>
                </Drawer>
             </GridItem>

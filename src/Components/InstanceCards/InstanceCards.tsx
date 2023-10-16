@@ -43,9 +43,9 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
       if(stripe){
         await stripe.subscriptions.retrieve(
           props.instance?.subscription_id as string
-        ).then((subscription)=>{
+        ).then((subscription: any)=>{
           setSubscriptionPlan(subscription)
-          if(subscription?.trial_end && subscription?.trial_end >= todayDate.unix()){
+          if(subscription?.trial_end >= todayDate.unix()){
             setRemainingTrial(daysRemaining(subscription?.trial_end))
           }else {
             setCycleRemaining(daysRemaining(subscription?.current_period_end))
