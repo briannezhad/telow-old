@@ -7,6 +7,7 @@ import { HeadlessService, FetchResult, ISession, } from '@novu/headless';
 import { IMessage } from '@novu/notification-center';
 import { Novu } from "@novu/node";
 import { AiOutlineDelete } from 'react-icons/ai';
+import { Link } from 'react-router-dom';
 
 interface NotificationsProps {}
 
@@ -88,16 +89,18 @@ const Notifications: FC<NotificationsProps> = () => {
         <OrderedList listStyleType={'none'} margin={0}>
           {messages && messages.map((message: any)=>{
             return(
-              <ListItem borderBottom={'1px solid #e7e7e7'} background={message.read ? 'white' : '#fafbfd'} p={'25px'} backgroundColor={message.active?'#f0f4fc':'none'}>
-                <Grid templateColumns='repeat(12, 1fr)' gridTemplateRows={'min-content'}>
-                    <NotificationItem key={message.id} message={message} />
-                    <GridItem  colSpan={12}>
-                      <Flex justifyContent={'flex-end'} width={'100%'}>
-                        <Button backgroundColor={'white'} mt={5} onClick={()=>{deleteNotification(message.id)}}><AiOutlineDelete /></Button>
-                      </Flex>
-                    </GridItem>
-                </Grid>
-              </ListItem>
+              <Link to={`instance/${message.payload.instance_id}/bugs/item/${message.payload.id}`}>
+                <ListItem borderBottom={'1px solid #e7e7e7'} background={message.read ? 'white' : '#fafbfd'} p={'25px'} backgroundColor={message.active?'#f0f4fc':'none'}>
+                  <Grid templateColumns='repeat(12, 1fr)' gridTemplateRows={'min-content'}>
+                      <NotificationItem key={message.id} message={message} />
+                      <GridItem  colSpan={12}>
+                        <Flex justifyContent={'flex-end'} width={'100%'}>
+                          <Button backgroundColor={'white'} mt={5} onClick={()=>{deleteNotification(message.id)}}><AiOutlineDelete /></Button>
+                        </Flex>
+                      </GridItem>
+                  </Grid>
+                </ListItem>
+              </Link>
             )
           })}
         </OrderedList>
