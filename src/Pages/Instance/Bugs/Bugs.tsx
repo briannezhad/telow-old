@@ -94,7 +94,7 @@ const Bugs: FC<BugsProps> = (props) => {
           <Grid templateColumns='repeat(12, 1fr)' background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
             <GridItem colSpan={4}>
               <Box padding={'15px'}>
-                <HistoryChart data={getBugs} />
+                <HistoryChart data={getBugs} chartHeader={true} />
               </Box>
               <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'}>
                 <AgGridReact
