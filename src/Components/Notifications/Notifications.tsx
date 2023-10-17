@@ -4,7 +4,6 @@ import React, { FC, useEffect, useState } from 'react';
 import NotificationItem from './NotificationItem/NotificationItem';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { HeadlessService, FetchResult, ISession, } from '@novu/headless';
-import { IMessage } from '@novu/notification-center';
 import { Novu } from "@novu/node";
 import { AiOutlineDelete } from 'react-icons/ai';
 import { Link } from 'react-router-dom';

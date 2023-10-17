@@ -91,36 +91,34 @@ const Bugs: FC<BugsProps> = (props) => {
     <Box>
       {getBugs?.length !== 0 && activeInstance ? (
         <>
-          <Grid templateColumns='repeat(12, 1fr)' gap={5} p={'15px'} px={5} py={5} background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
+          <Grid templateColumns='repeat(12, 1fr)' background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
             <GridItem colSpan={4}>
-              <HistoryChart data={getBugs} />
+              <Box padding={'15px'}>
+                <HistoryChart data={getBugs} />
+              </Box>
+              <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'}>
+                <AgGridReact
+                  ref={gridRef}
+                  rowData={getBugs}
+                  suppressCellFocus={true}
+                  columnDefs={columnDefs}
+                  defaultColDef={{resizable: true}}
+                  rowSelection='single'
+                  onSelectionChanged={onSelectionChanged}
+                  onFirstDataRendered={selectFirstRow}
+                />
+              </Box>
             </GridItem>
-          </Grid>
-          <Grid templateColumns='repeat(12, 1fr)'>
-              <GridItem colSpan={4}>
-                <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'}>
-                  <AgGridReact
-                    ref={gridRef}
-                    rowData={getBugs}
-                    suppressCellFocus={true}
-                    columnDefs={columnDefs}
-                    defaultColDef={{resizable: true}}
-                    rowSelection='single'
-                    onSelectionChanged={onSelectionChanged}
-                    onFirstDataRendered={selectFirstRow}
-                  />
-                </Box>
-              </GridItem>
-              <GridItem colSpan={8} backgroundColor={'rgb(43 43 43)'}>
-                <Box>
-                  {selectedRow && (
-                    <>
-                      <Navigate to={`item/${selectedRow[0].id}`} />
-                      <Outlet />
-                    </>
-                  )}
-                </Box>
-              </GridItem>
+            <GridItem colSpan={8}  backgroundColor={'rgb(43 43 43)'}>
+              <Box>
+                {selectedRow && (
+                  <>
+                    <Navigate to={`item/${selectedRow[0].id}`} />
+                    <Outlet />
+                  </>
+                )}
+              </Box>
+            </GridItem>
           </Grid>
         </>
       ): (

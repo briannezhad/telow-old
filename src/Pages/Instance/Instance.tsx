@@ -35,7 +35,7 @@ const Instance: FC<InstanceProps> = (props) => {
             minHeight={{md: '100vh'}} 
             borderRight={'1px solid #e8e8e8'}
             p={'30px'}>
-            <MenuSidebar menuItems={menu} />
+            <MenuSidebar menuItems={menu} notificationMenu={true}/>
         </GridItem>
         <GridItem colSpan={{base: 18, md: 17}} as={'main'}>
               <Box width={'100%'} px={'25px'} py={5} borderBottom={'solid 1px #e8e8e8'}>

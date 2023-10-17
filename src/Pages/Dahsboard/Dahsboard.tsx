@@ -1,7 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import { Grid, GridItem, Heading, Divider, Flex, useToast, Box, Text, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, useDisclosure} from '@chakra-ui/react';
+import { Grid, GridItem, Heading, Divider, Flex, useToast, Box, Text} from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { Link, Navigate } from 'react-router-dom';
 import { useGetInstances } from '../../API/Hooks/Instances';
@@ -14,9 +14,7 @@ import { useMutation } from '@apollo/client';
 import { GET_User_Options, CREATE_User_Options_With_StripeID } from '../../API/GraphQL/UserOptions.ql';
 import Lottie from 'lottie-react';
 import RobotSwing from '../../assets/lotties/robot-swing.json'
-import Notifications from '../../Components/Notifications/Notifications';
 import MenuSidebar from '../../Components/MenuSidebar/MenuSidebar';
-import { IoIosNotificationsOutline } from 'react-icons/io';
 
 
 interface DahsboardProps {}
@@ -29,7 +27,6 @@ const Dahsboard: FC<DahsboardProps> = () => {
    const [stripe, setStripe] = useState<Stripe>() 
    const [delinquent, setDelinquent] = useState<boolean>(false)
    const toast = useToast()
-   const { isOpen, onOpen, onClose } = useDisclosure()
 
    useEffect(()=>{
       if(process.env.REACT_APP_STRIPE_SECRET_KEY){
@@ -97,24 +94,15 @@ const Dahsboard: FC<DahsboardProps> = () => {
       }
    }
 
-   const notificationMenu = () => {
-      isOpen ? onClose() : onOpen()
-   }
 
    return (
       <Box>
          <Header title="Dashboard | Telow" />
          <Grid templateColumns='repeat(12, 1fr)' gridTemplateRows={'min-content'} boxShadow={'0px 3px 4px #cccccc30'} borderBottom={'1px solid #d8d8d8'}>
-            <GridItem  colSpan={{base: 12, md: 6, lg: 3}} borderRight={'solid 1px #e8e8e8'}>
-               <Flex  px={'25px'} justifyContent={'space-between'} height={'100%'} alignItems={'center'}>
-                  
-                  
-               </Flex>
-            </GridItem>
-            <GridItem  colSpan={{base: 12, md: 6, lg: 9}}>
+            <GridItem  colSpan={{base: 12}}>
                <Flex  px={'25px'} justifyContent={'space-between'} py={5} height={'100%'} alignItems={'center'}>
                   <Heading m={0} size={'sm'}>
-                     Instances
+                     Dashboard
                   </Heading>
                   {!delinquent && (
                      <Flex textAlign={'end'}>
@@ -133,15 +121,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                minHeight={{md: '100vh'}} 
                borderRight={'1px solid #e8e8e8'}
                py={'30px'}>
-               <MenuSidebar menuItems={[
-                  {name: 'notifications', icon: IoIosNotificationsOutline, route: '#', handler: notificationMenu}
-               ]} />
-               <Drawer placement={'left'} onClose={onClose} isOpen={isOpen} size={'sm'}>
-                  <DrawerOverlay />
-                  <DrawerContent>
-                     <Notifications />
-                  </DrawerContent>
-               </Drawer>
+               <MenuSidebar menuItems={[]} notificationMenu={true} />
             </GridItem>
             <GridItem colSpan={{base: 18, md: 17}}>
                <Grid templateColumns='repeat(12, 1fr)' gap={5} gridTemplateRows={'min-content'} padding={'25px'}>

@@ -158,10 +158,10 @@ const AddInstance: FC<AddInstanceProps> = () => {
 
   return (
     <>
-      <ButtonGroup size='sm' isAttached variant='outline' onClick={onOpen}>
-          <Button>Create New Instance</Button>
-          <IconButton aria-label='Create New Instance' icon={<AddIcon />} />
-      </ButtonGroup>
+      <Button size={'sm'} onClick={onOpen} variant='outline'>
+        Create New Instance 
+        <AddIcon ml={2} />
+      </Button>
       <Modal isOpen={isOpen} onClose={onClose} size={'lg'}>
           <ModalOverlay  bg='blackAlpha.300' backdropFilter='blur(10px)' />
           {loading && (

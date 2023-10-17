@@ -1,13 +1,16 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
-import { Card, CardBody } from '@chakra-ui/react';
+import { Box, Card, CardBody } from '@chakra-ui/react';
 import { Bug } from '../../API/Model/Bugs.model';
 import _ from 'lodash';
 import moment from 'moment';
+import Lottie from "lottie-react";
+import ChartBar from '../../assets/lotties/chartbar.json'
 import { LanguageColor } from '../LanguageIcons/LanguageIcons';
 
 interface HistoryChartProps {
+  chartHeader?: boolean,
   data?: Bug[]
 }
 
@@ -38,10 +41,10 @@ const HistoryChart: FC<HistoryChartProps> = (props) => {
   const options: Highcharts.Options = {
     chart: {
         type: 'spline',
-        height: '300px'
+        height: props.chartHeader ? '300px' : '250px'
     },
     title: {
-        text: 'Bugs History',
+        text: props.chartHeader ? 'Bug History' : '',
         align: 'left',
         margin: 25
     },
@@ -49,7 +52,7 @@ const HistoryChart: FC<HistoryChartProps> = (props) => {
       enabled: false
     },
     subtitle: {
-        text: 'This chart tracks the history of bugs.',
+        text: props.chartHeader ? 'This chart tracks the history of bugs.' : '',
         align: 'left',
         
     },
@@ -94,8 +97,8 @@ const HistoryChart: FC<HistoryChartProps> = (props) => {
 
   return (
     <>
-      {props.data && (
-        <Card borderTop={'5px solid #1a1a1a'} p={0}>
+      {props.data && props.data?.length > 0 ? (
+        <Card borderTop={props.chartHeader ? '5px solid #1a1a1a' : ''} p={0}>
             <CardBody p={0}>
               <HighchartsReact
                 highcharts={Highcharts}
@@ -105,6 +108,17 @@ const HistoryChart: FC<HistoryChartProps> = (props) => {
               />
             </CardBody>
         </Card>
+      ):(
+        <Box height={'100%'} textAlign={'center'}>
+          <Lottie
+          style={{
+            width: '50%',
+            display: 'inline-block',
+            overflow: "hidden",
+            marginTop: '0'
+          }}
+          animationData={ChartBar} loop={true} />
+        </Box>
       )}
     </>
   )

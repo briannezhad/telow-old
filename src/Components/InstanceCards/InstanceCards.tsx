@@ -7,6 +7,9 @@ import _ from 'lodash';
 import LanguageIcons from '../LanguageIcons/LanguageIcons';
 import Stripe from 'stripe';
 import moment from 'moment';
+import HistoryChart from '../HistoryChart/HistoryChart';
+import { Bug } from '../../API/Model/Bugs.model';
+import { useGetInstanceBugs } from '../../API/Hooks/Bugs';
 
 interface InstanceCardsProps {
   instance?: Instances
@@ -14,6 +17,7 @@ interface InstanceCardsProps {
 
 const InstanceCards: FC<InstanceCardsProps> = (props) => {
   const [stripe, setStripe] = useState<Stripe>()
+  const getBugs: Bug[] | undefined = useGetInstanceBugs(props.instance?.id);
   const [subscriptionPlan, setSubscriptionPlan] = useState<Stripe.Subscription>()
   const [remainingTrial, setRemainingTrial] = useState<number>()
   const [cycleRemaining, setCycleRemaining] = useState<number>()
@@ -64,7 +68,7 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
 
 
   return (
-    <Card borderTop={'5px solid #1a1a1a'}>
+    <Card borderTop={'5px solid #1a1a1a'} height={'100%'}>
         <CardBody>
           <Flex alignItems={'center'} justifyContent={'space-between'}>
               <Flex>
@@ -82,23 +86,9 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
                 <StatNumber>{props.instance!.reports.length}</StatNumber>
               </Stat>
           </StatGroup>
-          <Divider my={3} />
-          {remainingTrial ? (
-                <Tag size={'sm'}>
-                  <TagLeftIcon as={IoMdTime} />
-                  <TagLabel>{remainingTrial} Day{remainingTrial>1?"s":''} Trial Remaining</TagLabel>
-                </Tag>
-              ): (
-                <>
-                {cycleRemaining && (
-                  <Tag size={'sm'}>
-                    <TagLeftIcon as={IoMdTime} />
-                    <TagLabel>{cycleRemaining} Day{cycleRemaining>1?"s":''} Cycle Remaining</TagLabel>
-                  </Tag>
-                )}
-                </>
-              )}
+          
         </CardBody>
+        <HistoryChart data={getBugs} />
     </Card>
   )
 }
