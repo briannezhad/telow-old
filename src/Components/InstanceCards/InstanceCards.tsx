@@ -86,9 +86,8 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
                 <StatNumber>{props.instance!.reports.length}</StatNumber>
               </Stat>
           </StatGroup>
-          
         </CardBody>
-        <HistoryChart data={getBugs} />
+        <HistoryChart data={getBugs} chartHeader={false} />
     </Card>
   )
 }

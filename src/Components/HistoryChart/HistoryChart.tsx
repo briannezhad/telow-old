@@ -99,7 +99,7 @@ const HistoryChart: FC<HistoryChartProps> = (props) => {
     <>
       {props.data && props.data?.length > 0 ? (
         <Card borderTop={props.chartHeader ? '5px solid #1a1a1a' : ''} p={0}>
-            <CardBody p={0}>
+            <CardBody p={0} pb={1}>
               <HighchartsReact
                 highcharts={Highcharts}
                 options={options}

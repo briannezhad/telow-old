@@ -88,7 +88,7 @@ const Notifications: FC<NotificationsProps> = () => {
         <OrderedList listStyleType={'none'} margin={0}>
           {messages && messages.map((message: any)=>{
             return(
-              <Link to={`instance/${message.payload.instance_id}/bugs/item/${message.payload.id}`}>
+              <Link to={`/instance/${message.payload.instance_id}/bugs/item/${message.payload.id}`}>
                 <ListItem borderBottom={'1px solid #e7e7e7'} background={message.read ? 'white' : '#fafbfd'} p={'25px'} backgroundColor={message.active?'#f0f4fc':'none'}>
                   <Grid templateColumns='repeat(12, 1fr)' gridTemplateRows={'min-content'}>
                       <NotificationItem key={message.id} message={message} />
