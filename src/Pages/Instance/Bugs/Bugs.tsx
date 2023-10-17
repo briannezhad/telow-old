@@ -15,6 +15,7 @@ import Lottie from "lottie-react";
 import DataTraffic from '../../../assets/lotties/data-traffic.json'
 import { BsWordpress } from 'react-icons/bs';
 import { IoClipboard, IoClipboardOutline } from 'react-icons/io5';
+import { useParams} from 'react-router-dom';
 
 interface BugsProps {}
 
@@ -27,6 +28,7 @@ const Bugs: FC<BugsProps> = (props) => {
   const { onCopy, value, setValue, hasCopied } = useClipboard("");
   const toast = useToast()
   const [columnDefs, setColumnDefs] = useState<(ColDef<Bug, any> | ColGroupDef<Bug>)[] | null | undefined>([]);
+  const params = useParams()
 
   useEffect(()=>{
     setValue(activeInstance.id)
@@ -62,9 +64,16 @@ const Bugs: FC<BugsProps> = (props) => {
   const selectFirstRow = async () => {
     if(gridRef.current?.api){
       await gridRef.current.api.forEachNode((node)=>{
-          if (node.rowIndex === 0) {
-            node.setSelected(true);
-            setSelectRow(node.rowIndex)
+          if(node){
+            if (node.data?.id == params.id) {
+              node.setSelected(true);
+              setSelectRow(node.rowIndex)
+            }else{
+              if (node.rowIndex === 0) {
+                node.setSelected(true);
+                setSelectRow(node.rowIndex)
+              }
+            }
           }
       })
     }
@@ -93,7 +102,7 @@ const Bugs: FC<BugsProps> = (props) => {
         <>
           <Grid templateColumns='repeat(12, 1fr)' background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
             <GridItem colSpan={4}>
-              <Box padding={'15px'}>
+              <Box padding={'25px'}>
                 <HistoryChart data={getBugs} chartHeader={true} />
               </Box>
               <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'}>

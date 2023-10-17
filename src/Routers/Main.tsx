@@ -29,7 +29,7 @@ const MainRouter = createBrowserRouter([
         ]
     },
     {
-        path: "/instance/:id/*",
+        path: "/instance/:id/",
         errorElement: <NotFound />,
         element: <Instance />,
         children: [
@@ -38,7 +38,7 @@ const MainRouter = createBrowserRouter([
                 element: <InstanceSettings />,
             },
             {
-                path: '*',
+                path: 'bugs/*',
                 element: <Bugs />,
                 errorElement: <NotFound />,
                 children: [
