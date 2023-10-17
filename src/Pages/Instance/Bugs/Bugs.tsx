@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
-import { Box, Text, Flex, Grid, GridItem, Heading, Divider, useClipboard, ButtonGroup, Button, IconButton, useToast} from '@chakra-ui/react';
+import { Box, Text, Flex, Grid, GridItem, Heading, Divider, useClipboard, ButtonGroup, Button, IconButton, useToast, Input, InputGroup, InputLeftElement} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import { Outlet, Navigate, Link} from 'react-router-dom';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
@@ -14,7 +14,7 @@ import { useActiveInstanceStore } from '../../../States/instancesStore';
 import Lottie from "lottie-react";
 import DataTraffic from '../../../assets/lotties/data-traffic.json'
 import { BsWordpress } from 'react-icons/bs';
-import { IoClipboard, IoClipboardOutline } from 'react-icons/io5';
+import { IoClipboard, IoClipboardOutline, IoSearchOutline } from 'react-icons/io5';
 import { useParams} from 'react-router-dom';
 
 interface BugsProps {}
@@ -29,6 +29,7 @@ const Bugs: FC<BugsProps> = (props) => {
   const toast = useToast()
   const [columnDefs, setColumnDefs] = useState<(ColDef<Bug, any> | ColGroupDef<Bug>)[] | null | undefined>([]);
   const params = useParams()
+  const [bugSearch, setBugSearch] = useState<string>('')
 
   useEffect(()=>{
     setValue(activeInstance.id)
@@ -106,6 +107,21 @@ const Bugs: FC<BugsProps> = (props) => {
                 <HistoryChart data={getBugs} chartHeader={true} />
               </Box>
               <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'}>
+                <InputGroup>
+                  <InputLeftElement pointerEvents='none'>
+                    <IoSearchOutline style={{marginTop: '10px'}} size={'1.25em'} color='#949494' />
+                  </InputLeftElement>
+                  <Input 
+                    placeholder='Search for Bug' 
+                    onChange={(data)=>{setBugSearch(data.target.value)}} 
+                    size='lg' 
+                    _focusVisible={{outline: 0}}
+                    style={{
+                      background: 'white',
+                      borderRadius: 0
+                    }}
+                  />
+                </InputGroup>
                 <AgGridReact
                   ref={gridRef}
                   rowData={getBugs}
@@ -113,6 +129,7 @@ const Bugs: FC<BugsProps> = (props) => {
                   columnDefs={columnDefs}
                   defaultColDef={{resizable: true}}
                   rowSelection='single'
+                  quickFilterText={bugSearch}
                   onSelectionChanged={onSelectionChanged}
                   onFirstDataRendered={selectFirstRow}
                 />
