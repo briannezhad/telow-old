@@ -1,16 +1,42 @@
-import React, { FC } from 'react';
+import React, { FC, useEffect } from 'react';
 import './InstanceSettings.scss'
-import { Box, Grid, GridItem } from '@chakra-ui/react';
+import { Box, Button, ButtonGroup, Divider, Flex, Grid, GridItem, Heading, IconButton, useClipboard, useToast } from '@chakra-ui/react';
 import DangerZone from '../../../Components/DangerZone/DangerZone';
+import { IoClipboard, IoClipboardOutline } from 'react-icons/io5';
+import { useActiveInstanceStore } from '../../../States/instancesStore';
 
 
 interface InstanceSettingsProps {}
 
 const InstanceSettings: FC<InstanceSettingsProps> = () => {
+  const activeInstance = useActiveInstanceStore((state) => state.instance)
+  const { onCopy, value, setValue, hasCopied } = useClipboard("");
+  const toast = useToast()
+
+  useEffect(()=>{
+    setValue(activeInstance.id)
+  })
+
+  const InstanceIDCopied = () => {
+    onCopy()
+    toast({
+      title: 'Instance ID Copied.',
+      status: 'success',
+      duration: 9000,
+      isClosable: true,
+    })
+  }
   return (
-    <Box px={'25px'}>
+    <Box p={'25px'}>
+      <Heading size={'sm'} mb={3}>Instance ID:</Heading>
+      <ButtonGroup size='sm' isAttached variant='outline' onClick={InstanceIDCopied}>
+          <Button fontSize={13} fontWeight={'400'} fontFamily={'monospace'}>{value}</Button>
+          <IconButton aria-label='Add to friends' icon={hasCopied ? <IoClipboard /> : <IoClipboardOutline />} />
+      </ButtonGroup>
+      <Divider my={9} />
+      <Heading size={'sm'} mb={3}>Destroy Instance:</Heading>
       <Grid templateColumns='repeat(12, 1fr)'>
-        <GridItem colSpan={{base: 12, md: 6}} mt={6}>
+        <GridItem colSpan={{base: 12, md: 6}} >
           <DangerZone />
         </GridItem>
       </Grid>
