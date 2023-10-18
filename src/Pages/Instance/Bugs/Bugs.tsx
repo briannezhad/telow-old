@@ -119,15 +119,16 @@ const Bugs: FC<BugsProps> = (props) => {
                 width: window.innerWidth / 4,
                 height: '100%',
               }}
+              
               minHeight={'100%'}
             >
 
             
-            <GridItem colSpan={3} resize={'horizontal'} overflow={'auto'} cursor={'w-resize'}>
+            <GridItem colSpan={3}>
               <Box padding={'25px'}>
                 <HistoryChart data={getBugs} chartHeader={true} />
               </Box>
-              <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'}>
+              <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'} overflowY={'scroll'}>
                 <InputGroup>
                   <InputLeftElement pointerEvents='none'>
                     <IoSearchOutline style={{marginTop: '10px'}} size={'1.25em'} color='#949494' />
@@ -155,10 +156,11 @@ const Bugs: FC<BugsProps> = (props) => {
                   onFirstDataRendered={selectFirstRow}
                 />
               </Box>
+              <Box id='dragger'></Box>
             </GridItem>
             </Resizable>
             <GridItem colSpan={11}  backgroundColor={'rgb(43 43 43)'} className='details'>
-              <Box>
+              <Box overflowY={'scroll'}>
                 {selectedRow && (
                   <>
                     <Navigate to={`item/${selectedRow[0].id}`} />
