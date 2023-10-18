@@ -59,7 +59,7 @@ const BugAI: FC<BugAIProps> = (props) => {
     try {
       // sk-KQzRO2yxmBoiN30onQONT3BlbkFJDmjSNEvMoBM1VpHbeLz
       const stream = await openai.chat.completions.create({
-        model: 'gpt-3.5-turbo',
+        model: userOptions.openAI_version,
         messages: [
           {
             role: 'system',

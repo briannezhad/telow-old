@@ -1,5 +1,5 @@
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
-import { Grid, Box, GridItem, FormControl, FormLabel, Input, FormErrorMessage, Button, FormHelperText, useToast, Heading, useDisclosure, Modal, ModalBody, ModalContent, ModalOverlay, Spinner, ModalFooter, ModalCloseButton, ModalHeader,  } from '@chakra-ui/react';
+import { Grid, Box, GridItem, FormControl, FormLabel, Input, FormErrorMessage, Button, FormHelperText, useToast, Heading, useDisclosure, Modal, ModalBody, ModalContent, ModalOverlay, Spinner, ModalFooter, ModalCloseButton, ModalHeader, Select,  } from '@chakra-ui/react';
 import { Field, Form, Formik } from 'formik';
 import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -14,6 +14,7 @@ interface AdvancedProps {}
 const Advanced: FC<AdvancedProps> = () => {
   const userOptions: UserOptions | undefined = useGetUserOptions();
   const [openAIKey, setOpenAIKey] = useState<string>('OpenAI Key')
+  const [openAIVersion, setOpenVerison] = useState<string>()
   const [updateUserOptions]  = useMutation(UPDATE_User_Options_OpenAI)
   const [stripe, setStripe] = useState<Stripe>()
   const { user, authorizerRef } = useAuthorizer()
@@ -23,6 +24,9 @@ const Advanced: FC<AdvancedProps> = () => {
   useEffect(()=>{
     if(userOptions?.openAI){
       setOpenAIKey(userOptions.openAI)
+    }
+    if(userOptions?.openAI_version){
+      setOpenVerison(userOptions.openAI_version)
     }
     if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
       setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
@@ -36,7 +40,6 @@ const Advanced: FC<AdvancedProps> = () => {
     if(checkStripeUser?.data){
       const deleteStripe = await stripe?.customers.del(checkStripeUser.data[0].id)
       if(deleteStripe){
-        // authorizerRef.
         onClose()
         toast({
           title: 'Account Deleted.',
@@ -56,11 +59,13 @@ const Advanced: FC<AdvancedProps> = () => {
             enableReinitialize={true}
             initialValues={{ 
               openAIKey: openAIKey,
+              openAIVersion: openAIVersion
             }}
             onSubmit={(values, actions) => {
               setTimeout(() => {
                 updateUserOptions({variables: {
                     openAIKey: values.openAIKey,
+                    openAIVersion: values.openAIVersion,
                     user_id: user?.id
                 }, onCompleted(data: any) {
                     if(data) {
@@ -96,6 +101,30 @@ const Advanced: FC<AdvancedProps> = () => {
                         </>
                       )}
                     </Field>
+                    <Field name='OpenAIVerison'>
+                      {({ field, form }: FieldProps) => (
+                        <>
+                        <FormControl mt={6}>
+                          <FormLabel>AI Version</FormLabel>
+                          <Select 
+                            name="openAIVersion"
+                            size='lg' 
+                            defaultValue={openAIVersion ? openAIVersion : 'gpt-3.5-turbo'}
+                            onChange={(data)=>{
+                              setOpenVerison(data.target.value)
+                              field.onChange(data)
+                            }}
+                            value={openAIVersion ? openAIVersion : 'gpt-3.5-turbo'}
+                            >
+                            <option value='gpt-3.5-turbo'>GPT-3.5 Turbo</option>
+                            <option value='gpt-4'>GPT-4</option>
+                          </Select>
+                          <FormErrorMessage>{form.errors.openAiKey}</FormErrorMessage>
+                        </FormControl>
+                        </>
+                      )}
+                    </Field>
+                    
                   </GridItem>
                 </Grid>
 

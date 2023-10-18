@@ -30,8 +30,6 @@ const NotificationItem: FC<NotificationItemProps> = (props) => {
         user.id,
         message.id
       );
-
-      console.log(markMessageAsRead)
     }
   }
 
