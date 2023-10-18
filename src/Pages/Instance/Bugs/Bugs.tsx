@@ -68,7 +68,7 @@ const Bugs: FC<BugsProps> = (props) => {
         headerName: 'URL',
         suppressNavigable: true,
         cellClass: 'no-border',
-        cellRenderer: (data: any)=>(<Flex alignItems={'center'} fontSize={'11px'} px={2} py={1} marginRight={3} borderRadius={5}><Text ml={2}>{data.value}</Text></Flex>)
+        cellRenderer: (data: any)=>(<Flex alignItems={'center'} fontSize={'11px'} px={2} py={1} marginRight={3} borderRadius={5}><Link to={data.value}><Text ml={2}>{data.value}</Text></Link></Flex>)
       }
     ])
   }, [selectRow, getBugs])

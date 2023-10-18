@@ -55,7 +55,7 @@ const BugDetails: FC<BugDetailsProps> = (props) => {
             {props.bug?.domain &&
               <Tr>
                 <Td fontSize={12}>Domain</Td>
-                <Td fontSize={12}>{props.bug.domain}</Td>
+                <Td fontSize={12}><Link target='_blank' to={props.bug.domain}>{props.bug.domain}</Link></Td>
               </Tr>
             }
             {props.bug?.instance_id &&
