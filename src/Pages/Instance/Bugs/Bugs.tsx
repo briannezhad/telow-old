@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../API/Model/Bugs.model"
-import { Box, Text, Flex, Grid, GridItem, Heading, Divider, useClipboard, ButtonGroup, Button, IconButton, useToast, Input, InputGroup, InputLeftElement} from '@chakra-ui/react';
+import { Box, Text, Flex, Grid, GridItem, Heading, Divider, useClipboard,  ButtonGroup, Button, IconButton, useToast, Input, InputGroup, InputLeftElement} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import { Outlet, Navigate, Link} from 'react-router-dom';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
@@ -16,6 +16,7 @@ import DataTraffic from '../../../assets/lotties/data-traffic.json'
 import { BsWordpress } from 'react-icons/bs';
 import { IoClipboard, IoClipboardOutline, IoSearchOutline } from 'react-icons/io5';
 import { useParams} from 'react-router-dom';
+import { Resizable } from 're-resizable';
 
 interface BugsProps {}
 
@@ -113,7 +114,16 @@ const Bugs: FC<BugsProps> = (props) => {
       {getBugs?.length !== 0 && activeInstance ? (
         <>
           <Grid templateColumns='repeat(12, 1fr)' background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
-            <GridItem colSpan={3}>
+            <Resizable 
+              defaultSize={{
+                width: window.innerWidth / 4,
+                height: '100%',
+              }}
+              minHeight={'100%'}
+            >
+
+            
+            <GridItem colSpan={3} resize={'horizontal'} overflow={'auto'} cursor={'w-resize'}>
               <Box padding={'25px'}>
                 <HistoryChart data={getBugs} chartHeader={true} />
               </Box>
@@ -146,7 +156,8 @@ const Bugs: FC<BugsProps> = (props) => {
                 />
               </Box>
             </GridItem>
-            <GridItem colSpan={9}  backgroundColor={'rgb(43 43 43)'}>
+            </Resizable>
+            <GridItem colSpan={11}  backgroundColor={'rgb(43 43 43)'} className='details'>
               <Box>
                 {selectedRow && (
                   <>
