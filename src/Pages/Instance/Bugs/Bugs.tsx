@@ -42,22 +42,33 @@ const Bugs: FC<BugsProps> = (props) => {
         filter: true,
         headerName: 'Error Message',
         suppressNavigable: true,
+        flex: 1,
         cellClass: 'no-border',
         cellRenderer: (data: any)=>(<Text fontSize={12} fontFamily={'monospace'}>{data.value}</Text>)
       },
       {
         field: 'type',
         filter: true,
+        flex: 1,
         suppressNavigable: true,
         cellClass: 'no-border',
         cellRenderer: (data: any)=>(<Box display={'inline'} fontFamily={'monospace'} fontSize={'11px'} border={'1px solid #ccc'} px={2} py={1} marginRight={3} borderRadius={5}>{data.value}</Box>)
       },
       {
         field: 'error_code',
-        headerName: 'Language Code',
+        flex: 1,
+        headerName: 'Language/Code',
         suppressNavigable: true,
         cellClass: 'no-border',
         cellRenderer: (data: any)=>(<Flex alignItems={'center'} fontSize={'11px'} px={2} py={1} marginRight={3} borderRadius={5}><LanguageIcons language={data.data.language} iconSize='xs' /><Text ml={2}>{data.value}</Text></Flex>)
+      },
+      {
+        field: 'url',
+        flex: 1,
+        headerName: 'URL',
+        suppressNavigable: true,
+        cellClass: 'no-border',
+        cellRenderer: (data: any)=>(<Flex alignItems={'center'} fontSize={'11px'} px={2} py={1} marginRight={3} borderRadius={5}><Text ml={2}>{data.value}</Text></Flex>)
       }
     ])
   }, [selectRow, getBugs])
@@ -102,7 +113,7 @@ const Bugs: FC<BugsProps> = (props) => {
       {getBugs?.length !== 0 && activeInstance ? (
         <>
           <Grid templateColumns='repeat(12, 1fr)' background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
-            <GridItem colSpan={4}>
+            <GridItem colSpan={3}>
               <Box padding={'25px'}>
                 <HistoryChart data={getBugs} chartHeader={true} />
               </Box>
@@ -135,7 +146,7 @@ const Bugs: FC<BugsProps> = (props) => {
                 />
               </Box>
             </GridItem>
-            <GridItem colSpan={8}  backgroundColor={'rgb(43 43 43)'}>
+            <GridItem colSpan={9}  backgroundColor={'rgb(43 43 43)'}>
               <Box>
                 {selectedRow && (
                   <>
