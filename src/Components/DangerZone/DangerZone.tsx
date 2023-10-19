@@ -1,8 +1,8 @@
 import React, { FC, useEffect, useState } from 'react';
-import { Alert, AlertIcon, AlertTitle, Button, Flex, useToast } from '@chakra-ui/react';
+import { Alert, AlertIcon, AlertTitle, Box, Button, Flex, useToast, Text } from '@chakra-ui/react';
 import { useNavigate} from 'react-router-dom';
 import { useMutation } from '@apollo/client';
-import { Delete_Instance, GET_Instances } from '../../API/GraphQL/Instances.ql';
+import { Update_Instance_Status, GET_Instances } from '../../API/GraphQL/Instances.ql';
 import { useActiveInstanceStore } from '../../States/instancesStore';
 import Stripe from 'stripe';
 
@@ -11,7 +11,7 @@ interface DangerZoneProps {}
 const DangerZone: FC<DangerZoneProps> = () => {
   const activeInstance = useActiveInstanceStore((state) => state.instance)
   const [stripe, setStripe] = useState<Stripe>() 
-  const [deleteInstance]  = useMutation(Delete_Instance)
+  const [updateInstance]  = useMutation(Update_Instance_Status)
   const toast = useToast()
   const route = useNavigate();
 
@@ -29,11 +29,14 @@ const DangerZone: FC<DangerZoneProps> = () => {
         prorate: true
       }).then((data: any)=>{
         if(data){
-          deleteInstance({variables: {id: activeInstance.id}, onCompleted(data, clientOptions) {
+          updateInstance({variables: {
+            id: activeInstance.id,
+            status: 'inactive'
+          }, onCompleted(data, clientOptions) {
               if(data) {
                 toast({
                   title: 'Instance Removed',
-                  description: "You have successfully removed your instance.",
+                  description: "You have successfully cancel subscription to your instance.",
                   status: 'error',
                   duration: 9000,
                   isClosable: true,
@@ -53,20 +56,27 @@ const DangerZone: FC<DangerZoneProps> = () => {
   }
   
   return (
-    <Alert
-      status='error'
-      variant='left-accent'
-      flexDirection='row'
-      justifyContent={'space-between'}
-    >
-      <Flex alignItems={'center'}>
-        <AlertIcon  mr={0} />
-        <AlertTitle marginLeft={3} fontSize='lg' >
-          Danger Zone
-        </AlertTitle>  
-      </Flex>
-      <Button onClick={onDeleteInstance} colorScheme='red' size='sm'>Delete Instance</Button>
-    </Alert>
+    <>
+      <Text as='b'>Delete Instance</Text>
+      <Text color="gray.400">Once your instance is cancelled, it will not be available to view.</Text>
+      <Box py="15px">
+        <Button colorScheme='red' py="20px" onClick={onDeleteInstance}>Cancel Subscription</Button>
+      </Box>
+    </>
+    // <Alert
+    //   status='error'
+    //   variant='left-accent'
+    //   flexDirection='row'
+    //   justifyContent={'space-between'}
+    // >
+    //   <Flex alignItems={'center'}>
+    //     <AlertIcon  mr={0} />
+    //     <AlertTitle marginLeft={3} fontSize='lg' >
+    //       Danger Zone
+    //     </AlertTitle>  
+    //   </Flex>
+    //   <Button onClick={onDeleteInstance} colorScheme='red' size='sm'>Cancel Subscription</Button>
+    // </Alert>
   )
 }
 
