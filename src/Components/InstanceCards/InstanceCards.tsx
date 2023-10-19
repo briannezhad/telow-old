@@ -87,7 +87,6 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
               </Stat>
           </StatGroup>
         </CardBody>
-        <HistoryChart data={getBugs} chartHeader={false} />
     </Card>
   )
 }
