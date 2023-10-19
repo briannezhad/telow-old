@@ -116,7 +116,7 @@ const Bugs: FC<BugsProps> = (props) => {
           <Grid templateColumns='repeat(12, 1fr)' background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
             <Resizable 
               defaultSize={{
-                width: window.innerWidth / 4,
+                width: window.innerWidth / 2.5,
                 height: '100%',
               }}
               
@@ -126,7 +126,9 @@ const Bugs: FC<BugsProps> = (props) => {
             
             <GridItem colSpan={3}>
               <Box padding={'25px'}>
-                <HistoryChart data={getBugs} chartHeader={true} />
+                <Box maxWidth={'350px'}>
+                  <HistoryChart data={getBugs} chartHeader={true} />
+                </Box>
               </Box>
               <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'} overflowY={'scroll'}>
                 <InputGroup>
