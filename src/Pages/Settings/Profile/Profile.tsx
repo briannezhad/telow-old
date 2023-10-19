@@ -1,6 +1,7 @@
-import React, { FC, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import { Field, Form, Formik } from 'formik';
 import * as Yup from 'yup';
+import Stripe from 'stripe';
 import "yup-phone-lite";
 import { FormControl, useToast, FormLabel, Input, FormErrorMessage, Button, Box, GridItem, Grid, Avatar, FormHelperText, Container, Text } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
@@ -17,24 +18,38 @@ import {
   ModalBody,
   ModalCloseButton,
 } from '@chakra-ui/react'
+import { useMutation } from '@apollo/client';
+import { GET_Instances, Update_Instance_Status_By_Sub_ID } from '../../../API/GraphQL/Instances.ql';
+import { useNavigate } from 'react-router-dom';
 
 
 interface ProfileProps {}
 
 const Profile: FC<ProfileProps> = () => {
+  const [stripe, setStripe] = useState<Stripe>() 
   const [emailConfirmed, setEmailConfirmed] = useState('')
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const onOpenDeleteModal = () => setIsDeleteModalOpen(true);
   const onCloseDeactivateModal = () => {setIsDeleteModalOpen(false)};
-  const { user, authorizerRef, token } = useAuthorizer()
+  const { user, authorizerRef, token, setUser, setToken } = useAuthorizer()
   const [phoneValue, setPhoneValue] = useState(user?.phone_number)
   const toast = useToast()
-
+  const [updateInstance]  = useMutation(Update_Instance_Status_By_Sub_ID)
+  const route = useNavigate();
+  
   const authRef = new Authorizer({
     authorizerURL: process.env.REACT_APP_AUTH_URL as string,
     redirectURL: window.location.origin,
     clientID: process.env.REACT_APP_AUTH_CLIENT_ID as string,
   })
+
+  useEffect(()=>{
+    if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
+      setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
+          apiVersion: '2023-08-16',
+      }))
+    }
+  }, [])
 
   const ProfileSchema = Yup.object().shape({
     firstName: Yup.string()
@@ -51,13 +66,50 @@ const Profile: FC<ProfileProps> = () => {
   const onDeactivateAccount = async () => {
     if(user){
       if(user.email == emailConfirmed){
-        // Deactivate All Stripe Subscription
-        console.log(emailConfirmed)
+        if(stripe){
+          try {
+            await stripe?.customers.list({email: user.email}).then(async (list)=>{
+              if(list.data.length > 0){
+                const customer = list.data[0]
+                const subscriptions = await stripe.subscriptions.list({
+                  customer: customer.id
+                });
 
-        // Deactivate Authorizer Account
+                subscriptions.data.map(async (sub)=>{
+                  await stripe.subscriptions.cancel(sub.id, {
+                    prorate: true
+                  }).then(()=>{
+                    updateInstance({variables: {
+                      sub_id: sub.id,
+                      status: 'inactive'
+                    }, onError(error, clientOptions) {
+                      console.error(error)
+                    }, refetchQueries: [
+                        {
+                          query: GET_Instances,
+                        }
+                    ]})
+                  })
+                })
+              }
+            }).then(async (data)=>{
+              await authRef.deactivateAccount({
+                Authorization: `Bearer s${token?.access_token}`,
+              }).then((res)=>{
+                authorizerRef.logout()
+                setUser(null)
+                setToken(null)
+                route('/')
+              })
+            })
+          } catch (error) {
+            console.log(error)
+          }
+
+        }
       }else {
         toast({
-          title: 'Incorrent Email!',
+          title: 'Incorrent Email.',
           status: 'error',
           duration: 9000,
           isClosable: true,

@@ -91,3 +91,15 @@ export const Update_Instance_Status = gql`
         }
     }
 `
+
+export const Update_Instance_Status_By_Sub_ID = gql`
+    mutation UpdateInstanceStatus($sub_id: String!, $status: String!) {
+        update_instances(where: {subscription_id: {_eq: $sub_id}}, _set: {
+            status: $status
+        }) {
+            returning {
+                id
+            }
+        }
+    }
+`
