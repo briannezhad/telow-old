@@ -133,7 +133,6 @@ const Dahsboard: FC<DahsboardProps> = () => {
                         {instance.status == "active" &&
                            <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
                               <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
-                                 {instance.subscription_id}
                                  <InstanceCards instance={instance} />
                               </Link>
                            </GridItem>
