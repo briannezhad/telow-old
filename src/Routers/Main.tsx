@@ -23,13 +23,13 @@ const MainRouter = createBrowserRouter([
         element: <Settings />,
         errorElement: <NotFound />,
         children: [
-            {path: 'profile', element: <Profile />},
-            {path: 'billing', element: <Billing />},
-            {path: 'advanced', element: <Advanced />}
+            {path: 'profile', element: <Profile />, errorElement: <NotFound />,},
+            {path: 'billing', element: <Billing />, errorElement: <NotFound />,},
+            {path: 'advanced', element: <Advanced />, errorElement: <NotFound />,}
         ]
     },
     {
-        path: "/instance/:id/",
+        path: "/instance/:id/*",
         errorElement: <NotFound />,
         element: <Instance />,
         children: [
@@ -45,14 +45,17 @@ const MainRouter = createBrowserRouter([
                     {
                         path: 'item', 
                         element: <BugInfo />,
+                        errorElement: <NotFound />,
                         children: [
                             {
                                 path: ':id', 
                                 element: <BugDetails />,
+                                errorElement: <NotFound />,
                                 children: [
                                     {
                                         path: 'AI',
-                                        element: <BugAI />
+                                        element: <BugAI />,
+                                        errorElement: <NotFound />,
                                     }
                                 ]
                             }
