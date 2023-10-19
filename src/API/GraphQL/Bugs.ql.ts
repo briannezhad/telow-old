@@ -25,6 +25,7 @@ export const GET_Bugs_Per_Instance = gql`
                 response
                 user_id
                 id
+                api_version
             }
         }
     }
@@ -46,6 +47,7 @@ export const GET_Single_Bug = gql`
                 response
                 user_id
                 id
+                api_version
             }
         }
     }

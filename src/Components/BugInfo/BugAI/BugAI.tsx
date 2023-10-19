@@ -99,7 +99,8 @@ const BugAI: FC<BugAIProps> = (props) => {
     createAIResponse({variables: {
         response: response,
         bug_id: bug_id,
-        user_id: user?.id
+        user_id: user?.id,
+        api_version: userOptions.openAI_version
     }, onCompleted(data: any) {
         if(data) {
           toast({
@@ -123,7 +124,7 @@ const BugAI: FC<BugAIProps> = (props) => {
         {AIResponse ? (
           <>
             <Heading as="h4" fontSize={'sm'}  color={'white'} mt={5}>
-              AI Response
+              AI Response | {props.bug?.ai_responses[0].api_version}
             </Heading>
             <Box margin={'auto'} mt={5} color={'white'} p={'35px'} pt={0} >
               <ReactMarkdown 

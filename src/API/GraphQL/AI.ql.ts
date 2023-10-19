@@ -12,6 +12,7 @@ export const GET_Single_AI_Response = gql`
             response
             id
             report_id
+            api_version
         }
     }
 `
@@ -22,6 +23,7 @@ export const GET_Single_AI_Response_By_Bug_ID = gql`
             response
             id
             report_id
+            api_version
         }
     }
 `
@@ -32,12 +34,13 @@ export const GET_Single_AI_Response_By_Bug_ID = gql`
  */
 
 export const Create_AI_Response = gql`
-    mutation CreateAIResponse($response: String!, $bug_id: Int!, $user_id: String!) {
-        insert_ai_responses(objects: {response: $response, report_id: $bug_id, user_id: $user_id}) {
+    mutation CreateAIResponse($response: String!, $bug_id: Int!, $user_id: String!, $api_version: String!) {
+        insert_ai_responses(objects: {response: $response, report_id: $bug_id, user_id: $user_id, api_version: $api_version}) {
             returning {
                 id
                 response
                 report_id
+                api_version
             }
         }
     }

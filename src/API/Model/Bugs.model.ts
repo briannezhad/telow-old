@@ -14,5 +14,6 @@ export interface Bug {
         response: string
         user_id: string
         id: string
+        api_version: string
     }]
 }
