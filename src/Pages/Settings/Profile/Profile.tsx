@@ -2,15 +2,29 @@ import React, { FC, useState } from 'react';
 import { Field, Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import "yup-phone-lite";
-import { FormControl, useToast, FormLabel, Input, FormErrorMessage, Button, Box, GridItem, Grid, Avatar, FormHelperText } from '@chakra-ui/react';
+import { FormControl, useToast, FormLabel, Input, FormErrorMessage, Button, Box, GridItem, Grid, Avatar, FormHelperText, Container, Text } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import './Profile.scss'
 import 'react-phone-number-input/style.css'
 import PhoneInput from 'react-phone-number-input'
+import {
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalFooter,
+  ModalBody,
+  ModalCloseButton,
+} from '@chakra-ui/react'
+
 
 interface ProfileProps {}
 
 const Profile: FC<ProfileProps> = () => {
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const onOpenDeleteModal = () => setIsDeleteModalOpen(true);
+  const onCloseDeleteModal = () => setIsDeleteModalOpen(false);
+
   const { user, authorizerRef, token } = useAuthorizer()
   const [phoneValue, setPhoneValue] = useState(user?.phone_number)
 
@@ -30,6 +44,7 @@ const Profile: FC<ProfileProps> = () => {
   
 
   return (
+  <Container maxW="container.xl" mx={0} px={0}>
     <Grid templateColumns='repeat(12, 1fr)' mt={5} gap={5} px={5}>
       <GridItem colSpan={{base: 12, md: 6}}>
         <Box px={'25px'}>
@@ -157,6 +172,7 @@ const Profile: FC<ProfileProps> = () => {
                   </GridItem>
                 </Grid>
 
+
                 <Button
                   mt={4}
                   backgroundColor={'#A1FE01'}
@@ -171,11 +187,42 @@ const Profile: FC<ProfileProps> = () => {
         </Box>
 
       </GridItem>
-      <GridItem colSpan={{base: 12, md: 6}}>
-        
-        
+      <GridItem colSpan={{base: 12, md: 6}}>      
       </GridItem>
     </Grid>
+  <Grid templateColumns='repeat(12, 1fr)' mt={5} gap={5} px={5}>
+    <GridItem colSpan={{base: 6, md: 5}}>
+      <Box px={'25px'} py="50px">
+        <Text as='b'>Deactivate Account</Text>
+        <Text color="gray.400">Once your account is deactivated all of your instances will not track any bugs</Text>
+        <Box py="15px">
+        <Button colorScheme='red' py="20px" onClick={onOpenDeleteModal}>Deactivate account</Button>
+        </Box>
+      </Box>
+    </GridItem>    
+  </Grid>  
+  <Modal isOpen={isDeleteModalOpen} onClose={onCloseDeleteModal} size="md">
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader>Deactivate Account</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            <Text>Are you sure you want to deactivate your account?</Text>
+            <Text color="gray.400">This action can't be reversed</Text>
+            <Input placeholder="Password"></Input>
+          </ModalBody>
+          <ModalFooter>
+            <Button colorScheme="gray" variant="ghost" onClick={onCloseDeleteModal}>
+              Cancel
+            </Button>
+            <Button colorScheme="red" onClick={onCloseDeleteModal}>
+              Deactivate account
+            </Button>
+            
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+  </Container>
 
   )
 }
