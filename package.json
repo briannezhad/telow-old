@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "@apollo/client": "^3.8.1",
+    "@authorizerdev/authorizer-js": "^1.2.8",
     "@authorizerdev/authorizer-react": "^1.1.14",
     "@aws-sdk/client-firehose": "^3.405.0",
     "@babel/plugin-proposal-private-methods": "^7.18.6",

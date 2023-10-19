@@ -4,6 +4,7 @@ import * as Yup from 'yup';
 import "yup-phone-lite";
 import { FormControl, useToast, FormLabel, Input, FormErrorMessage, Button, Box, GridItem, Grid, Avatar, FormHelperText, Container, Text } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
+import {Authorizer} from '@authorizerdev/authorizer-js'
 import './Profile.scss'
 import 'react-phone-number-input/style.css'
 import PhoneInput from 'react-phone-number-input'
@@ -21,14 +22,19 @@ import {
 interface ProfileProps {}
 
 const Profile: FC<ProfileProps> = () => {
+  const [emailConfirmed, setEmailConfirmed] = useState('')
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const onOpenDeleteModal = () => setIsDeleteModalOpen(true);
-  const onCloseDeleteModal = () => setIsDeleteModalOpen(false);
-
+  const onCloseDeactivateModal = () => {setIsDeleteModalOpen(false)};
   const { user, authorizerRef, token } = useAuthorizer()
   const [phoneValue, setPhoneValue] = useState(user?.phone_number)
-
   const toast = useToast()
+
+  const authRef = new Authorizer({
+    authorizerURL: process.env.REACT_APP_AUTH_URL as string,
+    redirectURL: window.location.origin,
+    clientID: process.env.REACT_APP_AUTH_CLIENT_ID as string,
+  })
 
   const ProfileSchema = Yup.object().shape({
     firstName: Yup.string()
@@ -41,6 +47,24 @@ const Profile: FC<ProfileProps> = () => {
       .required('Required'),
     email: Yup.string().email('Invalid email').required('Required'),
   });
+
+  const onDeactivateAccount = async () => {
+    if(user){
+      if(user.email == emailConfirmed){
+        // Deactivate All Stripe Subscription
+        console.log(emailConfirmed)
+
+        // Deactivate Authorizer Account
+      }else {
+        toast({
+          title: 'Incorrent Email!',
+          status: 'error',
+          duration: 9000,
+          isClosable: true,
+        })
+      }
+    }
+  }
   
 
   return (
@@ -171,8 +195,6 @@ const Profile: FC<ProfileProps> = () => {
                     </Field>
                   </GridItem>
                 </Grid>
-
-
                 <Button
                   mt={4}
                   backgroundColor={'#A1FE01'}
@@ -191,37 +213,37 @@ const Profile: FC<ProfileProps> = () => {
       </GridItem>
     </Grid>
   <Grid templateColumns='repeat(12, 1fr)' mt={5} gap={5} px={5}>
-    <GridItem colSpan={{base: 6, md: 5}}>
+    <GridItem colSpan={{base: 12, md: 5}}>
       <Box px={'25px'} py="50px">
         <Text as='b'>Deactivate Account</Text>
         <Text color="gray.400">Once your account is deactivated all of your instances will not track any bugs</Text>
         <Box py="15px">
         <Button colorScheme='red' py="20px" onClick={onOpenDeleteModal}>Deactivate account</Button>
         </Box>
+        <Modal isOpen={isDeleteModalOpen} onClose={onCloseDeactivateModal} size="md">
+          <ModalOverlay />
+          <ModalContent>
+            <ModalHeader>Deactivate Account</ModalHeader>
+            <ModalCloseButton />
+            <ModalBody>
+              <Text>Are you sure you want to deactivate your account?</Text>
+              <Text color="gray.400">This action can't be reversed</Text>
+              <Input mt={2} placeholder="Enter your account email" type={'email'} size={'lg'} onChange={(data)=>{setEmailConfirmed(data.target.value)}}></Input>
+            </ModalBody>
+            <ModalFooter>
+              <Button colorScheme="gray" variant="ghost" onClick={onCloseDeactivateModal} mr={3}>
+                Cancel
+              </Button>
+              <Button colorScheme="red" onClick={onDeactivateAccount}>
+                Deactivate
+              </Button>
+              
+            </ModalFooter>
+          </ModalContent>
+        </Modal>
       </Box>
     </GridItem>    
   </Grid>  
-  <Modal isOpen={isDeleteModalOpen} onClose={onCloseDeleteModal} size="md">
-        <ModalOverlay />
-        <ModalContent>
-          <ModalHeader>Deactivate Account</ModalHeader>
-          <ModalCloseButton />
-          <ModalBody>
-            <Text>Are you sure you want to deactivate your account?</Text>
-            <Text color="gray.400">This action can't be reversed</Text>
-            <Input placeholder="Password"></Input>
-          </ModalBody>
-          <ModalFooter>
-            <Button colorScheme="gray" variant="ghost" onClick={onCloseDeleteModal}>
-              Cancel
-            </Button>
-            <Button colorScheme="red" onClick={onCloseDeleteModal}>
-              Deactivate account
-            </Button>
-            
-          </ModalFooter>
-        </ModalContent>
-      </Modal>
   </Container>
 
   )

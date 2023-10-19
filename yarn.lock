@@ -60,6 +60,13 @@
   dependencies:
     cross-fetch "^3.1.5"
 
+"@authorizerdev/authorizer-js@^1.2.8":
+  version "1.2.8"
+  resolved "https://registry.yarnpkg.com/@authorizerdev/authorizer-js/-/authorizer-js-1.2.8.tgz#010ce0106b7687a39e1b3ccbbf24cc77e7b32824"
+  integrity sha512-joFYII81G0KhghJqORKy3qVzLDgprvw5Lt9b3J+2drczZoJMn/qHQN6AoQGwK1NWYsT3vS9aPmEXlvXpEN516A==
+  dependencies:
+    cross-fetch "^3.1.5"
+
 "@authorizerdev/authorizer-react@^1.1.14":
   version "1.1.14"
   resolved "https://registry.npmjs.org/@authorizerdev/authorizer-react/-/authorizer-react-1.1.14.tgz"
