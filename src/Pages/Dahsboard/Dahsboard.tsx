@@ -129,13 +129,15 @@ const Dahsboard: FC<DahsboardProps> = () => {
                {instances && instances?.length > 0 ? (
                   <>
                   {instances &&  instances.map((instance: Instances)=>{
-                     return (
-                        <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
-                           <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
-                              <InstanceCards instance={instance} />
-                           </Link>
-                        </GridItem>
-                     )
+                     return(<>
+                        {instance.status == "active" &&
+                           <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
+                              <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
+                                 <InstanceCards instance={instance} />
+                              </Link>
+                           </GridItem>
+                        }
+                     </>)
                   })}
                   </>
                ):(

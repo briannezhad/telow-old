@@ -34,7 +34,6 @@ const InstanceSettings: FC<InstanceSettingsProps> = () => {
           <IconButton aria-label='Add to friends' icon={hasCopied ? <IoClipboard /> : <IoClipboardOutline />} />
       </ButtonGroup>
       <Divider my={9} />
-      <Heading size={'sm'} mb={3}>Destroy Instance:</Heading>
       <Grid templateColumns='repeat(12, 1fr)'>
         <GridItem colSpan={{base: 12, md: 6}} >
           <DangerZone />

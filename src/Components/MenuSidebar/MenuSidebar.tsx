@@ -1,6 +1,6 @@
 import React, { FC, useEffect, useState } from 'react';
 import './MenuSidebar.scss';
-import { Avatar, AvatarBadge, Drawer, DrawerContent, DrawerOverlay, List, ListIcon, ListItem, useDisclosure, useToast } from '@chakra-ui/react';
+import { Avatar, AvatarBadge, Drawer, DrawerContent, DrawerOverlay, List, ListIcon, ListItem, Popover, PopoverArrow, PopoverBody, PopoverCloseButton, PopoverContent, PopoverHeader, PopoverTrigger, useDisclosure, useToast } from '@chakra-ui/react';
 import { NavLink } from 'react-router-dom';
 import { IoIosNotificationsOutline } from 'react-icons/io';
 import Notifications from '../Notifications/Notifications';
@@ -66,12 +66,19 @@ const MenuSidebar: FC<MenuSidebarProps> = (props) => {
   return (
     <List spacing={6} textAlign={'center'}>
       {props.notificationMenu && 
+      <Popover trigger={'hover'} placement={'right'} >
         <ListItem onClick={notificationHandler} cursor={'pointer'}>
-          <NavLink to='#'>
-            <Avatar size={'sm'} icon={<IoIosNotificationsOutline fontSize='1.25rem' />} backgroundColor={'#000'}>
-                <AvatarBadge p={2} boxSize="1.75em" bg="red.500">{unseenCount}</AvatarBadge>
-            </Avatar>
-          </NavLink>
+          <PopoverTrigger>
+            <NavLink to='#'>
+              <Avatar size={'sm'} icon={<IoIosNotificationsOutline fontSize='1.25rem' />} backgroundColor={'#000'}>
+                  <AvatarBadge p={2} boxSize="1.75em" bg="red.500">{unseenCount}</AvatarBadge>
+              </Avatar>
+            </NavLink>
+          </PopoverTrigger>
+          <PopoverContent maxWidth={'150px'}>
+            <PopoverArrow />
+            <PopoverBody>Notifications</PopoverBody>
+          </PopoverContent>
           <Drawer placement={'left'} onClose={onClose} isOpen={isOpen} size={'sm'}>
             <DrawerOverlay />
             <DrawerContent>
@@ -79,14 +86,23 @@ const MenuSidebar: FC<MenuSidebarProps> = (props) => {
             </DrawerContent>
           </Drawer>
         </ListItem>
+      </Popover>
       }
       {props.menuItems && props.menuItems.map((item)=>{
         return (
-          <ListItem key={item.name} onClick={item.handler} cursor={'pointer'}>
-            <NavLink to={item.route}>
-              <ListIcon margin={0} as={item.icon} fontSize={'22px'}/>
-            </NavLink>
-          </ListItem>
+          <Popover key={item.name} trigger={'hover'} placement={'right'} >
+            <PopoverTrigger>
+              <ListItem onClick={item.handler} cursor={'pointer'}>
+              <NavLink to={item.route}>
+                <ListIcon margin={0} as={item.icon} fontSize={'22px'}/>
+              </NavLink>
+            </ListItem>
+            </PopoverTrigger>
+            <PopoverContent maxWidth={'100px'}>
+              <PopoverArrow />
+              <PopoverBody>{item.name}</PopoverBody>
+            </PopoverContent>
+          </Popover>
         )
       })}
     </List>

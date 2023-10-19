@@ -6,6 +6,7 @@ export interface Instances {
     user_id: string
     updated_at: string
     created_at: string
+    status: string
     reports: [{
         url: string
         domain: string
