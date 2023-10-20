@@ -21,7 +21,7 @@ function App() {
   const { user, loading, token } = useAuthorizer()
 
   const httpLink = createHttpLink({
-      uri: 'https://api.telow.com/v1/graphql'
+      uri: process.env.REACT_APP_API_URL
   });
 
   // AWS.config.update({
