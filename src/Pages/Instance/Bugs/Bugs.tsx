@@ -180,7 +180,7 @@ const Bugs: FC<BugsProps> = (props) => {
           width: '100%',
           backgroundColor: '#f7f7f7'
         }}>
-          <Box height={'100%'} width={'30%'} display={'inline-block'} mt={10}>
+          <Box height={'100%'} width={{base:'70%', md:'30%'}} display={'inline-block'} mt={10}>
              <Heading fontSize={'xl'} fontWeight={'600'} mt={4}>
               No Bug!
             </Heading>
