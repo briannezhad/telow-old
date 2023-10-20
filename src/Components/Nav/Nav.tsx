@@ -5,7 +5,6 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { Link, useNavigate} from 'react-router-dom';
 import './Nav.scss'
 import Logo from '../../assets/images/telow-logo.svg'
-import Notifications from '../Notifications/Notifications';
 
 interface NavProps {}
 
