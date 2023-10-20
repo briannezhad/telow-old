@@ -30,11 +30,15 @@ const Instance: FC<InstanceProps> = (props) => {
     <div>
       <Header title={`${instance?.domain ? instance?.domain : "Instance"} | Telow`} />
       <Grid templateColumns='repeat(18, 1fr)'>
-        <GridItem colSpan={{base: 18, md: 1}} as={'aside'} 
+        <GridItem colSpan={{base: 18, md: 1}} 
+            as={'aside'} 
             bg={'#fff'} 
             minHeight={{md: '100vh'}} 
             borderRight={'1px solid #e8e8e8'}
-            p={'30px'}>
+            py={'30px'}
+            alignItems={{base: "left"}}
+            borderWidth={{base: 1}} borderColor={'#e8e8e8'}
+            px={{base: '30px', md: '0px'}}>
             <MenuSidebar menuItems={menu} notificationMenu={true}/>
         </GridItem>
         <GridItem colSpan={{base: 18, md: 17}} as={'main'}>

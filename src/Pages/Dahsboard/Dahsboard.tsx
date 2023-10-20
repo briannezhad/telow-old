@@ -115,12 +115,16 @@ const Dahsboard: FC<DahsboardProps> = () => {
          <Divider borderColor={'blackAlpha.200'} />
          {!delinquent ? (
          <Grid templateColumns='repeat(18, 1fr)' style={{backgroundColor: '#e8eaf0'}} height={'100vh'} gridTemplateRows={'min-content'}>
-            <GridItem colSpan={{base: 18, md: 1}} backgroundColor={'#f3f7ff'} height={'100vh'} overflowY={'scroll'}
+            <GridItem colSpan={{base: 18, md: 1}} backgroundColor={'#f3f7ff'} overflowY={'scroll'}
                as={'aside'} 
                bg={'#fff'} 
                minHeight={{md: '100vh'}} 
                borderRight={'1px solid #e8e8e8'}
-               py={'30px'}>
+               py={'30px'}
+               alignItems={{base: "left"}}
+               borderWidth={{base: 1}} borderColor={'#e8e8e8'}
+               px={{base: '30px', md: '0px'}}
+               >
                <MenuSidebar menuItems={[]} notificationMenu={true} />
             </GridItem>
             <GridItem colSpan={{base: 18, md: 17}}>

@@ -1,11 +1,12 @@
 import React, { FC, useEffect, useState } from 'react';
 import './MenuSidebar.scss';
-import { Avatar, AvatarBadge, Drawer, DrawerContent, DrawerOverlay, List, ListIcon, ListItem, useDisclosure, useToast } from '@chakra-ui/react';
+import { Avatar, AvatarBadge, Drawer, DrawerContent, DrawerOverlay, HStack, List, ListIcon, ListItem, Stack, useDisclosure, useToast } from '@chakra-ui/react';
 import { NavLink } from 'react-router-dom';
 import { IoIosNotificationsOutline } from 'react-icons/io';
 import Notifications from '../Notifications/Notifications';
 import { HeadlessService, FetchResult, ISession, } from '@novu/headless';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
+
 
 interface MenuSidebarProps {
   notificationMenu?: boolean,
@@ -65,13 +66,14 @@ const MenuSidebar: FC<MenuSidebarProps> = (props) => {
 
   return (
     <List spacing={6} textAlign={'center'}>
+      <Stack direction={{base: 'row', md: 'column'}} gap={7} justifyContent={'space-between'}>
       {props.notificationMenu && 
         <ListItem onClick={notificationHandler} cursor={'pointer'}>
-          <NavLink to='#'>
-            <Avatar size={'sm'} icon={<IoIosNotificationsOutline fontSize='1.25rem' />} backgroundColor={'#000'}>
-                <AvatarBadge p={2} boxSize="1.75em" bg="red.500">{unseenCount}</AvatarBadge>
-            </Avatar>
-          </NavLink>
+              <NavLink to='#'>
+                <Avatar size={'sm'} icon={<IoIosNotificationsOutline fontSize='1.25rem' />} backgroundColor={'#000'}>
+                    <AvatarBadge p={2} boxSize="1.75em" bg="red.500">{unseenCount}</AvatarBadge>
+                </Avatar>
+              </NavLink>
           <Drawer placement={'left'} onClose={onClose} isOpen={isOpen} size={'sm'}>
             <DrawerOverlay />
             <DrawerContent>
@@ -89,6 +91,7 @@ const MenuSidebar: FC<MenuSidebarProps> = (props) => {
           </ListItem>
         )
       })}
+      </Stack>
     </List>
   )
 };
