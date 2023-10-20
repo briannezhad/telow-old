@@ -10,7 +10,7 @@ import moment from 'moment';
 import HistoryChart from '../HistoryChart/HistoryChart';
 import { Bug } from '../../API/Model/Bugs.model';
 import { useGetInstanceBugs } from '../../API/Hooks/Bugs';
-
+import Screenshot from './Screenshot/Screenshot';
 interface InstanceCardsProps {
   instance?: Instances
 }
@@ -65,10 +65,9 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
       return moment(eventdate).diff(todayDate, 'days');
   }
   
-
-
   return (
     <Card borderTop={'5px solid #1a1a1a'} height={'100%'}>
+        <Screenshot url={props.instance?.domain as string} />
         <CardBody>
           <Flex alignItems={'center'} justifyContent={'space-between'}>
               <Flex>

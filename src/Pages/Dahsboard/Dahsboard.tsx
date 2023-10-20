@@ -133,15 +133,17 @@ const Dahsboard: FC<DahsboardProps> = () => {
                {instances && instances?.length > 0 ? (
                   <>
                   {instances &&  instances.map((instance: Instances)=>{
-                     return(<>
-                        {instance.status == "active" &&
-                           <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
-                              <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
-                                 <InstanceCards instance={instance} />
-                              </Link>
-                           </GridItem>
-                        }
-                     </>)
+                     return(
+                        <>
+                           {instance.status == "active" &&
+                              <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
+                                 <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
+                                    <InstanceCards instance={instance} />
+                                 </Link>
+                              </GridItem>
+                           }
+                        </>
+                     )
                   })}
                   </>
                ):(
@@ -151,7 +153,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                         display: 'inline-block',
                         width: '100%',
                      }}>
-                        <Box height={'100%'} width={{base: '70%',md:'30%'}} display={'inline-block'} mt={10}>
+                        <Box height={'100%'} width={'30%'} display={'inline-block'} mt={10}>
                            <Lottie
                               style={{
                                  width: '60%',
