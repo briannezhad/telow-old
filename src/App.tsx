@@ -1,17 +1,8 @@
 import { RouterProvider} from 'react-router-dom';
 import './App.scss';
-import {
-  useAuthorizer,
-} from '@authorizerdev/authorizer-react';
-
+import {useAuthorizer} from '@authorizerdev/authorizer-react';
 import { Center, Spinner} from '@chakra-ui/react';
 import LiveSupport from './Components/LiveSupport/LiveSupport';
-import AWS from 'aws-sdk';
-
-
-/**
- * Routers
- */
 import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
 import { ApolloClient, ApolloProvider, InMemoryCache, createHttpLink } from '@apollo/client';
@@ -21,14 +12,8 @@ function App() {
   const { user, loading, token } = useAuthorizer()
 
   const httpLink = createHttpLink({
-      uri: process.env.REACT_APP_API_URL
+      uri: process.env.REACT_APP_API_URL,
   });
-
-  // AWS.config.update({
-  //   region: process.env.REACT_APP_AWS_ACCESS_REGION,
-  //   accessKeyId: process.env.REACT_APP_AWS_ACCESS_KEY,
-  //   secretAccessKey: process.env.REACT_APP_AWS_SECRET_KEY
-  // })
 
   const authLink = setContext((_, { headers }) => {
       return {
