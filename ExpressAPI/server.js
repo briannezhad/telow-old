@@ -1,6 +1,5 @@
 const express = require('express');
 const app = express();
-const port = process.env.PORT || 5001;
 const puppeteer = require('puppeteer');
 const cors = require('cors');
 
@@ -27,6 +26,6 @@ app.get('/screenshot', async (req, res) => {
   }
 });
 
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+app.listen(50001, () => {
+  console.log(`Server is running on port 5001`);
 });
