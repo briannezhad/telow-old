@@ -5,7 +5,7 @@ FROM node:18
 WORKDIR /app
 
 # Copy package.json and package-lock.json to the working directory
-COPY package*.json ./
+COPY ./package.json /app/package.json
 
 # Install app dependencies
 RUN yarn install --production --ignore-engines
