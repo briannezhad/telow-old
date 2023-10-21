@@ -21,7 +21,7 @@ const BugInfo: FC<BugInfoProps> = () => {
             <TabList backgroundColor={'white'}>
               <Tab>Details</Tab>
             </TabList>
-            <TabPanels>
+            <TabPanels pb={{base: '45px'}}>
               {bug && (
               <>
                 <BugDetails bug={bug} />

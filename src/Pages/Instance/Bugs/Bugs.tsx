@@ -17,6 +17,7 @@ import { BsWordpress } from 'react-icons/bs';
 import { IoClipboard, IoClipboardOutline, IoSearchOutline } from 'react-icons/io5';
 import { useParams} from 'react-router-dom';
 import { Resizable } from 're-resizable';
+import { float } from 'aws-sdk/clients/cloudfront';
 
 interface BugsProps {}
 
@@ -34,6 +35,7 @@ const Bugs: FC<BugsProps> = (props) => {
 
   useEffect(()=>{
     setValue(activeInstance.id)
+    console.log(window.innerWidth)
   })
   
   useEffect(()=>{
@@ -110,13 +112,13 @@ const Bugs: FC<BugsProps> = (props) => {
   }
 
   return (
-    <Box>
+    <Box overflow={{base: 'hidden', md: 'initial'}}>
       {getBugs?.length !== 0 && activeInstance ? (
         <>
           <Grid templateColumns='repeat(12, 1fr)' background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
             <Resizable 
               defaultSize={{
-                width: window.innerWidth / 2.5,
+                width: window.innerWidth > 768 ? window.innerWidth / 2.5 : window.innerWidth,
                 height: '100%',
               }}
               
@@ -124,7 +126,7 @@ const Bugs: FC<BugsProps> = (props) => {
             >
 
             
-            <GridItem colSpan={3}>
+            <GridItem colSpan={{base: 12, md: 3}}>
               <Box padding={'25px'}>
                 <Box maxWidth={'350px'}>
                   <HistoryChart data={getBugs} chartHeader={true} />
@@ -161,7 +163,7 @@ const Bugs: FC<BugsProps> = (props) => {
               <Box id='dragger'></Box>
             </GridItem>
             </Resizable>
-            <GridItem colSpan={11}  backgroundColor={'rgb(43 43 43)'} className='details'>
+            <GridItem colSpan={{base: 12, md: 11}}  backgroundColor={'rgb(43 43 43)'} className='details'>
               <Box overflowY={'scroll'}>
                 {selectedRow && (
                   <>
