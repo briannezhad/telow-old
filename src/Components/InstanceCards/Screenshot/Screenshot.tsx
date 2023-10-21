@@ -8,14 +8,13 @@ interface ScreenshotProps {
 
 const Screenshot: FC<ScreenshotProps> = (props) => {
   const [screenshot, setScreenshot] = useState<any>();
-  const expressURL = `${window.location.protocol}//${window.location.hostname}:5001`
   useEffect(()=>{
-    if(expressURL){
+    if(process.env.REACT_APP_EXPRESS_API_URL){
       const fetchCurrentScreenshot = async (url: string) => {
         
         try {
           axios
-          .get(`${expressURL}/screenshot?url=${url}`)
+          .get(`${process.env.REACT_APP_EXPRESS_API_URL}/screenshot?url=${url}`)
           .then((response) => {
             const imageDataUrl = response.data.image;
             setScreenshot(imageDataUrl);
