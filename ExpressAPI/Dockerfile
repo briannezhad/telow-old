@@ -1,5 +1,5 @@
 # Fetching the minified node image on apline linux
-FROM node:slim
+FROM node:18.14.0
 
 # Declaring env
 ENV NODE_ENV production
