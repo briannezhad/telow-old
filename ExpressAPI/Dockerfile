@@ -11,8 +11,7 @@ WORKDIR /express
 COPY . .
 
 # Installing dependencies
-RUN npm install -g yarn
-RUN yarn install
+RUN npm install
 
 # Starting our application
 CMD [ "node", "server.js" ]
