@@ -72,7 +72,7 @@
     "zustand": "^4.4.1"
   },
   "scripts": {
-    "start": "nodemon server.js & react-scripts start",
+    "start": "nodemon ./TelowExpressAPI/server.ts & react-scripts start",
     "build": "react-scripts --max_old_space_size=4096 build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
