@@ -74,6 +74,7 @@
   "scripts": {
     "start": "nodemon ./ExpressAPI/server.js & react-scripts start",
     "build": "react-scripts --max_old_space_size=4096 build",
+    "server": "node ./ExpressAPI/server.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
