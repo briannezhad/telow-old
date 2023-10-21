@@ -8,8 +8,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install app dependencies
-RUN npm install -g yarn
-RUN yarn install
+RUN yarn install --production --ignore-engines
 
 # Copy the rest of the application code to the working directory
 COPY . .
