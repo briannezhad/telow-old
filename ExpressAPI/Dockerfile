@@ -14,7 +14,7 @@ RUN yarn install --production --ignore-engines
 COPY . .
 
 # Expose the port your Express.js application will run on (change 3000 to your desired port)
-EXPOSE 5000
+EXPOSE 5001
 
 # Define the command to run your Express.js application
 CMD ["node", "server.js"] 

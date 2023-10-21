@@ -26,6 +26,6 @@ app.get('/screenshot', async (req, res) => {
   }
 });
 
-app.listen(50001, () => {
+app.listen(5001, () => {
   console.log(`Server is running on port 5001`);
 });
