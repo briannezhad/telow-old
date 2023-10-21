@@ -2,10 +2,10 @@
 FROM node:18
 
 # Set the working directory inside the container
-WORKDIR .
+WORKDIR /app
 
 # Copy package.json and package-lock.json to the working directory
-COPY ./ExpressAPI/package.json package.json
+COPY ./ExpressAPI/* /app
 
 # Install app dependencies
 RUN yarn install --production --ignore-engines
