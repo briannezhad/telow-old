@@ -1,20 +1,20 @@
-# Fetching the minified node image on apline linux
-FROM node:18.14.0
+# Use an official Node.js runtime as a parent image
+FROM node:18
 
-# Declaring env
-ENV NODE_ENV production
+# Set the working directory inside the container
+WORKDIR /app
 
-# Setting up the work directory
-WORKDIR /express
+# Copy package.json and package-lock.json to the working directory
+COPY package*.json ./
 
-# Copying all the files in our project
-COPY . .
-
-# Installing dependencies
+# Install app dependencies
 RUN npm install
 
-# Starting our application
-CMD [ "node", "server.js" ]
+# Copy the rest of the application code to the working directory
+COPY . .
 
-# Exposing server port
+# Expose the port your Express.js application will run on (change 3000 to your desired port)
 EXPOSE 5000
+
+# Define the command to run your Express.js application
+CMD ["node", "server.js"] 
