@@ -11,6 +11,7 @@ app.get('/screenshot', async (req, res) => {
   if (!url) {
     return res.status(400).json({ error: 'URL parameter is required' });
   }
+  
 
   try {
     const browser = await puppeteer.launch({
@@ -23,6 +24,7 @@ app.get('/screenshot', async (req, res) => {
     await browser.close();
     res.json({ image: dataUrl });
   } catch (error) {
+    console.error('ISSUE', error)
     res.status(500).json({ error: error });
   }
 });
