@@ -13,9 +13,10 @@ app.get('/screenshot', async (req, res) => {
   }
 
   try {
-    const browser = await puppeteer.launch();
+    const browser = await puppeteer.launch({
+      headless: 'new',
+    });
     const page = await browser.newPage();
-    console.log(browser)
     await page.goto(url);
     const screenshot = await page.screenshot();
     const dataUrl = `data:image/png;base64,${screenshot.toString('base64')}`;

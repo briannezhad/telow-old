@@ -10,6 +10,6 @@
     "puppeteer": "^21.4.0"
   },
   "scripts": {
-    "server": "node server.js"
+    "server": "DEBUG=express:* node server.js"
   }
 }
