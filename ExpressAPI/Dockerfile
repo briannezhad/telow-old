@@ -1,6 +1,13 @@
 # Use an official Node.js runtime as a parent image
 FROM node:18
 
+RUN apt-get update && \
+    apt-get install -y \
+    libnss3 \
+    libgconf-2-4 \
+    libxss1 \
+    libasound2
+
 # Set the working directory inside the container
 WORKDIR /app
 
