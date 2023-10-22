@@ -1,9 +1,24 @@
 const express = require('express');
 const app = express();
+require('dotenv').config();
 const puppeteer = require('puppeteer');
 const cors = require('cors');
 
-app.use(cors()); // Enable CORS
+// Define a whitelist of allowed origins
+const whitelist = [process.env.ALLOWED_ORIGIN, 'https://app.telow.com'];
+
+// Configure CORS options
+const corsOptions = {
+  origin: function (origin, callback) {
+    if (whitelist.indexOf(origin) !== -1 || !origin) {
+      callback(null, true); // Allow the request
+    } else {
+      callback(new Error('Not allowed by CORS')); // Deny the request
+    }
+  },
+};
+
+app.use(cors(corsOptions)); // Enable CORS for whitelist hosts
 
 app.get('/screenshot', async (req, res) => {
   const { url } = req.query;
