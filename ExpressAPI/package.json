@@ -12,6 +12,6 @@
   },
   "scripts": {
     "dev": "DEBUG=express:* nodemon server.js",
-    "server": "node server.js"
+    "server": "nodemon server.js"
   }
 }
