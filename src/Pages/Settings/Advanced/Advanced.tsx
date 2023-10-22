@@ -1,5 +1,5 @@
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
-import { Grid, Box, GridItem, FormControl, FormLabel, Input, FormErrorMessage, Button, FormHelperText, useToast, Heading, useDisclosure, Modal, ModalBody, ModalContent, ModalOverlay, Spinner, ModalFooter, ModalCloseButton, ModalHeader, Select,  } from '@chakra-ui/react';
+import { Grid, Box, GridItem, FormControl, FormLabel, Input, FormErrorMessage, Button, FormHelperText, useToast, Select } from '@chakra-ui/react';
 import { Field, Form, Formik } from 'formik';
 import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -17,9 +17,8 @@ const Advanced: FC<AdvancedProps> = () => {
   const [openAIVersion, setOpenVerison] = useState<string>()
   const [updateUserOptions]  = useMutation(UPDATE_User_Options_OpenAI)
   const [stripe, setStripe] = useState<Stripe>()
-  const { user, authorizerRef } = useAuthorizer()
+  const { user } = useAuthorizer()
   const toast = useToast()
-  const { isOpen, onOpen, onClose } = useDisclosure()
 
   useEffect(()=>{
     if(userOptions?.openAI){
@@ -35,21 +34,18 @@ const Advanced: FC<AdvancedProps> = () => {
     }
   }, [userOptions?.openAI])
 
-  const onDeleteAccount = async () => {
-    const checkStripeUser = await stripe?.customers.list({email: user?.email})
-    if(checkStripeUser?.data){
-      const deleteStripe = await stripe?.customers.del(checkStripeUser.data[0].id)
-      if(deleteStripe){
-        onClose()
-        toast({
-          title: 'Account Deleted.',
-          status: 'success',
-          duration: 9000,
-          isClosable: true,
-        })
-      }
+  // Define a function to format the input value
+  const  formatAsteriskInput = (value: string): string => {
+    if (value.length >= 8) {
+      const first3Characters = value.slice(0, 3);
+      const last5Characters = value.slice(-5);
+      const asteriskValue = first3Characters + '*'.repeat(value.length - 8) + last5Characters;
+      return asteriskValue;
+    } else {
+      return value;
     }
-  }
+  };
+
 
   return (
     <Grid templateColumns='repeat(12, 1fr)' mt={5} gap={5} px={5}>
@@ -58,7 +54,7 @@ const Advanced: FC<AdvancedProps> = () => {
           <Formik
             enableReinitialize={true}
             initialValues={{ 
-              openAIKey: openAIKey,
+              openAIKey: formatAsteriskInput(openAIKey),
               openAIVersion: openAIVersion
             }}
             onSubmit={(values, actions) => {
@@ -95,7 +91,7 @@ const Advanced: FC<AdvancedProps> = () => {
                         <FormControl>
                           <FormLabel>Open AI Key</FormLabel>
                           <FormHelperText>To get help from Telow AI prompts, you must enter your OpenAI key. <Link target='_blank' style={{color: '#6e94ab'}} to="https://help.openai.com/en/articles/4936850-where-do-i-find-my-secret-api-key">How to find my key?</Link></FormHelperText>
-                          <Input fontFamily={'monospace'} mt={3} border={'2px solid #d2e0f1'} {...field} variant='filled' size={'lg'} placeholder='sk-xxxxxxxxxxxxx'/>
+                          <Input  fontFamily={'monospace'} mt={3} border={'2px solid #d2e0f1'} {...field} variant='filled' size={'lg'} placeholder='sk-xxxxxxxxxxxxx'/>
                           <FormErrorMessage>{form.errors.openAiKey}</FormErrorMessage>
                         </FormControl>
                         </>
