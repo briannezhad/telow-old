@@ -72,7 +72,7 @@
     "zustand": "^4.4.1"
   },
   "scripts": {
-    "start": "DEBUG=express:* nodemon ./ExpressAPI/server.js & react-scripts start",
+    "start": "nodemon ./ExpressAPI/server.js & react-scripts start",
     "build": "react-scripts --max_old_space_size=4096 build",
     "server": "node ./ExpressAPI/server.js",
     "test": "react-scripts test",
