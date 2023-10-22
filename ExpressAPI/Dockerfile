@@ -8,6 +8,7 @@ WORKDIR /app
 COPY ./ExpressAPI/* /app
 
 # Install app dependencies
+RUN yarn global add nodemon
 RUN yarn install --production --ignore-engines
 
 # Copy the rest of the application code to the working directory
