@@ -1,5 +1,5 @@
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
-import { Grid, Box, GridItem, FormControl, FormLabel, Input, FormErrorMessage, Button, FormHelperText, useToast, Select } from '@chakra-ui/react';
+import { Grid, Box, GridItem, FormControl, FormLabel, Input, FormErrorMessage, Button, FormHelperText, useToast, Select,  } from '@chakra-ui/react';
 import { Field, Form, Formik } from 'formik';
 import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -35,7 +35,7 @@ const Advanced: FC<AdvancedProps> = () => {
   }, [userOptions?.openAI])
 
   // Define a function to format the input value
-  const  formatAsteriskInput = (value: string): string => {
+  const formatAsteriskInput = (value: string): string => {
     if (value.length >= 8) {
       const first3Characters = value.slice(0, 3);
       const last5Characters = value.slice(-5);
@@ -60,7 +60,7 @@ const Advanced: FC<AdvancedProps> = () => {
             onSubmit={(values, actions) => {
               setTimeout(() => {
                 updateUserOptions({variables: {
-                    openAIKey: values.openAIKey,
+                    openAIKey: openAIKey,
                     openAIVersion: values.openAIVersion,
                     user_id: user?.id
                 }, onCompleted(data: any) {
@@ -91,7 +91,7 @@ const Advanced: FC<AdvancedProps> = () => {
                         <FormControl>
                           <FormLabel>Open AI Key</FormLabel>
                           <FormHelperText>To get help from Telow AI prompts, you must enter your OpenAI key. <Link target='_blank' style={{color: '#6e94ab'}} to="https://help.openai.com/en/articles/4936850-where-do-i-find-my-secret-api-key">How to find my key?</Link></FormHelperText>
-                          <Input  fontFamily={'monospace'} mt={3} border={'2px solid #d2e0f1'} {...field} variant='filled' size={'lg'} placeholder='sk-xxxxxxxxxxxxx'/>
+                          <Input fontFamily={'monospace'} mt={3} border={'2px solid #d2e0f1'}  {...field} onChange={(data)=>{setOpenAIKey(data.target.value)}} variant='filled' size={'lg'} placeholder='sk-xxxxxxxxxxxxx'/>
                           <FormErrorMessage>{form.errors.openAiKey}</FormErrorMessage>
                         </FormControl>
                         </>
