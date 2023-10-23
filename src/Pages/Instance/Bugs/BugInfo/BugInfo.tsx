@@ -23,12 +23,7 @@ const BugInfo: FC<BugInfoProps> = () => {
             </TabList>
             <TabPanels pb={{base: '45px'}}>
               {bug && (
-              <>
                 <BugDetails bug={bug} />
-                <Box p={4}>
-                  <BugAI bug={bug} />
-                </Box>
-              </>
               )}
             </TabPanels>
           </Tabs>

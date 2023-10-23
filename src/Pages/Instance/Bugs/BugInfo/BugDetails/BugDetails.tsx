@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { a11yDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 import { Bug } from '../../../../../API/Model/Bugs.model';
+import BugAI from '../BugAI/BugAI';
 
 
 interface BugDetailsProps {
@@ -14,7 +15,7 @@ interface BugDetailsProps {
 const BugDetails: FC<BugDetailsProps> = (props) => {
   
   return (
-      <>
+      <TabPanel pb={{base: '45px'}}>
         <Box mb={5}>
           <Heading as="h4" fontSize={'sm'} color={'white'}>
             {props.bug?.type.toLocaleLowerCase()}
@@ -68,7 +69,8 @@ const BugDetails: FC<BugDetailsProps> = (props) => {
           </Table>
         </TableContainer>
         </Box>
-      </>
+        <BugAI bug={props.bug} />
+      </TabPanel>
   )
 }
 

@@ -124,7 +124,7 @@ const BugAI: FC<BugAIProps> = (props) => {
         {AIResponse ? (
           <>
             <Heading as="h4" fontSize={'sm'}  color={'white'} mt={5}>
-              AI Response | {props.bug?.ai_responses[0].api_version}
+              AI Response | {props.bug?.ai_responses[0] && props.bug?.ai_responses[0].api_version}
             </Heading>
             <Box margin={'auto'} mt={5} color={'white'} p={'35px'} pt={0} >
               <ReactMarkdown 
