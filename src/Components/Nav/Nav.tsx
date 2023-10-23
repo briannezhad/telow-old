@@ -1,10 +1,11 @@
 import React, { FC } from 'react';
-import { Flex, Image, Spacer, Avatar, Menu, MenuList, MenuItem, MenuButton, Button, Text, Box  } from '@chakra-ui/react';
+import { Flex, Image, Spacer, Avatar, Menu, MenuList, MenuItem, MenuButton, Button, Text, Box, List  } from '@chakra-ui/react';
 import { ChevronDownIcon } from '@chakra-ui/icons';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { Link, useNavigate} from 'react-router-dom';
 import './Nav.scss'
 import Logo from '../../assets/images/telow-logo.svg'
+import MenuItemNotification from '../Notifications/MenuItemNotification/MenuItemNotification';
 
 interface NavProps {}
 
@@ -19,7 +20,9 @@ const Nav: FC<NavProps> = () => {
      setUser(null)
      setToken(null)
      route('/')
+
   }
+  
 
   return(
     <Flex as={"nav"} className='navigation' px={3} py={1}>
@@ -27,6 +30,9 @@ const Nav: FC<NavProps> = () => {
             <Image maxWidth={'120px'} src={Logo} />
         </Link>
         <Spacer />
+        <List visibility={{base: 'visible', md: 'hidden'}}>
+            <MenuItemNotification />
+        </List>
         {user ? (
             <Box>
                 <Menu>
@@ -44,9 +50,11 @@ const Nav: FC<NavProps> = () => {
                     </MenuList>
                 </Menu>
             </Box>
+            
         ):(
             <Text>No User</Text>
         )}
+        
     </Flex>
   )
 };

@@ -115,7 +115,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
          <Divider borderColor={'blackAlpha.200'} />
          {!delinquent ? (
          <Grid templateColumns='repeat(18, 1fr)' style={{backgroundColor: '#e8eaf0'}} height={'100vh'} gridTemplateRows={'min-content'}>
-            <GridItem colSpan={{base: 18, md: 1}} backgroundColor={'#f3f7ff'} overflowY={'scroll'}
+            <GridItem visibility={{base: 'hidden', md: 'visible'}} colSpan={{base: 18, md: 1}} backgroundColor={'#f3f7ff'} overflowY={'scroll'}
                as={'aside'} 
                bg={'#fff'} 
                minHeight={{md: '100vh'}} 
@@ -125,7 +125,9 @@ const Dahsboard: FC<DahsboardProps> = () => {
                borderWidth={{base: 1}} borderColor={'#e8e8e8'}
                px={{base: '30px', md: '0px'}}
                >
+            
                <MenuSidebar menuItems={[]} notificationMenu={true} />
+    
             </GridItem>
             <GridItem colSpan={{base: 18, md: 17}}>
                <Grid templateColumns='repeat(12, 1fr)' gap={5} gridTemplateRows={'min-content'} padding={'25px'}>
@@ -153,7 +155,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                         display: 'inline-block',
                         width: '100%',
                      }}>
-                        <Box height={'100%'} width={'30%'} display={'inline-block'} mt={10}>
+                        <Box height={'100%'} width={{base: '70%', md:'30%'}} display={'inline-block'} mt={10}>
                            <Lottie
                               style={{
                                  width: '60%',
