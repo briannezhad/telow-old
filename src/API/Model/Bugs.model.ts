@@ -10,6 +10,7 @@ export interface Bug {
     instance_id: string
     resolved: string
     error_code: string
+    note: string
     ai_responses: [{
         response: string
         user_id: string

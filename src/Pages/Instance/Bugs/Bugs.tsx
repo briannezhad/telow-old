@@ -35,7 +35,6 @@ const Bugs: FC<BugsProps> = (props) => {
 
   useEffect(()=>{
     setValue(activeInstance.id)
-    console.log(window.innerWidth)
   })
   
   useEffect(()=>{

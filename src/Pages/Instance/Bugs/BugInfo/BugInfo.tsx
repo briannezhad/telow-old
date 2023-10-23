@@ -1,12 +1,12 @@
 import React, { FC} from 'react';
 import './BugInfo.scss'
-import { Bug } from '../../API/Model/Bugs.model';
 import { Box, Spinner, TabPanels} from '@chakra-ui/react';
 import { Tabs, TabList, Tab } from '@chakra-ui/react'
 import BugDetails from './BugDetails/BugDetails';
 import { useParams} from 'react-router-dom';
-import { useGetSingleBug } from '../../API/Hooks/Bugs';
 import BugAI from './BugAI/BugAI';
+import { Bug } from '../../../../API/Model/Bugs.model';
+import { useGetSingleBug } from '../../../../API/Hooks/Bugs';
 
 interface BugInfoProps {}
 

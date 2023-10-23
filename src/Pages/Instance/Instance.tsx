@@ -10,8 +10,8 @@ import Bugs from './Bugs/Bugs';
 import { useGetSingleInstance } from '../../API/Hooks/Instances'
 import InstanceSettings from './InstanceSettings/InstanceSettings';
 import { Instances } from '../../API/Model/Instances.model';
-import BugInfo from '../../Components/BugInfo/BugInfo';
-import BugDetails from '../../Components/BugInfo/BugDetails/BugDetails';
+import BugInfo from './Bugs/BugInfo/BugInfo';
+import BugDetails from './Bugs/BugInfo/BugDetails/BugDetails';
 import { useActiveInstanceStore } from '../../States/instancesStore';
 
 interface InstanceProps {}

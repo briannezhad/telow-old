@@ -52,6 +52,7 @@ export const GET_Single_Instance = gql`
                 type
                 language
                 resolved
+                note
             }
         }
     }

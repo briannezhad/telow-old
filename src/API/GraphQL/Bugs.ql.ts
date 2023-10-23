@@ -21,6 +21,7 @@ export const GET_Bugs_Per_Instance = gql`
             instance_id
             resolved
             error_code
+            note
             ai_responses {
                 response
                 user_id
@@ -43,11 +44,27 @@ export const GET_Single_Bug = gql`
             error_code
             domain
             created_at
+            note
             ai_responses {
                 response
                 user_id
                 id
                 api_version
+            }
+        }
+    }
+`
+
+
+
+export const UPDATE_Bug_Note = gql`
+    mutation UpdateBugNote($id: Int!, $note: String!) {
+        update_reports(where: {id: {_eq: $id}}, _set: {
+                note: $note
+            }) {
+            returning {
+                id
+                note
             }
         }
     }
