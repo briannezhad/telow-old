@@ -1,12 +1,12 @@
 import { createBrowserRouter } from 'react-router-dom';
 import Dahsboard from '../Pages/Dahsboard/Dahsboard';
-import Instance from '../Pages/Instance/Instance';
-import InstanceSettings from '../Pages/Instance/InstanceSettings/InstanceSettings';
+import Instance from '../Pages/Dahsboard/Instance/Instance';
+import InstanceSettings from '../Pages/Dahsboard/Instance/InstanceSettings/InstanceSettings';
 import Settings from '../Pages/Settings/Settings';
-import Bugs from '../Pages/Instance/Bugs/Bugs';
-import BugInfo from '../Pages/Instance/Bugs/BugInfo/BugInfo';
-import BugDetails from '../Pages/Instance/Bugs/BugInfo/BugDetails/BugDetails';
-import BugAI from '../Pages/Instance/Bugs/BugInfo/BugAI/BugAI';
+import Bugs from '../Pages/Dahsboard/Instance/Bugs/Bugs';
+import BugInfo from '../Pages/Dahsboard/Instance/Bugs/BugInfo/BugInfo';
+import BugDetails from '../Pages/Dahsboard/Instance/Bugs/BugInfo/BugDetails/BugDetails';
+import BugAI from '../Pages/Dahsboard/Instance/Bugs/BugInfo/BugAI/BugAI';
 import Profile from '../Pages/Settings/Profile/Profile';
 import Advanced from '../Pages/Settings/Advanced/Advanced';
 import Billing from '../Pages/Settings/Billing/Billing';
@@ -16,7 +16,46 @@ const MainRouter = createBrowserRouter([
     {
         path: "/",
         element: <Dahsboard />,
-        errorElement: <NotFound />
+        errorElement: <NotFound />,
+        children: [
+            {
+                path: "/instance/:id/*",
+                errorElement: <NotFound />,
+                element: <Instance />,
+                children: [
+                    {
+                        path: 'settings',
+                        element: <InstanceSettings />,
+                    },
+                    {
+                        path: 'bugs/*',
+                        element: <Bugs />,
+                        errorElement: <NotFound />,
+                        children: [
+                            {
+                                path: 'item', 
+                                element: <BugInfo />,
+                                errorElement: <NotFound />,
+                                children: [
+                                    {
+                                        path: ':id', 
+                                        element: <BugDetails />,
+                                        errorElement: <NotFound />,
+                                        children: [
+                                            {
+                                                path: 'AI',
+                                                element: <BugAI />,
+                                                errorElement: <NotFound />,
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
     },
     {
         path: "/settings/*",
@@ -28,43 +67,6 @@ const MainRouter = createBrowserRouter([
             {path: 'advanced', element: <Advanced />, errorElement: <NotFound />,}
         ]
     },
-    {
-        path: "/instance/:id/*",
-        errorElement: <NotFound />,
-        element: <Instance />,
-        children: [
-            {
-                path: 'settings',
-                element: <InstanceSettings />,
-            },
-            {
-                path: 'bugs/*',
-                element: <Bugs />,
-                errorElement: <NotFound />,
-                children: [
-                    {
-                        path: 'item', 
-                        element: <BugInfo />,
-                        errorElement: <NotFound />,
-                        children: [
-                            {
-                                path: ':id', 
-                                element: <BugDetails />,
-                                errorElement: <NotFound />,
-                                children: [
-                                    {
-                                        path: 'AI',
-                                        element: <BugAI />,
-                                        errorElement: <NotFound />,
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ]
-            }
-        ]
-    }
 ]);
 
 export default MainRouter

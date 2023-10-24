@@ -1,12 +1,12 @@
 import { FC, useEffect, useState } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import { Grid, GridItem, Heading, Divider, Flex, useToast, Box, Text} from '@chakra-ui/react';
+import { Grid, GridItem, Heading, Divider, Flex, useToast, Box, Text, List, ListItem} from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { useGetInstances } from '../../API/Hooks/Instances';
 import { Instances } from '../../API/Model/Instances.model';
-import InstanceCards from '../../Components/InstanceCards/InstanceCards';
+import InstanceCards from './InstanceCards/InstanceCards';
 import {useActiveInstanceStore}from '../../States/instancesStore';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import Stripe from 'stripe';
@@ -15,6 +15,11 @@ import { GET_User_Options, CREATE_User_Options_With_StripeID } from '../../API/G
 import Lottie from 'lottie-react';
 import RobotSwing from '../../assets/lotties/robot-swing.json'
 import MenuSidebar from '../../Components/MenuSidebar/MenuSidebar';
+import Instance from './Instance/Instance';
+import BugDetails from './Instance/Bugs/BugInfo/BugDetails/BugDetails';
+import BugInfo from './Instance/Bugs/BugInfo/BugInfo';
+import Bugs from './Instance/Bugs/Bugs';
+import InstanceSettings from './Instance/InstanceSettings/InstanceSettings';
 
 
 interface DahsboardProps {}
@@ -98,49 +103,35 @@ const Dahsboard: FC<DahsboardProps> = () => {
    return (
       <Box>
          <Header title="Dashboard | Telow" />
-         <Grid templateColumns='repeat(12, 1fr)' gridTemplateRows={'min-content'} boxShadow={'0px 3px 4px #cccccc30'} borderBottom={'1px solid #d8d8d8'}>
-            <GridItem  colSpan={{base: 12}}>
-               <Flex  px={'25px'} justifyContent={'space-between'} py={5} height={'100%'} alignItems={'center'}>
-                  <Heading m={0} size={'sm'}>
-                     Dashboard
-                  </Heading>
-                  {!delinquent && (
-                     <Flex textAlign={'end'}>
-                        <AddInstance />
-                     </Flex>
-                  )}
-               </Flex>
-            </GridItem>
-         </Grid>
          <Divider borderColor={'blackAlpha.200'} />
          {!delinquent ? (
-         <Grid templateColumns='repeat(18, 1fr)' style={{backgroundColor: '#e8eaf0'}} height={'100vh'} gridTemplateRows={'min-content'}>
-            <GridItem colSpan={{base: 18, md: 1}} backgroundColor={'#f3f7ff'} overflowY={'scroll'}
+         <Grid templateColumns='repeat(24, 1fr)' height={'96.2vh'} style={{backgroundColor: '#e8eaf0'}} >
+            <GridItem colSpan={{base: 24, md: 1}} backgroundColor={'#f3f7ff'} overflowY={'scroll'}
                as={'aside'} 
                bg={'#fff'} 
-               minHeight={{md: '100vh'}} 
-               borderRight={'1px solid #e8e8e8'}
+               borderRight={'1px solid #ccc'}
                py={'30px'}
                alignItems={{base: "left"}}
-               borderWidth={{base: 1}} borderColor={'#e8e8e8'}
                px={{base: '30px', md: '0px'}}
                >
                <MenuSidebar menuItems={[]} notificationMenu={true} />
             </GridItem>
-            <GridItem colSpan={{base: 18, md: 17}}>
-               <Grid templateColumns='repeat(12, 1fr)' gap={5} gridTemplateRows={'min-content'} padding={'25px'}>
-      
+            <GridItem colSpan={{base: 5}}  overflowY={'scroll'}>
+               <Box pt={5} px={5}>
+                  <AddInstance />
+               </Box>
+               <List p={3} spacing={3} pt={'65px'}>
                {instances && instances?.length > 0 ? (
                   <>
                   {instances &&  instances.map((instance: Instances)=>{
                      return(
                         <>
                            {instance.status == "active" &&
-                              <GridItem key={instance.id} colSpan={{base: 12, md: 6, lg: 4, xl: 3}}>
-                                 <Link to={`/instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
+                              <ListItem cursor={'pointer'}> 
+                                 <Link to={`instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
                                     <InstanceCards instance={instance} />
                                  </Link>
-                              </GridItem>
+                              </ListItem>
                            }
                         </>
                      )
@@ -148,7 +139,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                   </>
                ):(
                   <GridItem colSpan={{base: 12}}>
-                     <Box height={'100vh'} style={{
+                     <Box style={{
                         textAlign: 'center',
                         display: 'inline-block',
                         width: '100%',
@@ -169,10 +160,22 @@ const Dahsboard: FC<DahsboardProps> = () => {
                         </Box>
                      </Box>
                   </GridItem>
-                  )}
-               </Grid>
+               )}
+                 
+               </List>
             </GridItem>
-               
+            <GridItem colSpan={{base: 18}} >
+               <Routes>
+                  <Route path="instance/:id/*" element={<Instance />}>
+                     <Route path="bugs" element={<Bugs />}>
+                        <Route path={`item`} element={<BugInfo />}>
+                           <Route path=':id' element={<BugDetails />} />
+                        </Route>
+                     </Route>
+                     <Route path="settings" element={<InstanceSettings />}></Route>
+                  </Route>
+               </Routes>
+            </GridItem>
          </Grid>
          ):(
             <>

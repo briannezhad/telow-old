@@ -57,7 +57,10 @@ const Screenshot: FC<ScreenshotProps> = (props) => {
     <>
       {screenshot && 
         <Image
+          objectFit={'cover'}
+          objectPosition={'top'}
           src={screenshot}
+          maxHeight={'150px'}
         />
       }
     </>

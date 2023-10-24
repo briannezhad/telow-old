@@ -1,23 +1,22 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
-import { Bug } from "../../../API/Model/Bugs.model"
+import { Bug } from "../../../../API/Model/Bugs.model"
 import { Box, Text, Flex, Grid, GridItem, Heading, Divider, useClipboard,  ButtonGroup, Button, IconButton, useToast, Input, InputGroup, InputLeftElement} from '@chakra-ui/react';
-import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
+import { useGetInstanceBugs } from '../../../../API/Hooks/Bugs';
 import { Outlet, Navigate, Link} from 'react-router-dom';
-import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
-import HistoryChart from '../../../Components/HistoryChart/HistoryChart';
+import LanguageIcons from '../../../../Components/LanguageIcons/LanguageIcons';
+import HistoryChart from '../../../../Components/HistoryChart/HistoryChart';
 import {AgGridReact} from 'ag-grid-react'
 import 'ag-grid-community/styles/ag-grid.css';
 import 'ag-grid-community/styles/ag-theme-alpine.css';
 import { ColDef, ColGroupDef} from 'ag-grid-community';
-import { useActiveInstanceStore } from '../../../States/instancesStore';
+import { useActiveInstanceStore } from '../../../../States/instancesStore';
 import Lottie from "lottie-react";
-import DataTraffic from '../../../assets/lotties/data-traffic.json'
+import DataTraffic from '../../../../assets/lotties/data-traffic.json'
 import { BsWordpress } from 'react-icons/bs';
 import { IoClipboard, IoClipboardOutline, IoSearchOutline } from 'react-icons/io5';
 import { useParams} from 'react-router-dom';
 import { Resizable } from 're-resizable';
-import { float } from 'aws-sdk/clients/cloudfront';
 
 interface BugsProps {}
 
@@ -36,6 +35,7 @@ const Bugs: FC<BugsProps> = (props) => {
   useEffect(()=>{
     setValue(activeInstance.id)
   })
+
   
   useEffect(()=>{
     setColumnDefs([
@@ -111,58 +111,52 @@ const Bugs: FC<BugsProps> = (props) => {
   }
 
   return (
-    <Box overflow={{base: 'hidden', md: 'initial'}}>
+    <Box height={'100%'} >
       {getBugs?.length !== 0 && activeInstance ? (
         <>
-          <Grid templateColumns='repeat(12, 1fr)' background={'#f6f6f6'} border={'1px solid #e8e8e8'}>
+          <Grid templateColumns='repeat(12, 1fr)' background={'#f6f6f6'} border={'1px solid #e8e8e8'} height={'100%'}>
             <Resizable 
               defaultSize={{
-                width: window.innerWidth > 768 ? window.innerWidth / 2.5 : window.innerWidth,
-                height: '100%',
+                width: window.innerWidth > 768 ? window.innerWidth / 5 : window.innerWidth,
+                height: '100%'
               }}
-              
-              minHeight={'100%'}
             >
-
-            
-            <GridItem colSpan={{base: 12, md: 3}}>
-              <Box padding={'25px'}>
-                <Box maxWidth={'350px'}>
-                  <HistoryChart data={getBugs} chartHeader={true} />
-                </Box>
-              </Box>
-              <Box className='ag-theme-alpine' style={{height: '100vh'}} borderRight={'1px solid #e8e8e8'} overflowY={'scroll'}>
-                <InputGroup>
-                  <InputLeftElement pointerEvents='none'>
-                    <IoSearchOutline style={{marginTop: '10px'}} size={'1.25em'} color='#949494' />
-                  </InputLeftElement>
-                  <Input 
-                    placeholder='Search for Bug' 
-                    onChange={(data)=>{setBugSearch(data.target.value)}} 
-                    size='lg' 
-                    _focusVisible={{outline: 0}}
-                    style={{
-                      background: 'white',
-                      borderRadius: 0
-                    }}
+              <GridItem colSpan={{base: 12, md: 3}} height={'100%'}>
+                <Box className='ag-theme-alpine' borderRight={'1px solid #e8e8e8'} overflowY={'scroll'} height={'100%'}>
+                  <InputGroup>
+                    <InputLeftElement pointerEvents='none'>
+                      <IoSearchOutline style={{marginTop: '10px'}} size={'1.25em'} color='#949494' />
+                    </InputLeftElement>
+                    <Input 
+                      placeholder='Search for Bug' 
+                      onChange={(data)=>{setBugSearch(data.target.value)}} 
+                      size='lg' 
+                      _focusVisible={{outline: 0}}
+                      style={{
+                        border: 0,
+                        borderBottom: '1px solid #e4e4e4',
+                        background: 'white',
+                        borderRadius: 0
+                      }}
+                    />
+                  </InputGroup>
+                  <AgGridReact
+                    ref={gridRef}
+                    rowData={getBugs}
+                    suppressCellFocus={true}
+                    columnDefs={columnDefs}
+                    defaultColDef={{resizable: true}}
+                    rowSelection='single'
+                    quickFilterText={bugSearch}
+                    onSelectionChanged={onSelectionChanged}
+                    onFirstDataRendered={selectFirstRow}
                   />
-                </InputGroup>
-                <AgGridReact
-                  ref={gridRef}
-                  rowData={getBugs}
-                  suppressCellFocus={true}
-                  columnDefs={columnDefs}
-                  defaultColDef={{resizable: true}}
-                  rowSelection='single'
-                  quickFilterText={bugSearch}
-                  onSelectionChanged={onSelectionChanged}
-                  onFirstDataRendered={selectFirstRow}
-                />
-              </Box>
-              <Box id='dragger'></Box>
-            </GridItem>
+                </Box>
+                <Box id="dragger"></Box>
+              </GridItem>
             </Resizable>
-            <GridItem colSpan={{base: 12, md: 11}}  backgroundColor={'rgb(43 43 43)'} className='details'>
+            {/* </Resizable> */}
+            <GridItem colSpan={{base: 12, md: 11}}  backgroundColor={'white'} className='details'>
               <Box overflowY={'scroll'}>
                 {selectedRow && (
                   <>
@@ -175,13 +169,14 @@ const Bugs: FC<BugsProps> = (props) => {
           </Grid>
         </>
       ): (
-        <Box height={'100vh'} style={{
+        <Box style={{
           textAlign: 'center',
           display: 'inline-block',
           width: '100%',
-          backgroundColor: '#f7f7f7'
+          backgroundColor: '#f7f7f7',
+          height: '100%'
         }}>
-          <Box height={'100%'} width={{base:'70%', md:'30%'}} display={'inline-block'} mt={10}>
+          <Box width={{base:'70%', md:'30%'}} display={'inline-block'} height={'100%'} mt={10}>
              <Heading fontSize={'xl'} fontWeight={'600'} mt={4}>
               No Bug!
             </Heading>

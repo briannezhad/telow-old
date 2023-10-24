@@ -5,8 +5,8 @@ import { Tabs, TabList, Tab } from '@chakra-ui/react'
 import BugDetails from './BugDetails/BugDetails';
 import { useParams} from 'react-router-dom';
 import BugAI from './BugAI/BugAI';
-import { Bug } from '../../../../API/Model/Bugs.model';
-import { useGetSingleBug } from '../../../../API/Hooks/Bugs';
+import { Bug } from '../../../../../API/Model/Bugs.model';
+import { useGetSingleBug } from '../../../../../API/Hooks/Bugs';
 
 interface BugInfoProps {}
 

@@ -1,9 +1,9 @@
 import React, { FC, useEffect } from 'react';
 import './InstanceSettings.scss'
 import { Box, Button, ButtonGroup, Divider, Flex, Grid, GridItem, Heading, IconButton, useClipboard, useToast } from '@chakra-ui/react';
-import DangerZone from '../../../Components/DangerZone/DangerZone';
+import DangerZone from '../../../../Components/DangerZone/DangerZone';
 import { IoClipboard, IoClipboardOutline } from 'react-icons/io5';
-import { useActiveInstanceStore } from '../../../States/instancesStore';
+import { useActiveInstanceStore } from '../../../../States/instancesStore';
 
 
 interface InstanceSettingsProps {}

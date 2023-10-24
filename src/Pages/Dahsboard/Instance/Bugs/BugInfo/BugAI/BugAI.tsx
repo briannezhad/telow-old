@@ -1,18 +1,18 @@
 import { Box, Button, Heading, useToast } from '@chakra-ui/react';
 import React, { FC, useEffect, useState } from 'react';
-import { Bug } from '../../../../../API/Model/Bugs.model';
+import { Bug } from '../../../../../../API/Model/Bugs.model';
 import OpenAI from 'openai';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm'
-import { Create_AI_Response } from '../../../../../API/GraphQL/AI.ql';
-import { GET_Single_Bug } from '../../../../../API/GraphQL/Bugs.ql';
+import { Create_AI_Response } from '../../../../../../API/GraphQL/AI.ql';
+import { GET_Single_Bug } from '../../../../../../API/GraphQL/Bugs.ql';
 import { useMutation } from '@apollo/client';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import {dark} from 'react-syntax-highlighter/dist/esm/styles/prism'
 import markdownStyle from './Markdown.module.scss'
-import { useGetUserOptions } from '../../../../../API/Hooks/UserOptions';
-import { UserOptions } from '../../../../../API/Model/UserOptions.model';
+import { useGetUserOptions } from '../../../../../../API/Hooks/UserOptions';
+import { UserOptions } from '../../../../../../API/Model/UserOptions.model';
 
 interface BugAIProps {
   bug?: Bug
@@ -123,10 +123,10 @@ const BugAI: FC<BugAIProps> = (props) => {
     <Box>
         {AIResponse ? (
           <>
-            <Heading as="h4" fontSize={'sm'}  color={'white'} mt={5}>
+            <Heading as="h4" fontSize={'sm'} mt={5}>
               AI Response | {props.bug?.ai_responses[0] && props.bug?.ai_responses[0].api_version}
             </Heading>
-            <Box margin={'auto'} mt={5} color={'white'} p={'35px'} pt={0} >
+            <Box margin={'auto'} mt={5}  p={'35px'} pt={0} >
               <ReactMarkdown 
                 className={markdownStyle.markdownbody}
                 children={AIResponse} 
@@ -154,14 +154,14 @@ const BugAI: FC<BugAIProps> = (props) => {
           </>
         ): (
           <>
-            <Heading as="h4" fontSize={'sm'} color={'white'} mt={5}>
+            <Heading as="h4" fontSize={'sm'}  mt={5}>
               AI
             </Heading>
             <Box margin={'auto'} mt={10} width={{base: '50%'}} textAlign={'center'}>
-              <Heading color={'white'}>
+              <Heading >
                 Telow AI
               </Heading>
-              <Box mt={3} color={'white'}>
+              <Box mt={3} >
                 <p>Telow AI can now find a solution to your bug by generating steps to resolve your issue.</p>
                 <Button mt={3} backgroundColor={'#A1FE01'} color={'#000'} size='sm' onClick={()=>{generateAISolution(props.bug)}}>
                   Find A Solution Now

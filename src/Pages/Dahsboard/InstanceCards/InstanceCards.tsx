@@ -2,14 +2,14 @@ import { AvatarGroup, Card, CardBody, Divider, Flex, Stat, StatArrow, StatGroup,
 import React, { FC, useEffect, useState } from 'react';
 import { BsHddNetwork } from 'react-icons/bs';
 import {IoMdTime} from 'react-icons/io'
-import { Instances } from '../../API/Model/Instances.model';
+import { Instances } from '../../../API/Model/Instances.model';
 import _ from 'lodash';
-import LanguageIcons from '../LanguageIcons/LanguageIcons';
+import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
 import Stripe from 'stripe';
 import moment from 'moment';
-import HistoryChart from '../HistoryChart/HistoryChart';
-import { Bug } from '../../API/Model/Bugs.model';
-import { useGetInstanceBugs } from '../../API/Hooks/Bugs';
+import HistoryChart from '../../../Components/HistoryChart/HistoryChart';
+import { Bug } from '../../../API/Model/Bugs.model';
+import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import Screenshot from './Screenshot/Screenshot';
 interface InstanceCardsProps {
   instance?: Instances

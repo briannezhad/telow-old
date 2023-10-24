@@ -158,7 +158,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
 
   return (
     <>
-      <Button size={'sm'} onClick={onOpen} variant='outline'>
+      <Button size={'md'} position={'fixed'} zIndex={9} onClick={onOpen} variant='outline' background={'white'} boxShadow={'lg'}>
         Create New Instance 
         <AddIcon ml={2} />
       </Button>

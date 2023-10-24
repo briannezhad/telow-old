@@ -1,10 +1,9 @@
 import React, { FC, useEffect, useState } from 'react';
-import { Bug } from '../../../../../API/Model/Bugs.model';
+import { Bug } from '../../../../../../API/Model/Bugs.model';
 import { Box } from '@chakra-ui/react';
 import '@mdxeditor/editor/style.css'
 import {
   MDXEditor, 
-  MDXEditorMethods, 
   headingsPlugin, 
   listsPlugin, 
   quotePlugin, 
@@ -16,9 +15,9 @@ import {
   thematicBreakPlugin
 } from '@mdxeditor/editor';
 import './BugNotes.scss'
-import { GET_Single_Bug, UPDATE_Bug_Note } from '../../../../../API/GraphQL/Bugs.ql';
+import { GET_Single_Bug, UPDATE_Bug_Note } from '../../../../../../API/GraphQL/Bugs.ql';
 import { useMutation } from '@apollo/client';
-import { GET_Instances } from '../../../../../API/GraphQL/Instances.ql';
+import { GET_Instances } from '../../../../../../API/GraphQL/Instances.ql';
 
 
 interface BugNotesProps {
@@ -30,15 +29,7 @@ const BugNotes: FC<BugNotesProps> = (prop) => {
   const [autoSaveTimer, setAutoSaveTimer] = useState<number | null>(null);
   const [updateBugNote]  = useMutation(UPDATE_Bug_Note)
   const [status, setStatus] = useState('')
-
-  // Fetch and set the initial value when the component mounts
-  useEffect(() => {
-    if (markdown === '' && prop.Bug?.note) {
-      setMarkdown(prop.Bug.note);
-    }
-  }, [prop.Bug?.note, markdown]); // Now it depends on prop.Bug.note and markdown
-
-
+  
   // Function to save the Markdown content (replace with your saving logic)
   const handleAutoSave = (content: string) => {
     setStatus('Saving...');
@@ -76,21 +67,25 @@ const BugNotes: FC<BugNotesProps> = (prop) => {
   };
 
   useEffect(() => {
+    if (markdown === '' && prop.Bug?.note) {
+      setMarkdown(prop.Bug.note);
+    }
+
     if (autoSaveTimer) {
       clearTimeout(autoSaveTimer);
     }
 
     const timer = window.setTimeout(() => {
       handleAutoSave(markdown);
-    }, 2000); // 2000 milliseconds (2 seconds)
+    }, 3000); // (2 seconds)
 
     setAutoSaveTimer(timer);
-  }, [markdown]);
+  }, [prop.Bug?.note, markdown]);
 
   return(
-    <Box color='white'>
-      {markdown && 
-        <MDXEditor
+    <Box>
+      {markdown}
+      <MDXEditor
         plugins={[
           headingsPlugin(), 
           listsPlugin(), 
@@ -106,11 +101,10 @@ const BugNotes: FC<BugNotesProps> = (prop) => {
           })
         ]}
         markdown={markdown}
-        placeholder={'Add your notes here (e.g., steps to reproduce, expected behavior, actual behavior).'}
+        placeholder={'Add your notes here (e.g., expected behavior, actual behavior).'}
         contentEditableClassName='notes'
         onChange={(data)=>{handleMarkdownChange(data)}} />
-      }
-        <Box textAlign={'right'}>
+        <Box textAlign={'right'} px={3} my={3}>
           <small style={{color: '#949494'}}>{status}</small>
         </Box>
     </Box>

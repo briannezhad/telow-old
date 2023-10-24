@@ -67,8 +67,8 @@ const MenuItemNotification: FC<MenuItemNotificationProps> = (props) => {
         <Popover trigger={'hover'} placement={'right'} >
           <ListItem onClick={notificationHandler} cursor={'pointer'}>
             <NavLink to='#'>
-              <Avatar size={'sm'} icon={<IoIosNotificationsOutline fontSize='1.25rem' />} backgroundColor={'#000'}>
-                  <AvatarBadge p={2} boxSize="1.75em" bg="red.500">{unseenCount}</AvatarBadge>
+              <Avatar size={'sm'} icon={<IoIosNotificationsOutline fontSize='1.25rem' />} background={'#fff'} color={'#000'}>
+                  <AvatarBadge p={2} boxSize="1.75em" bg="red.500" color={'white'}>{unseenCount}</AvatarBadge>
               </Avatar>
             </NavLink>
             <Drawer placement={'left'} onClose={onClose} isOpen={isOpen} size={'sm'}>
