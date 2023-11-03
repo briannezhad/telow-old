@@ -157,14 +157,14 @@ const BugAI: FC<BugAIProps> = (props) => {
             <Heading as="h4" fontSize={'sm'}  mt={5}>
               AI
             </Heading>
-            <Box margin={'auto'} mt={10} width={{base: '50%'}} textAlign={'center'}>
+            <Box margin={'auto'} mt={10} width={{base: '60%'}} textAlign={'center'}>
               <Heading >
                 Telow AI
               </Heading>
               <Box mt={3} >
-                <p>Telow AI can now find a solution to your bug by generating steps to resolve your issue.</p>
-                <Button mt={3} backgroundColor={'#A1FE01'} color={'#000'} size='sm' onClick={()=>{generateAISolution(props.bug)}}>
-                  Find A Solution Now
+                <p>Discover a Solution with TelowAI: Automatically Generate Step-by-Step Bug Fixes.</p>
+                <Button mt={3} backgroundColor={'#A1FE01'} color={'#000'} size='lg' onClick={()=>{generateAISolution(props.bug)}}>
+                  Generate AI Solution
                 </Button>
               </Box>
             

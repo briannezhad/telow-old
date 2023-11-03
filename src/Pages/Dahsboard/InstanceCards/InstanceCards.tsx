@@ -79,11 +79,17 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
               </AvatarGroup>
           </Flex>
           <Divider py={2} />
-          <StatGroup mt={2}>
+          <StatGroup>
+            <Stat>
+              <StatLabel>Bugs Reported</StatLabel>
+              <StatNumber>{props.instance!.reports.length}</StatNumber>
+            </Stat>
+            {remainingTrial && (
               <Stat>
-                <StatLabel>Bugs Reported</StatLabel>
-                <StatNumber>{props.instance!.reports.length}</StatNumber>
+                <StatLabel>Trial Cycle</StatLabel>
+                <StatNumber>{remainingTrial} Day{remainingTrial>1?"s":''}</StatNumber>
               </Stat>
+            )}
           </StatGroup>
         </CardBody>
     </Card>
