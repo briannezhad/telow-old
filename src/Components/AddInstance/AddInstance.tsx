@@ -20,6 +20,7 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
 import { Create_Instance, GET_Instances } from '../../API/GraphQL/Instances.ql';
 import Stripe from 'stripe';
+import { useTour } from '@reactour/tour'
 
 interface AddInstanceProps {}
 
@@ -32,6 +33,8 @@ const AddInstance: FC<AddInstanceProps> = () => {
   const [stripe, setStripe] = useState<Stripe>() 
   const { user } = useAuthorizer()
   const toast = useToast()
+  const { setCurrentStep } = useTour()
+
 
   useEffect(()=>{
     if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
@@ -81,6 +84,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
                       setDomain('')
                       setDomainScreenshot('')
                       setFormSubmitted(false)
+                      setCurrentStep(3)
                       toast({
                         title: 'Site Added',
                         description: "You have successfully added your instance.",
@@ -158,7 +162,10 @@ const AddInstance: FC<AddInstanceProps> = () => {
 
   return (
     <>
-      <Button size={'md'} position={'fixed'} zIndex={9} onClick={onOpen} variant='outline' background={'white'} boxShadow={'lg'}>
+      <Button size={'md'} position={'fixed'} zIndex={9} onClick={()=>{
+        onOpen()
+        setCurrentStep(2)
+      }} variant='outline' background={'white'} boxShadow={'lg'} className='addInstance'>
         Create New Instance 
         <AddIcon ml={2} />
       </Button>
@@ -167,7 +174,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
           {loading && (
             <Spinner />
           )}
-          <ModalContent mx={5}>
+          <ModalContent mx={5}  className='addInstanceInput'>
             <ModalBody p={0}>
               <Form onSubmit={(e)=>(onSubmit(e))}>
                 <FormControl>

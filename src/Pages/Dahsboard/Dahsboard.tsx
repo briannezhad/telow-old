@@ -20,7 +20,7 @@ import BugDetails from './Instance/Bugs/BugInfo/BugDetails/BugDetails';
 import BugInfo from './Instance/Bugs/BugInfo/BugInfo';
 import Bugs from './Instance/Bugs/Bugs';
 import InstanceSettings from './Instance/InstanceSettings/InstanceSettings';
-
+import { useTour } from '@reactour/tour'
 
 interface DahsboardProps {}
 
@@ -32,6 +32,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
    const [stripe, setStripe] = useState<Stripe>() 
    const [delinquent, setDelinquent] = useState<boolean>(false)
    const toast = useToast()
+   const { setCurrentStep } = useTour()
 
    useEffect(()=>{
       if(process.env.REACT_APP_STRIPE_SECRET_KEY){
@@ -116,7 +117,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                >
                <MenuSidebar menuItems={[]} notificationMenu={true} />
             </GridItem>
-            <GridItem colSpan={{base: 5}}  overflowY={'scroll'}>
+            <GridItem colSpan={{base: 5}}  overflowY={'scroll'} className='Instances'>
                <Box pt={5} px={5}>
                   <AddInstance />
                </Box>
@@ -127,7 +128,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                      return(
                         <>
                            {instance.status == "active" &&
-                              <ListItem cursor={'pointer'}> 
+                              <ListItem cursor={'pointer'} onClick={()=>{setCurrentStep(4)}} className='InstanceCard'> 
                                  <Link to={`instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
                                     <InstanceCards instance={instance} />
                                  </Link>

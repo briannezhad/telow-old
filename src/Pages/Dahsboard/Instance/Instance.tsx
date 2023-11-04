@@ -39,9 +39,11 @@ const Instance: FC<InstanceProps> = (props) => {
             py={'30px'}
             height={'fit-content'}
             px={{base: '30px', md: '0px'}}>
-            <MenuSidebar menuItems={menu} notificationMenu={false}/>
+            <Box className='InstanceMenu'>
+              <MenuSidebar menuItems={menu} notificationMenu={false}/>
+            </Box>
         </GridItem>
-        <GridItem overflow={'hidden'} colSpan={{base: 24, md: 23}} as={'main'} m={3} background={'white'} boxShadow={'md'} borderRadius={'7px'} border={'1px solid #eeeeee;'}>
+        <GridItem className='InstanceContainer' overflow={'hidden'} colSpan={{base: 24, md: 23}} as={'main'} m={3} background={'white'} boxShadow={'md'} borderRadius={'7px'} border={'1px solid #eeeeee;'}>
               <Box width={'100%'} px={'25px'} py={5} height={'5%'}>
                 <Heading size={'md'}>
                   {instance?.domain ? instance?.domain : ""}

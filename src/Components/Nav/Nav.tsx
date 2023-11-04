@@ -5,12 +5,14 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { Link, useNavigate} from 'react-router-dom';
 import './Nav.scss'
 import Logo from '../../assets/images/telow-logo.svg'
+import { useTour } from '@reactour/tour'
 
 interface NavProps {}
 
 const Nav: FC<NavProps> = () => {
 
   const route = useNavigate();
+  const { setIsOpen } = useTour()
 
   const {user, setUser, setToken, authorizerRef } = useAuthorizer()
 
@@ -26,6 +28,7 @@ const Nav: FC<NavProps> = () => {
         <Link to="/">
             <Image maxWidth={'120px'} src={Logo} />
         </Link>
+        <Button ml={4} size={'sm'} onClick={() => setIsOpen(true)} >Start Tour</Button>
         <Spacer />
         {user ? (
             <Box>
