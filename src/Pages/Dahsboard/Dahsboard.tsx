@@ -145,7 +145,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                         display: 'inline-block',
                         width: '100%',
                      }}>
-                        <Box height={'100%'} width={'30%'} display={'inline-block'} mt={10}>
+                        <Box height={'100%'}  display={'inline-block'} mt={10}>
                            <Lottie
                               style={{
                                  width: '60%',
