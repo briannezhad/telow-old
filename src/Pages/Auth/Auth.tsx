@@ -32,15 +32,15 @@ const Auth: FC<AuthProps> = () => {
                </Link>
             </Flex>
             <Box mt={'10%'} >
-               <Heading>Coming Soon.</Heading>
-               <small>Our developers are working hard to bring telow to the public.</small>
-               {/* <Heading size={'md'}>
+               {/* <Heading>Coming Soon.</Heading>
+               <small>Our developers are working hard to bring telow to the public.</small> */}
+               <Heading size={'md'}>
                   Login / Sign Up
                </Heading>
                <small>Log in or sign up for a Telow account through these channels.</small>
                <Box width={{base: '100%', md: '70%'}} mx={'auto'} mt={'10%'}>
                   <Authorizer />
-               </Box> */}
+               </Box>
             </Box>
          </GridItem>
       </Grid>
