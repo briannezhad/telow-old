@@ -17,7 +17,6 @@ const Settings: FC<SettingsProps> = () => {
   const menu = [
     {name: 'Profile', icon: BiUserCircle, route: `profile`, handler: null},
     {name: 'Billing', icon: BsCreditCard2Front, route: 'billing', handler: null},
-    {name: 'Advanced', icon: GiSettingsKnobs, route: 'advanced', handler: null}
   ]
 
   return (

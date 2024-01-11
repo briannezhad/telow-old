@@ -27,7 +27,7 @@ const InstanceSettings: FC<InstanceSettingsProps> = () => {
     })
   }
   return (
-    <Box p={'25px'}>
+    <Box p={'25px'} background={'white'}>
       <Heading size={'sm'} mb={3}>Instance ID:</Heading>
       <ButtonGroup size='sm' isAttached variant='outline' onClick={InstanceIDCopied}>
           <Button fontSize={13} fontWeight={'400'} fontFamily={'monospace'}>{value}</Button>

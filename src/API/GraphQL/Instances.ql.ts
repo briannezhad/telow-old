@@ -53,6 +53,12 @@ export const GET_Single_Instance = gql`
                 language
                 resolved
                 note
+                ai_responses {
+                    response
+                    id
+                    report_id
+                    user_id
+                }
             }
         }
     }

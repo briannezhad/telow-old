@@ -18,3 +18,39 @@
     top: 0;
     position: absolute;
 }
+
+.custom-cell-class {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10px;
+    border-bottom: 1px solid #eaeaea; // adjust color as per your design
+  
+    .ag-react-container {
+      width: 100%;
+    }
+}
+
+.scrollable-list {
+    overflow-y: auto;
+    max-height: 400px; /* Adjust to the desired height */
+  }
+  
+  .list-item {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    /* Add more styles similar to your design */
+  }
+  
+  .item-time, .item-message, .item-type {
+    /* Style for the different item parts, such as font size, color, etc. */
+  }
+  
+  .domain {
+    /* Style for the domain part */
+  }
+  
+  .message {
+    /* Style for the message part */
+  }

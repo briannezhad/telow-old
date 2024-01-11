@@ -1,9 +1,9 @@
 import { FC, useEffect, useState } from 'react';
 import './Dahsboard.scss'
 import Header from '../../Shared/Header/Header';
-import { Grid, GridItem, Heading, Divider, Flex, useToast, Box, Text, List, ListItem} from '@chakra-ui/react';
+import { Grid, GridItem, Heading, Divider, Flex, useToast, Box, Text, List, ListItem, Input} from '@chakra-ui/react';
 import AddInstance from '../../Components/AddInstance/AddInstance';
-import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { useGetInstances } from '../../API/Hooks/Instances';
 import { Instances } from '../../API/Model/Instances.model';
 import InstanceCards from './InstanceCards/InstanceCards';
@@ -21,6 +21,8 @@ import BugInfo from './Instance/Bugs/BugInfo/BugInfo';
 import Bugs from './Instance/Bugs/Bugs';
 import InstanceSettings from './Instance/InstanceSettings/InstanceSettings';
 import { useTour } from '@reactour/tour'
+import { PiBrainThin } from "react-icons/pi";
+
 
 interface DahsboardProps {}
 
@@ -33,6 +35,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
    const [delinquent, setDelinquent] = useState<boolean>(false)
    const toast = useToast()
    const { setCurrentStep } = useTour()
+   const navigate = useNavigate()
 
    useEffect(()=>{
       if(process.env.REACT_APP_STRIPE_SECRET_KEY){
@@ -48,6 +51,20 @@ const Dahsboard: FC<DahsboardProps> = () => {
          checkStripeAccountStatus();
       }
    }, [stripe, user])
+
+   useEffect(()=>{
+      onLoadSelectFirstInstance()
+   }, [instances])
+
+   const onLoadSelectFirstInstance = () => {
+      // if URL doesn't have instance id, select the first instance
+      if(instances && instances.length > 0){
+         if(!window.location.href.includes('instance')){
+            addActiveInstance(instances[0])
+            navigate(`instance/${instances[0].id}/bugs`)
+         }
+      }
+   }
 
    const checkStripeAccountStatus = async () => {
       const checkStripeUser = await stripe?.customers.list({email: user?.email})
@@ -106,27 +123,30 @@ const Dahsboard: FC<DahsboardProps> = () => {
          <Header title="Dashboard | Telow" />
          <Divider borderColor={'blackAlpha.200'} />
          {!delinquent ? (
-         <Grid templateColumns='repeat(24, 1fr)' height={'96.2vh'} style={{backgroundColor: '#e8eaf0'}} >
+         <Grid templateColumns='repeat(24, 1fr)' height={'96.2vh'} style={{backgroundColor: '#FFFFFF'}} >
             <GridItem colSpan={{base: 24, md: 1}} backgroundColor={'#f3f7ff'} overflowY={'scroll'}
                as={'aside'} 
                bg={'#fff'} 
+               justifyContent={'space-between'}
                borderRight={'1px solid #ccc'}
                py={'30px'}
                alignItems={{base: "left"}}
                px={{base: '30px', md: '0px'}}
                >
-               <MenuSidebar menuItems={[]} notificationMenu={true} />
+               <MenuSidebar menuItems={[ 
+                  {name: 'AI', icon: PiBrainThin, route: 'AI', handler: null}
+               ]} notificationMenu={true} />
             </GridItem>
-            <GridItem colSpan={{base: 5}}  overflowY={'scroll'} className='Instances'>
+            <GridItem colSpan={{base: 4}}  overflowY={'auto'} className='Instances'>
                <Box pt={5} px={5}>
                   <AddInstance />
                </Box>
-               <List p={3} spacing={3} pt={'65px'}>
+               <List p={3} spacing={5} pt={'65px'} px={'37'}>
                {instances && instances?.length > 0 ? (
                   <>
                   {instances &&  instances.map((instance: Instances)=>{
                      return(
-                        <>
+                        <div key={instance.id}>
                            {instance.status == "active" &&
                               <ListItem cursor={'pointer'} onClick={()=>{setCurrentStep(4)}} className='InstanceCard'> 
                                  <Link to={`instance/${instance.id}/bugs`} onClick={()=>addActiveInstance(instance)}>
@@ -134,7 +154,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                                  </Link>
                               </ListItem>
                            }
-                        </>
+                        </div>
                      )
                   })}
                   </>
@@ -165,11 +185,11 @@ const Dahsboard: FC<DahsboardProps> = () => {
                  
                </List>
             </GridItem>
-            <GridItem colSpan={{base: 18}} >
+            <GridItem colSpan={{base: 19}} pl={3} >
                <Routes>
                   <Route path="instance/:id/*" element={<Instance />}>
                      <Route path="bugs" element={<Bugs />}>
-                        <Route path={`item`} element={<BugInfo />}>
+                        <Route path={`item`} element={<BugInfo bug={undefined} />}>
                            <Route path=':id' element={<BugDetails />} />
                         </Route>
                      </Route>

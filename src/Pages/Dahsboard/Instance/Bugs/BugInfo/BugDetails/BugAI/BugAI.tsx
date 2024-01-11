@@ -1,18 +1,21 @@
-import { Box, Button, Heading, useToast } from '@chakra-ui/react';
+import { Box, Button, Grid, GridItem, Heading, useToast, Image } from '@chakra-ui/react';
 import React, { FC, useEffect, useState } from 'react';
-import { Bug } from '../../../../../../API/Model/Bugs.model';
+import { Bug } from '../../../../../../../API/Model/Bugs.model';
 import OpenAI from 'openai';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm'
-import { Create_AI_Response } from '../../../../../../API/GraphQL/AI.ql';
-import { GET_Single_Bug } from '../../../../../../API/GraphQL/Bugs.ql';
+import { Create_AI_Response } from '../../../../../../../API/GraphQL/AI.ql';
+import { GET_Single_Bug } from '../../../../../../../API/GraphQL/Bugs.ql';
 import { useMutation } from '@apollo/client';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import {dark} from 'react-syntax-highlighter/dist/esm/styles/prism'
 import markdownStyle from './Markdown.module.scss'
-import { useGetUserOptions } from '../../../../../../API/Hooks/UserOptions';
-import { UserOptions } from '../../../../../../API/Model/UserOptions.model';
+import { useGetUserOptions } from '../../../../../../../API/Hooks/UserOptions';
+import { UserOptions } from '../../../../../../../API/Model/UserOptions.model';
+import { PiBrainLight } from 'react-icons/pi';
+import AIRobotArt from '../../../../../../../assets/images/AI_Robot_Art.svg'
+
 
 interface BugAIProps {
   bug?: Bug
@@ -25,6 +28,7 @@ const BugAI: FC<BugAIProps> = (props) => {
   const [openAIKey, setOpenAIKey] = useState<string>('API KEY')
   const { user } = useAuthorizer()
   const toast = useToast()
+
 
   useEffect(()=>{
     if(userOptions?.openAI){
@@ -157,18 +161,31 @@ const BugAI: FC<BugAIProps> = (props) => {
             <Heading as="h4" fontSize={'sm'}  mt={5}>
               AI
             </Heading>
-            <Box margin={'auto'} mt={10} width={{base: '60%'}} textAlign={'center'}>
-              <Heading >
-                Telow AI
-              </Heading>
-              <Box mt={3} >
-                <p>Discover a Solution with TelowAI: Automatically Generate Step-by-Step Bug Fixes.</p>
-                <Button mt={3} backgroundColor={'#A1FE01'} color={'#000'} size='lg' onClick={()=>{generateAISolution(props.bug)}}>
-                  Generate AI Solution
-                </Button>
-              </Box>
-            
-            </Box>
+              <Grid templateColumns="repeat(12, 1fr)" gap={6} mt={6}>
+                <GridItem colSpan={4} textAlign={'end'}>
+                  <Box height={'180px'} width={'180px'} background={'#F2F2F2'} borderRadius={'50%'} padding={'6%'} display={'inline-block'}>
+                    <Image src={AIRobotArt} width={'100%'} height={'100%'}/>
+                  </Box>
+                </GridItem>
+                <GridItem colSpan={6}>
+                  <Box margin={'auto'}>
+                    <Heading >
+                      Telow AI
+                    </Heading>
+                    <Box mt={3} >
+                      <p>Discover a Solution with TelowAI: Automatically Generate Step-by-Step Bug Fixes.</p>
+                      <Button mt={3} backgroundColor={'#0D0D0D'} color={'#B4D9B6'} size='lg' onClick={()=>{generateAISolution(props.bug)}}
+                        _hover={{
+                          background: '#B4D9B6',
+                          color: '#0D0D0D'
+                        }}
+                      >
+                        <PiBrainLight size={20} style={{marginRight: '5px'}} /> Generate AI Solution
+                      </Button>
+                    </Box>
+                  </Box>
+                </GridItem>
+              </Grid>
           </>
         )}
     </Box>

@@ -5,7 +5,7 @@ import 'react-datepicker/dist/react-datepicker.css'; // Import the CSS
 import { CiWarning } from 'react-icons/ci';
 import { PiBrainLight } from 'react-icons/pi';
 import HistoryChart from './HistoryChart/HistoryChart';
-import { Bug } from '../../API/Model/Bugs.model';
+import { Bug } from '../../../../API/Model/Bugs.model';
 import 'react-datepicker/dist/react-datepicker.css';
 import { CiCalendar } from "react-icons/ci";
 import 'react-date-range/dist/styles.css'; // main css file
@@ -82,12 +82,12 @@ const Stats: FC<StatsProps> = ({ bugs }) => {
   }, [startDate, endDate, bugs]);
 
   return (
-    <Grid templateColumns='repeat(12, 1fr)' mb={3} gap={3}>
+    <Grid templateColumns='repeat(12, 1fr)' mb={3} gap={3} p={5}>
       {/* Date Range Selector */}
       <GridItem colSpan={{ base: 12 }}>
         <Flex justifyContent="space-between" alignItems="center" mb={4}>
-          <Heading size="md">Stats</Heading>
-          <Card>
+          <Heading size="sm">Stats</Heading>
+          <Card shadow={'2xl'}>
             <CardBody p={1}>
             <Flex>
                   <Popover placement={'left'}>
@@ -131,32 +131,36 @@ const Stats: FC<StatsProps> = ({ bugs }) => {
       </GridItem>
       {/* Issues Detected Card */}
       <GridItem colSpan={{ base: 3 }}>
-        <Card minHeight={'100%'}>
+        <Card minHeight={'100%'} shadow={'none'} border={'2px dashed #F2F2F2'} background={'none'}>
           <CardBody>
             <Stat textAlign={'center'}>
-              <Flex direction="column" align="center" justify="center">
-                <CiWarning size={40} />
-                <Heading mt={1} mb={4} size={'sm'}>
-                  Issues Detected
+              <Flex direction="row" justifyContent={'space-between'}>
+                <Heading ml={2} mt={1} mb={4} size={'sm'}>
+                Issues Detected
                 </Heading>
+                <Box background={'#F2F2F2'} height={'30px'} width={'30px'} borderRadius={'50%'} textAlign={'center'}>
+                  <CiWarning size={20} style={{verticalAlign: 'middle', display: 'inline'}} />
+                </Box>
               </Flex>
-              <Box style={{
-                background: 'rgb(243 250 255)',
-                width: '50%',
-                borderRadius: '10px',
-                display: 'inline-block',
-                border: '1px solid #ccc'
-              }}>
-                <StatNumber>{filteredBugs.length}</StatNumber>
-                <StatHelpText>
-                <StatArrow type={percentageChangeIssues >= 0 ? 'increase' : 'decrease'} 
-                    style={{ color: percentageChangeIssues >= 0 ? 'red' : 'green' }} />
-                  {Math.abs(percentageChangeIssues).toFixed(2)}%
+              <Flex direction={'column'} textAlign={'center'} alignItems={'center'} mt={5}>
+                <Box style={{
+                  background: '#0D0D0D',
+                  color: 'white',
+                  width: '50%',
+                  borderRadius: '10px',
+                  display: 'inline-block',
+                }}>
+                  <StatNumber>{filteredBugs.length}</StatNumber>
+                  <StatHelpText>
+                  <StatArrow type={percentageChangeIssues >= 0 ? 'increase' : 'decrease'} 
+                      style={{ color: percentageChangeIssues >= 0 ? 'red' : 'green' }} />
+                    {Math.abs(percentageChangeIssues).toFixed(2)}%
+                  </StatHelpText>
+                </Box>
+                <StatHelpText mt={3}>
+                  Compared to the previous {daysInRange()} days
                 </StatHelpText>
-              </Box>
-              <StatHelpText mt={3}>
-                Compared to the previous {daysInRange()} days
-              </StatHelpText>
+              </Flex>
             </Stat>
           </CardBody>
         </Card>
@@ -164,31 +168,35 @@ const Stats: FC<StatsProps> = ({ bugs }) => {
 
       {/* AI Resolved Card */}
       <GridItem colSpan={{ base: 3 }}>
-        <Card minHeight={'100%'}>
+        <Card minHeight={'100%'} shadow={'none'} border={'2px dashed #F2F2F2'} background={'none'}>
           <CardBody>
-            <Stat textAlign={'center'}>
-              <Flex direction="column" align="center" justify="center">
-                <PiBrainLight size={40} />
-                <Heading mt={1} mb={4} size={'sm'}>
+            <Stat>
+              <Flex direction="row" justifyContent={'space-between'}>
+                <Heading ml={2} mt={1} mb={4} size={'sm'}>
                   AI Resolved
                 </Heading>
+                <Box background={'#F2F2F2'} height={'30px'} width={'30px'} borderRadius={'50%'} textAlign={'center'}>
+                  <PiBrainLight size={20} style={{verticalAlign: 'middle', display: 'inline'}} />
+                </Box>
               </Flex>
-              <Box style={{
-                background: 'rgb(243 250 255)',
-                width: '50%',
-                borderRadius: '10px',
-                display: 'inline-block',
-                border: '1px solid #ccc'
-              }}>
-                <StatNumber>{filteredBugs.filter(bug => bug.ai_responses.length > 0).length}</StatNumber>
-                <StatHelpText>
-                  <StatArrow type={percentageChangeAIResolved >= 0 ? 'increase' : 'decrease'} />
-                  {Math.abs(percentageChangeAIResolved).toFixed(2)}%
+              <Flex direction={'column'} textAlign={'center'} alignItems={'center'} mt={5}>
+                <Box style={{
+                  background: '#0D0D0D',
+                  color: 'white',
+                  width: '50%',
+                  borderRadius: '10px',
+
+                }}>
+                  <StatNumber>{filteredBugs.filter(bug => bug.ai_responses.length > 0).length}</StatNumber>
+                  <StatHelpText>
+                    <StatArrow type={percentageChangeAIResolved >= 0 ? 'increase' : 'decrease'} />
+                    {Math.abs(percentageChangeAIResolved).toFixed(2)}%
+                  </StatHelpText>
+                </Box>
+                <StatHelpText mt={3}>
+                  Compared to the previous {daysInRange()} days
                 </StatHelpText>
-              </Box>
-              <StatHelpText mt={3}>
-                Compared to the previous {daysInRange()} days
-              </StatHelpText>
+              </Flex>
             </Stat>
           </CardBody>
         </Card>

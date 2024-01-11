@@ -2,7 +2,7 @@ import React, { FC, useEffect, useRef, useState } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box, Card, CardBody, Select, Stat, StatLabel, Text } from '@chakra-ui/react';
-import { Bug } from '../../../API/Model/Bugs.model';
+import { Bug } from '../../../../../API/Model/Bugs.model';
 import _ from 'lodash';
 import moment from 'moment';
 import { GoHistory } from "react-icons/go";
@@ -135,10 +135,10 @@ const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
         tickWidth: 0,
         lineWidth: 0,
         gridLineWidth: 0,
-        lineColor: 'white',
+        lineColor: '#B4D9B6',
         labels: {
           style: {
-            color: 'white'
+            color: '#B4D9B6'
           }
         }
       },
@@ -149,7 +149,7 @@ const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
         },
         labels: {
           style: {
-            color: 'white'
+            color: '#B4D9B6'
           }
         }
       },
@@ -160,7 +160,7 @@ const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
         borderWidth: 0, // Set the border width
         shadow: false,
         style: {
-          color: 'white', // Set the text color
+          color: '#B4D9B6', // Set the text color
         },
         useHTML: true, // Allows HTML in formatter
         formatter: function () {
@@ -194,7 +194,7 @@ const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
           type: "spline",
           name: 'Error Count',
           data: errorsByDate,
-          color: 'white'
+          color: '#B4D9B6'
         }
       ],
       credits: {
@@ -215,13 +215,13 @@ const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
   }, [selectedRange]);
 
   return (
-    <Card background={'#0345fc'} color={'white'}>
+    <Card background={'#0D0D0D'} color={'white'} shadow={'2xl'}>
         <CardBody>
           <Stat>
             <StatLabel display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
               <Box display={'flex'} alignItems={'center'}>
-                <GoHistory />
-                <Text ml={2}>History</Text>
+                <GoHistory color='#B4D9B6' />
+                <Text color={'#B4D9B6'} ml={2}>History</Text>
               </Box>
               <Select onChange={(e) => setSelectedRange(e.target.value)} defaultValue="all" width={'150px'}>
                 <option value='all'>All</option>

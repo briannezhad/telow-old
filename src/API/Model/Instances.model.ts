@@ -1,3 +1,5 @@
+import { AI_Response } from "./AI.model"
+
 export interface Instances {
     domain: string
     domain_screenshot: string
@@ -17,5 +19,6 @@ export interface Instances {
         language: string
         ai_suggestion: string
         resolved: string
+        ai_responses: AI_Response
     }]
 }

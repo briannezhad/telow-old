@@ -7,10 +7,11 @@ import _ from 'lodash';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
 import Stripe from 'stripe';
 import moment from 'moment';
-import HistoryChart from '../../../Components/HistoryChart/HistoryChart';
+import HistoryChart from '../Instance/Stats/HistoryChart/HistoryChart';
 import { Bug } from '../../../API/Model/Bugs.model';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import Screenshot from './Screenshot/Screenshot';
+import './InstanceCard.scss'
 interface InstanceCardsProps {
   instance?: Instances
 }
@@ -21,6 +22,7 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
   const [subscriptionPlan, setSubscriptionPlan] = useState<Stripe.Subscription>()
   const [remainingTrial, setRemainingTrial] = useState<number>()
   const [cycleRemaining, setCycleRemaining] = useState<number>()
+
   const todayDate = moment()
 
   const groupLanguages: any = _.groupBy(props.instance?.reports, (x)=>{
@@ -66,7 +68,12 @@ const InstanceCards: FC<InstanceCardsProps> = (props) => {
   }
   
   return (
-    <Card borderTop={'5px solid #1a1a1a'} height={'100%'}>
+    <Card 
+      borderTop={'5px solid #1a1a1a'} 
+      height={'100%'} 
+      shadow={'2xl'}
+      className='card'
+      >
         <Screenshot url={props.instance?.domain as string} />
         <CardBody>
           <Flex alignItems={'center'} justifyContent={'space-between'}>
