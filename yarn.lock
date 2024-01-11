@@ -52,21 +52,14 @@
     tslib "^2.3.0"
     zen-observable-ts "^1.2.5"
 
-"@authorizerdev/authorizer-js@^1.2.8":
-  version "1.2.18"
-  resolved "https://registry.yarnpkg.com/@authorizerdev/authorizer-js/-/authorizer-js-1.2.18.tgz#e3dd9c537afaedd946873061aeb60cbb9af5523f"
-  integrity sha512-9j5U/4lqaaEcG78Zli+TtLJ0migSKhFwnXXunulAGTZOzQSTCJ/CSSPip5wWNa/Mkr6gdEMwk1HYfhIdk2A9Mg==
-  dependencies:
-    cross-fetch "^3.1.5"
-
-"@authorizerdev/authorizer-js@^2.0.0-beta.3":
+"@authorizerdev/authorizer-js@2.0.0", "@authorizerdev/authorizer-js@^2.0.0-beta.3":
   version "2.0.0"
   resolved "https://registry.yarnpkg.com/@authorizerdev/authorizer-js/-/authorizer-js-2.0.0.tgz#4df1d8379ff3ba433fee0927ae96cf2df12a83f4"
   integrity sha512-PTVuCrCkZkVPoo+l0+9PVFyP9frLp/L3FUtQDtAaN+ERuqx97DNF20tIH8khSvnXrkKv3lTJ/5iFWddy+dTAwg==
   dependencies:
     cross-fetch "^3.1.5"
 
-"@authorizerdev/authorizer-react@^1.1.14":
+"@authorizerdev/authorizer-react@1.2.0":
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/@authorizerdev/authorizer-react/-/authorizer-react-1.2.0.tgz#b26053677e2070b04ccc45e1bb91155eb97f9ac2"
   integrity sha512-MtunZgh30rzY9jSADVP1DRC4sOBC82zx/yhK8O/1ufOAi7vTDZwPjDHIMrG/xWPNUYTCeFPEKpZlKyB+TH/M1w==
