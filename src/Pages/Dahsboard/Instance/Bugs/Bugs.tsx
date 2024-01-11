@@ -27,7 +27,6 @@ const Bugs: FC<BugsProps> = (props) => {
       const selectedBug = getBugs?.find((bug: Bug) => bug.id == itemId) || null;
       setSelectedBug(selectedBug);
     }
-    console.log(getBugs)
   }, [itemId, getBugs]);
 
   const handleReportSelect = (bug: Bug) => {

@@ -55,7 +55,6 @@ const MainRouter = createBrowserRouter([
                     }
                 ]
             },
-            {path: 'AI', element: <Advanced />, errorElement: <NotFound />,}
         ]
     },
     {
@@ -65,6 +64,7 @@ const MainRouter = createBrowserRouter([
         children: [
             {path: 'profile', element: <Profile />, errorElement: <NotFound />,},
             {path: 'billing', element: <Billing />, errorElement: <NotFound />,},
+            {path: 'AI', element: <Advanced />, errorElement: <NotFound />,}
         ]
     },
 ]);

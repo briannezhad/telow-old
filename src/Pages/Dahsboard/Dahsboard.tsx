@@ -134,7 +134,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                px={{base: '30px', md: '0px'}}
                >
                <MenuSidebar menuItems={[ 
-                  {name: 'AI', icon: PiBrainThin, route: 'AI', handler: null}
+                  // {name: 'AI', icon: PiBrainThin, route: 'AI', handler: null}
                ]} notificationMenu={true} />
             </GridItem>
             <GridItem colSpan={{base: 4}}  overflowY={'auto'} className='Instances'>
