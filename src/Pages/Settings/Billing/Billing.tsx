@@ -3,10 +3,10 @@ import { Box, Divider, Grid, GridItem } from '@chakra-ui/react';
 import Stripe from 'stripe';
 import {Elements} from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
-import CheckoutForm from '../../../Components/CheckoutForm/CheckoutForm';
-import PaymentMethods from '../../../Components/PaymentMethods/PaymentMethods';
+import CheckoutForm from './CheckoutForm/CheckoutForm';
+import PaymentMethods from './PaymentMethods/PaymentMethods';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
-import AccountBalance from '../../../Components/AccountBalance/AccountBalance';
+import AccountBalance from './AccountBalance/AccountBalance';
 
 interface BillingProps {}
 

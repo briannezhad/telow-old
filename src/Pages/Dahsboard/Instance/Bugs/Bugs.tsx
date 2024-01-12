@@ -19,16 +19,7 @@ const Bugs: FC<BugsProps> = (props) => {
   const getBugs: Bug[] | undefined = useGetInstanceBugs(activeInstance?.id);
   const [selectedBug, setSelectedBug] = useState<Bug | null>(null); // State to hold the selected bug details
   const [bugSearch, setBugSearch] = useState<string>('')
-  const params = useParams();
-  const itemId = params.id; 
-
-  useEffect(() => {
-    if (itemId && getBugs?.length !== 0) {
-      const selectedBug = getBugs?.find((bug: Bug) => bug.id == itemId) || null;
-      setSelectedBug(selectedBug);
-    }
-  }, [itemId, getBugs]);
-
+  
   const handleReportSelect = (bug: Bug) => {
     setSelectedBug(bug);
   };

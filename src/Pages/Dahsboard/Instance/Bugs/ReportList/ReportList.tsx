@@ -1,4 +1,4 @@
-import React, { FC, useCallback, useState } from 'react';
+import React, { FC, useCallback, useEffect, useState } from 'react';
 import { Bug } from '../../../../../API/Model/Bugs.model';
 import './ReportList.scss';
 import { Box, Flex, Grid, GridItem, Select, Text } from '@chakra-ui/react';
@@ -7,6 +7,8 @@ import moment from 'moment';
 import { PiBrainThin } from 'react-icons/pi';
 import { useNavigate } from 'react-router-dom';
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
+import { useParams } from 'react-router-dom';
+
 
 interface ReportListProps {
   reports: Bug[] | undefined;
@@ -18,11 +20,30 @@ const ReportList: FC<ReportListProps> = ({ reports, onReportSelect }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [reportsPerPage, setReportsPerPage] = useState(10);
   const navigate = useNavigate();
+  const params = useParams();
+  const itemId = params.id; 
 
   const indexOfLastReport = currentPage * reportsPerPage;
   const indexOfFirstReport = indexOfLastReport - reportsPerPage;
   const currentReports = reports?.slice(indexOfFirstReport, indexOfLastReport);
   const totalPages = Math.ceil((reports?.length || 0) / reportsPerPage);
+
+  useEffect(() => {
+    if (reports && reports.length > 0) {
+      let reportToSelect;
+
+      if (itemId) {
+        reportToSelect = reports.find((bug: Bug) => bug.id == itemId) || null;
+      }
+      if (!reportToSelect) {
+        reportToSelect = reports[0];
+      }
+  
+      setSelectedReportId(reportToSelect.id);
+      onReportSelect(reportToSelect);
+    }
+  }, [reports, itemId, onReportSelect, currentPage, reportsPerPage]);
+
 
   // Pagination logic
   const pageNumbers = [];
@@ -90,34 +111,32 @@ const ReportList: FC<ReportListProps> = ({ reports, onReportSelect }) => {
             willChange="transform"
             onClick={() => handleItemClick(report)}
           >
-            <Grid templateColumns="repeat(12, 1fr)" gap={6}>
+            <Grid templateColumns="repeat(12, 1fr)" gap={2}>
               <GridItem colSpan={1}>
                 <Flex direction={'column'} alignItems={'center'} textAlign={'center'} fontSize={'11px'} px={2} py={1} marginRight={3} borderRadius={5}>
                   <LanguageIcons language={report.language} iconSize='xs' />
                   <Text mt={2}>{report.language}</Text>
                 </Flex>
               </GridItem>
-              <GridItem colSpan={9}>
+              <GridItem colSpan={8}>
                 <Flex direction={'column'} fontSize={'13px'} >
                   <Text mb={2} fontWeight={'bold'}>{moment(report.created_at).fromNow()}</Text>
                   <Text>{report.message} <Box color={'#595959'}>{report.created_at? '@ '+ toLocalReadableString(new Date(report.created_at)) : ''}</Box></Text>
                 </Flex>
               </GridItem>
-              <GridItem colSpan={2} textAlign={'center'} alignSelf={'center'}>
-                <Flex direction={'row'} alignItems={'center'}>
-                  {
+              <GridItem colSpan={3} textAlign={'center'} alignSelf={'center'}>
+                {
                     report.ai_responses?.length > 0 ? (
-                      <Box background={'#0D0D0D'} height={'27px'} width={'27px'} borderRadius={'50%'} textAlign={'center'} mr={2}>
+                      <Box background={'#0D0D0D'} height={'27px'} width={'27px'} borderRadius={'50%'} textAlign={'center'} mr={2} position={'absolute'}>
                         <PiBrainThin color='white' size={15} style={{verticalAlign: 'middle', display: 'inline'}} />
                       </Box>
                     ): (
-                      <Box background={'white'} height={'27px'} width={'27px'} borderRadius={'50%'} textAlign={'center'} border={'1px solid #0D0D0D'} mr={2}>
+                      <Box position={'absolute'} background={'white'} height={'27px'} width={'27px'} borderRadius={'50%'} textAlign={'center'} border={'1px solid #0D0D0D'} mr={2}>
                         <PiBrainThin color='#0D0D0D' size={15} style={{verticalAlign: 'middle', display: 'inline'}} />
                       </Box>
                     )
                   }
-                  <Text fontSize={'13px'} fontWeight={'bold'}>View</Text>
-                </Flex>
+                  <Text mt={1} fontSize={'13px'} fontWeight={'bold'}>View</Text>
               </GridItem>
             </Grid>
           </Box>
