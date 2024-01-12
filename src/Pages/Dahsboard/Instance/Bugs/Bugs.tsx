@@ -1,14 +1,17 @@
 import React, { FC, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
 import { Bug } from "../../../../API/Model/Bugs.model"
-import { Box, Text, Flex, Grid, GridItem, Heading, Input, InputGroup, Card, CardBody, InputRightElement, Spinner, Center} from '@chakra-ui/react';
+import { Box, Text, Flex, Grid, GridItem, Heading, Input, InputGroup, Card, CardBody, InputRightElement, Spinner, Center, Divider, Button, ButtonGroup, IconButton, useClipboard, useToast} from '@chakra-ui/react';
 import { useGetInstanceBugs } from '../../../../API/Hooks/Bugs';
 import { useActiveInstanceStore } from '../../../../States/instancesStore';
-import {  IoSearch } from 'react-icons/io5';
-import { useParams} from 'react-router-dom';
+import {  IoClipboard, IoClipboardOutline, IoSearch } from 'react-icons/io5';
+import { Link, useParams} from 'react-router-dom';
 import { Resizable } from 're-resizable';
+import DataTraffic from '../../../../assets/lotties/data-traffic.json'
 import { CiWarning } from 'react-icons/ci';
 import { IoIosInformationCircle } from 'react-icons/io';
+import Lottie from 'lottie-react';
+import { BsWordpress } from 'react-icons/bs';
 const BugInfo = lazy(() => import('./BugInfo/BugInfo'));
 const ReportList = lazy(() => import('./ReportList/ReportList'));
 
@@ -19,10 +22,16 @@ const Bugs: FC<BugsProps> = (props) => {
   const getBugs: Bug[] | undefined = useGetInstanceBugs(activeInstance?.id);
   const [selectedBug, setSelectedBug] = useState<Bug | null>(null); // State to hold the selected bug details
   const [bugSearch, setBugSearch] = useState<string>('')
-  
+  const { onCopy, value, setValue, hasCopied } = useClipboard("");
+  const toast = useToast()
+
   const handleReportSelect = (bug: Bug) => {
     setSelectedBug(bug);
   };
+
+  useEffect(()=>{
+    setValue(activeInstance.id)
+  })
 
   const filterBugs = (bugs: Bug[], query: string): Bug[] => {
     if (!query) {
@@ -38,6 +47,16 @@ const Bugs: FC<BugsProps> = (props) => {
       bug.error_code.includes(lowerCaseQuery)
     );
   };
+
+  const InstanceIDCopied = () => {
+    onCopy()
+    toast({
+      title: 'Instance ID Copied.',
+      status: 'success',
+      duration: 9000,
+      isClosable: true,
+    })
+  }
 
   return (
     <Grid templateColumns='repeat(12, 1fr)' mb={3} gap={3} p={5}>
@@ -117,7 +136,45 @@ const Bugs: FC<BugsProps> = (props) => {
         </GridItem>
         </>
       ): (
-        <></>
+        <GridItem colSpan={{base: 12}}>
+          <Box style={{
+          textAlign: 'center',
+          display: 'inline-block',
+          width: '100%',
+          height: '100%'
+        }}>
+          <Box width={{base:'70%', md:'30%'}} display={'inline-block'} height={'100%'} mt={10} pb={5} borderRadius={10}>
+             <Heading fontSize={'xl'} fontWeight={'600'} mt={4}>
+              No Bug!
+            </Heading>
+            <Text mt={2}>We're are monitoring your instance for bugs. <br />Make sure you install Telow.</Text>
+            <Divider mt={5} />
+            <Box my={1} pt={8}>
+              <Flex mb={2} p={0} justifyContent={'center'}>
+                <ButtonGroup size='sm' isAttached variant='outline' onClick={InstanceIDCopied}>
+                    <Button fontSize={13} fontWeight={'400'} fontFamily={'monospace'}>{value}</Button>
+                    <IconButton aria-label='Add to friends' icon={hasCopied ? <IoClipboard /> : <IoClipboardOutline />} />
+                </ButtonGroup>
+              </Flex>
+              <Box mt={5} style={{padding: '20px', borderRadius: '5px', backgroundColor: '#efefef'}}>
+                <Heading size={'sm'} mb={3}>Tracking Support</Heading>
+                <Flex justifyContent={'center'}>
+                  <Link style={{display: 'inline-block'}} target='_blank' to={'https://docs.telow.com/s/start/doc/telow-wordpress-plugin-zip-BzBHQ93p26'}><BsWordpress /></Link>
+                </Flex>
+              </Box>
+            </Box>
+            {/* <Lottie
+            style={{
+              width: '100%',
+              zIndex: -1,
+              overflow: "hidden",
+              display: 'inline-block',
+              marginTop: '10%'
+            }}
+            animationData={DataTraffic} loop={true} /> */}
+          </Box>
+        </Box>
+        </GridItem>
       )}
     </Grid>
   )
