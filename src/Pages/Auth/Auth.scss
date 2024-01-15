@@ -10,8 +10,22 @@
     background: none !important;
 }
 
-$authorizer-primary-color: #000 !important;
-$authorizer-primary-disabled-color: #000 !important;
+.featured-card {
+    background: none !important;
+}
 
+.promotion-card {
+    background: #0D0D0D !important;
+    color: white !important;
+}
 
-
+.signup-arrow {
+    position: absolute;
+    width: 0;
+    right: -55px;
+    height: 0;
+    top: 25%;
+    border-top: 50px solid transparent;
+    border-bottom: 50px solid transparent;
+    border-left: 60px solid #a1fe01;
+}

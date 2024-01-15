@@ -1,16 +1,38 @@
 import React, { FC, useEffect, useState } from 'react';
 import './MenuSidebar.scss';
-import { List, ListIcon, ListItem, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Stack } from '@chakra-ui/react';
-import { NavLink } from 'react-router-dom';
+import { Divider, List, ListIcon, ListItem, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Stack } from '@chakra-ui/react';
+import { NavLink, To } from 'react-router-dom';
 import MenuItemNotification from '../Notifications/MenuItemNotification/MenuItemNotification';
 
+interface MenuItem {
+  name: string;
+  icon: any; 
+  route: string;
+  handler: () => void;
+  external?: boolean;
+}
 
 interface MenuSidebarProps {
-  notificationMenu?: boolean,
-  menuItems: {name: string, icon: any, route: string, handler: any}[]
+  notificationMenu?: boolean;
+  menuItems: MenuItem[];
+  bottomIcons?: MenuItem[];
+  divider: boolean;
 }
 
 const MenuSidebar: FC<MenuSidebarProps> = (props) => {
+
+  const renderLink = (item: MenuItem) => {
+    return item.external ? (
+      <a href={item.route} target="_blank" rel="noopener noreferrer">
+        <ListIcon as={item.icon} fontSize={'22px'} />
+      </a>
+    ) : (
+      <NavLink to={item.route}>
+        <ListIcon as={item.icon} fontSize={'22px'} />
+      </NavLink>
+    );
+  };
+
   return (
     <List spacing={6} textAlign={'center'}>
       <Stack direction={{base: 'row', md: 'column'}} gap={7} justifyContent={'space-between'}>
@@ -27,13 +49,27 @@ const MenuSidebar: FC<MenuSidebarProps> = (props) => {
               </NavLink>
             </ListItem>
             </PopoverTrigger>
-            <PopoverContent maxWidth={'100px'}>
+            <PopoverContent>
               <PopoverArrow />
               <PopoverBody>{item.name}</PopoverBody>
             </PopoverContent>
           </Popover>
         )
       })}
+      {props.divider && <Divider borderColor={'blackAlpha.200'} />}
+      {props.bottomIcons && props.bottomIcons.map((icon) => (
+          <Popover key={icon.name} trigger={'hover'} placement={'right'}>
+            <PopoverTrigger>
+              <ListItem onClick={icon.handler} cursor={'pointer'}>
+                {renderLink(icon)}
+              </ListItem>
+            </PopoverTrigger>
+            <PopoverContent>
+              <PopoverArrow />
+              <PopoverBody>{icon.name}</PopoverBody>
+            </PopoverContent>
+          </Popover>
+      ))}
       </Stack>
     </List>
   )

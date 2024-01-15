@@ -78,8 +78,8 @@ const Bugs: FC<BugsProps> = (props) => {
                 size="lg"
                 _placeholder={{ color: "gray.500" }}
                 _focus={{
-                  borderColor: "gray.300", 
-                  shadow: 'xl'      
+                  borderColor: "#000", 
+                       
                 }}
                 background={'#F2F2F2'}
                 border={'none'}

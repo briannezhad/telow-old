@@ -4,6 +4,6 @@ import Sidebar from './MenuSidebar';
 
 it('It should mount', () => {
   const div = document.createElement('div');
-  ReactDOM.render(<Sidebar menuItems={[]} />, div);
+  ReactDOM.render(<Sidebar divider={false} menuItems={[]} />, div);
   ReactDOM.unmountComponentAtNode(div);
 });

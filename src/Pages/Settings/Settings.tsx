@@ -15,9 +15,9 @@ interface SettingsProps {}
 const Settings: FC<SettingsProps> = () => {
   const location = useLocation()
   const menu = [
-    {name: 'Profile', icon: BiUserCircle, route: `profile`, handler: null},
-    {name: 'Billing', icon: BsCreditCard2Front, route: 'billing', handler: null},
-    {name: 'Advanced', icon: GiSettingsKnobs, route: 'advanced', handler: null}
+    {name: 'Profile', icon: BiUserCircle, route: `profile`, handler: () => {}, external: true },
+    {name: 'Billing', icon: BsCreditCard2Front, route: 'billing', handler: () => {}, external: true },
+    {name: 'Advanced', icon: GiSettingsKnobs, route: 'advanced', handler: () => {}, external: true }
   ]
 
   return (
@@ -30,7 +30,7 @@ const Settings: FC<SettingsProps> = () => {
             borderRight={'1px solid #e8e8e8'}
             borderWidth={{base: 1}} borderColor={'#e8e8e8'}
             p={'30px'}>
-            <MenuSidebar menuItems={menu} />
+            <MenuSidebar menuItems={menu} divider={false} />
         </GridItem>
         <GridItem colSpan={{base: 18, md: 17}} as={'main'}>
                 <Box width={'100%'} px={'25px'} py={5}>

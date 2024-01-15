@@ -21,7 +21,8 @@ import BugInfo from './Instance/Bugs/BugInfo/BugInfo';
 import Bugs from './Instance/Bugs/Bugs';
 import InstanceSettings from './Instance/InstanceSettings/InstanceSettings';
 import { useTour } from '@reactour/tour'
-import { PiBrainThin } from "react-icons/pi";
+import { HiOutlineDocumentText } from "react-icons/hi2";
+
 
 
 interface DahsboardProps {}
@@ -133,9 +134,13 @@ const Dahsboard: FC<DahsboardProps> = () => {
                alignItems={{base: "left"}}
                px={{base: '30px', md: '0px'}}
                >
-               <MenuSidebar menuItems={[ 
+               <MenuSidebar divider={true} menuItems={[ 
                   // {name: 'AI', icon: PiBrainThin, route: 'AI', handler: null}
-               ]} notificationMenu={true} />
+               ]} notificationMenu={true}
+               bottomIcons={[
+                  { name: 'Documentation', icon: HiOutlineDocumentText, route: 'https://docs.telow.com/s/start', handler: () => {}, external: true },
+               ]}
+               />
             </GridItem>
             <GridItem colSpan={{base: 4}}  overflowY={'auto'} className='Instances'>
                <Box pt={5} px={5}>

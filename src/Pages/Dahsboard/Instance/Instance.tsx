@@ -26,8 +26,8 @@ const Instance: FC<InstanceProps> = (props) => {
   const instance: Instances | undefined = useGetSingleInstance(activeInstance?.id);
 
   const menu = [
-    {name: 'Bugs', icon: LiaBugSolid, route: `bugs`, handler: null},
-    {name: 'Settings', icon: PiGear, route: 'settings', handler: null}
+    {name: 'Bugs', icon: LiaBugSolid, route: `bugs`, handler: () => {}, external: true },
+    {name: 'Settings', icon: PiGear, route: 'settings', handler: () => {}, external: true }
   ]
 
   return (
@@ -44,7 +44,7 @@ const Instance: FC<InstanceProps> = (props) => {
             height={'fit-content'}
             px={{base: '30px', md: '0px'}}>
             <Box className='InstanceMenu'>
-              <MenuSidebar menuItems={menu} notificationMenu={false}/>
+              <MenuSidebar menuItems={menu} divider={false} notificationMenu={false}/>
             </Box>
         </GridItem>
         <GridItem className='InstanceContainer' overflow={'hidden'} colSpan={{base: 24, md: 23}} as={'main'} m={3}>
