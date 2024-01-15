@@ -60,7 +60,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
                 payment_method_types: ['card'],
               },
               proration_behavior: 'create_prorations',
-              trial_period_days: 7,
+              trial_period_days: 14,
               metadata: {
                 domain: domain
               }
