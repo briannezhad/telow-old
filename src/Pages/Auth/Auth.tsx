@@ -4,12 +4,7 @@ import { Box, Button, Card, CardBody, Divider, Flex, Grid, GridItem, Heading, Im
 import './Auth.scss'
 import { Link} from 'react-router-dom';
 import Logo from '../../assets/images/telow-logo.svg'
-import {
-   ListItem,
-   UnorderedList,
- } from '@chakra-ui/react'
-import BenefitsStart from '../../assets/images/Benefits-stars.svg'
-import AIFace from '../../assets/images/ai_face_white.jpeg'
+import AIFace from '../../assets/images/ai_face_white_optimized.jpg'
 import { GiMultipleTargets } from 'react-icons/gi';
 import { MdOutlineAutoMode } from 'react-icons/md';
 import { CiDollar } from 'react-icons/ci';
@@ -21,7 +16,7 @@ const Auth: FC<AuthProps> = () => {
    document.title = "Login / Sign-Up | Telow"
 
    return (
-      <Grid templateColumns='repeat(12, 1fr)' gap={5} style={{backgroundColor: '#f7f7f7'}} height={'100vh'} overflow={'hidden'}>
+      <Grid templateColumns='repeat(12, 1fr)' gap={5} style={{backgroundColor: '#f7f7f7'}} height={'100vh'}>
          <GridItem 
          p={'25px'}
          colSpan={{base: 12, md: 7}} 
