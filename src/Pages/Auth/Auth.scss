@@ -12,11 +12,12 @@
 
 .featured-card {
     background: none !important;
+    height: 100%;
 }
 
 .promotion-card {
-    background: #0D0D0D !important;
-    color: white !important;
+    color: #0D0D0D !important;
+    background-color: #A1FE01!important;
 }
 
 .signup-arrow {
@@ -24,8 +25,16 @@
     width: 0;
     right: -55px;
     height: 0;
-    top: 25%;
+    top: 6%;
     border-top: 50px solid transparent;
     border-bottom: 50px solid transparent;
-    border-left: 60px solid #a1fe01;
+    border-left: 60px solid #8499ae;
+}
+
+.signup-lottie {
+    position: absolute;
+    overflow: hidden;
+    display: inline-block;
+    bottom: -10%;
+    width: 100%;
 }

@@ -1,16 +1,19 @@
 import React, { FC } from 'react';
 import { Authorizer} from '@authorizerdev/authorizer-react';
-import { Box, Card, CardBody, Flex, Grid, GridItem, Heading, Image } from '@chakra-ui/react';
+import { Box, Button, Card, CardBody, Divider, Flex, Grid, GridItem, Heading, Image, Text } from '@chakra-ui/react';
 import './Auth.scss'
 import { Link} from 'react-router-dom';
 import Logo from '../../assets/images/telow-logo.svg'
-import Lottie from 'lottie-react';
-import WomenMonitoring from '../../assets/lotties/women-seating_monitoring.json'
-import { GiMultipleTargets } from "react-icons/gi";
-import { MdOutlineAutoMode } from "react-icons/md";
+import {
+   ListItem,
+   UnorderedList,
+ } from '@chakra-ui/react'
+import BenefitsStart from '../../assets/images/Benefits-stars.svg'
+import AIFace from '../../assets/images/ai_face_white.jpeg'
+import { GiMultipleTargets } from 'react-icons/gi';
+import { MdOutlineAutoMode } from 'react-icons/md';
 import { CiDollar } from 'react-icons/ci';
-import { RiEmojiStickerLine } from "react-icons/ri";
-
+import { RiEmojiStickerLine } from 'react-icons/ri';
 
 interface AuthProps {}
 
@@ -18,26 +21,44 @@ const Auth: FC<AuthProps> = () => {
    document.title = "Login / Sign-Up | Telow"
 
    return (
-      <Grid templateColumns='repeat(12, 1fr)' gap={5} style={{backgroundColor: '#f7f7f7'}} height={'100vh'}>
+      <Grid templateColumns='repeat(12, 1fr)' gap={5} style={{backgroundColor: '#f7f7f7'}} height={'100vh'} overflow={'hidden'}>
          <GridItem 
-         colSpan={{base: 12, md: 6}} 
-         background={'#A1FE01'} 
+         p={'25px'}
+         colSpan={{base: 12, md: 7}} 
+         backgroundImage={AIFace} 
+         backgroundPosition={'55%'}
+         backgroundSize={'cover'}
          display={{base: 'none', md: 'initial'}}
          textAlign={'center'}
          position={'relative'}
-         >
-            <Lottie
-               style={{
-              
-               maxWidth: '550px',
-               zIndex: -1,
-               overflow: "hidden",
-               display: 'inline-block',
-               marginTop: '0%'
-               }}
-            animationData={WomenMonitoring} loop={true} />
+         > 
+
+            {/* <Lottie className='signup-lottie' animationData={WomenMonitoring} loop={true} /> */}
             <Box className='signup-arrow'></Box>
-            <Grid templateColumns='repeat(12, 1fr)' gap={5} px={12} textAlign={'left'} >
+         </GridItem>
+         <GridItem colSpan={{base: 12, md: 5}} p={'25px'}>
+            <Flex justifyContent={'left'}>
+               <Link to="https://telow.com">
+                  <Image maxWidth={'150px'} src={Logo} mt={'20%'} />
+               </Link>
+            </Flex>
+            <Box>
+            <Box mt={'20%'} textAlign={'center'} >
+               {/* <Heading>Coming Soon.</Heading>
+               <small>Our developers are working hard to bring telow to the public.</small> */}
+               <Heading size={'xl'}>
+                  Log In & Sign Up.
+               </Heading>
+               <Text mt={5} style={{color: "#bdc2c7", fontSize: '1.15rem'}}>
+                  Log in or sign up for a Telow account through these channels.
+               </Text>
+               <Divider mt={5} mb={5} />
+               <Box mx={'auto'} mt={10}>
+                  <Authorizer />
+               </Box>
+               <Divider mt={5} mb={10} />
+            </Box>
+            <Grid templateColumns='repeat(12, 1fr)' gap={5} textAlign={'left'} >
                <GridItem colSpan={3}>
                   <Card className='featured-card'>
                      <CardBody>
@@ -74,7 +95,7 @@ const Auth: FC<AuthProps> = () => {
                      </CardBody>
                   </Card>
                </GridItem>
-               <GridItem colSpan={3}>
+               <GridItem colSpan={4}>
                   <Card className='featured-card'>
                      <CardBody>
                         <Heading size={'lg'} mb={1}>
@@ -86,7 +107,7 @@ const Auth: FC<AuthProps> = () => {
                      </CardBody>
                   </Card>
                </GridItem>
-               <GridItem colSpan={5}>
+               <GridItem colSpan={4}>
                   <Card className='featured-card'>
                      <CardBody>
                         <Heading size={'lg'} mb={1}>
@@ -104,31 +125,14 @@ const Auth: FC<AuthProps> = () => {
                         <Heading size={'lg'} mb={1}>
                            <RiEmojiStickerLine />
                         </Heading>
-                        <Heading size={'sm'}>
-                           14 Days Free Trial / Per Instance. 
+                        <Heading size={'md'}>
+                           14 Days Free Trial
                         </Heading>
                      </CardBody>
                   </Card>
                </GridItem>
             </Grid>
-         </GridItem>
-         <GridItem colSpan={{base: 12, md: 6}} p={'25px'}>
-            <Flex justifyContent={'left'}>
-               <Link to="https://telow.com">
-                  <Image maxWidth={'150px'} src={Logo} mt={'20%'} />
-               </Link>
-            </Flex>
-            <Box mt={'10%'} >
-               {/* <Heading>Coming Soon.</Heading>
-               <small>Our developers are working hard to bring telow to the public.</small> */}
-               <Heading size={'md'}>
-                  Login / Sign Up
-               </Heading>
-               <small>Log in or sign up for a Telow account through these channels.</small>
-               <Box width={{base: '100%', md: '70%'}} mx={'auto'} mt={'10%'}>
-                  <Authorizer />
-               </Box>
-            </Box>
+            </Box>            
          </GridItem>
       </Grid>
    )
