@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import './Instance.scss'
 import Header from '../../../Shared/Header/Header';
 import {Outlet, Route, Routes} from 'react-router-dom';
-import { Box, Card, CardBody, Grid, GridItem, Heading, Text } from '@chakra-ui/react';
+import { Box, Card, CardBody, Grid, GridItem, Heading, Spinner, Text } from '@chakra-ui/react';
 import {LiaBugSolid} from 'react-icons/lia'
 import{PiGear} from 'react-icons/pi'
 import MenuSidebar from '../../../Components/MenuSidebar/MenuSidebar';
@@ -33,24 +33,30 @@ const Instance: FC<InstanceProps> = (props) => {
   return (
     <Box >
       <Grid templateColumns='repeat(24, 1fr)'>
-        <GridItem colSpan={{base: 24, md: 1}} 
-            as={'aside'} 
-            background={'white'}
-            mt={3}
-            borderRadius={'7px'}
-            border={'1px solid #ccc;'}
-            boxShadow={'md'}
-            py={'30px'}
-            height={'fit-content'}
-            px={{base: '30px', md: '0px'}}>
-            <Box className='InstanceMenu'>
-              <MenuSidebar menuItems={menu} divider={false} notificationMenu={false}/>
-            </Box>
-        </GridItem>
-        <GridItem className='InstanceContainer' overflow={'hidden'} colSpan={{base: 24, md: 23}} as={'main'} m={3}>
-            <Stats bugs={instance?.reports as unknown as Bug[]} />
-            <Outlet />
-        </GridItem>
+        {activeInstance ? (
+          <>
+            <GridItem colSpan={{base: 24, md: 1}} 
+                as={'aside'} 
+                background={'white'}
+                mt={3}
+                borderRadius={'7px'}
+                border={'1px solid #ccc;'}
+                boxShadow={'md'}
+                py={'30px'}
+                height={'fit-content'}
+                px={{base: '30px', md: '0px'}}>
+                <Box className='InstanceMenu'>
+                  <MenuSidebar menuItems={menu} divider={false} notificationMenu={false}/>
+                </Box>
+            </GridItem>
+            <GridItem className='InstanceContainer' overflow={'hidden'} colSpan={{base: 24, md: 23}} as={'main'} m={3}>
+                <Stats bugs={instance?.reports as unknown as Bug[]} />
+                <Outlet />
+            </GridItem>
+          </>
+        ):(
+          <Spinner />
+        )}
       </Grid>
     </Box>
   )

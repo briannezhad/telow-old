@@ -191,16 +191,41 @@ const Dahsboard: FC<DahsboardProps> = () => {
                </List>
             </GridItem>
             <GridItem colSpan={{base: 19}} pl={3} >
-               <Routes>
-                  <Route path="instance/:id/*" element={<Instance />}>
-                     <Route path="bugs" element={<Bugs />}>
-                        <Route path={`item`} element={<BugInfo bug={undefined} />}>
-                           <Route path=':id' element={<BugDetails />} />
+               {
+                  instances && instances?.length > 0 ? (
+                     <Routes>
+                        <Route path="instance/:id/*" element={<Instance />}>
+                           <Route path="bugs" element={<Bugs />}>
+                              <Route path={`item`} element={<BugInfo bug={undefined} />}>
+                                 <Route path=':id' element={<BugDetails />} />
+                              </Route>
+                           </Route>
+                           <Route path="settings" element={<InstanceSettings />}></Route>
                         </Route>
-                     </Route>
-                     <Route path="settings" element={<InstanceSettings />}></Route>
-                  </Route>
-               </Routes>
+                     </Routes>
+                  ):(
+                     <Box style={{
+                        textAlign: 'center',
+                        display: 'inline-block',
+                        width: '100%',
+                     }}>
+                        <Box height={'100%'}  display={'inline-block'} mt={10}>
+                           <Lottie
+                              style={{
+                                 width: '60%',
+                                 zIndex: -1,
+                                 overflow: "hidden",
+                                 display: 'inline-block',
+                              }}
+                              animationData={RobotSwing} loop={true} />
+                           <Heading fontSize={'xl'} fontWeight={'600'}>
+                           Create your first Instance. 
+                        </Heading>
+                        <Text mt={2}>Add your first Telow Instance to start tracking bugs.</Text>
+                        </Box>
+                     </Box>
+                  )
+               }
             </GridItem>
          </Grid>
          ):(
