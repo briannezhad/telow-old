@@ -37,7 +37,7 @@ const Auth: FC<AuthProps> = () => {
                      Log in or sign up for a Telow account through these channels.
                   </Text>
                   <Divider mt={5} mb={5} />
-                  <Box mx={'auto'} mt={10} px={12}>
+                  <Box mx={'auto'} mt={10} px={{base: 4, lg: 12}}>
                      <Authorizer />
                   </Box>
                   <Divider mt={5} mb={10} />
