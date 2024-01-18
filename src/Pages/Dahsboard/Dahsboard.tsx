@@ -14,6 +14,7 @@ import { useMutation } from '@apollo/client';
 import { GET_User_Options, CREATE_User_Options_With_StripeID } from '../../API/GraphQL/UserOptions.ql';
 import Lottie from 'lottie-react';
 import RobotSwing from '../../assets/lotties/robot-swing.json'
+import Rocket from '../../assets/lotties/Rocket.json'
 import MenuSidebar from '../../Components/MenuSidebar/MenuSidebar';
 import Instance from './Instance/Instance';
 import BugDetails from './Instance/Bugs/BugInfo/BugDetails/BugDetails';
@@ -142,7 +143,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                ]}
                />
             </GridItem>
-            <GridItem colSpan={{base: 4}}  overflowY={'auto'} className='Instances'>
+            <GridItem colSpan={{base: 4}}  overflowY={'auto'} className='Instances' borderRight={'1px solid #e3e3e3'}>
                <Box pt={5} px={5}>
                   <AddInstance />
                </Box>
@@ -212,16 +213,17 @@ const Dahsboard: FC<DahsboardProps> = () => {
                         <Box height={'100%'}  display={'inline-block'} mt={10}>
                            <Lottie
                               style={{
-                                 width: '60%',
+                                 width: '30%',
                                  zIndex: -1,
                                  overflow: "hidden",
                                  display: 'inline-block',
                               }}
-                              animationData={RobotSwing} loop={true} />
+                              animationData={Rocket} loop={true} />
                            <Heading fontSize={'xl'} fontWeight={'600'}>
-                           Create your first Instance. 
-                        </Heading>
-                        <Text mt={2}>Add your first Telow Instance to start tracking bugs.</Text>
+                              Set up your initial Instance and embark on your Telow AI adventure. 
+                           </Heading>
+                           <Text mb={7} mt={2}>Add your first Telow Instance to start using Telow.</Text>
+                           <AddInstance />
                         </Box>
                      </Box>
                   )

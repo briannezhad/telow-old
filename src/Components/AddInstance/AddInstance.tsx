@@ -154,7 +154,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
 
   return (
     <>
-      <Button size={'md'} position={'fixed'} zIndex={9} onClick={()=>{
+      <Button size={'md'} zIndex={9} onClick={()=>{
         onOpen()
         setCurrentStep(2)
       }} variant='outline' background={'white'} boxShadow={'lg'} className='addInstance'>
