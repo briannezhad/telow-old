@@ -143,7 +143,7 @@ const Auth: FC<AuthProps> = () => {
                      }}
                      animationData={HoverRobot} loop={true} />
                   <Heading fontSize={'4xl'} fontWeight={'600'} color={'white'}>
-                     Start your project advanture with Telow. 
+                     Start your project advanture with <span style={{color: '#A1FE01'}}>Telow</span>. 
                   </Heading>
                   {/* <Lottie
                      style={{
