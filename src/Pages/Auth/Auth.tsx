@@ -4,11 +4,14 @@ import { Box, Button, Card, CardBody, Divider, Flex, Grid, GridItem, Heading, Im
 import './Auth.scss'
 import { Link} from 'react-router-dom';
 import Logo from '../../assets/images/telow-logo.svg'
-import AIFace from '../../assets/images/ai_face_white_optimized.jpg'
+// import AIFace from '../../assets/images/ai_face_white_optimized.jpg'
 import { GiMultipleTargets } from 'react-icons/gi';
 import { MdOutlineAutoMode } from 'react-icons/md';
 import { CiDollar } from 'react-icons/ci';
 import { RiEmojiStickerLine } from 'react-icons/ri';
+import HoverRobot from '../../assets/lotties/Hover_robot.json'
+import ArrowLine from '../../assets/lotties/arrow_line.json'
+import Lottie from 'lottie-react';
 
 interface AuthProps {}
 
@@ -17,19 +20,7 @@ const Auth: FC<AuthProps> = () => {
 
    return (
       <Grid templateColumns='repeat(12, 1fr)' gap={5} style={{backgroundColor: '#f7f7f7'}} height={'100vh'}>
-         <GridItem 
-         p={'25px'}
-         colSpan={{base: 12, lg: 5, xl: 7}} 
-         backgroundImage={AIFace} 
-         backgroundPosition={'55%'}
-         backgroundSize={'cover'}
-         display={{base: 'none', md: 'initial'}}
-         textAlign={'center'}
-         position={'relative'}
-         > 
-            <Box display={{base: 'none', lg: 'initial'}} className='signup-arrow'></Box>
-         </GridItem>
-         <GridItem colSpan={{base: 12, md: 12, lg: 7, xl: 5}} p={'25px'}>
+                  <GridItem colSpan={{base: 12, md: 12, lg: 7, xl: 6}} p={'25px'}>
             <Flex justifyContent={{base: 'center', lg: 'left' }}>
                <Link to="https://telow.com">
                   <Image maxWidth={'150px'} src={Logo} mt={'20%'} />
@@ -46,12 +37,12 @@ const Auth: FC<AuthProps> = () => {
                      Log in or sign up for a Telow account through these channels.
                   </Text>
                   <Divider mt={5} mb={5} />
-                  <Box mx={'auto'} mt={10}>
+                  <Box mx={'auto'} mt={10} px={12}>
                      <Authorizer />
                   </Box>
                   <Divider mt={5} mb={10} />
                </Box>
-               <Grid templateColumns='repeat(12, 1fr)' gap={5} textAlign={'left'} >
+               <Grid templateColumns='repeat(12, 1fr)' gap={5} textAlign={'left'} px={12}>
                   <GridItem colSpan={{base: 12, lg: 3}}>
                      <Card className='featured-card'>
                         <CardBody>
@@ -126,6 +117,47 @@ const Auth: FC<AuthProps> = () => {
                   </GridItem>
                </Grid>
             </Box>            
+         </GridItem>
+         <GridItem 
+         p={'25px'}
+         colSpan={{base: 12, lg: 5, xl: 6}} 
+         background={'#000000'}
+         backgroundPosition={'55%'}
+         backgroundSize={'cover'}
+         display={{base: 'none', md: 'initial'}}
+         textAlign={'center'}
+         position={'relative'}
+         > 
+            <Box style={{
+               textAlign: 'center',
+               display: 'inline-block',
+               width: '100%',
+            }}>
+               <Box height={'100%'}  display={'inline-block'} mt={10} width={'80%'}>
+                  <Lottie
+                     style={{
+                        width: '90%',
+                        zIndex: -1,
+                        overflow: "hidden",
+                        display: 'inline-block',
+                     }}
+                     animationData={HoverRobot} loop={true} />
+                  <Heading fontSize={'4xl'} fontWeight={'600'} color={'white'}>
+                     Start your project advanture with Telow. 
+                  </Heading>
+                  {/* <Lottie
+                     style={{
+                        width: '100%',
+                        zIndex: -1,
+                        overflow: "hidden",
+                        display: 'inline-block',
+                     }}
+                     animationData={ArrowLine} loop={true} /> */}
+                  <Text mt={2} style={{color: "#bdc2c7", fontSize: '1.65rem'}}>
+                     Telow assists in app monitoring, provides insights on project health, aids in issue resolution, and enhances coding practices.
+                  </Text>
+               </Box>
+            </Box>
          </GridItem>
       </Grid>
    )

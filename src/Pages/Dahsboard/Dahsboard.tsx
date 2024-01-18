@@ -147,7 +147,7 @@ const Dahsboard: FC<DahsboardProps> = () => {
                <Box pt={5} px={5}>
                   <AddInstance />
                </Box>
-               <List p={3} spacing={5} pt={'65px'} px={'37'}>
+               <List p={3} spacing={5} pt={'40px'}>
                {instances && instances?.length > 0 ? (
                   <>
                   {instances &&  instances.map((instance: Instances)=>{
