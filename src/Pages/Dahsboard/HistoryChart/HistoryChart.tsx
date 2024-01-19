@@ -2,7 +2,7 @@ import React, { FC, useEffect, useRef, useState } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box, Card, CardBody, Select, Stat, StatLabel, Text } from '@chakra-ui/react';
-import { Bug } from '../../../../../API/Model/Bugs.model';
+import { Bug } from '../../../API/Model/Bugs.model';
 import _ from 'lodash';
 import moment from 'moment';
 import { GoHistory } from "react-icons/go";
@@ -10,7 +10,7 @@ import { GoHistory } from "react-icons/go";
 
 interface HistoryChartProps {
   chartHeader?: boolean,
-  data?: Bug[]
+  data?: Bug[] | undefined
 }
 
 const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
@@ -135,10 +135,10 @@ const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
         tickWidth: 0,
         lineWidth: 0,
         gridLineWidth: 0,
-        lineColor: '#B4D9B6',
+        lineColor: '#FFFFFF',
         labels: {
           style: {
-            color: '#B4D9B6'
+            color: '#FFFFFF'
           }
         }
       },
@@ -149,7 +149,7 @@ const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
         },
         labels: {
           style: {
-            color: '#B4D9B6'
+            color: '#FFFFFF'
           }
         }
       },
@@ -160,7 +160,7 @@ const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
         borderWidth: 0, // Set the border width
         shadow: false,
         style: {
-          color: '#B4D9B6', // Set the text color
+          color: '#FFFFFF', // Set the text color
         },
         useHTML: true, // Allows HTML in formatter
         formatter: function () {
@@ -194,7 +194,7 @@ const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
           type: "spline",
           name: 'Error Count',
           data: errorsByDate,
-          color: '#B4D9B6'
+          color: '#FFFFFF'
         }
       ],
       credits: {
@@ -215,23 +215,8 @@ const HistoryChart: FC<HistoryChartProps> = ({ chartHeader, data }) => {
   }, [selectedRange]);
 
   return (
-    <Card background={'#0D0D0D'} color={'white'} shadow={'2xl'}>
+    <Card background={'#0D0D0D'} color={'white'} mx={3}>
         <CardBody>
-          <Stat>
-            <StatLabel display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
-              <Box display={'flex'} alignItems={'center'}>
-                <GoHistory color='#B4D9B6' />
-                <Text color={'#B4D9B6'} ml={2}>History</Text>
-              </Box>
-              <Select onChange={(e) => setSelectedRange(e.target.value)} defaultValue="all" width={'150px'}>
-                <option value='all'>All</option>
-                <option value='24h'>24 Hours</option>
-                <option value='7d'>7 Days</option>
-                <option value='2w'>2 Weeks</option>
-                <option value='1m'>1 Month</option>
-              </Select>
-            </StatLabel>
-          </Stat>
           {isLoading ? 
             <Text>Loading...</Text> : 
             <HighchartsReact
