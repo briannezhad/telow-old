@@ -6,16 +6,9 @@ import { Box, Card, CardBody, Grid, GridItem, Heading, Spinner, Text } from '@ch
 import {LiaBugSolid} from 'react-icons/lia'
 import{PiGear} from 'react-icons/pi'
 import MenuSidebar from '../../../Components/MenuSidebar/MenuSidebar';
-import Bugs from './Bugs/Bugs';
 import { useGetSingleInstance } from '../../../API/Hooks/Instances'
-import InstanceSettings from './InstanceSettings/InstanceSettings';
 import { Instances } from '../../../API/Model/Instances.model';
-import BugInfo from './Bugs/BugInfo/BugInfo';
-import BugDetails from './Bugs/BugInfo/BugDetails/BugDetails';
 import { useActiveInstanceStore } from '../../../States/instancesStore';
-import Stats from './Stats/Stats';
-import { Bug } from '../../../API/Model/Bugs.model';
-import Screenshot from '../InstanceCards/Screenshot/Screenshot';
 
 interface InstanceProps {
   
