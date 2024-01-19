@@ -28,10 +28,10 @@ const Nav: FC<NavProps> = () => {
         <Link to="/">
             <Image maxWidth={'120px'} src={Logo} />
         </Link>
-        <Button ml={4} size={'sm'} onClick={() => setIsOpen(true)} >Start Tour</Button>
         <Spacer />
         {user ? (
             <Box>
+                 <Button mr={4} size={'sm'} onClick={() => setIsOpen(true)} >Start Tour</Button>
                 <Menu>
                     <MenuButton as={Button} rightIcon={<ChevronDownIcon />} className='user-menu'>
                         <Box alignItems={'center'} display={'flex'}>

@@ -50,7 +50,6 @@ const Instance: FC<InstanceProps> = (props) => {
                 </Box>
             </GridItem>
             <GridItem className='InstanceContainer' overflow={'hidden'} colSpan={{base: 24, md: 23}} as={'main'} m={3}>
-                <Stats bugs={instance?.reports as unknown as Bug[]} />
                 <Outlet />
             </GridItem>
           </>

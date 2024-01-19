@@ -4,7 +4,7 @@ import ReactDatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css'; // Import the CSS
 import { CiWarning } from 'react-icons/ci';
 import { PiBrainLight } from 'react-icons/pi';
-import HistoryChart from './HistoryChart/HistoryChart';
+import HistoryChart from '../../HistoryChart/HistoryChart';
 import { Bug } from '../../../../API/Model/Bugs.model';
 import 'react-datepicker/dist/react-datepicker.css';
 import { CiCalendar } from "react-icons/ci";

@@ -7,7 +7,7 @@ import _ from 'lodash';
 import LanguageIcons from '../../../Components/LanguageIcons/LanguageIcons';
 import Stripe from 'stripe';
 import moment from 'moment';
-import HistoryChart from '../Instance/Stats/HistoryChart/HistoryChart';
+import HistoryChart from '../HistoryChart/HistoryChart';
 import { Bug } from '../../../API/Model/Bugs.model';
 import { useGetInstanceBugs } from '../../../API/Hooks/Bugs';
 import Screenshot from './Screenshot/Screenshot';

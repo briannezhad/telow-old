@@ -3,6 +3,7 @@ import './MenuSidebar.scss';
 import { Divider, List, ListIcon, ListItem, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Stack } from '@chakra-ui/react';
 import { NavLink, To } from 'react-router-dom';
 import MenuItemNotification from '../Notifications/MenuItemNotification/MenuItemNotification';
+import { prop } from '@mdxeditor/editor';
 
 interface MenuItem {
   name: string;
@@ -17,6 +18,8 @@ interface MenuSidebarProps {
   menuItems: MenuItem[];
   bottomIcons?: MenuItem[];
   divider: boolean;
+  iconColor?: string;
+  popOverBackgroundColor?: string;
 }
 
 const MenuSidebar: FC<MenuSidebarProps> = (props) => {
@@ -34,7 +37,7 @@ const MenuSidebar: FC<MenuSidebarProps> = (props) => {
   };
 
   return (
-    <List spacing={6} textAlign={'center'}>
+    <List spacing={6} textAlign={'center'} color={props.iconColor}>
       <Stack direction={{base: 'row', md: 'column'}} gap={7} justifyContent={'space-between'}>
       {props.notificationMenu && 
         <MenuItemNotification popover={true} />
@@ -56,7 +59,7 @@ const MenuSidebar: FC<MenuSidebarProps> = (props) => {
           </Popover>
         )
       })}
-      {props.divider && <Divider borderColor={'blackAlpha.200'} />}
+      {props.divider && <Divider borderColor={props.iconColor} opacity={0.2} />}
       {props.bottomIcons && props.bottomIcons.map((icon) => (
           <Popover key={icon.name} trigger={'hover'} placement={'right'}>
             <PopoverTrigger>
@@ -64,7 +67,7 @@ const MenuSidebar: FC<MenuSidebarProps> = (props) => {
                 {renderLink(icon)}
               </ListItem>
             </PopoverTrigger>
-            <PopoverContent>
+            <PopoverContent background={props.popOverBackgroundColor}>
               <PopoverArrow />
               <PopoverBody>{icon.name}</PopoverBody>
             </PopoverContent>
