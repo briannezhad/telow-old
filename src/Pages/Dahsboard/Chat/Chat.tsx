@@ -62,7 +62,7 @@ const Chat: FC<ChatProps> = ({instance}) => {
       position: 'last',
       message: message,
       sender: user?.id,
-      sentTime: Date.now(),
+      sentTime: String(Number(Date.now())),
       direction: "outgoing",
     }
     const newMessages = [...messages, newMessage]
@@ -120,21 +120,20 @@ const Chat: FC<ChatProps> = ({instance}) => {
         let response = [...messages, {
           message: data.choices[0].message.content, 
           sender: 'Telow',
-          sentTime: Date.now(),
+          sentTime: String(Number(Date.now())),
           direction: "incoming",
         }]
 
         setMessages(response)
 
         // Store Messages to DB
-        console.log(response.length > messages.length)
         if(response.length > 2){
           // Update Existing Conversation Thread
           const messagesJson = JSON.stringify(
             [...messages, {
               message: data.choices[0].message.content, 
               sender: 'Telow',
-              sentTime: Date.now(), // Use TimeStamp
+              sentTime: String(Number(Date.now())),
               direction: "incoming",
             }]
           );
@@ -157,7 +156,7 @@ const Chat: FC<ChatProps> = ({instance}) => {
               [...messages, {
                 message: data.choices[0].message.content, 
                 sender: 'Telow',
-                sentTime: Date.now(),
+                sentTime: String(Number(Date.now())),
                 direction: "incoming",
               }]
             );
