@@ -11,6 +11,7 @@ import Profile from '../Pages/Settings/Profile/Profile';
 import Advanced from '../Pages/Settings/Advanced/Advanced';
 import Billing from '../Pages/Settings/Billing/Billing';
 import NotFound from '../Pages/NotFound/NotFound';
+import Chat from '../Pages/Dahsboard/Chat/Chat';
 
 const MainRouter = createBrowserRouter([
     {
@@ -28,30 +29,9 @@ const MainRouter = createBrowserRouter([
                         element: <InstanceSettings />,
                     },
                     {
-                        path: 'bugs/*',
-                        element: <Bugs />,
+                        path: 'chat/*',
+                        element: <Chat instance={undefined} />,
                         errorElement: <NotFound />,
-                        children: [
-                            {
-                                path: 'item', 
-                                element: <BugInfo bug={undefined} />,
-                                errorElement: <NotFound />,
-                                children: [
-                                    {
-                                        path: ':id', 
-                                        element: <BugDetails />,
-                                        errorElement: <NotFound />,
-                                        children: [
-                                            {
-                                                path: 'AI',
-                                                element: <BugAI />,
-                                                errorElement: <NotFound />,
-                                            }
-                                        ]
-                                    }
-                                ]
-                            }
-                        ]
                     }
                 ]
             },

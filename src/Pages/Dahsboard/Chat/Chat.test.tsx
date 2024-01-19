@@ -1,9 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import Stats from './Stats';
+import Chat from './Chat';
 
 it('It should mount', () => {
   const div = document.createElement('div');
-  ReactDOM.render(<Stats bugs={[]} />, div);
+  ReactDOM.render(<Chat instance={undefined} />, div);
   ReactDOM.unmountComponentAtNode(div);
 });

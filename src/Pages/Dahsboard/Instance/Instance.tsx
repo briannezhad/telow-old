@@ -3,12 +3,13 @@ import './Instance.scss'
 import Header from '../../../Shared/Header/Header';
 import {Outlet, Route, Routes} from 'react-router-dom';
 import { Box, Card, CardBody, Grid, GridItem, Heading, Spinner, Text } from '@chakra-ui/react';
-import {LiaBugSolid} from 'react-icons/lia'
 import{PiGear} from 'react-icons/pi'
 import MenuSidebar from '../../../Components/MenuSidebar/MenuSidebar';
 import { useGetSingleInstance } from '../../../API/Hooks/Instances'
 import { Instances } from '../../../API/Model/Instances.model';
 import { useActiveInstanceStore } from '../../../States/instancesStore';
+import { PiBrainThin } from "react-icons/pi";
+
 
 interface InstanceProps {
   
@@ -19,7 +20,7 @@ const Instance: FC<InstanceProps> = (props) => {
   const instance: Instances | undefined = useGetSingleInstance(activeInstance?.id);
 
   const menu = [
-    {name: 'Bugs', icon: LiaBugSolid, route: `bugs`, handler: () => {}, external: true },
+    {name: 'Chat', icon: PiBrainThin, route: `chat`, handler: () => {}, external: true },
     {name: 'Settings', icon: PiGear, route: 'settings', handler: () => {}, external: true }
   ]
 

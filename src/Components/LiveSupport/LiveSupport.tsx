@@ -53,7 +53,7 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
     if(props.user && stripeAccount){
       window.chatwootSettings = {
         hideMessageBubble: false,
-        position: "right", 
+        position: "left", 
         locale: "en", 
         type: "standard",
       };

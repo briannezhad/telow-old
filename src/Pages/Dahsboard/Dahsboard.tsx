@@ -26,6 +26,7 @@ import DataPoints from './DataPoints/DataPoints';
 import HistoryChart from './HistoryChart/HistoryChart';
 import { Bug } from '../../API/Model/Bugs.model';
 import Connects from './Connects/Connects';
+import Chat from './Chat/Chat';
 
 interface DashboardProps {}
 
@@ -118,7 +119,7 @@ const Dashboard: FC<DashboardProps> = () => {
         const firstInstanceId = instances[0].id;
         setSelectedInstanceId(firstInstanceId);
         addActiveInstance(instances[0]);
-        navigate(`instance/${firstInstanceId}/bugs`);
+        navigate(`instance/${firstInstanceId}/chat`);
       }
     }
   }, [instances, instanceIdFromUrl, addActiveInstance, navigate]);
@@ -130,7 +131,7 @@ const Dashboard: FC<DashboardProps> = () => {
     setSelectedInstance(selectedInstance)
     if (selectedInstance) {
       addActiveInstance(selectedInstance);
-      navigate(`instance/${instanceId}/bugs`);
+      navigate(`instance/${instanceId}/chat`);
     }
   };
 
@@ -230,11 +231,7 @@ const Dashboard: FC<DashboardProps> = () => {
                   instances && instances?.length > 0 ? (
                      <Routes>
                         <Route path="instance/:id/*" element={<Instance />}>
-                           <Route path="bugs" element={<Bugs />}>
-                              <Route path={`item`} element={<BugInfo bug={undefined} />}>
-                                 <Route path=':id' element={<BugDetails />} />
-                              </Route>
-                           </Route>
+                           <Route path="chat" element={<Chat instance={selectedInstance} />}></Route>
                            <Route path="settings" element={<InstanceSettings />}></Route>
                         </Route>
                      </Routes>

@@ -97,7 +97,7 @@ const Advanced: FC<AdvancedProps> = () => {
                         </>
                       )}
                     </Field>
-                    <Field name='OpenAIVerison'>
+                    {/* <Field name='OpenAIVerison'>
                       {({ field, form }: FieldProps) => (
                         <>
                         <FormControl mt={6}>
@@ -112,6 +112,7 @@ const Advanced: FC<AdvancedProps> = () => {
                             }}
                             value={openAIVersion ? openAIVersion : 'gpt-3.5-turbo'}
                             >
+                            <option value='gpt-3.5-turbo-1106'>GPT-3.5 Turbo (1106)</option>
                             <option value='gpt-3.5-turbo'>GPT-3.5 Turbo</option>
                             <option value='gpt-4'>GPT-4</option>
                           </Select>
@@ -119,7 +120,7 @@ const Advanced: FC<AdvancedProps> = () => {
                         </FormControl>
                         </>
                       )}
-                    </Field>
+                    </Field> */}
                     
                   </GridItem>
                 </Grid>
