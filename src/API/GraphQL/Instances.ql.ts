@@ -27,6 +27,14 @@ export const GET_Instances = gql`
                 language
                 resolved
             }
+            messages {
+                instance_id
+                messages
+                user_id
+                updated_at
+                created_at
+                id
+            }
         }
     }
     
@@ -59,6 +67,14 @@ export const GET_Single_Instance = gql`
                     report_id
                     user_id
                 }
+            }
+            messages {
+                instance_id
+                messages
+                user_id
+                updated_at
+                created_at
+                id
             }
         }
     }

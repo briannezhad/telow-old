@@ -97,31 +97,6 @@ const Advanced: FC<AdvancedProps> = () => {
                         </>
                       )}
                     </Field>
-                    {/* <Field name='OpenAIVerison'>
-                      {({ field, form }: FieldProps) => (
-                        <>
-                        <FormControl mt={6}>
-                          <FormLabel>AI Version</FormLabel>
-                          <Select 
-                            name="openAIVersion"
-                            size='lg' 
-                            defaultValue={openAIVersion ? openAIVersion : 'gpt-3.5-turbo'}
-                            onChange={(data)=>{
-                              setOpenVerison(data.target.value)
-                              field.onChange(data)
-                            }}
-                            value={openAIVersion ? openAIVersion : 'gpt-3.5-turbo'}
-                            >
-                            <option value='gpt-3.5-turbo-1106'>GPT-3.5 Turbo (1106)</option>
-                            <option value='gpt-3.5-turbo'>GPT-3.5 Turbo</option>
-                            <option value='gpt-4'>GPT-4</option>
-                          </Select>
-                          <FormErrorMessage>{form.errors.openAiKey}</FormErrorMessage>
-                        </FormControl>
-                        </>
-                      )}
-                    </Field> */}
-                    
                   </GridItem>
                 </Grid>
 
@@ -137,36 +112,6 @@ const Advanced: FC<AdvancedProps> = () => {
             )}
           </Formik>
         </Box>    
-        {/* <Box  mt={'8%'} backgroundColor={'red.100'} p={5} borderRadius={5} borderWidth={1} borderColor={'red.200'}>
-          <Heading size={'sm'}>Billing & Instances Termination</Heading>
-          <small>By deleting these features, you will lose billing account, all your instances data, including bugs and settings.</small>
-          <br />
-          <Button
-            mt={5}
-            backgroundColor={'#000'}
-            color={'white'}
-            size={'sm'}
-            onClick={onOpen}
-          >
-            Delete Account
-          </Button>
-          <Modal isOpen={isOpen} onClose={onClose}>
-            <ModalOverlay />
-            <ModalContent>
-              <ModalHeader>Permanent Action</ModalHeader>
-              <ModalCloseButton />
-              <ModalBody>
-                Are you sure about this action? You will not be able to access your account anymore.
-              </ModalBody>
-              <ModalFooter>
-                <Button size={'sm'}  color={'black'} mr={3} onClick={onClose}>
-                  Cancel
-                </Button>
-                <Button onClick={onDeleteAccount} size={'sm'} backgroundColor={'red'} color={'white'}>Delete Account</Button>
-              </ModalFooter>
-            </ModalContent>
-          </Modal>
-        </Box> */}
       </GridItem>
     </Grid>
   )

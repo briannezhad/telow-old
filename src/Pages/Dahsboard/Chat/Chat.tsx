@@ -21,41 +21,48 @@ import { useGetUserOptions } from '../../../API/Hooks/UserOptions';
 import { useMutation } from '@apollo/client';
 import { Instances } from '../../../API/Model/Instances.model';
 import TelowLogoGreen from '../../../assets/images/square-icon-logo-green-background.jpg'
+import { CREATE_Messages, UPDATE_Messages } from '../../../API/GraphQL/Messages.ql';
+import { GET_Instances } from '../../../API/GraphQL/Instances.ql';
+import { parse } from 'path';
+import { parseJSON } from 'date-fns';
+import { set } from 'lodash';
 
 interface ChatProps {
   instance: Instances | undefined
 }
 
 const Chat: FC<ChatProps> = ({instance}) => {
-  const [messages, setMessages] = useState([{
-    position: 'last',
-    message: `Hello, I am Telow, how can I help you with ${instance?.domain}?`,
-    sentTime: "Just now",
-    direction: "incoming",
-  }])
+  const [messages, setMessages] = useState<any>([])
   const [isTyping, setIsTyping] = useState(false)
+  const [createMessage, {loading}]  = useMutation(CREATE_Messages)
+  const [updateMessages]  = useMutation(UPDATE_Messages)
   const userOptions: UserOptions | undefined = useGetUserOptions();
   const [openAIKey, setOpenAIKey] = useState<string>('API KEY')
   const { user } = useAuthorizer()
   const toast = useToast()
 
   useEffect(()=>{
+    setMessages([])
+    if(instance?.messages[0]){
+      setMessages(JSON.parse(instance?.messages[0].messages as string))
+    }
     if(userOptions?.openAI){
       setOpenAIKey(userOptions?.openAI)
     }
-  }, [userOptions?.openAI])
+  }, [userOptions?.openAI, instance])
 
   const openai = new OpenAI({
     apiKey: openAIKey,
     dangerouslyAllowBrowser: true
-  });
+  },);
 
   const handSend = async (message: string) => {
     // Update UI State
     const newMessage = {
       position: 'last',
       message: message,
-      sentTime: "Just now",
+      sender: user?.id,
+      sentTime: Date.now(),
       direction: "outgoing",
     }
     const newMessages = [...messages, newMessage]
@@ -93,9 +100,6 @@ const Chat: FC<ChatProps> = ({instance}) => {
       ` // CHANGE IT 
     }
 
-    console.log(systemMessage)
-
-
     if(openAIKey == "API KEY"){
       toast({
         title: 'OpenAI Key required.',
@@ -113,14 +117,65 @@ const Chat: FC<ChatProps> = ({instance}) => {
         stream: false,
         temperature: 0.1,
       }).then((data: any) => {
-        setMessages(
-          [...messages, {
-            message: data.choices[0].message.content, 
-            sender: 'Telow',
-            sentTime: "Just now",
-            direction: "incoming",
-          }]
-        )
+        let response = [...messages, {
+          message: data.choices[0].message.content, 
+          sender: 'Telow',
+          sentTime: Date.now(),
+          direction: "incoming",
+        }]
+
+        setMessages(response)
+
+        // Store Messages to DB
+        console.log(response.length > messages.length)
+        if(response.length > 2){
+          // Update Existing Conversation Thread
+          const messagesJson = JSON.stringify(
+            [...messages, {
+              message: data.choices[0].message.content, 
+              sender: 'Telow',
+              sentTime: Date.now(), // Use TimeStamp
+              direction: "incoming",
+            }]
+          );
+          try {
+            updateMessages({variables: {
+                instance_id: instance?.id,
+                user_id: user?.id,
+                messages: messagesJson
+            }, refetchQueries: [
+                { query: GET_Instances}
+            ]})
+          } catch (error) {
+            console.error(error)
+          }
+
+        }else{  
+          // Create New Conversation Thread
+          try {
+            const messagesJson = JSON.stringify(
+              [...messages, {
+                message: data.choices[0].message.content, 
+                sender: 'Telow',
+                sentTime: Date.now(),
+                direction: "incoming",
+              }]
+            );
+
+            createMessage({variables: {
+              messages: messagesJson,
+              instance_id: instance?.id,
+              user_id: user?.id,
+          }, refetchQueries: [
+              {
+                query: GET_Instances,
+              }
+          ]})
+          } catch (error) {
+            console.log(error)
+          }
+        }
+
         setIsTyping(false)
       })
       
@@ -144,12 +199,13 @@ const Chat: FC<ChatProps> = ({instance}) => {
               scrollBehavior={'smooth'} 
               typingIndicator={isTyping ? <TypingIndicator content={'Telow is typing...'} /> : null}
               >
-              {messages.map((message, index) => {
+              {messages && messages.map((message: MessageModel, index: React.Key | null | undefined) => {
                 return (
                   <Message
                     key={index}
                     model={message as MessageModel}>
                       {message.direction === 'incoming' ? (<Avatar src={TelowLogoGreen} name={'Telow'} />) : (<Avatar src={user?.picture ? user?.picture : ''} name={user?.given_name ? user?.given_name : ''} />)}
+
                   </Message>
                 )
               }
