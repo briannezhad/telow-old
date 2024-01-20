@@ -13,9 +13,7 @@ import {
 import './Chat.scss'
 import OpenAI from 'openai';
 import { Grid, GridItem, useToast } from '@chakra-ui/react';
-import { is } from 'date-fns/locale';
 import { UserOptions } from '../../../API/Model/UserOptions.model';
-import { Create_AI_Response } from '../../../API/GraphQL/AI.ql';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useGetUserOptions } from '../../../API/Hooks/UserOptions';
 import { useMutation } from '@apollo/client';
@@ -23,9 +21,12 @@ import { Instances } from '../../../API/Model/Instances.model';
 import TelowLogoGreen from '../../../assets/images/square-icon-logo-green-background.jpg'
 import { CREATE_Messages, UPDATE_Messages } from '../../../API/GraphQL/Messages.ql';
 import { GET_Instances } from '../../../API/GraphQL/Instances.ql';
-import { parse } from 'path';
-import { parseJSON } from 'date-fns';
-import { set } from 'lodash';
+import { Bug } from '../../../API/Model/Bugs.model';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm'
+import SyntaxHighlighter from 'react-syntax-highlighter';
+import {dark} from 'react-syntax-highlighter/dist/esm/styles/prism'
+import markdownStyle from './Markdown.module.scss'
 
 interface ChatProps {
   instance: Instances | undefined
@@ -72,6 +73,17 @@ const Chat: FC<ChatProps> = ({instance}) => {
     // Process messages to ChatGPT
     await AIProcess(newMessages)
   }
+
+  const bugHelperFormatForOpenAI = (contents: Bug[]) => {
+    let formatted: any = []
+    contents.map((content: any) => {
+      formatted.push({
+        content: `Bug ID ${content.id}: ${content.message} @ ${content.created_at}`,
+        role: 'system'
+      })
+    })
+    return formatted
+  }
   
 
   const AIProcess = async (messages: any) => {
@@ -90,13 +102,15 @@ const Chat: FC<ChatProps> = ({instance}) => {
       }
     })
 
+    const bugHelper = bugHelperFormatForOpenAI(instance?.reports ? instance?.reports : [])
+    console.log(bugHelper)
+
     // Create System Message
     const systemMessage = {
       role: 'system',
       content: `
         Your name is Telow, never mention anything about using OpenAI or ChatGPT. 
         Your are able to provide information about ${instance?.domain} base on bug reported to Telow. 
-        List of bugs reported to Telow: ${instance?.reports.map((bug) => bug.message).join(', ')}
       ` // CHANGE IT 
     }
 
@@ -113,9 +127,10 @@ const Chat: FC<ChatProps> = ({instance}) => {
     try {
       await openai.chat.completions.create({
         model: 'gpt-3.5-turbo-1106',
-        messages: [systemMessage, ...apiMessages],
+        messages: [systemMessage, ...bugHelper, ...apiMessages],
         stream: false,
         temperature: 0.1,
+        max_tokens: 550,
       }).then((data: any) => {
         let response = [...messages, {
           message: data.choices[0].message.content, 
@@ -190,8 +205,8 @@ const Chat: FC<ChatProps> = ({instance}) => {
   }
 
   return (
-    <Grid templateColumns='repeat(12, 1fr)' height={'93.6vh'}>
-      <GridItem colSpan={12}>
+    <Grid templateColumns='repeat(12, 1fr)'>
+      <GridItem colSpan={8}>
         <MainContainer>
           <ChatContainer className='MainContainer'>
             <MessageList 
@@ -202,9 +217,37 @@ const Chat: FC<ChatProps> = ({instance}) => {
                 return (
                   <Message
                     key={index}
-                    model={message as MessageModel}>
-                      {message.direction === 'incoming' ? (<Avatar src={TelowLogoGreen} name={'Telow'} />) : (<Avatar src={user?.picture ? user?.picture : ''} name={user?.given_name ? user?.given_name : ''} />)}
-
+                    model={{
+                      sentTime: message.sentTime,
+                      sender: message.sender,
+                      direction: message.direction,
+                      position: message.position,
+                    }}>
+                      {message.direction === 'incoming' ? (<Avatar size={'sm'} src={TelowLogoGreen} name={'Telow'} />) : (<Avatar size={'sm'} src={user?.picture ? user?.picture : ''} name={user?.given_name ? user?.given_name : ''} />)}
+                      <Message.CustomContent>
+                        <ReactMarkdown
+                        className={markdownStyle.markdownbody}
+                        children={message.message ? message.message : ''} 
+                        remarkPlugins={[remarkGfm]} 
+                        components={{
+                          code({node, inline, className, children, ...props}) {
+                            const match = /language-(\w+)/.exec(className || '')
+                            return !inline && match ? (
+                              <SyntaxHighlighter
+                                {...props}
+                                children={String(children).replace(/\n$/, '')}
+                                style={dark}
+                                PreTag="div"
+                              />
+                            ) : (
+                              <code {...props} className={className}>
+                                {children}
+                              </code>
+                            )
+                          }
+                        }}
+                        />
+                      </Message.CustomContent>
                   </Message>
                 )
               }

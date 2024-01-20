@@ -141,9 +141,8 @@ const Dashboard: FC<DashboardProps> = () => {
          <Divider borderColor={'blackAlpha.200'} />
          {!delinquent ? (
          <Grid templateColumns='repeat(24, 1fr)' height={'96.2vh'} style={{backgroundColor: '#FFFFFF'}} >
-            <GridItem colSpan={{base: 24, md: 1}} backgroundColor={'#f3f7ff'} overflowY={'scroll'}
+            <GridItem colSpan={{base: 24, md: 1}} overflowY={'scroll'}
                as={'aside'} 
-               bg={'#000'} 
                justifyContent={'space-between'}
                borderRight={'1px solid #ccc'}
                py={'30px'}
@@ -157,8 +156,7 @@ const Dashboard: FC<DashboardProps> = () => {
                   bottomIcons={[
                      { name: 'Documentation', icon: HiOutlineDocumentText, route: 'https://docs.telow.com/s/start', handler: () => {}, external: true },
                   ]}
-                  iconColor='#ffffff'
-                  popOverBackgroundColor='#000000'
+                  
                />
             </GridItem>
             <GridItem colSpan={{base: 6}}  overflowY={'auto'} className='Instances' borderRight={'1px solid #e3e3e3'}>

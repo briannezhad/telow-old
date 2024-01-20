@@ -26,6 +26,7 @@ export const GET_Instances = gql`
                 type
                 language
                 resolved
+                id
             }
             messages {
                 instance_id
@@ -53,6 +54,7 @@ export const GET_Single_Instance = gql`
             status
             reports {
                 url
+                id
                 domain
                 created_at
                 instance_id
