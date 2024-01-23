@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { a11yLight } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 import { Bug } from '../../../../../../API/Model/Bugs.model';
-import BugAI from './BugAI/BugAI';
 import {CiStickyNote} from 'react-icons/ci'
 import BugNotes from './BugNotes/BugNotes';
 import { Resizable } from 're-resizable';
@@ -90,8 +89,6 @@ const BugDetails: FC<BugDetailsProps> = (props) => {
           </Table>
         </TableContainer>
         </Box>
-
-        <BugAI bug={props.bug} />
 
       </TabPanel>
   )

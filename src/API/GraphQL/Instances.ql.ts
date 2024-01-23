@@ -36,6 +36,15 @@ export const GET_Instances = gql`
                 created_at
                 id
             }
+            openai_assistants {
+                id
+                assistant
+                thread
+                created_at
+                updated_at
+                instance_id
+                user_id
+            }
         }
     }
     
@@ -63,12 +72,6 @@ export const GET_Single_Instance = gql`
                 language
                 resolved
                 note
-                ai_responses {
-                    response
-                    id
-                    report_id
-                    user_id
-                }
             }
             messages {
                 instance_id
@@ -77,6 +80,15 @@ export const GET_Single_Instance = gql`
                 updated_at
                 created_at
                 id
+            }
+            openai_assistants {
+                id
+                assistant
+                thread
+                created_at
+                updated_at
+                instance_id
+                user_id
             }
         }
     }

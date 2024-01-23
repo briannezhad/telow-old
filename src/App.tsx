@@ -8,6 +8,7 @@ import MainRouter from './Routers/Main';
 import { ApolloClient, ApolloProvider, InMemoryCache, createHttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 import { TourProvider } from '@reactour/tour'
+import { OpenAIProvider } from './Contexts/OpenAIContext';
 
 const steps = [
   {
@@ -75,8 +76,10 @@ function App() {
           user ? (
             <>
             <TourProvider steps={steps}>
-              <RouterProvider router={MainRouter}/>
-              <LiveSupport user={user} />
+              <OpenAIProvider>
+                <RouterProvider router={MainRouter}/>
+                <LiveSupport user={user} />
+              </OpenAIProvider>
             </TourProvider>
             </>
           ):(

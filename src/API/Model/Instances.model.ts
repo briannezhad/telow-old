@@ -1,7 +1,6 @@
-
-import { AI_Response } from "./AI.model"
 import { Bug } from "./Bugs.model"
 import { Message } from "./Messages.model"
+import { OpenAIAssistant } from "./OpenAIAssistant.model"
 export interface Instances {
     domain: string
     domain_screenshot: string
@@ -13,4 +12,5 @@ export interface Instances {
     status: string
     reports: Bug[], 
     messages: Message[]
+    openai_assistants: OpenAIAssistant[]
 }

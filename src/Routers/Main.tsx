@@ -6,7 +6,6 @@ import Settings from '../Pages/Settings/Settings';
 import Bugs from '../Pages/Dahsboard/Instance/Bugs/Bugs';
 import BugInfo from '../Pages/Dahsboard/Instance/Bugs/BugInfo/BugInfo';
 import BugDetails from '../Pages/Dahsboard/Instance/Bugs/BugInfo/BugDetails/BugDetails';
-import BugAI from '../Pages/Dahsboard/Instance/Bugs/BugInfo/BugDetails/BugAI/BugAI';
 import Profile from '../Pages/Settings/Profile/Profile';
 import Advanced from '../Pages/Settings/Advanced/Advanced';
 import Billing from '../Pages/Settings/Billing/Billing';
