@@ -9,6 +9,7 @@ import { ApolloClient, ApolloProvider, InMemoryCache, createHttpLink } from '@ap
 import { setContext } from '@apollo/client/link/context';
 import { TourProvider } from '@reactour/tour'
 import { OpenAIProvider } from './Contexts/OpenAIContext';
+import { useApolloClient } from './Service/Apollo';
 
 const steps = [
   {
@@ -38,26 +39,8 @@ const steps = [
 ]
 
 function App() {
-  const { user, loading, token } = useAuthorizer()
-
-  const httpLink = createHttpLink({
-      uri: process.env.REACT_APP_API_URL,
-  });
-
-  const authLink = setContext((_, { headers }) => {
-      return {
-          headers: {
-          ...headers,
-          authorization: token ? `Bearer ${token?.id_token}` : "",
-          }
-      }
-  });
-
-  const client = new ApolloClient({
-      link: authLink.concat(httpLink),
-      cache: new InMemoryCache(),
-  });
-
+  const { user, loading } = useAuthorizer()
+  const apollo = useApolloClient()
 
   if (loading) {
     return (
@@ -71,7 +54,7 @@ function App() {
   
   return (
     
-      <ApolloProvider client={client}>
+      <ApolloProvider client={apollo}>
         {
           user ? (
             <>

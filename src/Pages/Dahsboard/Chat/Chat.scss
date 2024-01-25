@@ -3,6 +3,11 @@
     border: 0;
     z-index: 0 !important;
 
+    
+    .cs-message-list{
+        max-height: 86vh;
+    }
+
     .cs-message__content {
         background: none;
         border: 1px solid #E2E2E2;
@@ -34,3 +39,7 @@
     .cs-main-container{
         border: solid 0px #d1dbe3;
     }
+
+::marker {
+    position: inherit;
+}
