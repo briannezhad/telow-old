@@ -11,18 +11,18 @@ export const Tools = () => {
               "parameters": {
                 "type": "object",
                 "properties": {
-                    "instance_id": {
+                    "instance": {
                         "type": "string",
                         "description": "A unique identifier for the instance."
                     },
-                    "reports": {
+                    "bugs": {
                         "type": "string",
                         "description": "List of reported items."
                     },
                     
                 },
                 "required": [
-                    "instance_id",
+                    "instance",
                 ]
               }
             }

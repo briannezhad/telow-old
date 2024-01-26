@@ -11,38 +11,38 @@ import { useParams } from 'react-router-dom';
 
 
 interface ReportListProps {
-  reports: Bug[] | undefined;
-  onReportSelect: (bug: Bug) => void;
+  bugs: Bug[] | undefined;
+  onBugSelect: (bug: Bug) => void;
 }
 
-const ReportList: FC<ReportListProps> = ({ reports, onReportSelect }) => {
+const ReportList: FC<ReportListProps> = ({ bugs, onBugSelect }) => {
   const [selectedReportId, setSelectedReportId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [reportsPerPage, setReportsPerPage] = useState(10);
+  const [bugsPerPage, setbugsPerPage] = useState(10);
   const navigate = useNavigate();
   const params = useParams();
   const itemId = params.id; 
 
-  const indexOfLastReport = currentPage * reportsPerPage;
-  const indexOfFirstReport = indexOfLastReport - reportsPerPage;
-  const currentReports = reports?.slice(indexOfFirstReport, indexOfLastReport);
-  const totalPages = Math.ceil((reports?.length || 0) / reportsPerPage);
+  const indexOfLastReport = currentPage * bugsPerPage;
+  const indexOfFirstReport = indexOfLastReport - bugsPerPage;
+  const currentReports = bugs?.slice(indexOfFirstReport, indexOfLastReport);
+  const totalPages = Math.ceil((bugs?.length || 0) / bugsPerPage);
 
   useEffect(() => {
-    if (reports && reports.length > 0) {
+    if (bugs && bugs.length > 0) {
       let reportToSelect;
 
       if (itemId) {
-        reportToSelect = reports.find((bug: Bug) => bug.id == itemId) || null;
+        reportToSelect = bugs.find((bug: Bug) => bug.id == itemId) || null;
       }
       if (!reportToSelect) {
-        reportToSelect = reports[0];
+        reportToSelect = bugs[0];
       }
   
       setSelectedReportId(reportToSelect.id);
-      onReportSelect(reportToSelect);
+      onBugSelect(reportToSelect);
     }
-  }, [reports, itemId, onReportSelect, currentPage, reportsPerPage]);
+  }, [bugs, itemId, onBugSelect, currentPage, bugsPerPage]);
 
 
   // Pagination logic
@@ -70,9 +70,9 @@ const ReportList: FC<ReportListProps> = ({ reports, onReportSelect }) => {
 
   const handleItemClick = useCallback((report: Bug) => {
     setSelectedReportId(report.id);
-    onReportSelect(report);
+    onBugSelect(report);
     navigate(`item/${report.id}`);
-  }, [navigate, onReportSelect]);
+  }, [navigate, onBugSelect]);
 
   const toLocalReadableString = useCallback((date: Date) => {
     return new Intl.DateTimeFormat('en-US', {
@@ -82,8 +82,8 @@ const ReportList: FC<ReportListProps> = ({ reports, onReportSelect }) => {
     }).format(date);
   }, []);
 
-  const handleReportsPerPageChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    setReportsPerPage(Number(event.target.value));
+  const handlebugsPerPageChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setbugsPerPage(Number(event.target.value));
     setCurrentPage(1); // Reset to page 1 when the number of items per page changes
   };
 
@@ -143,7 +143,7 @@ const ReportList: FC<ReportListProps> = ({ reports, onReportSelect }) => {
         ))}
       </Box>
       <Flex justifyContent={'space-between'} alignItems={'center'}>
-        <Select value={reportsPerPage} onChange={handleReportsPerPageChange} maxWidth={'150px'} size={'sm'} borderRadius={10} ml={'3'} background={'#0D0D0D'} color={'white'}>
+        <Select value={bugsPerPage} onChange={handlebugsPerPageChange} maxWidth={'150px'} size={'sm'} borderRadius={10} ml={'3'} background={'#0D0D0D'} color={'white'}>
           <option value="5">5 per page</option>
           <option value="10">10 per page</option>
           <option value="20">20 per page</option>

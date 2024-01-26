@@ -1,5 +1,5 @@
 import { Bug } from "./Bugs.model"
-import { Message } from "./Messages.model"
+import { Chat } from "./Chats.model"
 import { OpenAIAssistant } from "./OpenAIAssistant.model"
 export interface Instances {
     domain: string
@@ -10,7 +10,7 @@ export interface Instances {
     updated_at: string
     created_at: string
     status: string
-    reports: Bug[], 
-    messages: Message[]
+    bugs: Bug[], 
+    chats: Chat[]
     openai_assistants: OpenAIAssistant[]
 }

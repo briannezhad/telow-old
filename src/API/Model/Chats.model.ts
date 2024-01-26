@@ -1,4 +1,4 @@
-export interface Message {
+export interface Chat {
     instance_id: string
     messages: string
     user_id: string

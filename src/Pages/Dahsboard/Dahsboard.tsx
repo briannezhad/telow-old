@@ -217,7 +217,7 @@ const Dashboard: FC<DashboardProps> = () => {
                   <DataPoints instance={selectedInstance} />
                </Box>
                <Box mt={5}>
-                  <HistoryChart data={selectedInstance?.reports as unknown as Bug[]} />
+                  <HistoryChart data={selectedInstance?.bugs as unknown as Bug[]} />
                </Box>
                <Divider mt={8} />
                <Box mt={5}>

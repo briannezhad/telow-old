@@ -13,7 +13,7 @@ import { IoIosInformationCircle } from 'react-icons/io';
 import Lottie from 'lottie-react';
 import { BsWordpress } from 'react-icons/bs';
 const BugInfo = lazy(() => import('./BugInfo/BugInfo'));
-const ReportList = lazy(() => import('./ReportList/ReportList'));
+const BugsList = lazy(() => import('./BugsList/BugsList'));
 
 interface BugsProps {}
 
@@ -25,7 +25,7 @@ const Bugs: FC<BugsProps> = (props) => {
   const { onCopy, value, setValue, hasCopied } = useClipboard("");
   const toast = useToast()
 
-  const handleReportSelect = (bug: Bug) => {
+  const handleBugSelect = (bug: Bug) => {
     setSelectedBug(bug);
   };
 
@@ -107,7 +107,7 @@ const Bugs: FC<BugsProps> = (props) => {
               </Flex>
               <Box>
                 <Suspense fallback={<Center w='100%' h='100%' bg='white' color='#000'> <Spinner margin={'auto'} size='md' /> </Center>}>
-                  <ReportList reports={filterBugs(getBugs ?? [], bugSearch)} onReportSelect={handleReportSelect}/>
+                  <BugsList bugs={filterBugs(getBugs ?? [], bugSearch)} onBugSelect={handleBugSelect}/>
                 </Suspense>
               </Box>
             </CardBody>

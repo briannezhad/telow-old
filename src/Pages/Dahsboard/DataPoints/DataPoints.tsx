@@ -19,7 +19,7 @@ const DataPoints: FC<DataPointsProps> = (props) => {
 
   useEffect(()=>{
     if(props.instance){
-      const totalValueCount = props.instance.reports.reduce((count, report) => count + Object.keys(report).length, 0);
+      const totalValueCount = props.instance.bugs.reduce((count, report) => count + Object.keys(report).length, 0);
       setAttributesValueCount(totalValueCount)
     }
   }, [props.instance])
@@ -37,7 +37,7 @@ const DataPoints: FC<DataPointsProps> = (props) => {
             borderRight={'1px solid #E2E8F0'}
             >
             <Heading  size={'lg'}>
-                {numeral(props.instance.reports.length).format('0.00a')}
+                {numeral(props.instance.bugs.length).format('0.00a')}
                 <Text fontSize={'md'}>POINTS</Text>
             </Heading>
             <Heading  color={'#6E6E6E'} fontSize={'lg'}>

@@ -17,7 +17,7 @@ export const GET_Instances = gql`
             updated_at
             user_id
             status
-            reports {
+            bugs {
                 url
                 domain
                 created_at
@@ -28,7 +28,7 @@ export const GET_Instances = gql`
                 resolved
                 id
             }
-            messages {
+            chats {
                 instance_id
                 messages
                 user_id
@@ -61,7 +61,7 @@ export const GET_Single_Instance = gql`
             updated_at
             created_at
             status
-            reports {
+            bugs {
                 url
                 id
                 domain
@@ -73,7 +73,7 @@ export const GET_Single_Instance = gql`
                 resolved
                 note
             }
-            messages {
+            chats {
                 instance_id
                 messages
                 user_id

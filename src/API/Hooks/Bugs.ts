@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 export const useGetInstanceBugs = (instance_id?: string): Bug[] | undefined => {
     const { data }  = useQuery(GET_Bugs_Per_Instance, {variables: {instance_id: instance_id}})
-    return data?.reports
+    return data?.bugs
 }
 
 
@@ -19,7 +19,7 @@ export const useGetSingleBug = (id: number | undefined): Bug | null => {
   
     useEffect(() => {
       if (data && !loading && !error) {
-        setBug(data.reports[0]);
+        setBug(data.bugs[0]);
       }
     }, [data, loading, error]);
   

@@ -17,7 +17,7 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
 import { Instances } from '../../../API/Model/Instances.model';
 import TelowLogoGreen from '../../../assets/images/square-icon-logo-green-background.jpg'
-import { CREATE_Messages, UPDATE_Messages } from '../../../API/GraphQL/Messages.ql';
+import { CREATE_Messages, UPDATE_Messages } from '../../../API/GraphQL/Chats.ql';
 import { GET_Instances } from '../../../API/GraphQL/Instances.ql';
 import { Bug } from '../../../API/Model/Bugs.model';
 import ReactMarkdown from 'react-markdown';
@@ -52,8 +52,8 @@ const Chat: FC<ChatProps> = ({instance}) => {
 
   useEffect(()=>{
     setMessages([])
-    if(instance?.messages[0]){
-      setMessages(JSON.parse(instance?.messages[0].messages as string))
+    if(instance?.chats[0]){
+      setMessages(JSON.parse(instance?.chats[0].messages as string))
     }
   }, [instance])
 
