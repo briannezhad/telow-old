@@ -4,7 +4,7 @@ import React, { FC, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { a11yLight } from 'react-syntax-highlighter/dist/esm/styles/hljs';
-import { Bug } from '../../../../../../Apollo/Model/Bugs.model';
+import { Bug } from '../../../../../../API/Model/BugsModel';
 import {CiStickyNote} from 'react-icons/ci'
 import BugNotes from './BugNotes/BugNotes';
 import { Resizable } from 're-resizable';

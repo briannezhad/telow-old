@@ -1,6 +1,6 @@
-import { Bug } from "../Model/Bugs.model"
+import { Bug } from "../Model/BugsModel"
 import { useQuery } from "@apollo/client";
-import {GET_Bugs_Per_Instance, GET_Single_Bug} from '../GraphQL/Bugs.ql'
+import {GET_Bugs_Per_Instance, GET_Single_Bug} from '../GraphQL/BugsGraphQL'
 import { useEffect, useState } from "react";
 
 export const useGetInstanceBugs = (instance_id?: string): Bug[] | undefined => {

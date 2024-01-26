@@ -1,6 +1,6 @@
-import { OpenAIAssistant } from "../Model/OpenAIAssistant.model"
+import { OpenAIAssistant } from "../Model/OpenAIAssistantModel"
 import { useQuery } from "@apollo/client";
-import { GET_OpenAI_Assistant } from "../GraphQL/OpenAIAssistants";
+import { GET_OpenAI_Assistant } from "../GraphQL/OpenAIAssistantsGraphQL";
 
 
 export const useGetOpenAIAssistant = (instance_id: string): OpenAIAssistant | undefined => {

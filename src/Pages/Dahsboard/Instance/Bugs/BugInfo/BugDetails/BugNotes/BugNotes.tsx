@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
-import { Bug } from '../../../../../../../Apollo/Model/Bugs.model';
+import { Bug } from '../../../../../../../API/Model/BugsModel';
 import { Box } from '@chakra-ui/react';
 import '@mdxeditor/editor/style.css'
 import {
@@ -15,9 +15,9 @@ import {
   thematicBreakPlugin
 } from '@mdxeditor/editor';
 import './BugNotes.scss'
-import { GET_Single_Bug, UPDATE_Bug_Note } from '../../../../../../../Apollo/GraphQL/Bugs.ql';
+import { GET_Single_Bug, UPDATE_Bug_Note } from '../../../../../../../API/GraphQL/BugsGraphQL';
 import { useMutation } from '@apollo/client';
-import { GET_Instances } from '../../../../../../../Apollo/GraphQL/Instances.ql';
+import { GET_Instances } from '../../../../../../../API/GraphQL/InstancesGraphQL';
 
 
 interface BugNotesProps {

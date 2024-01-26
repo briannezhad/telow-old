@@ -1,6 +1,6 @@
-import { Instances } from "../Model/Instances.model"
+import { Instances } from "../Model/InstancesModel"
 import { useQuery } from "@apollo/client";
-import {GET_Instances, GET_Single_Instance} from '../GraphQL/Instances.ql'
+import {GET_Instances, GET_Single_Instance} from '../GraphQL/InstancesGraphQL'
 
 export const useGetInstances = (): Instances[] | undefined => {
     const { data }  = useQuery(GET_Instances)

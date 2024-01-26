@@ -1,6 +1,6 @@
 import { useQuery } from "@apollo/client";
-import { UserOptions } from "../Model/UserOptions.model";
-import { GET_User_Options } from "../GraphQL/UserOptions.ql";
+import { UserOptions } from "../Model/UserOptionsModel";
+import { GET_User_Options } from "../GraphQL/UserOptionsGraphQL";
 
 export const useGetUserOptions = (): UserOptions => {
     const { data }  = useQuery(GET_User_Options)

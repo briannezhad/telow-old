@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import ReportList from './BugsList';
-import { Bug } from '../../../../../Apollo/Model/Bugs.model';
+import { Bug } from '../../../../../API/Model/BugsModel';
 
 it('It should mount', () => {
   const div = document.createElement('div');

@@ -19,7 +19,7 @@ import {
   ModalCloseButton,
 } from '@chakra-ui/react'
 import { useMutation } from '@apollo/client';
-import { GET_Instances, Update_Instance_Status_By_Sub_ID } from '../../../Apollo/GraphQL/Instances.ql';
+import { GET_Instances, Update_Instance_Status_By_Sub_ID } from '../../../API/GraphQL/InstancesGraphQL';
 import { useNavigate } from 'react-router-dom';
 
 

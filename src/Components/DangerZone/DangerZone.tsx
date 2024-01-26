@@ -2,7 +2,7 @@ import React, { FC, useEffect, useState } from 'react';
 import { Alert, AlertIcon, AlertTitle, Box, Button, Flex, useToast, Text } from '@chakra-ui/react';
 import { useNavigate} from 'react-router-dom';
 import { useMutation } from '@apollo/client';
-import { Update_Instance_Status, GET_Instances } from '../../Apollo/GraphQL/Instances.ql';
+import { Update_Instance_Status, GET_Instances } from '../../API/GraphQL/InstancesGraphQL';
 import { useActiveInstanceStore } from '../../States/instancesStore';
 import Stripe from 'stripe';
 

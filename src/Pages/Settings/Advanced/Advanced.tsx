@@ -3,10 +3,10 @@ import { Grid, Box, GridItem, FormControl, FormLabel, Input, FormErrorMessage, B
 import { Field, Form, Formik } from 'formik';
 import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { UserOptions } from '../../../Apollo/Model/UserOptions.model';
-import { useGetUserOptions } from '../../../Apollo/Hooks/UserOptions';
+import { UserOptions } from '../../../API/Model/UserOptionsModel';
+import { useGetUserOptions } from '../../../API/Hooks/UserOptionsHook';
 import { useMutation } from '@apollo/client';
-import { GET_User_Options, UPDATE_User_Options_OpenAI} from '../../../Apollo/GraphQL/UserOptions.ql';
+import { GET_User_Options, UPDATE_User_Options_OpenAI} from '../../../API/GraphQL/UserOptionsGraphQL';
 import Stripe from 'stripe';
 
 interface AdvancedProps {}

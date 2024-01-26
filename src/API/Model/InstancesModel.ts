@@ -1,6 +1,6 @@
-import { Bug } from "./Bugs.model"
-import { Chat } from "./Chats.model"
-import { OpenAIAssistant } from "./OpenAIAssistant.model"
+import { Bug } from "./BugsModel"
+import { Chat } from "./ChatsModel"
+import { OpenAIAssistant } from "./OpenAIAssistantModel"
 export interface Instances {
     domain: string
     domain_screenshot: string
