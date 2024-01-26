@@ -1,5 +1,5 @@
 import React, { FC, useCallback, useEffect, useState } from 'react';
-import { Bug } from '../../../../../API/Model/Bugs.model';
+import { Bug } from '../../../../../Apollo/Model/Bugs.model';
 import './ReportList.scss';
 import { Box, Flex, Grid, GridItem, Select, Text } from '@chakra-ui/react';
 import LanguageIcons from '../../../../../Components/LanguageIcons/LanguageIcons';

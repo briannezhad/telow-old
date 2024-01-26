@@ -15,17 +15,17 @@ import openai from 'openai';
 import { Grid, GridItem, useToast } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
-import { Instances } from '../../../API/Model/Instances.model';
-import TelowLogoGreen from '../../../assets/images/square-icon-logo-green-background.jpg'
-import { CREATE_Messages, UPDATE_Messages } from '../../../API/GraphQL/Chats.ql';
-import { GET_Instances } from '../../../API/GraphQL/Instances.ql';
-import { Bug } from '../../../API/Model/Bugs.model';
+import { Instances } from '../../../Apollo/Model/Instances.model';
+import TelowLogoGreen from '../../../Assets/images/square-icon-logo-green-background.jpg'
+import { CREATE_Messages, UPDATE_Messages } from '../../../Apollo/GraphQL/Chats.ql';
+import { GET_Instances } from '../../../Apollo/GraphQL/Instances.ql';
+import { Bug } from '../../../Apollo/Model/Bugs.model';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm'
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import {dark} from 'react-syntax-highlighter/dist/esm/styles/prism'
 import markdownStyle from './Markdown.module.scss'
-import { Create_OpenAI_Assistant, Delete_OpenAI_Assistant_By_Instance_ID } from '../../../API/GraphQL/OpenAIAssistants';
+import { Create_OpenAI_Assistant, Delete_OpenAI_Assistant_By_Instance_ID } from '../../../Apollo/GraphQL/OpenAIAssistants';
 import { useOpenAI } from '../../../Contexts/OpenAIContext';
 import { Prompts } from './Prompts';
 import { Tools } from './Tools';

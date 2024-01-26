@@ -1,8 +1,8 @@
 import React, { FC, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import './Bugs.scss'
-import { Bug } from "../../../../API/Model/Bugs.model"
+import { Bug } from "../../../../Apollo/Model/Bugs.model"
 import { Box, Text, Flex, Grid, GridItem, Heading, Input, InputGroup, Card, CardBody, InputRightElement, Spinner, Center, Divider, Button, ButtonGroup, IconButton, useClipboard, useToast} from '@chakra-ui/react';
-import { useGetInstanceBugs } from '../../../../API/Hooks/Bugs';
+import { useGetInstanceBugs } from '../../../../Apollo/Hooks/Bugs';
 import { useActiveInstanceStore } from '../../../../States/instancesStore';
 import {  IoClipboard, IoClipboardOutline, IoSearch } from 'react-icons/io5';
 import { Link, useParams} from 'react-router-dom';

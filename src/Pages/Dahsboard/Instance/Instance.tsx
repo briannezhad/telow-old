@@ -5,8 +5,8 @@ import {Outlet, Route, Routes} from 'react-router-dom';
 import { Box, Card, CardBody, Grid, GridItem, Heading, Spinner, Text } from '@chakra-ui/react';
 import{PiGear} from 'react-icons/pi'
 import MenuSidebar from '../../../Components/MenuSidebar/MenuSidebar';
-import { useGetSingleInstance } from '../../../API/Hooks/Instances'
-import { Instances } from '../../../API/Model/Instances.model';
+import { useGetSingleInstance } from '../../../Apollo/Hooks/Instances'
+import { Instances } from '../../../Apollo/Model/Instances.model';
 import { useActiveInstanceStore } from '../../../States/instancesStore';
 import { PiBrainThin } from "react-icons/pi";
 

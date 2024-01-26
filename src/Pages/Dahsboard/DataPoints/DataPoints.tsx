@@ -1,10 +1,10 @@
 import React, { FC, useEffect, useState } from 'react';
-import { Instances } from '../../../API/Model/Instances.model';
+import { Instances } from '../../../Apollo/Model/Instances.model';
 import { Box } from '@chakra-ui/layout';
 import { Divider, Grid, GridItem, Heading, Text } from '@chakra-ui/react';
 import numeral from 'numeral';
 import { prop } from '@mdxeditor/editor';
-import { Bug } from '../../../API/Model/Bugs.model';
+import { Bug } from '../../../Apollo/Model/Bugs.model';
 
 interface DataPointsProps {
   instance: Instances | undefined;

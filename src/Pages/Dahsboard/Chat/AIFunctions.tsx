@@ -1,5 +1,5 @@
 import { useApolloClient } from '../../../Service/Apollo';
-import { GET_Single_Instance } from '../../../API/GraphQL/Instances.ql';
+import { GET_Single_Instance } from '../../../Apollo/GraphQL/Instances.ql';
 
 export const useGetSingleInstance = async(id?: string) => {
     const apolloClient = useApolloClient();

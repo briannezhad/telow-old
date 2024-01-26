@@ -18,7 +18,7 @@ import {
 import { Form } from 'react-router-dom';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
-import { Create_Instance, GET_Instances } from '../../API/GraphQL/Instances.ql';
+import { Create_Instance, GET_Instances } from '../../Apollo/GraphQL/Instances.ql';
 import Stripe from 'stripe';
 import { useTour } from '@reactour/tour'
 

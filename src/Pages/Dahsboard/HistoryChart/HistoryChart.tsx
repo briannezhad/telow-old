@@ -2,7 +2,7 @@ import React, { FC, useEffect, useRef, useState } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box, Card, CardBody, Select, Stat, StatLabel, Text } from '@chakra-ui/react';
-import { Bug } from '../../../API/Model/Bugs.model';
+import { Bug } from '../../../Apollo/Model/Bugs.model';
 import _ from 'lodash';
 import moment from 'moment';
 import { GoHistory } from "react-icons/go";

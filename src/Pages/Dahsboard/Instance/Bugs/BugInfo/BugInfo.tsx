@@ -4,8 +4,8 @@ import { Box, Spinner, TabPanels} from '@chakra-ui/react';
 import { Tabs, TabList, Tab } from '@chakra-ui/react'
 import BugDetails from './BugDetails/BugDetails';
 import { useParams} from 'react-router-dom';
-import { Bug } from '../../../../../API/Model/Bugs.model';
-import { useGetSingleBug } from '../../../../../API/Hooks/Bugs';
+import { Bug } from '../../../../../Apollo/Model/Bugs.model';
+import { useGetSingleBug } from '../../../../../Apollo/Hooks/Bugs';
 
 interface BugInfoProps {
   bug: Bug | undefined;

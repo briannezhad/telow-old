@@ -1,5 +1,5 @@
-import GoogleAnalyticsIcon from '../../../assets/thirdparty/google-analytics.svg'
-import JiraIcon from '../../../assets/thirdparty/jira.svg'
+import GoogleAnalyticsIcon from '../../../Assets/thirdparty/google-analytics.svg'
+import JiraIcon from '../../../Assets/thirdparty/jira.svg'
 
 export const Integrations: any = () => {
     return [

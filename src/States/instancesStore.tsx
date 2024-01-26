@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist, devtools } from 'zustand/middleware'
-import { Instances } from '../API/Model/Instances.model';
+import { Instances } from '../Apollo/Model/Instances.model';
 
 
 

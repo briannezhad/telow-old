@@ -3,14 +3,14 @@ import { Authorizer} from '@authorizerdev/authorizer-react';
 import { Box, Button, Card, CardBody, Divider, Flex, Grid, GridItem, Heading, Image, Text } from '@chakra-ui/react';
 import './Auth.scss'
 import { Link} from 'react-router-dom';
-import Logo from '../../assets/images/telow-logo.svg'
+import Logo from '../../Assets/images/telow-logo.svg'
 // import AIFace from '../../assets/images/ai_face_white_optimized.jpg'
 import { GiMultipleTargets } from 'react-icons/gi';
 import { MdOutlineAutoMode } from 'react-icons/md';
 import { CiDollar } from 'react-icons/ci';
 import { RiEmojiStickerLine } from 'react-icons/ri';
-import HoverRobot from '../../assets/lotties/Hover_robot.json'
-import ArrowLine from '../../assets/lotties/arrow_line.json'
+import HoverRobot from '../../Assets/lotties/Hover_robot.json'
+import ArrowLine from '../../Assets/lotties/arrow_line.json'
 import Lottie from 'lottie-react';
 
 interface AuthProps {}
