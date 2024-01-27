@@ -1,20 +1,20 @@
-import { RouterProvider} from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 import './App.scss';
-import {useAuthorizer} from '@authorizerdev/authorizer-react';
-import { Center, Spinner} from '@chakra-ui/react';
+import { useAuthorizer } from '@authorizerdev/authorizer-react';
+import { Center, Spinner } from '@chakra-ui/react';
+import { ApolloProvider } from '@apollo/client';
+import { TourProvider } from '@reactour/tour';
 import LiveSupport from './Shared/SupportChat/SupportChat';
 import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
-import { ApolloClient, ApolloProvider, InMemoryCache, createHttpLink } from '@apollo/client';
-import { setContext } from '@apollo/client/link/context';
-import { TourProvider } from '@reactour/tour'
 import { OpenAIProvider } from './Contexts/OpenAIContext';
 import { useApolloClient } from './Service/Apollo';
 
 const steps = [
   {
     selector: '.Instances',
-    content: 'Instances are the things you want to keep track of when identifying bugs.',
+    content:
+      'Instances are the things you want to keep track of when identifying bugs.',
   },
   {
     selector: '.addInstance',
@@ -22,7 +22,8 @@ const steps = [
   },
   {
     selector: '.addInstanceInput',
-    content: "Please enter your website address, ensuring that you use the correct protocol like 'http' or 'https,' and then press the 'Enter/Return' key on your keyboard.",
+    content:
+      "Please enter your website address, ensuring that you use the correct protocol like 'http' or 'https,' and then press the 'Enter/Return' key on your keyboard.",
   },
   {
     selector: '.InstanceCard',
@@ -34,42 +35,38 @@ const steps = [
   },
   {
     selector: '.InstanceContainer',
-    content: 'This is the instance container where you can view all the bugs, details, search for bugs, or perform any actions related to identifying issues and finding solutions.',
+    content:
+      'This is the instance container where you can view all the bugs, details, search for bugs, or perform any actions related to identifying issues and finding solutions.',
   },
-]
+];
 
 function App() {
-  const { user, loading } = useAuthorizer()
-  const apollo = useApolloClient()
+  const { user, loading } = useAuthorizer();
+  const apollo = useApolloClient();
 
   if (loading) {
     return (
-      <div style={{width: '100%', height: '100%', position: 'fixed'}}>
-        <Center w='100%' h='100%' bg='white' color='#000'>
-          <Spinner margin={'auto'} size='md' />
+      <div style={{ width: '100%', height: '100%', position: 'fixed' }}>
+        <Center w="100%" h="100%" bg="white" color="#000">
+          <Spinner margin="auto" size="md" />
         </Center>
       </div>
-    )
+    );
   }
-  
+
   return (
-    
-      <ApolloProvider client={apollo}>
-        {
-          user ? (
-            <>
-            <TourProvider steps={steps}>
-              <OpenAIProvider>
-                <RouterProvider router={MainRouter}/>
-                <LiveSupport user={user} />
-              </OpenAIProvider>
-            </TourProvider>
-            </>
-          ):(
-            <RouterProvider router={AuthRouter}/>
-          )
-        }
-      </ApolloProvider>
+    <ApolloProvider client={apollo}>
+      {user ? (
+        <TourProvider steps={steps}>
+          <OpenAIProvider>
+            <RouterProvider router={MainRouter} />
+            <LiveSupport user={user} />
+          </OpenAIProvider>
+        </TourProvider>
+      ) : (
+        <RouterProvider router={AuthRouter} />
+      )}
+    </ApolloProvider>
   );
 }
 

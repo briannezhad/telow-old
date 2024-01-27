@@ -1,26 +1,24 @@
-import React, { useEffect } from 'react';
-import {
-  AuthorizerProvider,
-} from '@authorizerdev/authorizer-react';
-import { ChakraProvider } from '@chakra-ui/react'
+import { AuthorizerProvider } from '@authorizerdev/authorizer-react';
+import { ChakraProvider } from '@chakra-ui/react';
+import ReactGA from 'react-ga4';
 import App from './App';
-import ReactGA from "react-ga4";
-ReactGA.initialize("G-N52YVK2TTP");
 
-function Root() {
+ReactGA.initialize('G-N52YVK2TTP');
+
+const Root = () => {
   return (
-      <AuthorizerProvider
+    <AuthorizerProvider
       config={{
-          authorizerURL:import.meta.env.VITE_AUTH_URL as string,
-          redirectURL: window.location.origin,
-          clientID: import.meta.env.VITE_AUTH_CLIENT_ID,
+        authorizerURL: import.meta.env.VITE_AUTH_URL as string,
+        redirectURL: window.location.origin,
+        clientID: import.meta.env.VITE_AUTH_CLIENT_ID,
       }}
-      >
-        <ChakraProvider>
-            <App />
-        </ChakraProvider>
-      </AuthorizerProvider>
+    >
+      <ChakraProvider>
+        <App />
+      </ChakraProvider>
+    </AuthorizerProvider>
   );
-}
+};
 
 export default Root;
