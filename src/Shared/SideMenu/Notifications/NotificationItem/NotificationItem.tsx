@@ -6,7 +6,6 @@ import {AiOutlineDelete} from 'react-icons/ai'
 import { Novu } from "@novu/node";
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import moment from 'moment'
-var Lorem = require('react-lorem-component');
 
 interface NotificationItemProps {
   message?: any,
@@ -16,7 +15,7 @@ interface NotificationItemProps {
 const NotificationItem: FC<NotificationItemProps> = (props) => {
   const { user } = useAuthorizer()
   const toast = useToast()
-  const novu = new Novu(process.env.REACT_APP_NOVU_API_KEY as string, {
+  const novu = new Novu(import.meta.env.VITE_NOVU_API_KEY as string, {
     backendUrl: 'https://api-notifications.telow.com'
   });
 

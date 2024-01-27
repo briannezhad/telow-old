@@ -22,7 +22,7 @@ const MenuItemNotification: FC<MenuItemNotificationProps> = (props) => {
   }
 
   const headlessService = new HeadlessService({
-    applicationIdentifier: process.env.REACT_APP_NOVU_IDENTIFIER as string,
+    applicationIdentifier: import.meta.env.VITE_NOVU_IDENTIFIER as string,
     subscriberId: user?.id,
     backendUrl: 'https://api-notifications.telow.com',
     socketUrl: 'https://ws-notifications.telow.com'

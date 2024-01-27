@@ -24,8 +24,8 @@ const SupportChat: FC<SupportChatProps> = (props) => {
 
 
   useEffect(()=>{
-    if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
-      setS(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
+    if(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY && import.meta.env.VITE_STRIPE_SECRET_KEY){
+      setS(new Stripe(import.meta.env.VITE_STRIPE_SECRET_KEY, {
           apiVersion: '2023-08-16',
       }))
     }
@@ -60,8 +60,8 @@ const SupportChat: FC<SupportChatProps> = (props) => {
 
       window.addEventListener("chatwoot:ready", () => {
 
-        if(process.env.REACT_APP_HMAC && props.user?.id){
-          const identifierHash = HmacSHA256(props.user!.id, process.env.REACT_APP_HMAC as string)
+        if(import.meta.env.VITE_HMAC && props.user?.id){
+          const identifierHash = HmacSHA256(props.user!.id, import.meta.env.VITE_HMAC as string)
           const hmacDigest = Hex.stringify(identifierHash);
   
           // Set User
@@ -92,7 +92,7 @@ const SupportChat: FC<SupportChatProps> = (props) => {
   
         g.onload = function() {
           window.chatwootSDK.run({
-            websiteToken: process.env.REACT_APP_CHATWOOT_WEBSITE_TOKEN,
+            websiteToken: import.meta.env.VITE_CHATWOOT_WEBSITE_TOKEN,
             baseUrl: BASE_URL
           })
         }

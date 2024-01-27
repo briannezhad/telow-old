@@ -6,7 +6,7 @@ export const useApolloClient = () => {
     const { token } = useAuthorizer();
 
     const httpLink = createHttpLink({
-        uri: process.env.REACT_APP_API_URL,
+        uri: import.meta.env.VITE_API_URL,
     });
 
     const authLink = setContext((_, { headers }) => ({

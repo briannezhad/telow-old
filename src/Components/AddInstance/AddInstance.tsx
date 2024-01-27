@@ -37,8 +37,8 @@ const AddInstance: FC<AddInstanceProps> = () => {
 
 
   useEffect(()=>{
-    if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
-      setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
+    if(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY && import.meta.env.VITE_STRIPE_SECRET_KEY){
+      setStripe(new Stripe(import.meta.env.VITE_STRIPE_SECRET_KEY, {
           apiVersion: '2023-08-16',
       }))
     }
@@ -53,7 +53,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
               customer: stripeCustomer,
               items: [
                 {
-                  price: process.env.REACT_APP_STRIPE_CURRENT_PRICE as string},
+                  price: import.meta.env.VITE_STRIPE_CURRENT_PRICE as string},
               ],
               payment_settings: {
                 save_default_payment_method: 'on_subscription',

@@ -74,7 +74,6 @@
     "react-markdown": "^8.0.7",
     "react-phone-number-input": "^3.3.6",
     "react-router-dom": "^6.15.0",
-    "react-scripts": "5.0.1",
     "react-syntax-highlighter": "^15.5.0",
     "reactour": "^1.19.2",
     "remark-gfm": "^3.0.1",
@@ -91,11 +90,9 @@
     "zustand": "^4.4.1"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts --max_old_space_size=4096 build",
-    "server": "node ./ExpressAPI/server.js",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "start": "vite",
+    "build": "tsc && vite build",
+    "server": "node ./ExpressAPI/server.js"
   },
   "eslintConfig": {
     "extends": [
@@ -117,6 +114,8 @@
   },
   "devDependencies": {
     "@types/crypto-js": "^4.1.2",
-    "@types/react-syntax-highlighter": "^15.5.7"
+    "@types/react-syntax-highlighter": "^15.5.7",
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.0.12"
   }
 }

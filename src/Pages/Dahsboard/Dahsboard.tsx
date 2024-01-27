@@ -44,8 +44,8 @@ const Dashboard: FC<DashboardProps> = () => {
   const { id: instanceIdFromUrl } = useParams<{ id: string }>();
 
   useEffect(() => {
-    if (user && process.env.REACT_APP_STRIPE_SECRET_KEY) {
-      const stripeInstance = new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
+    if (user && import.meta.env.VITE_STRIPE_SECRET_KEY) {
+      const stripeInstance = new Stripe(import.meta.env.VITE_STRIPE_SECRET_KEY, {
         apiVersion: '2023-08-16',
       });
       setStripe(stripeInstance);
@@ -229,7 +229,7 @@ const Dashboard: FC<DashboardProps> = () => {
                   instances && instances?.length > 0 ? (
                      <Routes>
                         <Route path="instance/:id/*" element={<Instance />}>
-                           <Route path="chat" element={<Chat instance={selectedInstance} />}></Route>
+                           {selectedInstance && <Route path="chat" element={<Chat instance={selectedInstance} />}></Route>}
                            <Route path="settings" element={<InstanceSettings />}></Route>
                         </Route>
                      </Routes>

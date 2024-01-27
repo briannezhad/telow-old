@@ -8,7 +8,6 @@ export const useGetSingleInstance = async(id?: string) => {
             query: GET_Single_Instance,
             variables: { id },
         });
-        console.log('data', data);
         return JSON.stringify(data?.instances[0]);
     } catch (error) {
         console.error('Error fetching instance with Apollo:', error);

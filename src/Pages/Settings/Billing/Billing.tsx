@@ -37,11 +37,11 @@ const Billing: FC<BillingProps> = () => {
   }
 
   useEffect(()=>{
-      if(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY && process.env.REACT_APP_STRIPE_SECRET_KEY){
-        setStripe(new Stripe(process.env.REACT_APP_STRIPE_SECRET_KEY, {
+      if(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY && import.meta.env.VITE_STRIPE_SECRET_KEY){
+        setStripe(new Stripe(import.meta.env.VITE_STRIPE_SECRET_KEY, {
             apiVersion: '2023-08-16',
         }))
-        setStripePromise(loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY))
+        setStripePromise(loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY))
       }
   }, [])
 

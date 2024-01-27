@@ -22,7 +22,7 @@ interface OpenAIProviderProps {
 }
 
 export const OpenAIProvider: React.FC<OpenAIProviderProps> = ({ children }) => {
-    const openAIKey = process.env.REACT_APP_OPENAI_API_KEY; // Ensure this is set in your environment
+    const openAIKey = import.meta.env.VITE_OPENAI_API_KEY; // Ensure this is set in your environment
 
     const openai = new OpenAI({
         apiKey: openAIKey,

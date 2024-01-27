@@ -11,9 +11,9 @@ function Root() {
   return (
       <AuthorizerProvider
       config={{
-          authorizerURL: process.env.REACT_APP_AUTH_URL as string,
+          authorizerURL:import.meta.env.VITE_AUTH_URL as string,
           redirectURL: window.location.origin,
-          clientID: process.env.REACT_APP_AUTH_CLIENT_ID,
+          clientID: import.meta.env.VITE_AUTH_CLIENT_ID,
       }}
       >
         <ChakraProvider>
