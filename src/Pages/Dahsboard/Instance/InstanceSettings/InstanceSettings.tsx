@@ -1,46 +1,68 @@
 import React, { FC, useEffect } from 'react';
-import './InstanceSettings.scss'
-import { Box, Button, ButtonGroup, Divider, Flex, Grid, GridItem, Heading, IconButton, useClipboard, useToast } from '@chakra-ui/react';
-import DeleteInstance from './DeleteInstance/DeleteInstance';
+import './InstanceSettings.scss';
+import {
+  Box,
+  Button,
+  ButtonGroup,
+  Divider,
+  Grid,
+  GridItem,
+  Heading,
+  IconButton,
+  useClipboard,
+  useToast,
+} from '@chakra-ui/react';
 import { IoClipboard, IoClipboardOutline } from 'react-icons/io5';
+import DeleteInstance from './DeleteInstance/DeleteInstance';
 import { useActiveInstanceStore } from '../../../../States/instancesStore';
-
 
 interface InstanceSettingsProps {}
 
 const InstanceSettings: FC<InstanceSettingsProps> = () => {
-  const activeInstance = useActiveInstanceStore((state) => state.instance)
-  const { onCopy, value, setValue, hasCopied } = useClipboard("");
-  const toast = useToast()
+  const activeInstance = useActiveInstanceStore((state) => state.instance);
+  const { onCopy, value, setValue, hasCopied } = useClipboard('');
+  const toast = useToast();
 
-  useEffect(()=>{
-    setValue(activeInstance.id)
-  })
+  useEffect(() => {
+    setValue(activeInstance.id);
+  });
 
   const InstanceIDCopied = () => {
-    onCopy()
+    onCopy();
     toast({
       title: 'Instance ID Copied.',
       status: 'success',
       duration: 9000,
       isClosable: true,
-    })
-  }
+    });
+  };
   return (
-    <Box p={'25px'} background={'white'}>
-      <Heading size={'sm'} mb={3}>Instance ID:</Heading>
-      <ButtonGroup size='sm' isAttached variant='outline' onClick={InstanceIDCopied}>
-          <Button fontSize={13} fontWeight={'400'} fontFamily={'monospace'}>{value}</Button>
-          <IconButton aria-label='Add to friends' icon={hasCopied ? <IoClipboard /> : <IoClipboardOutline />} />
+    <Box p="25px" background="white">
+      <Heading size="sm" mb={3}>
+        Instance ID:
+      </Heading>
+      <ButtonGroup
+        size="sm"
+        isAttached
+        variant="outline"
+        onClick={InstanceIDCopied}
+      >
+        <Button fontSize={13} fontWeight="400" fontFamily="monospace">
+          {value}
+        </Button>
+        <IconButton
+          aria-label="Add to friends"
+          icon={hasCopied ? <IoClipboard /> : <IoClipboardOutline />}
+        />
       </ButtonGroup>
       <Divider my={9} />
-      <Grid templateColumns='repeat(12, 1fr)'>
-        <GridItem colSpan={{base: 12, md: 6}} >
+      <Grid templateColumns="repeat(12, 1fr)">
+        <GridItem colSpan={{ base: 12, md: 6 }}>
           <DeleteInstance />
         </GridItem>
       </Grid>
     </Box>
-  )
-}
+  );
+};
 
 export default InstanceSettings;

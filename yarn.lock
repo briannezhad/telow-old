@@ -2165,6 +2165,11 @@
   dependencies:
     prop-types "^15.8.1"
 
+"@garvae/eslint-plugin-comments@^1.0.7":
+  version "1.0.7"
+  resolved "https://registry.yarnpkg.com/@garvae/eslint-plugin-comments/-/eslint-plugin-comments-1.0.7.tgz#22023dc8bc08ed53804b5482ca77c583a2683a74"
+  integrity sha512-NPqB1cOf4Bjufu5C2LLKlk1REsHbZow2iJKuRd2MljiTjAAr/nDdxhtwFi+NoO/UQqVOw0kh60kS1MlyVFxGjQ==
+
 "@graphql-typed-document-node/core@^3.1.1":
   version "3.2.0"
   resolved "https://registry.yarnpkg.com/@graphql-typed-document-node/core/-/core-3.2.0.tgz#5f3d96ec6b2354ad6d8a28bf216a1d97b5426861"

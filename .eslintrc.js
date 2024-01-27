@@ -28,11 +28,18 @@ module.exports = {
     sourceType: 'module',
     project: './tsconfig.json',
   },
-  plugins: ['@typescript-eslint', 'react', 'prettier'],
+  plugins: ['@typescript-eslint', 'react', 'prettier', '@garvae/comments'],
   rules: {
     'typescript-eslint/quotes': 0,
     'react/react-in-jsx-scope': 0,
     'react/no-deprecated': 0,
+    'react/require-default-props': 0,
+    '@garvae/comments/no-line-comments': [
+      'error',
+      {
+        singleLineToSingleLineBlock: true,
+      },
+    ],
     'react/function-component-definition': [
       2,
       {
