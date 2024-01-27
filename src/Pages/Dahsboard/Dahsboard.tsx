@@ -14,7 +14,7 @@ import { GET_User_Options, CREATE_User_Options_With_StripeID } from '../../API/G
 import Lottie from 'lottie-react';
 import RobotSwing from '../../Assets/lotties/robot-swing.json';
 import Rocket from '../../Assets/lotties/Rocket.json';
-import MenuSidebar from '../../Components/MenuSidebar/MenuSidebar';
+import MenuSidebar from '../../Shared/SideMenu/SideMenu';
 import Instance from './Instance/Instance';
 import Bugs from './Instance/Bugs/Bugs';
 import InstanceSettings from './Instance/InstanceSettings/InstanceSettings';

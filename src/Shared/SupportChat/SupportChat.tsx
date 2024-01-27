@@ -1,11 +1,11 @@
 import React, { FC, useEffect, useState } from 'react';
 import Stripe from 'stripe';
-import './LiveSupport.scss'
+import './SupportChat.scss'
 import Hex from 'crypto-js/enc-hex'
 import { HmacSHA256 } from 'crypto-js';
 
 
-interface LiveSupportProps {
+interface SupportChatProps {
   user?: User
 }
 
@@ -18,7 +18,7 @@ declare global {
 }
 
 
-const LiveSupport: FC<LiveSupportProps> = (props) => {
+const SupportChat: FC<SupportChatProps> = (props) => {
   const [s, setS] = useState<Stripe>() 
   const [stripeAccount, setStripeAccount] = useState<any>()
 
@@ -103,7 +103,7 @@ const LiveSupport: FC<LiveSupportProps> = (props) => {
   return null;
 }
 
-export default LiveSupport;
+export default SupportChat;
 
 interface User {
   id: string;

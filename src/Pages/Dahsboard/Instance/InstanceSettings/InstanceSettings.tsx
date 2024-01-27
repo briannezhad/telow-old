@@ -1,7 +1,7 @@
 import React, { FC, useEffect } from 'react';
 import './InstanceSettings.scss'
 import { Box, Button, ButtonGroup, Divider, Flex, Grid, GridItem, Heading, IconButton, useClipboard, useToast } from '@chakra-ui/react';
-import DangerZone from '../../../../Components/DangerZone/DangerZone';
+import DeleteInstance from './DeleteInstance/DeleteInstance';
 import { IoClipboard, IoClipboardOutline } from 'react-icons/io5';
 import { useActiveInstanceStore } from '../../../../States/instancesStore';
 
@@ -36,7 +36,7 @@ const InstanceSettings: FC<InstanceSettingsProps> = () => {
       <Divider my={9} />
       <Grid templateColumns='repeat(12, 1fr)'>
         <GridItem colSpan={{base: 12, md: 6}} >
-          <DangerZone />
+          <DeleteInstance />
         </GridItem>
       </Grid>
     </Box>

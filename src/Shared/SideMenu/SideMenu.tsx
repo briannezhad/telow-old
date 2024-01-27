@@ -1,8 +1,8 @@
 import React, { FC, useEffect, useState } from 'react';
-import './MenuSidebar.scss';
+import './SideMenu.scss';
 import { Divider, List, ListIcon, ListItem, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Stack } from '@chakra-ui/react';
 import { NavLink, To } from 'react-router-dom';
-import MenuItemNotification from '../Notifications/MenuItemNotification/MenuItemNotification';
+import MenuItemNotification from './Notifications/MenuItemNotification/MenuItemNotification';
 import { prop } from '@mdxeditor/editor';
 
 interface MenuItem {

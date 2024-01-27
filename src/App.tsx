@@ -2,7 +2,7 @@ import { RouterProvider} from 'react-router-dom';
 import './App.scss';
 import {useAuthorizer} from '@authorizerdev/authorizer-react';
 import { Center, Spinner} from '@chakra-ui/react';
-import LiveSupport from './Components/LiveSupport/LiveSupport';
+import LiveSupport from './Shared/SupportChat/SupportChat';
 import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
 import { ApolloClient, ApolloProvider, InMemoryCache, createHttpLink } from '@apollo/client';

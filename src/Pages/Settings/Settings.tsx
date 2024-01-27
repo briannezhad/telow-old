@@ -4,7 +4,7 @@ import{Route, Routes, useLocation} from 'react-router-dom'
 import { Box, Grid, GridItem, Heading, Text } from '@chakra-ui/react';
 import Profile from './Profile/Profile';
 import Advanced from './Advanced/Advanced';
-import MenuSidebar from '../../Components/MenuSidebar/MenuSidebar';
+import MenuSidebar from '../../Shared/SideMenu/SideMenu';
 import { BiUserCircle } from 'react-icons/bi';
 import {GiSettingsKnobs} from 'react-icons/gi'
 import Billing from './Billing/Billing';

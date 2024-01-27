@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import './Header.scss'
-import Nav from '../../Components/Nav/Nav';
+import Nav from './Nav/Nav';
 
 interface HeaderProps {
     title: string;

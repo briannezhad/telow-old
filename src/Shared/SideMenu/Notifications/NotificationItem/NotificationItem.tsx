@@ -1,6 +1,6 @@
 import { Button, Flex, Grid, GridItem, Heading, ListItem, Text, useToast} from '@chakra-ui/react';
 import React, { FC } from 'react';
-import LanguageIcons from '../../LanguageIcons/LanguageIcons';
+import LanguageIcons from '../../../../Components/LanguageIcons/LanguageIcons';
 import { bool } from 'aws-sdk/clients/signer';
 import {AiOutlineDelete} from 'react-icons/ai'
 import { Novu } from "@novu/node";

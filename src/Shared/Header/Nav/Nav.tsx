@@ -4,7 +4,7 @@ import { ChevronDownIcon } from '@chakra-ui/icons';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { Link, useNavigate} from 'react-router-dom';
 import './Nav.scss'
-import Logo from '../../Assets/images/telow-logo.svg'
+import Logo from '../../../Assets/images/telow-logo.svg'
 import { useTour } from '@reactour/tour'
 
 interface NavProps {}

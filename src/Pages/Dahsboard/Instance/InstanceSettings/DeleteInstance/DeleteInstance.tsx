@@ -2,13 +2,13 @@ import React, { FC, useEffect, useState } from 'react';
 import { Alert, AlertIcon, AlertTitle, Box, Button, Flex, useToast, Text } from '@chakra-ui/react';
 import { useNavigate} from 'react-router-dom';
 import { useMutation } from '@apollo/client';
-import { Update_Instance_Status, GET_Instances } from '../../API/GraphQL/InstancesGraphQL';
-import { useActiveInstanceStore } from '../../States/instancesStore';
+import { Update_Instance_Status, GET_Instances } from '../../../../../API/GraphQL/InstancesGraphQL';
+import { useActiveInstanceStore } from '../../../../../States/instancesStore';
 import Stripe from 'stripe';
 
-interface DangerZoneProps {}
+interface DeleteInstanceProps {}
 
-const DangerZone: FC<DangerZoneProps> = () => {
+const DeleteInstance: FC<DeleteInstanceProps> = () => {
   const activeInstance = useActiveInstanceStore((state) => state.instance)
   const [stripe, setStripe] = useState<Stripe>() 
   const [updateInstance]  = useMutation(Update_Instance_Status)
@@ -80,4 +80,4 @@ const DangerZone: FC<DangerZoneProps> = () => {
   )
 }
 
-export default DangerZone;
+export default DeleteInstance;

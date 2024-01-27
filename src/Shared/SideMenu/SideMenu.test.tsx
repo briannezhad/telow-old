@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import Sidebar from './MenuSidebar';
+import Sidebar from './SideMenu';
 
 it('It should mount', () => {
   const div = document.createElement('div');

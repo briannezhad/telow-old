@@ -4,7 +4,7 @@ import Header from '../../../Shared/Header/Header';
 import {Outlet, Route, Routes} from 'react-router-dom';
 import { Box, Card, CardBody, Grid, GridItem, Heading, Spinner, Text } from '@chakra-ui/react';
 import{PiGear} from 'react-icons/pi'
-import MenuSidebar from '../../../Components/MenuSidebar/MenuSidebar';
+import MenuSidebar from '../../../Shared/SideMenu/SideMenu';
 import { useGetSingleInstance } from '../../../API/Hooks/InstancesHook'
 import { Instances } from '../../../API/Model/InstancesModel';
 import { useActiveInstanceStore } from '../../../States/instancesStore';
