@@ -1,7 +1,6 @@
+// Strongly typed environment variables
 /// <reference types="vite/client" />
-declare global {
   interface ImportMetaEnv {
-    env: {
       VITE_OPENAI_API_KEY: string;
       VITE_STRIPE_PUBLISHABLE_KEY: string;
       VITE_STRIPE_SECRET_KEY: string;
@@ -18,8 +17,9 @@ declare global {
       VITE_NOVU_IDENTIFIER: string;
       VITE_NOVU_API_KEY: string;
       VITE_EXPRESS_API_URL: string;
-    };
   }
-}
 
-export {};
+// Weakly typed environment variables
+// interface ImportMeta {
+//   env: Record<string, string>
+// }
