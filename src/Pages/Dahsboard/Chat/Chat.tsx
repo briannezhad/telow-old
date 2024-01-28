@@ -25,7 +25,7 @@ import {
   CreateChatsQuery,
   UpdateChatsQuery,
 } from '../../../API/GraphQL/ChatsGraphQL';
-import { GET_Instances } from '../../../API/GraphQL/InstancesGraphQL';
+import { GetInstancesQuery } from '../../../API/GraphQL/InstancesGraphQL';
 import {
   Create_OpenAI_Assistant,
   Delete_OpenAI_Assistant_By_Instance_ID,
@@ -66,7 +66,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             user_id: user?.id,
             messages: messagesJson,
           },
-          refetchQueries: [{ query: GET_Instances }],
+          refetchQueries: [{ query: GetInstancesQuery }],
         });
       } catch (error) {
         console.error(error);
@@ -79,7 +79,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             instance_id: instance?.id,
             user_id: user?.id,
           },
-          refetchQueries: [{ query: GET_Instances }],
+          refetchQueries: [{ query: GetInstancesQuery }],
         });
       } catch (error) {
         console.log(error);
@@ -240,7 +240,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
           variables: {
             instance_id: instanceId,
           },
-          refetchQueries: [{ query: GET_Instances }],
+          refetchQueries: [{ query: GetInstancesQuery }],
         });
       } catch (error) {
         console.error(error);
@@ -283,7 +283,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               assistant: newAssistant,
               thread: nThread,
             },
-            refetchQueries: [{ query: GET_Instances }],
+            refetchQueries: [{ query: GetInstancesQuery }],
           });
         });
       } catch (error) {

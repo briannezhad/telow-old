@@ -4,8 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { useMutation } from '@apollo/client';
 import Stripe from 'stripe';
 import {
-  Update_Instance_Status,
-  GET_Instances,
+  UpdateInstanceStatusQuery,
+  GetInstancesQuery,
 } from '../../../../../API/GraphQL/InstancesGraphQL';
 import { useActiveInstanceStore } from '../../../../../States/instancesStore';
 
@@ -14,7 +14,7 @@ interface DeleteInstanceProps {}
 const DeleteInstance: FC<DeleteInstanceProps> = () => {
   const activeInstance = useActiveInstanceStore((state) => state.instance);
   const [stripe, setStripe] = useState<Stripe>();
-  const [updateInstance] = useMutation(Update_Instance_Status);
+  const [updateInstance] = useMutation(UpdateInstanceStatusQuery);
   const toast = useToast();
   const route = useNavigate();
 
@@ -62,7 +62,7 @@ const DeleteInstance: FC<DeleteInstanceProps> = () => {
               },
               refetchQueries: [
                 {
-                  query: GET_Instances,
+                  query: GetInstancesQuery,
                 },
               ],
             });

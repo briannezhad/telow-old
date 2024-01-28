@@ -1,11 +1,11 @@
 import { useApolloClient } from '../../../Service/Apollo';
-import { GET_Single_Instance } from '../../../API/GraphQL/InstancesGraphQL';
+import { GetSingleInstanceQuery } from '../../../API/GraphQL/InstancesGraphQL';
 
 const useGetSingleInstance = async (id?: string): Promise<string> => {
   const apolloClient = useApolloClient();
   try {
     const { data } = await apolloClient.query({
-      query: GET_Single_Instance,
+      query: GetSingleInstanceQuery,
       variables: { id },
     });
     return JSON.stringify(data?.instances[0]);

@@ -125,7 +125,6 @@ const Dashboard: FC<DashboardProps> = () => {
         console.error(error);
       }
     };
-    console.log(import.meta);
     if (user && import.meta.env.VITE_STRIPE_SECRET_KEY) {
       const stripeInstance = new Stripe(
         import.meta.env.VITE_STRIPE_SECRET_KEY,
