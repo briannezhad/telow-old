@@ -141,7 +141,6 @@ const Dashboard: FC<DashboardProps> = () => {
   useEffect(() => {
     if (instances) {
       if (instanceIdFromUrl) {
-        // Find and select the instance by the ID from the URL
         const instanceToSelect = instances.find(
           (instance) => instance.id === instanceIdFromUrl
         );
@@ -151,7 +150,6 @@ const Dashboard: FC<DashboardProps> = () => {
           addActiveInstance(instanceToSelect);
         }
       } else if (instances.length > 0) {
-        // If no ID in the URL, select the first instance
         const firstInstanceId = instances[0].id;
         setSelectedInstanceId(firstInstanceId);
         addActiveInstance(instances[0]);
