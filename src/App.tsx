@@ -40,7 +40,7 @@ const steps = [
   },
 ];
 
-function App() {
+const App = () => {
   const { user, loading } = useAuthorizer();
   const apollo = useApolloClient();
 
@@ -68,6 +68,6 @@ function App() {
       )}
     </ApolloProvider>
   );
-}
+};
 
 export default App;

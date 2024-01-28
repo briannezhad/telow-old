@@ -27,8 +27,8 @@ import {
 } from '../../../API/GraphQL/ChatsGraphQL';
 import { GetInstancesQuery } from '../../../API/GraphQL/InstancesGraphQL';
 import {
-  Create_OpenAI_Assistant,
-  Delete_OpenAI_Assistant_By_Instance_ID,
+  CreateAssistantQuery,
+  DeleteAssistantByInstanceId,
 } from '../../../API/GraphQL/OpenAIAssistantsGraphQL';
 import { useOpenAI } from '../../../Contexts/OpenAIContext';
 import Prompts from './Prompts';
@@ -44,9 +44,9 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [isTyping, setIsTyping] = useState(false);
   const [createMessage] = useMutation(CreateChatsQuery);
   const [updateMessages] = useMutation(UpdateChatsQuery);
-  const [createNewAssistant] = useMutation(Create_OpenAI_Assistant);
+  const [createNewAssistant] = useMutation(CreateAssistantQuery);
   const [deleteExistingAssistantByInstanceId] = useMutation(
-    Delete_OpenAI_Assistant_By_Instance_ID
+    DeleteAssistantByInstanceId
   );
   const { user } = useAuthorizer();
   const [assistant, setAssistant] = useState<Assistant>();

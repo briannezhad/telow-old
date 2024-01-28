@@ -31,8 +31,8 @@ import { useGetInstances } from '../../API/Hooks/InstancesHook';
 import { Instances } from '../../API/Model/InstancesModel';
 import { useActiveInstanceStore } from '../../States/instancesStore';
 import {
-  GET_User_Options,
-  CREATE_User_Options_With_StripeID,
+  GetUserOptionsQuery,
+  CreateUserOptionsWithStripeIdQuery,
 } from '../../API/GraphQL/UserOptionsGraphQL';
 import RobotSwing from '../../Assets/lotties/robot-swing.json';
 import Rocket from '../../Assets/lotties/Rocket.json';
@@ -54,7 +54,7 @@ const Dashboard: FC<DashboardProps> = () => {
     (state) => state.addInstance
   );
   const [updateUserOptionsStripeID] = useMutation(
-    CREATE_User_Options_With_StripeID
+    CreateUserOptionsWithStripeIdQuery
   );
   const [, setStripe] = useState<Stripe | null>(null);
   const [delinquent, setDelinquent] = useState<boolean>(false);
@@ -100,7 +100,7 @@ const Dashboard: FC<DashboardProps> = () => {
             onError(error: ApolloError) {
               console.error(error);
             },
-            refetchQueries: [{ query: GET_User_Options }],
+            refetchQueries: [{ query: GetUserOptionsQuery }],
           });
         }
       } catch (error) {
