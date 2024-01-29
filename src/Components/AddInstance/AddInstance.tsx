@@ -14,16 +14,18 @@ import {
   useDisclosure,
   Spinner,
 } from '@chakra-ui/react';
-import { FC, useEffect, useState } from 'react';
+import { FC, FormEventHandler, useEffect, useState } from 'react';
 import { Form } from 'react-router-dom';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
 import Stripe from 'stripe';
 import { useTour } from '@reactour/tour';
+import { StripeError } from '@stripe/stripe-js';
 import {
   CreateInstanceQuery,
   GetInstancesQuery,
 } from '../../API/GraphQL/InstancesGraphQL';
+import { Instances } from '../../API/Model/InstancesModel';
 
 interface AddInstanceProps {}
 
@@ -55,7 +57,8 @@ const AddInstance: FC<AddInstanceProps> = () => {
     try {
       await stripe?.customers
         .retrieve(stripeCustomer)
-        .then(async (customer: any) => {
+        .then(async (response: unknown) => {
+          const customer = response as Stripe.Customer;
           if (customer.invoice_settings.default_payment_method) {
             if (stripe && domain) {
               await stripe.subscriptions
@@ -74,20 +77,20 @@ const AddInstance: FC<AddInstanceProps> = () => {
                   proration_behavior: 'create_prorations',
                   trial_period_days: 14,
                   metadata: {
-                    domain: domain,
+                    domain,
                   },
                 })
-                .then((data: any) => {
+                .then((data: Stripe.Subscription) => {
                   try {
                     createInstance({
                       variables: {
-                        domain: domain,
+                        domain,
                         domain_screenshot: domainScreenshot,
                         user_id: user?.id,
                         subscription_id: data.id,
                       },
-                      async onCompleted(data) {
-                        if (data) {
+                      async onCompleted(instance: Instances) {
+                        if (instance) {
                           onClose();
                           setDomain('');
                           setDomainScreenshot('');
@@ -112,21 +115,21 @@ const AddInstance: FC<AddInstanceProps> = () => {
                         },
                       ],
                     });
-                  } catch (error: any) {
+                  } catch (error: unknown) {
                     onClose();
                     setDomain('');
                     setDomainScreenshot('');
                     setFormSubmitted(false);
                     toast({
                       title: 'Failed to Add Instance.',
-                      description: error.message,
+                      description: error as string,
                       status: 'error',
                       duration: 9000,
                       isClosable: true,
                     });
                   }
                 })
-                .catch((error: any) => {
+                .catch((error: StripeError) => {
                   onClose();
                   setDomain('');
                   setDomainScreenshot('');
@@ -158,13 +161,14 @@ const AddInstance: FC<AddInstanceProps> = () => {
               isClosable: true,
             });
           }
+          return null; // Add this line
         });
     } catch (error) {
       console.log(error);
     }
   };
 
-  const onSubmit = async (e: any) => {
+  const onSubmit: FormEventHandler<HTMLFormElement> = async (e) => {
     setFormSubmitted(true);
     e.preventDefault();
     const checkStripeUser = await stripe?.customers.list({
