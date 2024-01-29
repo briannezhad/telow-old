@@ -1,9 +1,11 @@
 
 # Telow
+This repository server code for https://app.telow.com
 
 ## Requirements
-    - Node
+    - Node 18.5+
     - Yarn
+    - .env File (Ask Developers)
 
 ### Start
 2. Instal all dependencies by running `yarn install` in root
