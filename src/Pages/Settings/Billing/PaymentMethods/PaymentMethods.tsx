@@ -23,8 +23,9 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
     []
   );
   const [methodRemoveRequest, setMethodRemoveRequest] = useState<any>();
-  const [stripeCustomer, setStripeCustomer] = useState<any>();
-  const [defaultPaymentTo, setDefaultPaymentTo] = useState<any>();
+  const [stripeCustomer, setStripeCustomer] = useState<Stripe.Customer>();
+  const [defaultPaymentTo, setDefaultPaymentTo] =
+    useState<Stripe.Response<Stripe.Customer>>();
   const toast = useToast();
   const { user } = useAuthorizer();
 
@@ -57,7 +58,7 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
               const sCustomer = await stripe.customers.retrieve(
                 checkStripeUser?.data[0]?.id
               );
-              setStripeCustomer(sCustomer);
+              setStripeCustomer(sCustomer as Stripe.Customer);
 
               if (paymentMethods) {
                 setPaymentMethodList(paymentMethods?.data as PaymentMethod[]);
@@ -84,7 +85,7 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
               default_payment_method: id,
             },
           })
-          .then((data: any) => {
+          .then((data: Stripe.Response<Stripe.Customer>) => {
             if (data) {
               setDefaultPaymentTo(data);
               toast({
@@ -95,12 +96,9 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
               });
             }
           });
-      } catch (error: any) {
-        console.log(error.message);
+      } catch (error: unknown) {
+        console.log(error);
       }
-    }
-
-    if (stripe) {
     }
   };
 
@@ -124,7 +122,7 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
                 mb={3}
                 style={{
                   backgroundColor:
-                    stripeCustomer.invoice_settings.default_payment_method ===
+                    stripeCustomer!.invoice_settings.default_payment_method ===
                     method.id
                       ? '#A1FE01'
                       : 'white',
@@ -155,10 +153,8 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
                     >
                       <MdCreditCardOff />
                     </Button>
-                    {stripeCustomer.invoice_settings.default_payment_method ===
-                    method.id ? (
-                      <></>
-                    ) : (
+                    {stripeCustomer!.invoice_settings.default_payment_method ===
+                      method.id && (
                       <Button
                         size="sm"
                         variant="outline"

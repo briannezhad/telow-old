@@ -11,9 +11,7 @@ import AccountBalance from './AccountBalance/AccountBalance';
 interface BillingProps {}
 
 const Billing: FC<BillingProps> = () => {
-  const [stripePromise, setStripePromise] = useState<
-    PromiseLike<Stripe | null> | Stripe | null
-  >();
+  const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
   const [clientSecret, setClientSecret] = useState('');
   const [stripeCustomer, setStripeCustomer] = useState<Stripe.Customer>();
   const [stripe, setStripe] = useState<Stripe>();
@@ -29,17 +27,8 @@ const Billing: FC<BillingProps> = () => {
           apiVersion: '2023-08-16',
         })
       );
-      loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY)
-        .then((iStripe) => {
-          if (iStripe) {
-            setStripePromise(
-              iStripe as unknown as Stripe | PromiseLike<Stripe | null> | null
-            );
-          }
-        })
-        .catch((error) => console.error('Error loading Stripe:', error));
     }
-  }, []);
+  }, [stripePromise]);
 
   useEffect(() => {
     const createPaymentSetupGetBalance = async () => {

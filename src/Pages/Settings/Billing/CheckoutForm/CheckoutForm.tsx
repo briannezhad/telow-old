@@ -1,4 +1,4 @@
-import React, { FC, useState } from 'react';
+import React, { FC, FormEventHandler, useState } from 'react';
 import {
   PaymentElement,
   useStripe,
@@ -15,7 +15,7 @@ const CheckoutForm: FC<CheckoutFormProps> = () => {
   const [isProcessing, setIsProcessing] = useState<boolean>();
   const toast = useToast();
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit: FormEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault();
     if (!stripe || !elements) {
       return;
