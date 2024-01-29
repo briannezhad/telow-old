@@ -1,56 +1,59 @@
 import React, { FC, useState } from 'react';
-import {PaymentElement} from '@stripe/react-stripe-js';
-import {useStripe, useElements} from '@stripe/react-stripe-js'
+import {
+  PaymentElement,
+  useStripe,
+  useElements,
+} from '@stripe/react-stripe-js';
 import { Button, useToast } from '@chakra-ui/react';
 
 interface CheckoutFormProps {}
 
-const CheckoutForm: FC<CheckoutFormProps> = (props) => {
-  const stripe = useStripe()
-  const elements = useElements()
-  const [message, setMessage] = useState<string>()
-  const [isProcessing, setIsProcessing] = useState<boolean>()
-  const toast = useToast()
-  
+const CheckoutForm: FC<CheckoutFormProps> = () => {
+  const stripe = useStripe();
+  const elements = useElements();
+  const [message, setMessage] = useState<string>();
+  const [isProcessing, setIsProcessing] = useState<boolean>();
+  const toast = useToast();
+
   const handleSubmit = async (e: any) => {
-    e.preventDefault()
-    if(!stripe || !elements){
+    e.preventDefault();
+    if (!stripe || !elements) {
       return;
     }
 
-    setIsProcessing(true)
-    const {error, setupIntent} = await stripe.confirmSetup({
+    setIsProcessing(true);
+    const { error, setupIntent } = await stripe.confirmSetup({
       elements,
       confirmParams: {
-        return_url: `${window.location.origin}${window.location.pathname}`
+        return_url: `${window.location.origin}${window.location.pathname}`,
       },
-      redirect: 'if_required'
-    })
+      redirect: 'if_required',
+    });
 
-    if(error){
+    if (error) {
       toast({
         title: 'Payment Failed',
         description: error.message,
         status: 'error',
         duration: 9000,
         isClosable: true,
-      })
-      setIsProcessing(false)
-      setIsProcessing(false)
-    }else if(setupIntent && setupIntent.status === 'succeeded'){
+      });
+      setIsProcessing(false);
+      setIsProcessing(false);
+    } else if (setupIntent && setupIntent.status === 'succeeded') {
       toast({
         title: 'Payment',
         description: setupIntent.status,
         status: 'success',
         duration: 9000,
         isClosable: true,
-      })
-      window.location.reload()
-      setIsProcessing(false)
-    }else{
-      setMessage('Unexpected Status.')
+      });
+      window.location.reload();
+      setIsProcessing(false);
+    } else {
+      setMessage('Unexpected Status.');
     }
-  }
+  };
 
   return (
     <form id="payment-form" onSubmit={handleSubmit}>
@@ -59,16 +62,16 @@ const CheckoutForm: FC<CheckoutFormProps> = (props) => {
         disabled={isProcessing || !stripe || !elements}
         mt={4}
         id="submit"
-        backgroundColor={'#A1FE01'}
+        backgroundColor="#A1FE01"
         isLoading={isProcessing}
-        type='submit'
+        type="submit"
       >
-         {isProcessing ? "Processing ... " : "Add Payment Method"}
+        {isProcessing ? 'Processing ... ' : 'Add Payment Method'}
       </Button>
       {/* Show any error or success messages */}
       {message && <div id="payment-message">{message}</div>}
     </form>
-  )
+  );
 };
 
 export default CheckoutForm;

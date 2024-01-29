@@ -85,7 +85,7 @@ const Profile: FC<ProfileProps> = () => {
 
   const onDeactivateAccount = async () => {
     if (user) {
-      if (user.email == emailConfirmed) {
+      if (user.email === emailConfirmed) {
         if (stripe) {
           try {
             await stripe?.customers
@@ -108,7 +108,7 @@ const Profile: FC<ProfileProps> = () => {
                             sub_id: sub.id,
                             status: 'inactive',
                           },
-                          onError(error, clientOptions) {
+                          onError(error) {
                             console.error(error);
                           },
                           refetchQueries: [
@@ -121,12 +121,12 @@ const Profile: FC<ProfileProps> = () => {
                   });
                 }
               })
-              .then(async (data) => {
+              .then(async () => {
                 await authRef
                   .deactivateAccount({
                     Authorization: `Bearer s${token?.access_token}`,
                   })
-                  .then((res) => {
+                  .then(() => {
                     authorizerRef.logout();
                     setUser(null);
                     setToken(null);
@@ -211,7 +211,7 @@ const Profile: FC<ProfileProps> = () => {
                 }, 1000);
               }}
             >
-              {(props) => (
+              {({ isSubmitting }) => (
                 <Form>
                   <Grid templateColumns="repeat(12, 1fr)" gap={5}>
                     <GridItem colSpan={{ base: 6 }}>
@@ -221,6 +221,7 @@ const Profile: FC<ProfileProps> = () => {
                             <FormLabel>First Name</FormLabel>
                             <Input
                               border="2px solid #d2e0f1"
+                              // eslint-disable-next-line react/jsx-props-no-spreading
                               {...field}
                               variant="filled"
                               size="lg"
@@ -239,6 +240,7 @@ const Profile: FC<ProfileProps> = () => {
                             <FormLabel>Last Name</FormLabel>
                             <Input
                               border="2px solid #d2e0f1"
+                              // eslint-disable-next-line react/jsx-props-no-spreading
                               {...field}
                               variant="filled"
                               size="lg"
@@ -257,6 +259,7 @@ const Profile: FC<ProfileProps> = () => {
                             <FormLabel>Email</FormLabel>
                             <Input
                               border="2px solid #d2e0f1"
+                              // eslint-disable-next-line react/jsx-props-no-spreading
                               {...field}
                               variant="filled"
                               size="lg"
@@ -270,7 +273,7 @@ const Profile: FC<ProfileProps> = () => {
                     </GridItem>
                     <GridItem colSpan={{ base: 12 }}>
                       <Field name="phone">
-                        {({ field, form }: FieldProps) => (
+                        {({ field }: FieldProps) => (
                           <FormControl>
                             <FormLabel>Phone</FormLabel>
                             <PhoneInput
@@ -280,10 +283,11 @@ const Profile: FC<ProfileProps> = () => {
                                 border: '2px solid #d2e0f1',
                                 borderRadius: '5px',
                               }}
+                              // eslint-disable-next-line react/jsx-props-no-spreading
                               {...field}
                               placeholder="Enter phone number"
-                              onChange={(data: any) => {
-                                setPhoneValue(data);
+                              onChange={(data: unknown) => {
+                                setPhoneValue(data as string);
                               }}
                             />
                           </FormControl>
@@ -294,7 +298,7 @@ const Profile: FC<ProfileProps> = () => {
                   <Button
                     mt={4}
                     backgroundColor="#A1FE01"
-                    isLoading={props.isSubmitting}
+                    isLoading={isSubmitting}
                     type="submit"
                   >
                     Save
@@ -330,7 +334,9 @@ const Profile: FC<ProfileProps> = () => {
                 <ModalCloseButton />
                 <ModalBody>
                   <Text>Are you sure you want to deactivate your account?</Text>
-                  <Text color="gray.400">This action can't be reversed</Text>
+                  <Text color="gray.400">
+                    This action can&lsquo;t be reversed
+                  </Text>
                   <Input
                     mt={2}
                     placeholder="Enter your account email"
@@ -368,9 +374,9 @@ export default Profile;
 interface FieldProps {
   field: {
     name: string;
-    value: any;
-    onChange: (event: React.ChangeEvent<any>) => void;
-    onBlur: (event: React.FocusEvent<any>) => void;
+    value: string;
+    onChange: (event: React.ChangeEvent<unknown>) => void;
+    onBlur: (event: React.FocusEvent<unknown>) => void;
   };
   form: {
     touched: { [field: string]: boolean };

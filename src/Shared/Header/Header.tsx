@@ -1,17 +1,14 @@
 import React, { FC } from 'react';
-import './Header.scss'
+import './Header.scss';
 import Nav from './Nav/Nav';
 
 interface HeaderProps {
-    title: string;
+  title: string;
 }
 
-const Header: FC<HeaderProps> = (props) => {
-    document.title = props.title
-    return (
-        <Nav />
-    )
+const Header: FC<HeaderProps> = ({ title }) => {
+  document.title = title;
+  return <Nav />;
 };
-
 
 export default Header;

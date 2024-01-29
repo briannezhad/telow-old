@@ -2,24 +2,26 @@ import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 
-export const useApolloClient = () => {
-    const { token } = useAuthorizer();
+const useApolloClient = () => {
+  const { token } = useAuthorizer();
 
-    const httpLink = createHttpLink({
-        uri: import.meta.env.VITE_API_URL,
-    });
+  const httpLink = createHttpLink({
+    uri: import.meta.env.VITE_API_URL,
+  });
 
-    const authLink = setContext((_, { headers }) => ({
-        headers: {
-            ...headers,
-            authorization: token ? `Bearer ${token.id_token}` : "",
-        }
-    }));
+  const authLink = setContext((_, { headers }) => ({
+    headers: {
+      ...headers,
+      authorization: token ? `Bearer ${token.id_token}` : '',
+    },
+  }));
 
-    const client = new ApolloClient({
-        link: authLink.concat(httpLink),
-        cache: new InMemoryCache(),
-    });
+  const client = new ApolloClient({
+    link: authLink.concat(httpLink),
+    cache: new InMemoryCache(),
+  });
 
-    return client;
+  return client;
 };
+
+export default useApolloClient;

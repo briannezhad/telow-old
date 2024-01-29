@@ -14,7 +14,7 @@ import {
 import { Field, Form, Formik } from 'formik';
 import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useMutation } from '@apollo/client';
+import { ApolloError, useMutation } from '@apollo/client';
 import Stripe from 'stripe';
 import { UserOptions } from '../../../API/Model/UserOptionsModel';
 import useGetUserOptions from '../../../API/Hooks/UserOptionsHook';
@@ -30,7 +30,7 @@ const Advanced: FC<AdvancedProps> = () => {
   const [openAIKey, setOpenAIKey] = useState<string>('OpenAI Key');
   const [openAIVersion, setOpenVerison] = useState<string>();
   const [updateUserOptions] = useMutation(UpdateUserOptionsOpenAIQuery);
-  const [stripe, setStripe] = useState<Stripe>();
+  const [, setStripe] = useState<Stripe>();
   const { user } = useAuthorizer();
   const toast = useToast();
 
@@ -51,7 +51,7 @@ const Advanced: FC<AdvancedProps> = () => {
         })
       );
     }
-  }, [userOptions?.openAI]);
+  }, [userOptions.openAI, userOptions.openAI_version]);
 
   const formatAsteriskInput = (value: string): string => {
     if (value.length >= 8) {
@@ -82,17 +82,15 @@ const Advanced: FC<AdvancedProps> = () => {
                     openAIVersion: values.openAIVersion,
                     user_id: user?.id,
                   },
-                  onCompleted(data: any) {
-                    if (data) {
-                      toast({
-                        title: 'Advanced Options Saved.',
-                        status: 'success',
-                        duration: 9000,
-                        isClosable: true,
-                      });
-                    }
+                  onCompleted() {
+                    toast({
+                      title: 'Advanced Options Saved.',
+                      status: 'success',
+                      duration: 9000,
+                      isClosable: true,
+                    });
                   },
-                  onError(error: any) {
+                  onError(error: ApolloError) {
                     console.error(error);
                   },
                   refetchQueries: [{ query: GetUserOptionsQuery }],
@@ -101,7 +99,7 @@ const Advanced: FC<AdvancedProps> = () => {
               }, 1000);
             }}
           >
-            {(props) => (
+            {({ isSubmitting }) => (
               <Form>
                 <Grid templateColumns="repeat(12, 1fr)" gap={5}>
                   <GridItem colSpan={{ base: 12 }}>
@@ -124,6 +122,7 @@ const Advanced: FC<AdvancedProps> = () => {
                             fontFamily="monospace"
                             mt={3}
                             border="2px solid #d2e0f1"
+                            // eslint-disable-next-line react/jsx-props-no-spreading
                             {...field}
                             onChange={(data) => {
                               setOpenAIKey(data.target.value);
@@ -140,11 +139,10 @@ const Advanced: FC<AdvancedProps> = () => {
                     </Field>
                   </GridItem>
                 </Grid>
-
                 <Button
                   mt={4}
                   backgroundColor="#A1FE01"
-                  isLoading={props.isSubmitting}
+                  isLoading={isSubmitting}
                   type="submit"
                 >
                   Save
@@ -163,9 +161,9 @@ export default Advanced;
 interface FieldProps {
   field: {
     name: string;
-    value: any;
-    onChange: (event: React.ChangeEvent<any>) => void;
-    onBlur: (event: React.FocusEvent<any>) => void;
+    value: string;
+    onChange: (event: React.ChangeEvent<unknown>) => void;
+    onBlur: (event: React.FocusEvent<unknown>) => void;
   };
   form: {
     touched: { [field: string]: boolean };

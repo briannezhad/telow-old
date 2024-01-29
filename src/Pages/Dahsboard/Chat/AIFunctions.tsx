@@ -1,4 +1,4 @@
-import { useApolloClient } from '../../../Service/Apollo';
+import useApolloClient from '../../../Service/Apollo';
 import { GetSingleInstanceQuery } from '../../../API/GraphQL/InstancesGraphQL';
 
 const useGetSingleInstance = async (id?: string): Promise<string> => {

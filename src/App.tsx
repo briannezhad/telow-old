@@ -8,7 +8,7 @@ import LiveSupport from './Shared/SupportChat/SupportChat';
 import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
 import { OpenAIProvider } from './Contexts/OpenAIContext';
-import { useApolloClient } from './Service/Apollo';
+import useApolloClient from './Service/Apollo';
 
 const steps = [
   {
