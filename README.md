@@ -20,6 +20,7 @@ You will also see any lint errors in the console.
 
 ### Development Structure
 
+```
 .
 ├── Dockerfile.dev
 ├── ExpressAPI/                     // NOT UTILIZED YET / USED FOR INTERNAL APP API
@@ -44,3 +45,4 @@ You will also see any lint errors in the console.
 │   ├── App.test.tsx
 │   └── App.tsx
 │   └── Root.tsx                    // APP STARTING POINT
+```
