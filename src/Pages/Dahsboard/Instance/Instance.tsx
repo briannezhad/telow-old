@@ -4,7 +4,7 @@ import { PiBrainThin, PiGear } from 'react-icons/pi';
 import { Outlet } from 'react-router-dom';
 import { Box, Grid, GridItem, Spinner } from '@chakra-ui/react';
 import MenuSidebar from '../../../Shared/SideMenu/SideMenu';
-import { useActiveInstanceStore } from '../../../States/instancesStore';
+import useActiveInstanceStore from '../../../States/instancesStore';
 
 interface InstanceProps {}
 

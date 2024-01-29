@@ -26,12 +26,11 @@ app.get('/screenshot', async (req, res) => {
   if (!url) {
     return res.status(400).json({ error: 'URL parameter is required' });
   }
-  
 
   try {
     const browser = await puppeteer.launch({
       headless: 'new',
-      args: ['--no-sandbox']
+      args: ['--no-sandbox'],
     });
     const page = await browser.newPage();
     await page.goto(url);
@@ -40,7 +39,7 @@ app.get('/screenshot', async (req, res) => {
     await browser.close();
     res.json({ image: dataUrl });
   } catch (error) {
-    console.error('ISSUE', error)
+    console.error('ISSUE', error);
     res.status(500).json({ error: error });
   }
 });

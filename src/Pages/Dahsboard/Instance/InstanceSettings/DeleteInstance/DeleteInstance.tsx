@@ -7,7 +7,7 @@ import {
   UpdateInstanceStatusQuery,
   GetInstancesQuery,
 } from '../../../../../API/GraphQL/InstancesGraphQL';
-import { useActiveInstanceStore } from '../../../../../States/instancesStore';
+import useActiveInstanceStore from '../../../../../States/instancesStore';
 
 interface DeleteInstanceProps {}
 
@@ -34,14 +34,14 @@ const DeleteInstance: FC<DeleteInstanceProps> = () => {
   const onDeleteInstance = async () => {
     if (stripe) {
       await stripe.subscriptions
-        .cancel(activeInstance.subscription_id, {
+        .cancel(activeInstance!.subscription_id, {
           prorate: true,
         })
         .then((data: Stripe.Subscription) => {
           if (data) {
             updateInstance({
               variables: {
-                id: activeInstance.ƒid,
+                id: activeInstance!.id,
                 status: 'inactive',
               },
               onCompleted(subscription) {

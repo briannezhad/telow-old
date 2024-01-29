@@ -14,7 +14,7 @@ import {
 } from '@chakra-ui/react';
 import { IoClipboard, IoClipboardOutline } from 'react-icons/io5';
 import DeleteInstance from './DeleteInstance/DeleteInstance';
-import { useActiveInstanceStore } from '../../../../States/instancesStore';
+import useActiveInstanceStore from '../../../../States/instancesStore';
 
 interface InstanceSettingsProps {}
 
@@ -24,7 +24,7 @@ const InstanceSettings: FC<InstanceSettingsProps> = () => {
   const toast = useToast();
 
   useEffect(() => {
-    setValue(activeInstance.id);
+    setValue(activeInstance!.id);
   });
 
   const InstanceIDCopied = () => {

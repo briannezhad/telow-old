@@ -29,7 +29,7 @@ import Header from '../../Shared/Header/Header';
 import AddInstance from '../../Components/AddInstance/AddInstance';
 import { useGetInstances } from '../../API/Hooks/InstancesHook';
 import { Instances } from '../../API/Model/InstancesModel';
-import { useActiveInstanceStore } from '../../States/instancesStore';
+import useActiveInstanceStore from '../../States/instancesStore';
 import {
   GetUserOptionsQuery,
   CreateUserOptionsWithStripeIdQuery,
