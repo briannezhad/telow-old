@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import '@chatscope/chat-ui-kit-styles/dist/default/styles.min.css';
 import {
   MainContainer,
@@ -61,6 +61,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [run, setRun] = useState<Run>();
   const openai = useOpenAI();
   const getSingleInstance = useGetSingleInstance(instance?.id as string);
+  const messageListRef = useRef<HTMLDivElement>(null);
 
   const storeMessages = async (sMessages: MessageModel[]) => {
     const messagesJson = JSON.stringify(sMessages);
@@ -93,11 +94,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       }
     }
   };
-
-  /**
-   * Helper Functions
-   * const expirateDate = 30000; // TESTING PURPOSE ONLY
-   */
 
   const formatDate = (date: {
     getFullYear: () => number;
@@ -223,6 +219,13 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       setMessages(JSON.parse(instance?.chats[0].messages as string));
     }
   }, [instance]);
+
+  useEffect(() => {
+    if (messageListRef.current) {
+      const messageListElement = messageListRef.current;
+      messageListElement.scrollTop = messageListElement.scrollHeight;
+    }
+  }, [messages]);
 
   const handSend = async (message: string) => {
     setIsTyping(true);
@@ -360,11 +363,12 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         <MainContainer>
           <ChatContainer className="MainContainer">
             <MessageList
+              ref={messageListRef}
               autoScrollToBottom
               autoScrollToBottomOnMount
               id="message-list"
               className="message-list-custom"
-              scrollBehavior="smooth"
+              scrollBehavior="auto"
               typingIndicator={
                 isTyping ? (
                   <TypingIndicator content="Telow is typing..." />
