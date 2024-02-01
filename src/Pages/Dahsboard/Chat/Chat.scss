@@ -1,15 +1,20 @@
 .MainContainer {
-  display: 100%;
+  display: block;
   border: 0;
   z-index: 0 !important;
+  height: 100%;
 
   .cs-message-list {
     max-height: 86vh;
+    display: flex;
+    flex-direction: column-reverse;
+    overflow-y: auto;
   }
 
   .cs-message__content {
     background: none;
     border: 1px solid #e2e2e2;
+    border-radius: 7px;
   }
 
   .cs-chat-container .cs-message-input {
@@ -17,18 +22,46 @@
   }
 
   .cs-message-input__content-editor-wrapper {
-    background: #fafafa;
+    background: #ffffff;
     padding: 1.25em 1.1em;
-    border: 1px solid #b9b9b9;
+    border: 1px solid #dddddd;
+    box-shadow: 0px 2px 5px #eeeeee;
+
     .cs-message-input__content-editor-container,
     .cs-message-input__content-editor {
-      background: #fafafa;
+      background: #ffffff;
     }
     .cs-message-input__content-editor[data-placeholder]:empty:before {
       color: #afafaf;
       font-weight: 500;
     }
   }
+}
+
+.Mess .cs-message {
+  margin-bottom: 1rem !important;
+}
+
+.scrollbar-container {
+  flex-basis: min-content;
+}
+
+.cs-message--incoming {
+  .cs-message__content-wrapper {
+    margin-left: 20px !important;
+  }
+  .cs-message__content {
+    border: 1px solid #dddddd !important;
+    box-shadow: 0px 2px 5px #eeeeee !important;
+  }
+}
+
+.cs-message-input__tools {
+  align-self: center;
+}
+
+.cs-message-input__tools:last-child .cs-button:last-child {
+  color: #000;
 }
 
 .cs-chat-container .cs-message-input {

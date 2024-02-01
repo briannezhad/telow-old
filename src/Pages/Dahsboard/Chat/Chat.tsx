@@ -11,14 +11,14 @@ import {
   Avatar,
 } from '@chatscope/chat-ui-kit-react';
 import './Chat.scss';
-import { Grid, GridItem } from '@chakra-ui/react';
+import { Box, Grid, GridItem } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
 import { Assistant } from 'openai/resources/beta/assistants/assistants';
 import { Thread } from 'openai/resources/beta/threads/threads';
 import { Run } from 'openai/resources/beta/threads/runs/runs';
-import { ThreadMessagesPage } from 'openai/resources/beta/threads/messages/messages';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
+import moment from 'moment';
 import { Instances } from '../../../API/Model/InstancesModel';
 import TelowLogoGreen from '../../../Assets/images/square-icon-logo-green-background.jpg';
 import {
@@ -31,15 +31,22 @@ import {
   DeleteAssistantByInstanceId,
 } from '../../../API/GraphQL/OpenAIAssistantsGraphQL';
 import { useOpenAI } from '../../../Contexts/OpenAIContext';
-import Prompts from './Prompts';
-import Tools from './Tools';
-import { useGetSingleInstance } from './AIFunctions';
+import Prompts from './Includes/Prompts';
+import Tools from './Includes/Tools';
+import { useGetSingleInstance } from './Includes/AIFunctions';
 
 interface ChatProps {
   instance: Instances | undefined;
 }
 
 const Chat: FC<ChatProps> = ({ instance }) => {
+  const placeholderMessage: MessageModel = {
+    position: 'single',
+    message: 'Welcome to Telow chat! How can we assist you today?',
+    sender: 'Telow',
+    sentTime: String(Date.now()),
+    direction: 'incoming', // Assuming 'Telow' is the sender
+  };
   const [messages, setMessages] = useState<MessageModel[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const [createMessage] = useMutation(CreateChatsQuery);
@@ -111,97 +118,99 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     return currentDate.getTime() - creationDate.getTime() > expirateDate;
   };
 
-  const AIProcess = async (
-    aMessages: MessageModel[],
-    sendedMessage: string
+  const updateRunStatus = async (
+    nAssistant: Assistant,
+    nThread: Thread,
+    oMessages: MessageModel[]
   ) => {
+    let nRun = await openai.beta.threads.runs.create(nThread.id, {
+      assistant_id: nAssistant.id,
+    });
+    while (nRun!.status !== 'completed') {
+      // eslint-disable-next-line no-await-in-loop
+      await new Promise((resolve) => {
+        setTimeout(resolve, 500);
+      });
+      // eslint-disable-next-line no-await-in-loop
+
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        nRun = await openai.beta.threads.runs.retrieve(nThread!.id, nRun!.id);
+        if (nRun && nRun.status === 'requires_action') {
+          if (
+            nRun &&
+            nRun.status === 'requires_action' &&
+            nRun.required_action
+          ) {
+            const toolCalls =
+              nRun.required_action.submit_tool_outputs.tool_calls;
+            /* eslint-disable */
+            toolCalls.forEach(async (tool_call) => {
+              console.log(tool_call.function.name);
+              switch (tool_call.function.name) {
+                case 'instance':
+                  await openai.beta.threads.runs.submitToolOutputs(
+                    nThread!.id,
+                    nRun!.id,
+                    {
+                      tool_outputs: [
+                        {
+                          tool_call_id: tool_call.id,
+                          output: await getSingleInstance,
+                        },
+                      ],
+                    }
+                  );
+                  break;
+                default:
+                  break;
+              }
+            });
+            /* eslint-enable */
+          }
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    }
+
+    await openai.beta.threads.messages
+      .list(nThread.id)
+      .then(async (aiMessages) => {
+        if ('text' in aiMessages.data[0].content[0]) {
+          const newAIMessage: MessageModel = {
+            message: aiMessages.data[0].content[0].text.value,
+            sender: 'Telow',
+            sentTime: String(Date.now()),
+            direction: 'incoming' as MessageDirection,
+            position: 'last',
+          };
+          const response: MessageModel[] = [...oMessages, newAIMessage];
+          console.log(response);
+          setMessages(response);
+          await storeMessages(response);
+          setIsTyping(false);
+        }
+      });
+  };
+
+  const AIProcess = async (nMessage: MessageModel) => {
     try {
       await openai.beta.threads.messages
         .create(instance?.openai_assistants[0].thread.id, {
           role: 'user',
-          content: sendedMessage,
+          content: nMessage.message as string,
         })
         .then(async () => {
-          await openai.beta.assistants
-            .retrieve(assistant!.id)
-            .then(async (getAssistant: Assistant) => {
-              await openai.beta.threads
-                .retrieve(thread!.id)
-                .then(async (rThread: Thread) => {
-                  await openai.beta.threads.runs
-                    .create(rThread.id, { assistant_id: getAssistant.id })
-                    .then(async (rRun) => {
-                      let updatedRun = rRun;
+          const rAssistant: Assistant = await openai.beta.assistants.retrieve(
+            assistant!.id
+          );
 
-                      while (updatedRun!.status !== 'completed') {
-                        // eslint-disable-next-line no-await-in-loop
-                        await new Promise((resolve) => {
-                          setTimeout(resolve, 500);
-                        });
-
-                        // eslint-disable-next-line no-await-in-loop
-                        updatedRun = await openai.beta.threads.runs.retrieve(
-                          rThread!.id,
-                          updatedRun!.id
-                        );
-                        if (
-                          updatedRun &&
-                          updatedRun.status === 'requires_action'
-                        ) {
-                          if (
-                            updatedRun &&
-                            updatedRun.status === 'requires_action' &&
-                            updatedRun.required_action
-                          ) {
-                            const toolCalls =
-                              updatedRun.required_action.submit_tool_outputs
-                                .tool_calls;
-                            toolCalls.map(async (tool_call) => {
-                              switch (tool_call.function.name) {
-                                case 'instance':
-                                  if (thread && run) {
-                                    await openai.beta.threads.runs.submitToolOutputs(
-                                      thread.id,
-                                      run.id,
-                                      {
-                                        tool_outputs: [
-                                          {
-                                            tool_call_id: tool_call.id,
-                                            output: await getSingleInstance,
-                                          },
-                                        ],
-                                      }
-                                    );
-                                  }
-                                  break;
-                                default:
-                                  break;
-                              }
-                            });
-                          }
-                          setRun(updatedRun);
-                        }
-                      }
-
-                      await openai.beta.threads.messages
-                        .list(thread!.id)
-                        .then(async (aiMessages: ThreadMessagesPage) => {
-                          if ('text' in aiMessages.data[0].content[0]) {
-                            const newMessage = {
-                              message: aiMessages.data[0].content[0].text.value,
-                              sender: 'Telow',
-                              sentTime: String(Date.now()),
-                              direction: 'incoming',
-                            };
-                            const response = [...messages, newMessage];
-                            setMessages(response as MessageModel[]);
-                            await storeMessages(response as MessageModel[]);
-                            setIsTyping(false);
-                          }
-                        });
-                    });
-                });
-            });
+          const rThread: Thread = await openai.beta.threads.retrieve(
+            thread!.id
+          );
+          const oMessages = [...messages, nMessage];
+          updateRunStatus(rAssistant, rThread, oMessages);
         });
     } catch (error: unknown) {
       console.log(error);
@@ -224,9 +233,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       sentTime: String(Number(Date.now())),
       direction: 'outgoing' as MessageDirection,
     };
-    const newMessages: MessageModel[] = [...messages, newMessage];
     setMessages([...messages, newMessage]);
-    await AIProcess(newMessages, message);
+    await AIProcess(newMessage);
   };
 
   /**
@@ -347,11 +355,15 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   }, [getSingleInstance, run, setRun]);
 
   return (
-    <Grid templateColumns="repeat(12, 1fr)">
-      <GridItem colSpan={8}>
+    <Grid templateColumns="repeat(12, 1fr)" height="100%">
+      <GridItem colSpan={8} borderRight="1px solid #e3e3e3">
         <MainContainer>
           <ChatContainer className="MainContainer">
             <MessageList
+              autoScrollToBottom
+              autoScrollToBottomOnMount
+              id="message-list"
+              className="message-list-custom"
               scrollBehavior="smooth"
               typingIndicator={
                 isTyping ? (
@@ -359,6 +371,15 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                 ) : null
               }
             >
+              <Message
+                key={placeholderMessage.sentTime}
+                model={placeholderMessage}
+              >
+                <Avatar size="sm" src={TelowLogoGreen} name="Telow" />
+                <Message.CustomContent>
+                  {placeholderMessage.message}
+                </Message.CustomContent>
+              </Message>
               {messages &&
                 messages.map((message: MessageModel) => {
                   return (
@@ -384,6 +405,18 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                       <Message.CustomContent>
                         {message.message ? message.message : ''}
                       </Message.CustomContent>
+                      <Message.Footer>
+                        {message.sentTime
+                          ? moment(
+                              new Date(
+                                Number(message.sentTime)
+                              ).toLocaleString()
+                            ).fromNow()
+                          : 'just now'}
+                        <Box ml={2}>
+                          {message.sender !== user?.id && 'Telow'}
+                        </Box>
+                      </Message.Footer>
                     </Message>
                   );
                 })}

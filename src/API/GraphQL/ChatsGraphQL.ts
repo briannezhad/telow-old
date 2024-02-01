@@ -27,7 +27,7 @@ export const CreateChatsQuery = gql`
     $instance_id: uuid!
     $user_id: String!
   ) {
-    insert_messages(
+    insert_chats(
       objects: {
         messages: $messages
         instance_id: $instance_id

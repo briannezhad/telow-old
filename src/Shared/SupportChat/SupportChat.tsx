@@ -1,4 +1,6 @@
-import React, { FC, useEffect, useState } from 'react';
+/* eslint-disable @typescript-eslint/no-shadow */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { FC, useEffect, useState } from 'react';
 import Stripe from 'stripe';
 import './SupportChat.scss';
 import Hex from 'crypto-js/enc-hex';
@@ -16,9 +18,9 @@ declare global {
   }
 }
 
-const SupportChat: FC<SupportChatProps> = (props) => {
+const SupportChat: FC<SupportChatProps> = ({ user }) => {
   const [s, setS] = useState<Stripe>();
-  const [stripeAccount, setStripeAccount] = useState<any>();
+  const [stripeAccount, setStripeAccount] = useState<Stripe.Account>();
 
   useEffect(() => {
     if (
@@ -36,7 +38,7 @@ const SupportChat: FC<SupportChatProps> = (props) => {
   useEffect(() => {
     const getStripeAccount = async () => {
       const checkStripeUser = await s?.customers.list({
-        email: props.user?.email,
+        email: user?.email,
       });
       if (checkStripeUser?.data.length) {
         try {
@@ -44,7 +46,7 @@ const SupportChat: FC<SupportChatProps> = (props) => {
             const sCustomer = await s.customers.retrieve(
               checkStripeUser?.data[0]?.id
             );
-            setStripeAccount(sCustomer);
+            setStripeAccount(sCustomer as unknown as Stripe.Account);
           }
         } catch (error) {
           console.log(error);
@@ -53,10 +55,10 @@ const SupportChat: FC<SupportChatProps> = (props) => {
     };
 
     getStripeAccount();
-  }, [s]);
+  }, [s, user?.email]);
 
   useEffect(() => {
-    if (props.user && stripeAccount) {
+    if (user && stripeAccount) {
       window.chatwootSettings = {
         hideMessageBubble: false,
         position: 'left',
@@ -65,23 +67,21 @@ const SupportChat: FC<SupportChatProps> = (props) => {
       };
 
       window.addEventListener('chatwoot:ready', () => {
-        if (import.meta.env.VITE_HMAC && props.user?.id) {
+        if (import.meta.env.VITE_HMAC && user?.id) {
           const identifierHash = HmacSHA256(
-            props.user!.id,
+            user!.id,
             import.meta.env.VITE_HMAC as string
           );
           const hmacDigest = Hex.stringify(identifierHash);
 
-          // Set User
-          window.$chatwoot.setUser(props.user?.id, {
-            email: props.user?.email,
-            name: `${props.user?.given_name} ${props.user?.family_name}`,
-            avatar_url: props.user?.picture,
-            phone_number: props.user?.phone_number,
+          window.$chatwoot.setUser(user?.id, {
+            email: user?.email,
+            name: `${user?.given_name} ${user?.family_name}`,
+            avatar_url: user?.picture,
+            phone_number: user?.phone_number,
             identifier_hash: hmacDigest,
           });
 
-          // Custom Attribute
           window.$chatwoot.setCustomAttributes({
             stripe_id: stripeAccount.id,
           });
@@ -89,10 +89,10 @@ const SupportChat: FC<SupportChatProps> = (props) => {
       });
 
       (function (d: any, t: any) {
-        var BASE_URL = 'https://support.telow.com';
-        var g = d.createElement(t),
-          s = d.getElementsByTagName(t)[0];
-        g.src = BASE_URL + '/packs/js/sdk.js';
+        const BASE_URL = 'https://support.telow.com';
+        const g = d.createElement(t);
+        const s = d.getElementsByTagName(t)[0];
+        g.src = `${BASE_URL}/packs/js/sdk.js`;
         g.defer = true;
         g.async = true;
         s.parentNode?.insertBefore(g, s);
@@ -105,7 +105,7 @@ const SupportChat: FC<SupportChatProps> = (props) => {
         };
       })(document, 'script');
     }
-  }, [stripeAccount, props.user]);
+  }, [stripeAccount, user]);
 
   return null;
 };

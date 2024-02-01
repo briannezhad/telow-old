@@ -279,7 +279,7 @@ const Dashboard: FC<DashboardProps> = () => {
               <Connects />
             </Box>
           </GridItem>
-          <GridItem colSpan={{ base: 17 }} pl={3}>
+          <GridItem colSpan={{ base: 17 }} pl={0}>
             {instances && instances?.length > 0 ? (
               <Routes>
                 <Route path="instance/:id/*" element={<Instance />}>
