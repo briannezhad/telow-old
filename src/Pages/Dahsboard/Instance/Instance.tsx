@@ -29,7 +29,7 @@ const Instance: FC<InstanceProps> = () => {
 
   return (
     <Box>
-      <Grid templateColumns="repeat(24, 1fr)">
+      <Grid templateColumns="repeat(24, 1fr)" background="#131313">
         {activeInstance ? (
           <GridItem
             className="InstanceContainer"
@@ -46,10 +46,9 @@ const Instance: FC<InstanceProps> = () => {
               position="absolute"
               zIndex={10}
               as="aside"
-              background="white"
+              background="#262626"
               mt={3}
               borderRadius="7px"
-              border="1px solid #ccc;"
               boxShadow="md"
               py="30px"
               width="50px"
@@ -61,6 +60,7 @@ const Instance: FC<InstanceProps> = () => {
                 <MenuSidebar
                   menuItems={menu}
                   divider={false}
+                  iconColor="#fff"
                   notificationMenu={false}
                 />
               </Box>
