@@ -11,6 +11,7 @@ export interface Bug {
   resolved: string;
   error_code: string;
   note: string;
+  __typename: string;
   ai_responses: [
     {
       response: string;

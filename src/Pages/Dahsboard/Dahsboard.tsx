@@ -44,6 +44,7 @@ import HistoryChart from './HistoryChart/HistoryChart';
 import { Bug } from '../../API/Model/BugsModel';
 import Connects from './Connects/Connects';
 import Chat from './Chat/Chat';
+import DataStreams from './DataStreams/DataStreams';
 
 interface DashboardProps {}
 
@@ -279,7 +280,7 @@ const Dashboard: FC<DashboardProps> = () => {
               <Connects />
             </Box>
           </GridItem>
-          <GridItem colSpan={{ base: 17 }} pl={0}>
+          <GridItem colSpan={{ base: 12 }} pl={0}>
             {instances && instances?.length > 0 ? (
               <Routes>
                 <Route path="instance/:id/*" element={<Instance />}>
@@ -322,6 +323,9 @@ const Dashboard: FC<DashboardProps> = () => {
                 </Box>
               </Box>
             )}
+          </GridItem>
+          <GridItem colSpan={{ base: 5 }} background="#000">
+            <DataStreams instanceId={selectedInstance?.id as string} />
           </GridItem>
         </Grid>
       ) : (

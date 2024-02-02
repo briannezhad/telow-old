@@ -132,6 +132,7 @@
     "husky": ">=6",
     "lint-staged": ">=10",
     "prettier": "^3.2.4",
+    "subscriptions-transport-ws": "^0.11.0",
     "vite": "^5.0.12"
   },
   "lint-staged": {

@@ -50,3 +50,20 @@ export const UpdateBugNoteQuery = gql`
     }
   }
 `;
+
+export const BugStreamQuery = gql`
+  subscription BugStream($instance_id: uuid!) {
+    bugs(where: { instance_id: { _eq: $instance_id } }) {
+      id
+      domain
+      created_at
+      error_code
+      language
+      message
+      type
+      url
+      resolved
+      instance_id
+    }
+  }
+`;

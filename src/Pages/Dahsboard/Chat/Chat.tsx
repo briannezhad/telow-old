@@ -359,7 +359,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   return (
     <Grid templateColumns="repeat(12, 1fr)" height="100%">
-      <GridItem colSpan={8} borderRight="1px solid #292929">
+      <GridItem colSpan={12} borderRight="1px solid #292929">
         <MainContainer>
           <ChatContainer className="MainContainer">
             <MessageList

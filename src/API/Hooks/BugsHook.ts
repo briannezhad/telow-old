@@ -1,13 +1,21 @@
-import { useQuery } from '@apollo/client';
+import { useQuery, useSubscription } from '@apollo/client';
 import { useEffect, useState } from 'react';
 import { Bug } from '../Model/BugsModel';
 import {
+  BugStreamQuery,
   GetBugsPerInstanceQuery,
   GetSingleBugQuery,
 } from '../GraphQL/BugsGraphQL';
 
 export const useGetInstanceBugs = (instance_id?: string): Bug[] | undefined => {
   const { data } = useQuery(GetBugsPerInstanceQuery, {
+    variables: { instance_id },
+  });
+  return data?.bugs;
+};
+
+export const useBugSteam = (instance_id?: string): Bug[] | undefined => {
+  const { data } = useSubscription(BugStreamQuery, {
     variables: { instance_id },
   });
   return data?.bugs;

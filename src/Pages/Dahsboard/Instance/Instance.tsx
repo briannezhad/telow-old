@@ -35,7 +35,7 @@ const Instance: FC<InstanceProps> = () => {
             className="InstanceContainer"
             height="96.2vh"
             overflow="hidden"
-            colSpan={{ base: 24, md: 23 }}
+            colSpan={{ base: 24 }}
             as="main"
             my={3}
             mt={0}
