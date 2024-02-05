@@ -59,7 +59,7 @@ const Settings: FC<SettingsProps> = () => {
             </Heading>
           </Box>
           <Routes>
-            <Route path="/" element={<Profile />} />
+            <Route path="*" element={<Profile />} />
             <Route index path="/profile" element={<Profile />} />
             <Route path="/billing" element={<Billing />} />
             <Route path="/advanced" element={<Advanced />} />

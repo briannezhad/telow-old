@@ -7,16 +7,23 @@ import {
   ModalOverlay,
   useDisclosure,
   Image,
+  ModalHeader,
+  ModalFooter,
 } from '@chakra-ui/react';
 import { FC } from 'react';
 
 interface IntegrationProps {
   name: string;
   svgIcon?: string;
-  handler?: () => void;
+  AuthViewComponent?: FC;
 }
 
-const Integration: FC<IntegrationProps> = ({ name, svgIcon, handler }) => {
+const Integration: FC<IntegrationProps> = ({
+  name,
+  svgIcon,
+  AuthViewComponent,
+}) => {
+  const AuthComponent = AuthViewComponent || (() => null);
   const { isOpen, onOpen, onClose } = useDisclosure();
   return (
     <>
@@ -40,9 +47,29 @@ const Integration: FC<IntegrationProps> = ({ name, svgIcon, handler }) => {
       <Modal isOpen={isOpen} onClose={onClose} size="lg">
         <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
         <ModalContent mx={5} className="addInstanceInput">
-          <ModalBody p={0}>
-            <Button onClick={handler}>Connect</Button>
+          <ModalHeader
+            borderBottom="1px solid #ebebeb"
+            display="flex"
+            alignItems="center"
+          >
+            <Image src={svgIcon} width="20px" height="20px" mr={3} /> {name}{' '}
+            Connection
+          </ModalHeader>
+          <ModalBody>
+            <p
+              color="#858585"
+              style={{
+                fontSize: '0.9rem',
+                color: '#6e6e6ecc',
+              }}
+            >
+              Allow Telow to access your {name} data, proceed with the account
+              authentication process below.
+            </p>
           </ModalBody>
+          <ModalFooter>
+            <AuthComponent />
+          </ModalFooter>
         </ModalContent>
       </Modal>
     </>

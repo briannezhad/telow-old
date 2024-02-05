@@ -142,7 +142,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               nRun.required_action.submit_tool_outputs.tool_calls;
             /* eslint-disable */
             toolCalls.forEach(async (tool_call) => {
-              console.log(tool_call.function.name);
               switch (tool_call.function.name) {
                 case 'instance':
                   await openai.beta.threads.runs.submitToolOutputs(
@@ -411,11 +410,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                       </Message.CustomContent>
                       <Message.Footer>
                         {message.sentTime
-                          ? moment(
-                              new Date(
-                                Number(message.sentTime)
-                              ).toLocaleString()
-                            ).fromNow()
+                          ? moment(Number(message.sentTime)).fromNow()
                           : 'just now'}
                         <Box ml={2}>
                           {message.sender !== user?.id && 'Telow'}

@@ -17,7 +17,7 @@ interface ConnectsProps {}
 type IntegrationProps = {
   name: string;
   svgIcon: string;
-  handler: () => void;
+  AuthViewComponent?: FC;
 };
 
 const Connects: FC<ConnectsProps> = () => {
@@ -103,7 +103,7 @@ const Connects: FC<ConnectsProps> = () => {
               key={integration.name}
               name={integration.name}
               svgIcon={integration.svgIcon}
-              handler={integration.handler}
+              AuthViewComponent={integration.AuthViewComponent}
             />
           ))}
         </Box>

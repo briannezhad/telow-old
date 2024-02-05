@@ -21,7 +21,6 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
   useEffect(() => {
     if (bugStream) {
       setStreams(bugStream);
-      console.log('bugStream', bugStream);
     }
   }, [bugStream, streams]);
 
@@ -55,7 +54,7 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
           placeholder="Search for data streams"
         />
       </Box>
-      <Box className="stream-list" overflowY="auto" maxH="96.2vh">
+      <Box className="stream-list" overflowY="auto" maxH="91.2vh">
         {filteredStreams?.map((stream) => (
           <Box
             key={stream.id}

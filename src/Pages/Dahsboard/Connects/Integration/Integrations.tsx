@@ -1,26 +1,24 @@
+import { FC } from 'react';
 import GoogleAnalyticsIcon from '../../../../Assets/thirdparty/google-analytics.svg';
 import JiraIcon from '../../../../Assets/thirdparty/jira.svg';
+import GAConnect from './Connections/GA';
 
 type IntegrationProps = {
   name: string;
   svgIcon: string; // replace `any` with the actual type if possible
-  handler: () => void;
+  AuthViewComponent?: FC;
 };
 
 const Integrations: IntegrationProps[] = [
   {
     name: 'Google Analytics',
     svgIcon: GoogleAnalyticsIcon,
-    handler: () => {
-      console.log('Google Analytics');
-    },
+    AuthViewComponent: GAConnect,
   },
   {
     name: 'Jira',
     svgIcon: JiraIcon,
-    handler: () => {
-      console.log('Jira');
-    },
+    AuthViewComponent: undefined,
   },
 ];
 

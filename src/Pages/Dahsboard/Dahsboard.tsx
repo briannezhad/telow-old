@@ -283,6 +283,7 @@ const Dashboard: FC<DashboardProps> = () => {
           <GridItem colSpan={{ base: 12 }} pl={0}>
             {instances && instances?.length > 0 ? (
               <Routes>
+                <Route path="*" element={<Instance />} />
                 <Route path="instance/:id/*" element={<Instance />}>
                   {selectedInstance && (
                     <Route

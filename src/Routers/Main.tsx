@@ -11,12 +11,12 @@ import Chat from '../Pages/Dahsboard/Chat/Chat';
 
 const MainRouter = createBrowserRouter([
   {
-    path: '/',
+    path: '/*',
     element: <Dahsboard />,
     errorElement: <NotFound />,
     children: [
       {
-        path: '/instance/:id/*',
+        path: 'instance/:id/*',
         errorElement: <NotFound />,
         element: <Instance />,
         children: [
