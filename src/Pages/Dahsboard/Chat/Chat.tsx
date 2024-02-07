@@ -181,7 +181,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             position: 'last',
           };
           const response: MessageModel[] = [...oMessages, newAIMessage];
-          console.log(response);
           setMessages(response);
           await storeMessages(response);
           setIsTyping(false);

@@ -9,6 +9,7 @@ import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
 import { OpenAIProvider } from './Contexts/OpenAIContext';
 import useApolloClient from './Service/Apollo';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 
 const steps = [
   {
@@ -58,10 +59,14 @@ const App = () => {
     <ApolloProvider client={apollo}>
       {user ? (
         <TourProvider steps={steps}>
-          <OpenAIProvider>
-            <RouterProvider router={MainRouter} />
-            <LiveSupport user={user} />
-          </OpenAIProvider>
+          <GoogleOAuthProvider
+            clientId={import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID}
+          >
+            <OpenAIProvider>
+              <RouterProvider router={MainRouter} />
+              <LiveSupport user={user} />
+            </OpenAIProvider>
+          </GoogleOAuthProvider>
         </TourProvider>
       ) : (
         <RouterProvider router={AuthRouter} />

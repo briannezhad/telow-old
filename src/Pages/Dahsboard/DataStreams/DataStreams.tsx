@@ -1,13 +1,28 @@
 /* eslint-disable no-underscore-dangle */
-import { Box, Flex, Grid, GridItem, Input, Text } from '@chakra-ui/react';
+import {
+  Box,
+  Flex,
+  Grid,
+  GridItem,
+  Input,
+  Text,
+  Image,
+} from '@chakra-ui/react';
 import { FC, useEffect, useState } from 'react';
 import moment from 'moment';
 import { GoBug } from 'react-icons/go';
 import { Link } from 'react-router-dom';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { gapi } from 'gapi-script';
 import { IoIosLink } from 'react-icons/io';
-import { Bug } from '../../../API/Model/BugsModel';
 import './DataStreams.scss';
+import axios, { AxiosResponse } from 'axios';
 import { useBugSteam } from '../../../API/Hooks/BugsHook';
+import useGetGAConnect from '../../../API/Hooks/Connects/GAHook';
+import { DataStream, GAPIResponseRow } from '../../../API/Model/StreamModel';
+import { Bug } from '../../../API/Model/BugsModel';
+import GoogleAnalyticsIcon from '../../../Assets/thirdparty/google-analytics.svg';
+import { GAConnect } from '../../../API/Model/Connects/GAModel';
 
 interface DataStreamsProps {
   instanceId: string;
@@ -15,14 +30,147 @@ interface DataStreamsProps {
 
 const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [streams, setStreams] = useState<Bug[]>([]);
+  const [streams, setStreams] = useState<DataStream[]>([]);
+  const getGAConnects = useGetGAConnect();
+
+  /**
+   * Data Sources
+   */
   const bugStream = useBugSteam(instanceId);
+  const [gaStream, setGAStream] = useState<GAPIResponseRow[]>([]);
+
+  const getGAViews = async (gaConnect: GAConnect) => {
+    gapi.client
+      .request({
+        method: 'POST',
+        path: `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
+        body: JSON.stringify({
+          dateRanges: [{ startDate: '180daysAgo', endDate: 'today' }],
+          dimensions: [{ name: 'date' }, { name: 'hour' }, { name: 'minute' }],
+          metrics: [{ name: 'activeUsers' }, { name: 'newUsers' }],
+        }),
+      })
+      .then(
+        (response) => {
+          setGAStream(response.result.rows);
+        },
+        (error) => {
+          console.error(error);
+        }
+      );
+  };
 
   useEffect(() => {
-    if (bugStream) {
-      setStreams(bugStream);
-    }
-  }, [bugStream, streams]);
+    if (!getGAConnects) return;
+    const setAuth = () => {
+      const url: string = 'https://oauth2.googleapis.com/token';
+      const params = new URLSearchParams({
+        client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
+        client_secret: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_SECRET,
+        grant_type: 'refresh_token',
+        refresh_token: getGAConnects.refresh_token,
+      });
+
+      axios
+        .post(url, params, {
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+        })
+        .then((response: AxiosResponse) => {
+          gapi.auth.setToken({
+            access_token: response.data.access_token,
+            expires_in: (365 * 24 * 60 * 60).toString(),
+            error: '',
+            state: '',
+          });
+          getGAViews(getGAConnects);
+        })
+        .catch((error) => {
+          throw new Error(`Error: Failed to receive access token --> ${error}`);
+        });
+    };
+
+    gapi.load('client:auth2', setAuth);
+  }, [getGAConnects]);
+
+  /**
+   * Data Transformations Functions
+   */
+  const bugTransform = (bugs: Bug[]): DataStream[] => {
+    if (bugs?.length === 0) return [];
+    return bugs.map((bug) => {
+      const dateConvert = new Date(bug.created_at);
+      return {
+        id: `bug_${bug.id}`,
+        type: 'bugs',
+        object: bug,
+        date: dateConvert,
+      };
+    }) as unknown as DataStream[];
+  };
+
+  const gaTransform = (gaData: GAPIResponseRow[]): DataStream[] => {
+    const padWithZero = (number: number): string => {
+      return number.toString().padStart(2, '0');
+    };
+
+    if (gaData?.length === 0) return [];
+    return gaData?.map((data) => {
+      const dateString = data.dimensionValues[0].value; // Assuming 'YYYYMMDD'
+      const hourString = padWithZero(
+        parseInt(data.dimensionValues[1].value, 10)
+      );
+      const minuteString = padWithZero(
+        parseInt(data.dimensionValues[2].value, 10)
+      );
+
+      const formattedDateString = `${dateString.substring(0, 4)}-${dateString.substring(4, 6)}-${dateString.substring(6, 8)}T${hourString}:${minuteString}:00`;
+
+      const dateObject = new Date(formattedDateString);
+
+      return {
+        id: `ga_${dateString}_${hourString}_${minuteString}`,
+        type: 'ga',
+        object: {
+          date: dateObject,
+          active_users: data.metricValues[0].value,
+          new_users: data.metricValues[1].value,
+        },
+        date: dateObject,
+      };
+    }) as unknown as DataStream[];
+  };
+
+  /**
+   * Unified Data Streams
+   */
+  useEffect(() => {
+    const unifiedStream = async () => {
+      const combinedStreams: DataStream[] = [];
+      /* Bug Data Transform */
+      if (bugStream) {
+        const transformedBugs = bugTransform(bugStream);
+        combinedStreams.push(...transformedBugs);
+      }
+
+      /* GA Data Transform */
+      if (gaStream) {
+        const transformedGA = gaTransform(gaStream);
+        combinedStreams.push(...transformedGA);
+      }
+      combinedStreams.sort(
+        (a, b) => moment(b.date).valueOf() - moment(a.date).valueOf()
+      );
+      setStreams(combinedStreams);
+    };
+
+    unifiedStream().catch(console.error);
+  }, [bugStream, gaStream]);
+
+  /**
+   * UI Functions
+   */
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value.toLowerCase());
@@ -54,14 +202,11 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
           placeholder="Search for data streams"
         />
       </Box>
+
       <Box className="stream-list" overflowY="auto" maxH="91.2vh">
         {filteredStreams?.map((stream) => (
-          <Box
-            key={stream.id}
-            data-point={stream.id}
-            data-type={stream.__typename}
-          >
-            {stream.__typename === 'bugs' && (
+          <Box key={stream.id} data-point={stream.id} data-type={stream.type}>
+            {stream.type === 'bugs' && (
               <Box
                 mb="2"
                 px="4"
@@ -76,22 +221,26 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
                   </GridItem>
                   <GridItem colSpan={8}>
                     <Flex direction="column" fontSize="13px">
-                      <Text mb={1}>{stream.message}</Text>
+                      <Text mb={1}>
+                        {'message' in stream.object && stream.object.message}
+                      </Text>
                       <Flex>
                         <Text fontSize={10}>
-                          <Link
-                            style={{ display: 'flex' }}
-                            target="_blank"
-                            to={stream.url}
-                          >
-                            <IoIosLink
-                              style={{
-                                marginRight: '5px',
-                                alignItems: 'center',
-                              }}
-                            />
-                            <strong> URL </strong>
-                          </Link>
+                          {'url' in stream.object && (
+                            <Link
+                              style={{ display: 'flex' }}
+                              target="_blank"
+                              to={stream.object.url}
+                            >
+                              <IoIosLink
+                                style={{
+                                  marginRight: '5px',
+                                  alignItems: 'center',
+                                }}
+                              />
+                              <strong> URL </strong>
+                            </Link>
+                          )}
                         </Text>
                         <Box
                           border="1px solid #fff"
@@ -100,11 +249,69 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
                           borderRadius="full"
                           fontSize={10}
                         >
-                          Error Code: {stream.error_code}
+                          Error Code:{' '}
+                          {'error_code' in stream.object &&
+                            stream.object.error_code}
                         </Box>
                       </Flex>
                       <Text mt={2} fontSize={10} color="#898989">
-                        {moment(stream.created_at).format('LLL')}
+                        {'created_at' in stream.object &&
+                          moment(stream.object.created_at).format('LLL')}
+                      </Text>
+                    </Flex>
+                  </GridItem>
+                </Grid>
+              </Box>
+            )}
+
+            {stream.type === 'ga' && (
+              <Box
+                mb="2"
+                px="4"
+                py="2"
+                borderBottom="1px solid #202020"
+                transition="box-shadow 0.2s, transform 0.2s"
+                willChange="transform"
+              >
+                <Grid templateColumns="repeat(12, 1fr)" gap={2}>
+                  <GridItem colSpan={1} alignSelf="center">
+                    <Image
+                      src={GoogleAnalyticsIcon}
+                      width="20px"
+                      height="20px"
+                      mr={3}
+                    />
+                  </GridItem>
+                  <GridItem colSpan={8}>
+                    <Flex direction="column" fontSize="13px">
+                      <Text mb={1}>GA Users Metric</Text>
+                      <Flex>
+                        <Box
+                          border="1px solid #fff"
+                          px={3}
+                          ml={3}
+                          borderRadius="full"
+                          fontSize={10}
+                        >
+                          Active:{' '}
+                          {'active_users' in stream.object &&
+                            stream.object.active_users}
+                        </Box>
+                        <Box
+                          border="1px solid #fff"
+                          px={3}
+                          ml={3}
+                          borderRadius="full"
+                          fontSize={10}
+                        >
+                          New:{' '}
+                          {'new_users' in stream.object &&
+                            stream.object.new_users}
+                        </Box>
+                      </Flex>
+                      <Text mt={2} fontSize={10} color="#898989">
+                        {'date' in stream.object &&
+                          moment(stream.date).format('LLL')}
                       </Text>
                     </Flex>
                   </GridItem>

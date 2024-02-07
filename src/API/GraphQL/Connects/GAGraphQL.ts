@@ -10,21 +10,48 @@ export const GetGAConnectQuery = gql`
       id
       created_at
       updated_at
-      token
+      refresh_token
+      code
+      view_id
       user_id
       instance_id
     }
   }
 `;
 
-export const UpdateGAConnectQuery = gql`
-  mutation UpdateGAConnect($id: Int!, $token: String!) {
-    update_ga_connects(where: { id: { _eq: $id } }, _set: { token: $token }) {
+export const UpdateViewIdGAConnectQuery = gql`
+  mutation UpdateGAConnect($instance_id: uuid!, $view_id: String!) {
+    update_ga_connects(
+      where: { instance_id: { _eq: $instance_id } }
+      _set: { view_id: $view_id }
+    ) {
       returning {
         id
         created_at
         updated_at
-        token
+        refresh_token
+        code
+        view_id
+        user_id
+        instance_id
+      }
+    }
+  }
+`;
+
+export const UpdateRefreshTokenGAConnectQuery = gql`
+  mutation UpdateGAConnect($instance_id: uuid!, $refresh_token: String!) {
+    update_ga_connects(
+      where: { instance_id: { _eq: $instance_id } }
+      _set: { refresh_token: $refresh_token }
+    ) {
+      returning {
+        id
+        created_at
+        updated_at
+        refresh_token
+        code
+        view_id
         user_id
         instance_id
       }
@@ -36,16 +63,17 @@ export const CreateGAConnectQuery = gql`
   mutation InsertGAConnect(
     $user_id: String!
     $instance_id: uuid!
-    $token: String!
+    $code: String!
   ) {
     insert_ga_connects(
-      objects: { user_id: $user_id, instance_id: $instance_id, token: $token }
+      objects: { user_id: $user_id, instance_id: $instance_id, code: $code }
     ) {
       returning {
         id
         created_at
         updated_at
-        token
+        refresh_token
+        code
         user_id
         instance_id
       }

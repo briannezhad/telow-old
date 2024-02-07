@@ -14,7 +14,7 @@ export const useGetInstanceBugs = (instance_id?: string): Bug[] | undefined => {
   return data?.bugs;
 };
 
-export const useBugSteam = (instance_id?: string): Bug[] | undefined => {
+export const useBugSteam = (instance_id?: string): Bug[] => {
   const { data } = useSubscription(BugStreamQuery, {
     variables: { instance_id },
   });
