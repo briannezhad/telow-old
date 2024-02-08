@@ -7,6 +7,7 @@ import {
   Input,
   Text,
   Image,
+  SimpleGrid,
 } from '@chakra-ui/react';
 import { FC, useEffect, useState } from 'react';
 import moment from 'moment';
@@ -17,6 +18,7 @@ import { gapi } from 'gapi-script';
 import { IoIosLink } from 'react-icons/io';
 import './DataStreams.scss';
 import axios, { AxiosResponse } from 'axios';
+import { IoAnalyticsOutline } from 'react-icons/io5';
 import { useBugSteam } from '../../../API/Hooks/BugsHook';
 import useGetGAConnect from '../../../API/Hooks/Connects/GAHook';
 import { DataStream, GAPIResponseRow } from '../../../API/Model/StreamModel';
@@ -45,9 +47,14 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
         method: 'POST',
         path: `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
         body: JSON.stringify({
-          dateRanges: [{ startDate: '180daysAgo', endDate: 'today' }],
+          dateRanges: [{ startDate: '90daysAgo', endDate: 'today' }],
           dimensions: [{ name: 'date' }, { name: 'hour' }, { name: 'minute' }],
-          metrics: [{ name: 'activeUsers' }, { name: 'newUsers' }],
+          metrics: [
+            { name: 'activeUsers' },
+            { name: 'newUsers' },
+            { name: 'sessions' },
+            { name: 'bounceRate' },
+          ],
         }),
       })
       .then(
@@ -136,6 +143,8 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
           date: dateObject,
           active_users: data.metricValues[0].value,
           new_users: data.metricValues[1].value,
+          sessions: data.metricValues[2].value,
+          bounce_rate: data.metricValues[3].value,
         },
         date: dateObject,
       };
@@ -205,7 +214,7 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
 
       <Box className="stream-list" overflowY="auto" maxH="91.2vh">
         {filteredStreams?.map((stream) => (
-          <Box key={stream.id} data-point={stream.id} data-type={stream.type}>
+          <div key={stream.id} data-point={stream.id} data-type={stream.type}>
             {stream.type === 'bugs' && (
               <Box
                 mb="2"
@@ -269,56 +278,87 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
                 mb="2"
                 px="4"
                 py="2"
+                borderLeft="2px solid #e37400"
                 borderBottom="1px solid #202020"
                 transition="box-shadow 0.2s, transform 0.2s"
                 willChange="transform"
               >
                 <Grid templateColumns="repeat(12, 1fr)" gap={2}>
                   <GridItem colSpan={1} alignSelf="center">
-                    <Image
-                      src={GoogleAnalyticsIcon}
-                      width="20px"
-                      height="20px"
-                      mr={3}
-                    />
+                    <IoAnalyticsOutline />
                   </GridItem>
-                  <GridItem colSpan={8}>
-                    <Flex direction="column" fontSize="13px">
-                      <Text mb={1}>GA Users Metric</Text>
-                      <Flex>
-                        <Box
-                          border="1px solid #fff"
-                          px={3}
-                          ml={3}
-                          borderRadius="full"
-                          fontSize={10}
-                        >
-                          Active:{' '}
+                  <GridItem colSpan={11}>
+                    <SimpleGrid columns={4}>
+                      <Box
+                        display="flex"
+                        flexDirection="column"
+                        borderRight="1px solid  #292929"
+                        marginRight="10px"
+                      >
+                        <Text fontSize={13}>Active</Text>
+                        <Text>
                           {'active_users' in stream.object &&
                             stream.object.active_users}
-                        </Box>
-                        <Box
-                          border="1px solid #fff"
-                          px={3}
-                          ml={3}
-                          borderRadius="full"
-                          fontSize={10}
-                        >
-                          New:{' '}
+                        </Text>
+                      </Box>
+                      <Box
+                        display="flex"
+                        flexDirection="column"
+                        borderRight="1px solid  #292929"
+                        marginRight="10px"
+                      >
+                        <Text fontSize={13}>New</Text>
+                        <Text>
                           {'new_users' in stream.object &&
                             stream.object.new_users}
-                        </Box>
+                        </Text>
+                      </Box>
+                      <Box
+                        display="flex"
+                        flexDirection="column"
+                        borderRight="1px solid  #292929"
+                        marginRight="10px"
+                      >
+                        <Text fontSize={13}>Sessions</Text>
+                        <Text>
+                          {'new_users' in stream.object &&
+                            stream.object.sessions}
+                        </Text>
+                      </Box>
+                      <Box display="flex" flexDirection="column">
+                        <Text fontSize={13}>Bounce %</Text>
+                        <Text>
+                          {'new_users' in stream.object &&
+                            stream.object.bounce_rate}
+                        </Text>
+                      </Box>
+                    </SimpleGrid>
+                    <Flex direction="column" fontSize="13px">
+                      <Flex
+                        mt={2}
+                        justifyContent="space-between"
+                        alignItems="center"
+                      >
+                        <Text mt={2} fontSize={10} color="#898989">
+                          {'date' in stream.object &&
+                            moment(stream.date).format('LLL')}{' '}
+                        </Text>
+                        <Text mt={1} fontSize={10} color="#898989">
+                          {getGAConnects.view_id.includes('properties/')}
+                          <Image
+                            src={GoogleAnalyticsIcon}
+                            width="10px"
+                            height="10px"
+                            mr={3}
+                          />
+                        </Text>
                       </Flex>
-                      <Text mt={2} fontSize={10} color="#898989">
-                        {'date' in stream.object &&
-                          moment(stream.date).format('LLL')}
-                      </Text>
                     </Flex>
                   </GridItem>
                 </Grid>
               </Box>
             )}
-          </Box>
+          </div>
         ))}
       </Box>
     </Box>

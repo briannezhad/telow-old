@@ -11,6 +11,8 @@ export interface GoogleAnalytic {
   active_users: number;
   date: string;
   new_users: number;
+  bounce_rate: number;
+  sessions: number;
 }
 
 export interface DimensionValue {
