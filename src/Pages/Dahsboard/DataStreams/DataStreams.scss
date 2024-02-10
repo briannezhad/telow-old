@@ -1,0 +1,23 @@
+.date-range-picker {
+  .rdrInRange,
+  .rdrStartEdge,
+  .rdrEndEdge {
+    background: #000;
+    color: #fff;
+  }
+  .rdrStaticRangeSelected {
+    font-weight: bold !important;
+    color: #000 !important;
+  }
+  .rdrDateDisplayItem {
+    border-color: #000 !important;
+  }
+}
+
+.rdrDayHovered {
+  border-color: #000 !important;
+}
+
+.chakra-popover__popper {
+  width: initial !important;
+}

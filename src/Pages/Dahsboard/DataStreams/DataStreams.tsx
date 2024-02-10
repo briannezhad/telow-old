@@ -8,6 +8,14 @@ import {
   Text,
   Image,
   SimpleGrid,
+  Button,
+  Popover,
+  PopoverArrow,
+  PopoverBody,
+  PopoverContent,
+  PopoverTrigger,
+  PopoverHeader,
+  PopoverCloseButton,
 } from '@chakra-ui/react';
 import { FC, useEffect, useState } from 'react';
 import moment from 'moment';
@@ -19,6 +27,12 @@ import { IoIosLink } from 'react-icons/io';
 import './DataStreams.scss';
 import axios, { AxiosResponse } from 'axios';
 import { IoAnalyticsOutline } from 'react-icons/io5';
+import { DateRangePicker } from 'react-date-range';
+import 'react-date-range/dist/styles.css'; // main css file
+import 'react-date-range/dist/theme/default.css'; // theme css file
+import { CiCalendar } from 'react-icons/ci';
+import Lottie from 'lottie-react';
+import Radar from '../../../Assets/lotties/Radar.json';
 import { useBugSteam } from '../../../API/Hooks/BugsHook';
 import useGetGAConnect from '../../../API/Hooks/Connects/GAHook';
 import { DataStream, GAPIResponseRow } from '../../../API/Model/StreamModel';
@@ -34,6 +48,13 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [streams, setStreams] = useState<DataStream[]>([]);
   const getGAConnects = useGetGAConnect();
+
+  const today = new Date();
+  const thirtyDaysAgo = new Date();
+  thirtyDaysAgo.setDate(today.getDate() - 30);
+
+  const [startDate, setStartDate] = useState<Date>(thirtyDaysAgo);
+  const [endDate, setEndDate] = useState<Date>(today);
 
   /**
    * Data Sources
@@ -191,25 +212,126 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
     );
   });
 
+  useEffect(() => {
+    console.log('Filtered Streams:', filteredStreams);
+  }, [filteredStreams]);
+
+  const toLocalReadableString = (date: {
+    getTimezoneOffset: () => any;
+    getTime: () => number;
+  }) => {
+    const offset = date.getTimezoneOffset();
+    const adjustedDate = new Date(date.getTime() - offset * 60 * 1000);
+    return new Intl.DateTimeFormat('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: '2-digit',
+    }).format(adjustedDate);
+  };
+
   return (
     <Box width="100%" color="white">
-      <Box p={3}>
-        <Input
-          onChange={handleSearchChange}
-          _placeholder={{
-            color: 'white',
-            fontSize: '14px',
-          }}
-          style={{
-            backgroundColor: '#202020',
-            color: 'white',
-            border: '1px solid #202020',
-            borderRadius: '5px',
-            padding: '10px',
-            marginBottom: '10px',
-          }}
-          placeholder="Search for data streams"
-        />
+      <Box>
+        <Box p={3} py={4}>
+          <Grid templateColumns="repeat(12, 1fr)" gap={2}>
+            <GridItem colSpan={10}>
+              <Input
+                onChange={handleSearchChange}
+                _placeholder={{
+                  color: 'white',
+                  fontSize: '14px',
+                }}
+                style={{
+                  backgroundColor: '#202020',
+                  color: 'white',
+                  border: '1px solid #202020',
+                  borderRadius: '5px',
+                  padding: '10px',
+                  marginBottom: '10px',
+                }}
+                placeholder="Search for data streams"
+              />
+            </GridItem>
+            <GridItem colSpan={2}>
+              <Popover placement="left-end" matchWidth isLazy trigger="hover">
+                <PopoverTrigger>
+                  <Button
+                    style={{
+                      background: 'black',
+                      padding: 0,
+                      alignItems: 'end',
+                    }}
+                  >
+                    <Lottie
+                      style={{
+                        height: '50px',
+                        marginTop: '-15px',
+                      }}
+                      animationData={Radar}
+                      loop
+                    />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent color="black">
+                  <PopoverArrow />
+                  <PopoverBody>
+                    <Text>
+                      This indicator shows that the data stream is currently
+                      processing and capturing data.
+                    </Text>
+                  </PopoverBody>
+                </PopoverContent>
+              </Popover>
+            </GridItem>
+          </Grid>
+          <Flex>
+            <Popover placement="left-end" matchWidth isLazy trigger="hover">
+              <PopoverTrigger>
+                <Button
+                  style={{
+                    background: 'black',
+                    fontSize: '11px',
+                    borderRadius: '50px',
+                    border: '1px solid #fff',
+                    fontWeight: '500',
+                    color: '#fff',
+                    height: '30px',
+                  }}
+                >
+                  {startDate ? toLocalReadableString(startDate) : ''} /{' '}
+                  {endDate ? toLocalReadableString(endDate) : ''}
+                  <Box ml={2}>
+                    <CiCalendar size="15px" />
+                  </Box>
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent color="black" width="100%">
+                <PopoverArrow />
+                <PopoverBody p={0}>
+                  <DateRangePicker
+                    onChange={(item) => {
+                      setStartDate(item.selection.startDate as Date);
+                      setEndDate(item.selection.endDate as Date);
+                    }}
+                    months={1}
+                    editableDateInputs
+                    moveRangeOnFirstSelection={false}
+                    color="#000"
+                    className="date-range-picker"
+                    direction="vertical"
+                    ranges={[
+                      {
+                        startDate: startDate || new Date(),
+                        endDate: endDate || new Date(),
+                        key: 'selection',
+                      },
+                    ]}
+                  />
+                </PopoverBody>
+              </PopoverContent>
+            </Popover>
+          </Flex>
+        </Box>
       </Box>
 
       <Box className="stream-list" overflowY="auto" maxH="91.2vh">
@@ -278,7 +400,6 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
                 mb="2"
                 px="4"
                 py="2"
-                borderLeft="2px solid #e37400"
                 borderBottom="1px solid #202020"
                 transition="box-shadow 0.2s, transform 0.2s"
                 willChange="transform"
