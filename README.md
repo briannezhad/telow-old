@@ -3,13 +3,14 @@
 This repository server code for https://app.telow.com
 
 ## Requirements
+    - Docker
     - Node 18.5+
     - Yarn
     - .env File (Ask Developers)
 
 ### Start
-2. Instal all dependencies by running `yarn install` in root
-1. run `yarn start` in root
+2. Instal Docker Desktop on your machine
+1. run `docker compose up` in root
 
 ### PROD Deployment 
 The project is using CI/CD through AWS. When your code is merged in main branch, it will trigger PROD build.
