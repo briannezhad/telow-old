@@ -156,14 +156,6 @@ const Auth: FC<AuthProps> = () => {
               Start your project advanture with{' '}
               <span style={{ color: '#A1FE01' }}>Telow</span>.
             </Heading>
-            {/* <Lottie
-                     style={{
-                        width: '100%',
-                        zIndex: -1,
-                        overflow: "hidden",
-                        display: 'inline-block',
-                     }}
-                     animationData={ArrowLine} loop={true} /> */}
             <Text mt={2} style={{ color: '#bdc2c7', fontSize: '1.65rem' }}>
               Telow assists in app monitoring, provides insights on project
               health, aids in issue resolution, and enhances coding practices.

@@ -1,9 +1,10 @@
-version: "3.8"
+version: '3.9'
 services:
-  print:
-    stdin_open: true
-    build:
-      context: .
-      dockerfile: Dockerfile
+  app:
+    build: .
     ports:
-      - "80:80"
+      - '3000:3000'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: yarn start

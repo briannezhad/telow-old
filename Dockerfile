@@ -1,39 +1,18 @@
-# Install Node
-FROM node:18.12.1 AS builder
+# Use an official Node.js runtime as a parent image
+FROM node:20.10.0
 
-# Add a work directory
-RUN mkdir -p /app
+# Set the working directory in the container
 WORKDIR /app
 
-# Cache and Install dependencies
-COPY package.json /app
-COPY yarn.lock /app
+# Copy the current directory contents into the container at /app
+COPY . .
+
+# Install yarn packages
 RUN yarn install
 
-# Copy app files
-COPY . /app
 
+# Make port 3000 available to the world outside this container
+EXPOSE 3000
 
-# Enviroment Variables
-ENV GENERATE_SOURCEMAP=false
-
-# Build the app
-RUN yarn build
-
-# Add Serve
-FROM nginx:latest
-
-#Transfer Build Files to NGINX
-COPY --from=builder /app/build /usr/share/nginx/html
-
-# NGINX Configuration
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Set up entrypoint script
-COPY docker-entrypoint.sh /usr/app/docker-entrypoint.sh
-RUN chmod +x /usr/app/docker-entrypoint.sh
-ENTRYPOINT [ "/usr/app/docker-entrypoint.sh" ]
-
-# Expose port
-EXPOSE 80
-
+# Run the app when the container launches
+CMD ["yarn", "start"]
