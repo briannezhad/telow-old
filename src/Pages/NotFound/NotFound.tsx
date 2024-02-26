@@ -13,7 +13,7 @@ const NotFound: FC<NotFoundProps> = () => {
       <Grid
         templateColumns="repeat(12, 1fr)"
         gap={5}
-        style={{ backgroundColor: '#f7f7f7' }}
+        style={{ backgroundColor: '#000' }}
         height="100vh"
         p="25px"
       >
