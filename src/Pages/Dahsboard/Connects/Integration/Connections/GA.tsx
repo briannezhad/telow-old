@@ -37,7 +37,7 @@ const GAConnect: FC = () => {
       const params = new URLSearchParams({
         client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
         client_secret: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_SECRET,
-        redirect_uri: encodeURI(window.location.origin),
+        redirect_uri: import.meta.env.VITE_APP_URL,
         grant_type: 'refresh_token',
         refresh_token: getGAConnects.refresh_token,
       });
@@ -89,7 +89,7 @@ const GAConnect: FC = () => {
   const handleGoogleLogin = useGoogleLogin({
     scope: 'https://www.googleapis.com/auth/analytics.readonly',
     include_granted_scopes: true,
-    redirect_uri: window.location.origin,
+    redirect_uri: import.meta.env.VITE_APP_URL,
     state: 'state_parameter_passthrough_value',
     onSuccess: async (credentialResponse) => {
       await createGAConnect(
@@ -102,7 +102,7 @@ const GAConnect: FC = () => {
           code: credentialResponse.code,
           client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
           client_secret: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_SECRET,
-          redirect_uri: encodeURI(window.location.origin),
+          redirect_uri: import.meta.env.VITE_APP_URL,
           grant_type: 'authorization_code',
         });
         axios

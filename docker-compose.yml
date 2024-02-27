@@ -12,11 +12,12 @@ services:
     image: postgres:latest
     hostname: postgres
     environment:
-      POSTGRES_USER: admin_user
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: telow
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     restart: unless-stopped
     volumes:
+      - ./db/schemas:/docker-entrypoint-initdb.d
       - postgres_data:/var/lib/postgresql/telow
     ports:
       - '1001:5432'
@@ -29,15 +30,32 @@ services:
     image: redis:latest
     ports:
       - '6379:6379'
+  hasura:
+    image: hasura/graphql-engine:latest
+    ports:
+      - '2000:8080' # You may want to change the host port to avoid conflict with authorizer service
+    depends_on:
+      - db
+    restart: always
+    environment:
+      HASURA_GRAPHQL_DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      HASURA_GRAPHQL_ENABLE_CONSOLE: 'true' # set to "false" to disable console
+      HASURA_GRAPHQL_DEV_MODE: 'true' # set to "false" when in production
+      HASURA_GRAPHQL_ADMIN_SECRET: ${HASURA_SECRET}
   authorizer:
     image: lakhansamani/authorizer
     environment:
-      - DATABASE_URL=postgres://admin_user:password@db:5432/telow
+      - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       - DATABASE_TYPE=postgres
-      - ADMIN_SECRET=admin
+      - ADMIN_SECRET=${AUTHORIZER_SECRET}
       - REDIS_URL=redis://redis:6379
+      - GOOGLE_CLIENT_ID=${VITE_OAUTH_GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${VITE_OAUTH_GOOGLE_CLIENT_SECRET}
+      - ACCESS_TOKEN_EXPIRY_TIME=${ACCESS_TOKEN_EXPIRY_TIME}
+      - CUSTOM_ACCESS_TOKEN_SCRIPT=${CUSTOM_ACCESS_TOKEN_SCRIPT}
+      - ROLES=${AUTHORIZER_ROLES}
     ports:
-      - '8080:8080'
+      - '1000:8080'
     depends_on:
       db:
         condition: service_healthy
