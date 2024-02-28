@@ -8,15 +8,25 @@ This repository server code for https://app.telow.com
     - Yarn
     - .env File (Ask Developers)
 
-### Start
-2. Instal Docker Desktop on your machine
-1. run `docker compose up` in root
+## Start
+1. Instal Docker Desktop on your machine
+2. run `docker compose up` in root
+
+## Setup
+
+### Authorizor
+Go to http://localhost:1000/dashboard/jwt-config and select "HS256" and enter HASURA_GRAPHQL_JWT_SECRET "key" value from your .env file in Authorizer "JWT Secret".
+
 
 ### PROD Deployment 
 The project is using CI/CD through AWS. When your code is merged in main branch, it will trigger PROD build.
 
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+
+Resource Access:
+    - localhost:1000 (Authorizer)
+    - localhost:2000 (Hasura API/Creation [If you are editing columns, make sure to add it in db/schemas corresponded .sql file])
 
 The page will reload if you make edits.\
 You will also see any lint errors in the console.
