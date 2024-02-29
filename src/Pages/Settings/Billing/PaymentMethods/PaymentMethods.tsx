@@ -153,7 +153,7 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
                     >
                       <MdCreditCardOff />
                     </Button>
-                    {stripeCustomer!.invoice_settings.default_payment_method ===
+                    {stripeCustomer!.invoice_settings.default_payment_method !==
                       method.id && (
                       <Button
                         size="sm"

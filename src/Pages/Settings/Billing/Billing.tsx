@@ -14,24 +14,20 @@ const Billing: FC<BillingProps> = () => {
   const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
   const [clientSecret, setClientSecret] = useState('');
   const [stripeCustomer, setStripeCustomer] = useState<Stripe.Customer>();
-  const [stripe, setStripe] = useState<Stripe>();
+  const [stripe] = useState(() => {
+    if (import.meta.env.VITE_STRIPE_SECRET_KEY) {
+      return new Stripe(import.meta.env.VITE_STRIPE_SECRET_KEY, {
+        apiVersion: '2023-08-16',
+      });
+    }
+    return null;
+  });
   const { user } = useAuthorizer();
 
   useEffect(() => {
-    if (
-      import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY &&
-      import.meta.env.VITE_STRIPE_SECRET_KEY
-    ) {
-      setStripe(
-        new Stripe(import.meta.env.VITE_STRIPE_SECRET_KEY, {
-          apiVersion: '2023-08-16',
-        })
-      );
-    }
-  }, [stripePromise]);
-
-  useEffect(() => {
     const createPaymentSetupGetBalance = async () => {
+      if (!stripePromise || !user?.email) return;
+
       const checkStripeUser = await stripe?.customers.list({
         email: user?.email,
       });
@@ -51,7 +47,8 @@ const Billing: FC<BillingProps> = () => {
       }
     };
     createPaymentSetupGetBalance();
-  }, [stripe?.customers, stripe?.setupIntents, stripePromise, user?.email]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.email]);
 
   return (
     <Grid templateColumns="repeat(12, 1fr)" mt={5} gap={5} px={5}>
