@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useRef, useState } from 'react';
+import React, { FC, useCallback, useEffect, useRef, useState } from 'react';
 import '@chatscope/chat-ui-kit-styles/dist/default/styles.min.css';
 import {
   MainContainer,
@@ -63,38 +63,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const getSingleInstance = useGetSingleInstance(instance?.id as string);
   const messageListRef = useRef<HTMLDivElement>(null);
 
-  const storeMessages = async (sMessages: MessageModel[]) => {
-    const messagesJson = JSON.stringify(sMessages);
-
-    if (messages.length > 2) {
-      try {
-        await updateMessages({
-          variables: {
-            instance_id: instance?.id,
-            user_id: user?.id,
-            messages: messagesJson,
-          },
-          refetchQueries: [{ query: GetInstancesQuery }],
-        });
-      } catch (error) {
-        console.error(error);
-      }
-    } else {
-      try {
-        await createMessage({
-          variables: {
-            messages: messagesJson,
-            instance_id: instance?.id,
-            user_id: user?.id,
-          },
-          refetchQueries: [{ query: GetInstancesQuery }],
-        });
-      } catch (error) {
-        console.log(error);
-      }
-    }
-  };
-
   const formatDate = (date: {
     getFullYear: () => number;
     getMonth: () => number;
@@ -107,123 +75,148 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}_${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
   };
 
-  const isAssistantOutdated = (checkAssistant: Assistant): boolean => {
-    const expirateDate = 24 * 60 * 60 * 1000; // milliseconds in one day
-    const creationDate = new Date(checkAssistant.created_at);
-    const currentDate = new Date();
-    return currentDate.getTime() - creationDate.getTime() > expirateDate;
-  };
+  // const storeMessages = async (sMessages: MessageModel[]) => {
+  //   const messagesJson = JSON.stringify(sMessages);
 
-  const updateRunStatus = async (
-    nAssistant: Assistant,
-    nThread: Thread,
-    oMessages: MessageModel[]
-  ) => {
-    let nRun = await openai.beta.threads.runs.create(nThread.id, {
-      assistant_id: nAssistant.id,
-    });
-    while (nRun!.status !== 'completed') {
-      // eslint-disable-next-line no-await-in-loop
-      await new Promise((resolve) => {
-        setTimeout(resolve, 500);
-      });
-      // eslint-disable-next-line no-await-in-loop
+  //   if (messages.length > 2) {
+  //     try {
+  //       await updateMessages({
+  //         variables: {
+  //           instance_id: instance?.id,
+  //           user_id: user?.id,
+  //           messages: messagesJson,
+  //         },
+  //         refetchQueries: [{ query: GetInstancesQuery }],
+  //       });
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //   } else {
+  //     try {
+  //       await createMessage({
+  //         variables: {
+  //           messages: messagesJson,
+  //           instance_id: instance?.id,
+  //           user_id: user?.id,
+  //         },
+  //         refetchQueries: [{ query: GetInstancesQuery }],
+  //       });
+  //     } catch (error) {
+  //       console.log(error);
+  //     }
+  //   }
+  // };
 
-      try {
-        // eslint-disable-next-line no-await-in-loop
-        nRun = await openai.beta.threads.runs.retrieve(nThread!.id, nRun!.id);
-        if (nRun && nRun.status === 'requires_action') {
-          if (
-            nRun &&
-            nRun.status === 'requires_action' &&
-            nRun.required_action
-          ) {
-            const toolCalls =
-              nRun.required_action.submit_tool_outputs.tool_calls;
-            /* eslint-disable */
-            toolCalls.forEach(async (tool_call) => {
-              switch (tool_call.function.name) {
-                case 'instance':
-                  await openai.beta.threads.runs.submitToolOutputs(
-                    nThread!.id,
-                    nRun!.id,
-                    {
-                      tool_outputs: [
-                        {
-                          tool_call_id: tool_call.id,
-                          output: await getSingleInstance,
-                        },
-                      ],
-                    }
-                  );
-                  break;
-                default:
-                  break;
-              }
-            });
-            /* eslint-enable */
-          }
-        }
-      } catch (error) {
-        console.log(error);
-      }
-    }
+  // const updateRunStatus = async (
+  //   nAssistant: Assistant,
+  //   nThread: Thread,
+  //   oMessages: MessageModel[]
+  // ) => {
+  //   let nRun = await openai.beta.threads.runs.create(nThread.id, {
+  //     assistant_id: nAssistant.id,
+  //   });
+  //   while (nRun!.status !== 'completed') {
+  //     // eslint-disable-next-line no-await-in-loop
+  //     await new Promise((resolve) => {
+  //       setTimeout(resolve, 500);
+  //     });
+  //     // eslint-disable-next-line no-await-in-loop
 
-    await openai.beta.threads.messages
-      .list(nThread.id)
-      .then(async (aiMessages) => {
-        if ('text' in aiMessages.data[0].content[0]) {
-          const newAIMessage: MessageModel = {
-            message: aiMessages.data[0].content[0].text.value,
-            sender: 'Telow',
-            sentTime: String(Date.now()),
-            direction: 'incoming' as MessageDirection,
-            position: 'last',
-          };
-          const response: MessageModel[] = [...oMessages, newAIMessage];
-          setMessages(response);
-          await storeMessages(response);
-          setIsTyping(false);
-        }
-      });
-  };
+  //     try {
+  //       // eslint-disable-next-line no-await-in-loop
+  //       nRun = await openai.beta.threads.runs.retrieve(nThread!.id, nRun!.id);
+  //       if (nRun && nRun.status === 'requires_action') {
+  //         if (
+  //           nRun &&
+  //           nRun.status === 'requires_action' &&
+  //           nRun.required_action
+  //         ) {
+  //           const toolCalls =
+  //             nRun.required_action.submit_tool_outputs.tool_calls;
+  //           /* eslint-disable */
+  //           toolCalls.forEach(async (tool_call) => {
+  //             switch (tool_call.function.name) {
+  //               case 'instance':
+  //                 await openai.beta.threads.runs.submitToolOutputs(
+  //                   nThread!.id,
+  //                   nRun!.id,
+  //                   {
+  //                     tool_outputs: [
+  //                       {
+  //                         tool_call_id: tool_call.id,
+  //                         output: await getSingleInstance,
+  //                       },
+  //                     ],
+  //                   }
+  //                 );
+  //                 break;
+  //               default:
+  //                 break;
+  //             }
+  //           });
+  //           /* eslint-enable */
+  //         }
+  //       }
+  //     } catch (error) {
+  //       console.log(error);
+  //     }
+  //   }
 
-  const AIProcess = async (nMessage: MessageModel) => {
-    try {
-      await openai.beta.threads.messages
-        .create(instance?.openai_assistants[0].thread.id, {
-          role: 'user',
-          content: nMessage.message as string,
-        })
-        .then(async () => {
-          const rAssistant: Assistant = await openai.beta.assistants.retrieve(
-            assistant!.id
-          );
+  //   await openai.beta.threads.messages
+  //     .list(nThread.id)
+  //     .then(async (aiMessages) => {
+  //       if ('text' in aiMessages.data[0].content[0]) {
+  //         const newAIMessage: MessageModel = {
+  //           message: aiMessages.data[0].content[0].text.value,
+  //           sender: 'Telow',
+  //           sentTime: String(Date.now()),
+  //           direction: 'incoming' as MessageDirection,
+  //           position: 'last',
+  //         };
+  //         const response: MessageModel[] = [...oMessages, newAIMessage];
+  //         setMessages(response);
+  //         await storeMessages(response);
+  //         setIsTyping(false);
+  //       }
+  //     });
+  // };
 
-          const rThread: Thread = await openai.beta.threads.retrieve(
-            thread!.id
-          );
-          const oMessages = [...messages, nMessage];
-          updateRunStatus(rAssistant, rThread, oMessages);
-        });
-    } catch (error: unknown) {
-      console.log(error);
-    }
-  };
+  // const AIProcess = async (nMessage: MessageModel) => {
+  //   try {
+  //     await openai.beta.threads.messages
+  //       .create(instance?.openai_assistants[0].thread.id, {
+  //         role: 'user',
+  //         content: nMessage.message as string,
+  //       })
+  //       .then(async () => {
+  //         const rAssistant: Assistant = await openai.beta.assistants.retrieve(
+  //           assistant!.id
+  //         );
 
-  useEffect(() => {
-    setMessages([]);
-    if (instance?.chats[0]) {
-      setMessages(JSON.parse(instance?.chats[0].messages as string));
-    }
-  }, [instance]);
+  //         const rThread: Thread = await openai.beta.threads.retrieve(
+  //           thread!.id
+  //         );
+  //         const oMessages = [...messages, nMessage];
+  //         updateRunStatus(rAssistant, rThread, oMessages);
+  //       });
+  //   } catch (error: unknown) {
+  //     console.log(error);
+  //   }
+  // };
 
-  useEffect(() => {
-    if (messageListRef.current) {
-      const messageListElement = messageListRef.current;
-      messageListElement.scrollTop = messageListElement.scrollHeight;
-    }
-  }, [messages]);
+  // useEffect(() => {
+  //   setMessages([]);
+  //   if (instance?.chats[0]) {
+  //     setMessages(JSON.parse(instance?.chats[0].messages as string));
+  //   }
+  // }, [instance]);
+
+  // useEffect(() => {
+  //   if (messageListRef.current) {
+  //     const messageListElement = messageListRef.current;
+  //     messageListElement.scrollTop = messageListElement.scrollHeight;
+  //   }
+  // }, [messages]);
 
   const handSend = async (message: string) => {
     setIsTyping(true);
@@ -235,17 +228,24 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       direction: 'outgoing' as MessageDirection,
     };
     setMessages([...messages, newMessage]);
-    await AIProcess(newMessage);
+    // await AIProcess(newMessage);
   };
 
   /**
    * Assistant
    */
 
-  useEffect(() => {
-    const deleteInstanceOldAssistant = async (instanceId: string) => {
+  const isAssistantOutdated = (checkAssistant: Assistant): boolean => {
+    const expirateDate = 24 * 60 * 60 * 1000; // milliseconds in one day
+    const creationDate = new Date(checkAssistant.created_at);
+    const currentDate = new Date();
+    return currentDate.getTime() - creationDate.getTime() > expirateDate;
+  };
+
+  const deleteInstanceOldAssistant = useCallback(
+    async (instanceId: string) => {
       try {
-        deleteExistingAssistantByInstanceId({
+        await deleteExistingAssistantByInstanceId({
           variables: {
             instance_id: instanceId,
           },
@@ -254,92 +254,73 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       } catch (error) {
         console.error(error);
       }
-    };
+    },
+    [deleteExistingAssistantByInstanceId]
+  );
 
-    const createAssistant = async (
-      aInstance: Instances
-    ): Promise<Assistant> => {
-      if (!aInstance) {
+  const hasCreatedAssistant = useRef(false);
+  const initAssistant = useCallback(async () => {
+    if (instance?.openai_assistants && instance.openai_assistants.length > 0) {
+      const lastAssistant = instance.openai_assistants[0];
+      setAssistant(lastAssistant.assistant);
+      setThread(lastAssistant.thread);
+      if (isAssistantOutdated(lastAssistant as unknown as Assistant)) {
+        await openai.beta.assistants.del(lastAssistant.assistant.id);
+        await deleteInstanceOldAssistant(instance.id);
+      }
+    } else if (!assistant && !hasCreatedAssistant.current) {
+      hasCreatedAssistant.current = true;
+      if (!instance) {
         throw new Error('Instance is undefined');
       }
       const currentFormattedDate = formatDate(new Date());
       try {
-        const createOpenAIAssistant = await openai.beta.assistants.create({
-          name: `Assistant:${aInstance.domain}:${currentFormattedDate}`,
-          description: `Trained Model by Telow for ${aInstance.domain} and Instance ID: ${aInstance.id}`,
-          instructions: Prompts(),
-          tools: Tools,
-          model: 'gpt-3.5-turbo-1106',
-        });
-        return createOpenAIAssistant;
+        await openai.beta.assistants
+          .create({
+            name: `Assistant:${instance.domain}:${currentFormattedDate}`,
+            description: `Domain: ${instance.domain} - Instance ID: ${instance.id}`,
+            instructions: Prompts(),
+            tools: Tools,
+            model: 'gpt-3.5-turbo-1106',
+          })
+          .then(async (newAssistant) => {
+            setAssistant(newAssistant);
+            try {
+              const nThread = await openai.beta.threads.create();
+              setThread(nThread);
+              await createNewAssistant({
+                variables: {
+                  instance_id: instance.id,
+                  user_id: user?.id,
+                  assistant: newAssistant,
+                  thread: nThread,
+                },
+                refetchQueries: [{ query: GetInstancesQuery }],
+              });
+            } catch (error) {
+              console.error(error);
+            }
+          });
       } catch (error) {
         console.error(error);
         throw error;
       }
-    };
-
-    const createInstanceWithNewAssistantAndThread = async (
-      instanceId: string,
-      newAssistant: Assistant
-    ) => {
-      try {
-        await openai.beta.threads.create().then((nThread: Thread) => {
-          setThread(nThread);
-          createNewAssistant({
-            variables: {
-              instance_id: instanceId,
-              user_id: user?.id,
-              assistant: newAssistant,
-              thread: nThread,
-            },
-            refetchQueries: [{ query: GetInstancesQuery }],
-          });
-        });
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    const checkAndUpdateAssistantAndThread = async () => {
-      if (
-        instance?.openai_assistants &&
-        instance.openai_assistants.length > 0
-      ) {
-        const lastAssistant = instance.openai_assistants[0];
-        setAssistant(lastAssistant.assistant);
-        setThread(lastAssistant.thread);
-        if (isAssistantOutdated(lastAssistant as unknown as Assistant)) {
-          await openai.beta.assistants
-            .del(lastAssistant.assistant.id)
-            .then(async () => {
-              deleteInstanceOldAssistant(instance.id);
-            });
-        }
-      } else {
-        createAssistant(instance as Instances).then(
-          (createdAssistant: Assistant) => {
-            if (instance)
-              createInstanceWithNewAssistantAndThread(
-                instance.id,
-                createdAssistant
-              );
-            setAssistant(createdAssistant);
-          }
-        );
-      }
-    };
-
-    if (instance) {
-      checkAndUpdateAssistantAndThread();
     }
   }, [
+    assistant,
     createNewAssistant,
-    deleteExistingAssistantByInstanceId,
+    deleteInstanceOldAssistant,
     instance,
     openai.beta.assistants,
     openai.beta.threads,
     user?.id,
   ]);
+
+  useEffect(() => {
+    if (instance) {
+      initAssistant();
+    }
+  }, [initAssistant, instance]);
 
   useEffect(() => {
     const runTheRun = async () => {

@@ -4,12 +4,12 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { Center, Spinner } from '@chakra-ui/react';
 import { ApolloProvider } from '@apollo/client';
 import { TourProvider } from '@reactour/tour';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 import LiveSupport from './Shared/SupportChat/SupportChat';
 import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
 import { OpenAIProvider } from './Contexts/OpenAIContext';
 import useApolloClient from './Service/Apollo';
-import { GoogleOAuthProvider } from '@react-oauth/google';
 
 const steps = [
   {
