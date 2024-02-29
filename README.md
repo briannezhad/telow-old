@@ -10,12 +10,15 @@ This repository server code for https://app.telow.com
 
 ## Start
 1. Instal Docker Desktop on your machine
-2. run `docker compose up` in root
+2. run `./start.sh` in root
 
 ## Setup
 
 ### Authorizor
 Go to http://localhost:1000/dashboard/jwt-config and select "HS256" and enter HASURA_GRAPHQL_JWT_SECRET "key" value from your .env file in Authorizer "JWT Secret".
+
+### Billing Setting
+You can use any test card from Stripe to start creating instances and testing different variations of the billing system: https://docs.stripe.com/testing
 
 
 ### PROD Deployment 
