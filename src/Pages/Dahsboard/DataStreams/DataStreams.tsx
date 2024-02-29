@@ -212,10 +212,6 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
     );
   });
 
-  useEffect(() => {
-    console.log('Filtered Streams:', filteredStreams);
-  }, [filteredStreams]);
-
   const toLocalReadableString = (date: {
     getTimezoneOffset: () => any;
     getTime: () => number;

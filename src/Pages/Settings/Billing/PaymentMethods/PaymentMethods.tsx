@@ -22,7 +22,7 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
   const [paymentMethodList, setPaymentMethodList] = useState<PaymentMethod[]>(
     []
   );
-  const [methodRemoveRequest, setMethodRemoveRequest] = useState<any>();
+  const [methodRemoveRequest, setMethodRemoveRequest] = useState<unknown>();
   const [stripeCustomer, setStripeCustomer] = useState<Stripe.Customer>();
   const [defaultPaymentTo, setDefaultPaymentTo] =
     useState<Stripe.Response<Stripe.Customer>>();
