@@ -47,7 +47,12 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     sentTime: String(Date.now()),
     direction: 'incoming', // Assuming 'Telow' is the sender
   };
-  const [messages, setMessages] = useState<MessageModel[]>([]);
+  const instanceStoredMessages: [] = instance?.chats[0]
+    ? JSON.parse(instance?.chats[0].messages as string)
+    : [];
+  const [messages, setMessages] = useState<MessageModel[]>([
+    ...instanceStoredMessages,
+  ]);
   const [isTyping, setIsTyping] = useState(false);
   const [createMessage] = useMutation(CreateChatsQuery);
   const [updateMessages] = useMutation(UpdateChatsQuery);
@@ -63,6 +68,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const getSingleInstance = useGetSingleInstance(instance?.id as string);
   const messageListRef = useRef<HTMLDivElement>(null);
 
+  /**
+   * Assistant & Thread
+   */
+
   const formatDate = (date: {
     getFullYear: () => number;
     getMonth: () => number;
@@ -74,166 +83,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     const pad = (num: number) => (num < 10 ? `0${num}` : num);
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}_${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
   };
-
-  // const storeMessages = async (sMessages: MessageModel[]) => {
-  //   const messagesJson = JSON.stringify(sMessages);
-
-  //   if (messages.length > 2) {
-  //     try {
-  //       await updateMessages({
-  //         variables: {
-  //           instance_id: instance?.id,
-  //           user_id: user?.id,
-  //           messages: messagesJson,
-  //         },
-  //         refetchQueries: [{ query: GetInstancesQuery }],
-  //       });
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   } else {
-  //     try {
-  //       await createMessage({
-  //         variables: {
-  //           messages: messagesJson,
-  //           instance_id: instance?.id,
-  //           user_id: user?.id,
-  //         },
-  //         refetchQueries: [{ query: GetInstancesQuery }],
-  //       });
-  //     } catch (error) {
-  //       console.log(error);
-  //     }
-  //   }
-  // };
-
-  // const updateRunStatus = async (
-  //   nAssistant: Assistant,
-  //   nThread: Thread,
-  //   oMessages: MessageModel[]
-  // ) => {
-  //   let nRun = await openai.beta.threads.runs.create(nThread.id, {
-  //     assistant_id: nAssistant.id,
-  //   });
-  //   while (nRun!.status !== 'completed') {
-  //     // eslint-disable-next-line no-await-in-loop
-  //     await new Promise((resolve) => {
-  //       setTimeout(resolve, 500);
-  //     });
-  //     // eslint-disable-next-line no-await-in-loop
-
-  //     try {
-  //       // eslint-disable-next-line no-await-in-loop
-  //       nRun = await openai.beta.threads.runs.retrieve(nThread!.id, nRun!.id);
-  //       if (nRun && nRun.status === 'requires_action') {
-  //         if (
-  //           nRun &&
-  //           nRun.status === 'requires_action' &&
-  //           nRun.required_action
-  //         ) {
-  //           const toolCalls =
-  //             nRun.required_action.submit_tool_outputs.tool_calls;
-  //           /* eslint-disable */
-  //           toolCalls.forEach(async (tool_call) => {
-  //             switch (tool_call.function.name) {
-  //               case 'instance':
-  //                 await openai.beta.threads.runs.submitToolOutputs(
-  //                   nThread!.id,
-  //                   nRun!.id,
-  //                   {
-  //                     tool_outputs: [
-  //                       {
-  //                         tool_call_id: tool_call.id,
-  //                         output: await getSingleInstance,
-  //                       },
-  //                     ],
-  //                   }
-  //                 );
-  //                 break;
-  //               default:
-  //                 break;
-  //             }
-  //           });
-  //           /* eslint-enable */
-  //         }
-  //       }
-  //     } catch (error) {
-  //       console.log(error);
-  //     }
-  //   }
-
-  //   await openai.beta.threads.messages
-  //     .list(nThread.id)
-  //     .then(async (aiMessages) => {
-  //       if ('text' in aiMessages.data[0].content[0]) {
-  //         const newAIMessage: MessageModel = {
-  //           message: aiMessages.data[0].content[0].text.value,
-  //           sender: 'Telow',
-  //           sentTime: String(Date.now()),
-  //           direction: 'incoming' as MessageDirection,
-  //           position: 'last',
-  //         };
-  //         const response: MessageModel[] = [...oMessages, newAIMessage];
-  //         setMessages(response);
-  //         await storeMessages(response);
-  //         setIsTyping(false);
-  //       }
-  //     });
-  // };
-
-  // const AIProcess = async (nMessage: MessageModel) => {
-  //   try {
-  //     await openai.beta.threads.messages
-  //       .create(instance?.openai_assistants[0].thread.id, {
-  //         role: 'user',
-  //         content: nMessage.message as string,
-  //       })
-  //       .then(async () => {
-  //         const rAssistant: Assistant = await openai.beta.assistants.retrieve(
-  //           assistant!.id
-  //         );
-
-  //         const rThread: Thread = await openai.beta.threads.retrieve(
-  //           thread!.id
-  //         );
-  //         const oMessages = [...messages, nMessage];
-  //         updateRunStatus(rAssistant, rThread, oMessages);
-  //       });
-  //   } catch (error: unknown) {
-  //     console.log(error);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   setMessages([]);
-  //   if (instance?.chats[0]) {
-  //     setMessages(JSON.parse(instance?.chats[0].messages as string));
-  //   }
-  // }, [instance]);
-
-  // useEffect(() => {
-  //   if (messageListRef.current) {
-  //     const messageListElement = messageListRef.current;
-  //     messageListElement.scrollTop = messageListElement.scrollHeight;
-  //   }
-  // }, [messages]);
-
-  const handSend = async (message: string) => {
-    setIsTyping(true);
-    const newMessage: MessageModel = {
-      position: 'last',
-      message,
-      sender: user?.id,
-      sentTime: String(Number(Date.now())),
-      direction: 'outgoing' as MessageDirection,
-    };
-    setMessages([...messages, newMessage]);
-    // await AIProcess(newMessage);
-  };
-
-  /**
-   * Assistant
-   */
 
   const isAssistantOutdated = (checkAssistant: Assistant): boolean => {
     const expirateDate = 24 * 60 * 60 * 1000; // milliseconds in one day
@@ -281,7 +130,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             description: `Domain: ${instance.domain} - Instance ID: ${instance.id}`,
             instructions: Prompts(),
             tools: Tools,
-            model: 'gpt-3.5-turbo-1106',
+            model: 'gpt-3.5-turbo',
           })
           .then(async (newAssistant) => {
             setAssistant(newAssistant);
@@ -322,6 +171,147 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     }
   }, [initAssistant, instance]);
 
+  /**
+   * Messaging
+   */
+
+  const handleSend = async (message: string) => {
+    setIsTyping(true);
+    const newMessage: MessageModel = {
+      position: 'last',
+      message,
+      sender: user?.id,
+      sentTime: String(Number(Date.now())),
+      direction: 'outgoing' as MessageDirection,
+    };
+
+    setMessages([...messages, newMessage]);
+
+    try {
+      await openai.beta.threads.messages
+        .create(instance?.openai_assistants[0].thread.id, {
+          role: 'user',
+          content: message as string,
+        })
+        .then(async () => {
+          const rAssistant: Assistant = await openai.beta.assistants.retrieve(
+            assistant!.id
+          );
+
+          const rThread: Thread = await openai.beta.threads.retrieve(
+            thread!.id
+          );
+
+          let nRun = await openai.beta.threads.runs.create(rThread.id, {
+            assistant_id: rAssistant.id,
+          });
+
+          while (nRun!.status !== 'completed') {
+            // eslint-disable-next-line no-await-in-loop
+            await new Promise((resolve) => {
+              setTimeout(resolve, 500);
+            });
+            // eslint-disable-next-line no-await-in-loop
+
+            try {
+              // eslint-disable-next-line no-await-in-loop
+              nRun = await openai.beta.threads.runs.retrieve(
+                rThread!.id,
+                nRun!.id
+              );
+              if (nRun && nRun.status === 'requires_action') {
+                if (
+                  nRun &&
+                  nRun.status === 'requires_action' &&
+                  nRun.required_action
+                ) {
+                  const toolCalls =
+                    nRun.required_action.submit_tool_outputs.tool_calls;
+                  /* eslint-disable */
+                  toolCalls.forEach(async (tool_call) => {
+                    switch (tool_call.function.name) {
+                      case 'instance':
+                        await openai.beta.threads.runs.submitToolOutputs(
+                          rThread!.id,
+                          nRun!.id,
+                          {
+                            tool_outputs: [
+                              {
+                                tool_call_id: tool_call.id,
+                                output: await getSingleInstance,
+                              },
+                            ],
+                          }
+                        );
+                        break;
+                      default:
+                        break;
+                    }
+                  });
+                  /* eslint-enable */
+                }
+              }
+            } catch (error) {
+              console.log(error);
+            }
+          }
+
+          await openai.beta.threads.messages
+            .list(rThread.id)
+            .then(async (aiMessages) => {
+              if ('text' in aiMessages.data[0].content[0]) {
+                const newAIMessage: MessageModel = {
+                  message: aiMessages.data[0].content[0].text.value,
+                  sender: 'Telow',
+                  sentTime: String(Date.now()),
+                  direction: 'incoming' as MessageDirection,
+                  position: 'last',
+                };
+
+                const response: MessageModel[] = [
+                  ...messages,
+                  newMessage,
+                  newAIMessage,
+                ];
+                setMessages(response);
+                const messagesJson = JSON.stringify(response);
+
+                if (messages.length > 1) {
+                  try {
+                    await updateMessages({
+                      variables: {
+                        instance_id: instance?.id,
+                        user_id: user?.id,
+                        messages: messagesJson,
+                      },
+                      refetchQueries: [{ query: GetInstancesQuery }],
+                    });
+                  } catch (error) {
+                    console.error(error);
+                  }
+                } else {
+                  try {
+                    await createMessage({
+                      variables: {
+                        messages: messagesJson,
+                        instance_id: instance?.id,
+                        user_id: user?.id,
+                      },
+                      refetchQueries: [{ query: GetInstancesQuery }],
+                    });
+                  } catch (error) {
+                    console.log(error);
+                  }
+                }
+                setIsTyping(false);
+              }
+            });
+        });
+    } catch (error: unknown) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
     const runTheRun = async () => {
       if (run && run.status === 'requires_action') {
@@ -335,6 +325,17 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     };
     runTheRun();
   }, [getSingleInstance, run, setRun]);
+
+  /**
+   * Chat UI
+   */
+
+  useEffect(() => {
+    if (messageListRef.current) {
+      const messageListElement = messageListRef.current;
+      messageListElement.scrollTop = messageListElement.scrollHeight;
+    }
+  }, [messages]);
 
   return (
     <Grid templateColumns="repeat(12, 1fr)" height="100%">
@@ -403,7 +404,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             <MessageInput
               attachButton={false}
               placeholder={`Hi ${user?.given_name}, How can I help you today?`}
-              onSend={handSend}
+              onSend={handleSend}
             />
           </ChatContainer>
         </MainContainer>
