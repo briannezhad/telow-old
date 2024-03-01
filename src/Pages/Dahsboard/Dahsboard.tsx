@@ -268,29 +268,32 @@ const Dashboard: FC<DashboardProps> = () => {
                 </GridItem>
               )}
             </List>
-
-            <Box mt={5}>
-              <DataPoints instance={selectedInstance} />
-            </Box>
-            <Box mt={5}>
-              <HistoryChart data={selectedInstance?.bugs as unknown as Bug[]} />
-            </Box>
-            <Divider mt={8} />
-            <Box mt={5}>
-              <Connects />
-            </Box>
+            {selectedInstance && (
+              <>
+                <Box mt={5}>
+                  <DataPoints instance={selectedInstance} />
+                </Box>
+                <Box mt={5}>
+                  <HistoryChart
+                    data={selectedInstance?.bugs as unknown as Bug[]}
+                  />
+                </Box>
+                <Divider mt={8} />
+                <Box mt={5}>
+                  <Connects />
+                </Box>
+              </>
+            )}
           </GridItem>
-          <GridItem colSpan={{ base: 12 }} pl={0}>
-            {instances && instances?.length > 0 ? (
+          <GridItem colSpan={{ base: selectedInstance ? 12 : 17 }} pl={0}>
+            {instances && instances?.length > 0 && selectedInstance ? (
               <Routes>
                 <Route path="*" element={<Instance />} />
                 <Route path="instance/:id/*" element={<Instance />}>
-                  {selectedInstance && (
-                    <Route
-                      path="chat"
-                      element={<Chat instance={selectedInstance} />}
-                    />
-                  )}
+                  <Route
+                    path="chat"
+                    element={<Chat instance={selectedInstance} />}
+                  />
                   <Route path="settings" element={<InstanceSettings />} />
                 </Route>
               </Routes>
@@ -325,9 +328,11 @@ const Dashboard: FC<DashboardProps> = () => {
               </Box>
             )}
           </GridItem>
-          <GridItem colSpan={{ base: 5 }} background="#000">
-            <DataStreams instanceId={selectedInstance?.id as string} />
-          </GridItem>
+          {selectedInstance && (
+            <GridItem colSpan={{ base: 5 }} background="#000">
+              <DataStreams instanceId={selectedInstance?.id as string} />
+            </GridItem>
+          )}
         </Grid>
       ) : (
         <Navigate to="settings/billing" />

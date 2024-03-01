@@ -6,7 +6,7 @@ import { gql } from '@apollo/client';
 
 export const GetInstancesQuery = gql`
   query GetInstances {
-    instances {
+    instances(where: { status: { _eq: "active" } }) {
       domain
       created_at
       domain_screenshot
@@ -49,7 +49,7 @@ export const GetInstancesQuery = gql`
 
 export const GetSingleInstanceQuery = gql`
   query GetSingleInstance($id: uuid!) {
-    instances(where: { id: { _eq: $id } }) {
+    instances(where: { id: { _eq: $id }, status: { _eq: "active" } }) {
       domain
       domain_screenshot
       id

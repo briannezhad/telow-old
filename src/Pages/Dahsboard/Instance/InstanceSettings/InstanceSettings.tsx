@@ -37,7 +37,7 @@ const InstanceSettings: FC<InstanceSettingsProps> = () => {
     });
   };
   return (
-    <Box p="25px" background="white">
+    <Box p="25px" pl={90} background="white" height="100%">
       <Heading size="sm" mb={3}>
         Instance ID:
       </Heading>
