@@ -193,6 +193,7 @@ const Dashboard: FC<DashboardProps> = () => {
               divider
               menuItems={[]}
               notificationMenu
+              enablePopover
               bottomIcons={[
                 {
                   name: 'Documentation',

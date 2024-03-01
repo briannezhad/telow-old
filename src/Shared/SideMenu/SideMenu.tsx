@@ -32,6 +32,7 @@ interface MenuSidebarProps {
   divider: boolean;
   iconColor?: string;
   popOverBackgroundColor?: string;
+  enablePopover?: boolean;
 }
 
 const MenuSidebar: FC<MenuSidebarProps> = ({
@@ -41,6 +42,7 @@ const MenuSidebar: FC<MenuSidebarProps> = ({
   divider,
   iconColor,
   popOverBackgroundColor,
+  enablePopover,
 }) => {
   const renderLink = (item: MenuItem) => {
     return item.external ? (
@@ -63,7 +65,8 @@ const MenuSidebar: FC<MenuSidebarProps> = ({
         gap={7}
         justifyContent="space-between"
       >
-        {notificationMenu && <MenuItemNotification popover />}
+        {/* {notificationMenu && <MenuItemNotification popover />} */}
+
         {menuItems &&
           menuItems.map((item) => {
             return (
@@ -75,10 +78,12 @@ const MenuSidebar: FC<MenuSidebarProps> = ({
                     </NavLink>
                   </ListItem>
                 </PopoverTrigger>
-                <PopoverContent>
-                  <PopoverArrow />
-                  <PopoverBody>{item.name}</PopoverBody>
-                </PopoverContent>
+                {enablePopover && (
+                  <PopoverContent>
+                    <PopoverArrow />
+                    <PopoverBody>{item.name}</PopoverBody>
+                  </PopoverContent>
+                )}
               </Popover>
             );
           })}
@@ -91,10 +96,12 @@ const MenuSidebar: FC<MenuSidebarProps> = ({
                   {renderLink(icon)}
                 </ListItem>
               </PopoverTrigger>
-              <PopoverContent background={popOverBackgroundColor}>
-                <PopoverArrow />
-                <PopoverBody>{icon.name}</PopoverBody>
-              </PopoverContent>
+              {enablePopover && (
+                <PopoverContent background={popOverBackgroundColor}>
+                  <PopoverArrow />
+                  <PopoverBody>{icon.name}</PopoverBody>
+                </PopoverContent>
+              )}
             </Popover>
           ))}
       </Stack>
