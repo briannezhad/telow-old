@@ -51,6 +51,10 @@
   padding: 1.25em 1.1em;
 }
 
+.cs-message-list__scroll-wrapper > .cs-message:nth-last-child(4) {
+  margin-bottom: 1.65em;
+}
+
 .cs-typing-indicator__text {
   color: rgb(120, 187, 2, 1);
 }
@@ -107,19 +111,13 @@
 }
 
 .cs-message-input__tools:last-child .cs-button:last-child {
-  color: #000;
+  color: #fff;
   border-radius: 50%;
   height: 50px;
   width: 50px;
   margin-left: 15px;
   margin-right: 15px;
-  background: rgb(163, 254, 3);
-  background: linear-gradient(
-    90deg,
-    rgba(163, 254, 3, 1) 0%,
-    rgba(120, 187, 2, 1) 100%
-  );
-  box-shadow: 0px 3px 2em #a3fe0352;
+  box-shadow: 0px 3px 2em #ffffff45;
 }
 
 .cs-message__footer {

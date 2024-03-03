@@ -160,7 +160,7 @@ const GAConnect: FC = () => {
               </option>
             ))}
           </Select>
-          <Button color="white" background="black">
+          <Button color="white" background="black" minWidth="220px">
             <Flex textAlign="left">
               <Image
                 src={GoogleAnalyticsIcon}

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, SetStateAction, useEffect, useState } from 'react';
 import './Dashboard.scss';
 import {
   Grid,
@@ -10,6 +10,12 @@ import {
   Text,
   List,
   Select,
+  Image,
+  HStack,
+  CardBody,
+  Card,
+  CardFooter,
+  SimpleGrid,
 } from '@chakra-ui/react';
 import {
   Navigate,
@@ -45,6 +51,7 @@ import { Bug } from '../../API/Model/BugsModel';
 import Connects from './Connects/Connects';
 import Chat from './Chat/Chat';
 import DataStreams from './DataStreams/DataStreams';
+import InstanceCard from './InstanceCard/InstanceCard';
 
 interface DashboardProps {}
 
@@ -61,7 +68,7 @@ const Dashboard: FC<DashboardProps> = () => {
   const [delinquent, setDelinquent] = useState<boolean>(false);
   const toast = useToast();
   const navigate = useNavigate();
-  const [selectedInstanceId, setSelectedInstanceId] = useState<string>('');
+  const [, setSelectedInstanceId] = useState<string>('');
   const [selectedInstance, setSelectedInstance] = useState<
     Instances | undefined
   >(undefined);
@@ -153,21 +160,10 @@ const Dashboard: FC<DashboardProps> = () => {
         const firstInstanceId = instances[0].id;
         setSelectedInstanceId(firstInstanceId);
         addActiveInstance(instances[0]);
-        navigate(`instance/${firstInstanceId}/chat`);
+        navigate(`instance/${firstInstanceId}/chat`, { replace: true });
       }
     }
   }, [instances, instanceIdFromUrl, addActiveInstance, navigate]);
-
-  const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    const instanceId = event.target.value;
-    setSelectedInstanceId(instanceId);
-    const sInstance = instances?.find((instance) => instance.id === instanceId);
-    setSelectedInstance(sInstance);
-    if (sInstance) {
-      addActiveInstance(sInstance);
-      navigate(`instance/${instanceId}/chat`);
-    }
-  };
 
   return (
     <Box>
@@ -214,61 +210,34 @@ const Dashboard: FC<DashboardProps> = () => {
             <Box pt={5} px={3}>
               <AddInstance />
             </Box>
-            <List p={3} spacing={5}>
-              {instances && instances?.length > 0 ? (
-                <Select
-                  icon={<ChevronDownIcon />}
-                  value={selectedInstanceId}
-                  onChange={handleSelectChange}
-                  variant="outline"
-                  fontWeight="600"
-                  background="white"
-                  boxShadow="lg"
-                  _hover={{ borderColor: 'gray.400' }}
-                  _focus={{ borderColor: 'blue.500' }}
-                  size="md"
-                  w="auto"
-                >
-                  {instances &&
-                    instances.map((instance: Instances) => {
-                      return instance.status === 'active' ? (
-                        <option key={instance.id} value={instance.id}>
-                          {instance.domain}
-                        </option>
-                      ) : null;
-                    })}
-                </Select>
+            <Divider mt={8} />
+            <GridItem
+              colSpan={{ base: 6 }}
+              overflowY="auto"
+              className="Instances"
+              borderRight="1px solid #e3e3e3"
+            >
+              {instances && instances.length > 0 ? (
+                <>
+                  <InstanceCard instances={instances} />
+                  <Divider />
+                </>
               ) : (
-                <GridItem colSpan={{ base: 12 }}>
-                  <Box
+                <Box textAlign="center">
+                  <Lottie
                     style={{
-                      textAlign: 'center',
+                      width: '50%',
+                      zIndex: -1,
+                      overflow: 'hidden',
                       display: 'inline-block',
-                      width: '100%',
                     }}
-                  >
-                    <Box height="100%" display="inline-block" mt={10}>
-                      <Lottie
-                        style={{
-                          width: '60%',
-                          zIndex: -1,
-                          overflow: 'hidden',
-                          display: 'inline-block',
-                        }}
-                        animationData={RobotSwing}
-                        loop
-                      />
-                      <Heading fontSize="xl" fontWeight="600">
-                        No Instance Added.
-                      </Heading>
-                      <Text mt={2}>
-                        Add your first Telow Instance to start tracking bugs.
-                      </Text>
-                    </Box>
-                  </Box>
-                </GridItem>
+                    animationData={RobotSwing}
+                    loop
+                  />
+                  <Text>Create Instance to get started.</Text>
+                </Box>
               )}
-            </List>
+            </GridItem>
             {selectedInstance && (
               <>
                 <Box mt={5}>

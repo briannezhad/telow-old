@@ -16,7 +16,6 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
 import { Assistant } from 'openai/resources/beta/assistants/assistants';
 import { Thread } from 'openai/resources/beta/threads/threads';
-import { Run } from 'openai/resources/beta/threads/runs/runs';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
 import moment from 'moment';
 import { Instances } from '../../../API/Model/InstancesModel';
@@ -33,7 +32,11 @@ import {
 import { useOpenAI } from '../../../Contexts/OpenAIContext';
 import Prompts from './Includes/Prompts';
 import Tools from './Includes/Tools';
-import { useGetSingleInstance } from './Includes/AIFunctions';
+import {
+  queryGoogleAnalytics,
+  useGetSingleInstance,
+} from './Includes/AIFunctions';
+import useGetGAConnect from '../../../API/Hooks/Connects/GAHook';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -63,10 +66,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const { user } = useAuthorizer();
   const [assistant, setAssistant] = useState<Assistant>();
   const [thread, setThread] = useState<Thread>();
-  const [run, setRun] = useState<Run>();
   const openai = useOpenAI();
   const getSingleInstance = useGetSingleInstance(instance?.id as string);
   const messageListRef = useRef<HTMLDivElement>(null);
+  const getGAConnects = useGetGAConnect();
 
   /**
    * Assistant & Thread
@@ -244,6 +247,21 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                           }
                         );
                         break;
+                      case 'google_analytics':
+                        await openai.beta.threads.runs.submitToolOutputs(
+                          rThread!.id,
+                          nRun!.id,
+                          {
+                            tool_outputs: [
+                              {
+                                tool_call_id: tool_call.id,
+                                output:
+                                  await queryGoogleAnalytics(getGAConnects),
+                              },
+                            ],
+                          }
+                        );
+                        break;
                       default:
                         break;
                     }
@@ -274,6 +292,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                   newAIMessage,
                 ];
                 setMessages(response);
+                setIsTyping(false);
                 const messagesJson = JSON.stringify(response);
 
                 if (messages.length > 1) {
@@ -303,7 +322,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                     console.log(error);
                   }
                 }
-                setIsTyping(false);
               }
             });
         });
@@ -311,20 +329,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       console.log(error);
     }
   };
-
-  useEffect(() => {
-    const runTheRun = async () => {
-      if (run && run.status === 'requires_action') {
-        const toolCalls = run.required_action!.submit_tool_outputs.tool_calls;
-        toolCalls.map(async (tool_call) => {
-          if (tool_call.function.name === 'instance') {
-            await getSingleInstance;
-          }
-        });
-      }
-    };
-    runTheRun();
-  }, [getSingleInstance, run, setRun]);
 
   /**
    * Chat UI
@@ -336,6 +340,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       messageListElement.scrollTop = messageListElement.scrollHeight;
     }
   }, [messages]);
+
+  useEffect(() => {
+    setMessages([...instanceStoredMessages]);
+  }, [instance?.chats[0]]); // Re-run this effect if selectedInstance.id changes
 
   return (
     <Grid templateColumns="repeat(12, 1fr)" height="100%">
@@ -403,10 +411,23 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             </MessageList>
             <MessageInput
               attachButton={false}
-              placeholder={`Hi ${user?.given_name}, How can I help you today?`}
+              placeholder={`Hi ${user?.given_name}, How can I help you in regard to ${instance!.domain}?`}
               onSend={handleSend}
             />
           </ChatContainer>
+          {/* <Button
+            color="white"
+            position="absolute"
+            right={5}
+            top={5}
+            borderRadius="full"
+            background="#262626"
+            zIndex={1}
+            onClick={addNewChat}
+            _hover={{ background: '#292929' }}
+          >
+            <IoAdd size={15} />
+          </Button> */}
         </MainContainer>
       </GridItem>
     </Grid>

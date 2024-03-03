@@ -1,5 +1,6 @@
 import { Bug } from './BugsModel';
 import { Chat } from './ChatsModel';
+import { GAConnect } from './GAConnect';
 import { OpenAIAssistant } from './OpenAIAssistantModel';
 
 export interface Instances {
@@ -14,4 +15,5 @@ export interface Instances {
   bugs: Bug[];
   chats: Chat[];
   openai_assistants: OpenAIAssistant[];
+  ga_connect: GAConnect;
 }

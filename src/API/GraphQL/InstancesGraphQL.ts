@@ -43,6 +43,12 @@ export const GetInstancesQuery = gql`
         instance_id
         user_id
       }
+      ga_connect {
+        view_id
+        user_id
+        created_at
+        id
+      }
     }
   }
 `;
@@ -86,6 +92,12 @@ export const GetSingleInstanceQuery = gql`
         updated_at
         instance_id
         user_id
+      }
+      ga_connect {
+        view_id
+        user_id
+        created_at
+        id
       }
     }
   }

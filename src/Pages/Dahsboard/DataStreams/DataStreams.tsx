@@ -14,8 +14,6 @@ import {
   PopoverBody,
   PopoverContent,
   PopoverTrigger,
-  PopoverHeader,
-  PopoverCloseButton,
 } from '@chakra-ui/react';
 import { FC, useEffect, useState } from 'react';
 import moment from 'moment';
@@ -33,6 +31,7 @@ import 'react-date-range/dist/theme/default.css'; // theme css file
 import { CiCalendar } from 'react-icons/ci';
 import Lottie from 'lottie-react';
 import Radar from '../../../Assets/lotties/Radar.json';
+import Wave from '../../../Assets/lotties/waves.json';
 import { useBugSteam } from '../../../API/Hooks/BugsHook';
 import useGetGAConnect from '../../../API/Hooks/Connects/GAHook';
 import { DataStream, GAPIResponseRow } from '../../../API/Model/StreamModel';
@@ -330,7 +329,24 @@ const DataStreams: FC<DataStreamsProps> = ({ instanceId }) => {
         </Box>
       </Box>
 
-      <Box className="stream-list" overflowY="auto" maxH="91.2vh">
+      <Box className="stream-list" overflowY="auto" maxH="88.2vh">
+        {filteredStreams.length === 0 && (
+          <Box px={10}>
+            <Lottie
+              style={{
+                width: '150px',
+                margin: 'auto',
+                marginTop: '100%',
+                display: 'block',
+              }}
+              animationData={Wave}
+              loop
+            />
+            <Text fontSize="0.85rem" textAlign="center">
+              Monitoring for Streams. You may add connects for additional data.
+            </Text>
+          </Box>
+        )}
         {filteredStreams?.map((stream) => (
           <div key={stream.id} data-point={stream.id} data-type={stream.type}>
             {stream.type === 'bugs' && (

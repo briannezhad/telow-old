@@ -5,9 +5,6 @@ const Tools: (
   | AssistantCreateParams.AssistantToolsFunction
 )[] = [
   {
-    type: 'code_interpreter',
-  },
-  {
     type: 'function',
     function: {
       name: 'instance',
@@ -25,6 +22,23 @@ const Tools: (
           },
         },
         required: ['instance'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'google_analytics',
+      description: 'Google Analytics Information',
+      parameters: {
+        type: 'object',
+        properties: {
+          google_analytics: {
+            type: 'string',
+            description: 'Google Analytics information.',
+          },
+        },
+        required: ['ga_connect'],
       },
     },
   },
