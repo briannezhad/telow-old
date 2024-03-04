@@ -7,8 +7,8 @@ import {
   UpdateViewIdGAConnectQuery,
 } from '../../GraphQL/Connects/GAGraphQL';
 
-const useGetGAConnect = (): GAConnect => {
-  const { data } = useQuery(GetGAConnectQuery);
+export const useGetGAConnect = (instance_id: string): GAConnect => {
+  const { data } = useQuery(GetGAConnectQuery, { variables: { instance_id } });
   return data?.ga_connects[0];
 };
 
@@ -17,7 +17,12 @@ export const useUpdateViewIdGAConnect = async () => {
   return async (instance_id: string, view_id: string) => {
     const { data } = await updateGAConnect({
       variables: { instance_id, view_id },
-      refetchQueries: [GetGAConnectQuery],
+      refetchQueries: [
+        {
+          query: GetGAConnectQuery,
+          variables: { instance_id }, // Assuming GetGAConnectQuery requires instance_id as a variable
+        },
+      ],
       awaitRefetchQueries: true,
     });
     return data.update_ga_connects.returning[0];
@@ -29,7 +34,12 @@ export const useUpdateRefreshTokendGAConnect = async () => {
   return async (instance_id: string, refresh_token: string) => {
     const { data } = await updateGAConnect({
       variables: { instance_id, refresh_token },
-      refetchQueries: [GetGAConnectQuery],
+      refetchQueries: [
+        {
+          query: GetGAConnectQuery,
+          variables: { instance_id }, // Assuming GetGAConnectQuery requires instance_id as a variable
+        },
+      ],
       awaitRefetchQueries: true,
     });
     return data.update_ga_connects.returning[0];
@@ -38,10 +48,15 @@ export const useUpdateRefreshTokendGAConnect = async () => {
 
 export const useCreateGAConnect = () => {
   const [insertGAConnect] = useMutation(CreateGAConnectQuery);
-  return async (userId: string, instanceId: string, code: string) => {
+  return async (userId: string, instance_id: string, code: string) => {
     const { data } = await insertGAConnect({
-      variables: { user_id: userId, instance_id: instanceId, code },
-      refetchQueries: [GetGAConnectQuery],
+      variables: { user_id: userId, instance_id, code },
+      refetchQueries: [
+        {
+          query: GetGAConnectQuery,
+          variables: { instance_id },
+        },
+      ],
       awaitRefetchQueries: true,
     });
     return data.insert_ga_connects.returning[0];

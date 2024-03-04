@@ -1,4 +1,4 @@
-import { FC, SetStateAction, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import './Dashboard.scss';
 import {
   Grid,
@@ -8,14 +8,6 @@ import {
   useToast,
   Box,
   Text,
-  List,
-  Select,
-  Image,
-  HStack,
-  CardBody,
-  Card,
-  CardFooter,
-  SimpleGrid,
 } from '@chakra-ui/react';
 import {
   Navigate,
@@ -28,11 +20,10 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import Stripe from 'stripe';
 import { ApolloError, useMutation } from '@apollo/client';
 import Lottie from 'lottie-react';
-import { ChevronDownIcon } from '@chakra-ui/icons';
 import { HiOutlineDocumentText } from 'react-icons/hi2';
 import { User } from '@authorizerdev/authorizer-js';
 import Header from '../../Shared/Header/Header';
-import AddInstance from '../../Components/AddInstance/AddInstance';
+import AddInstance from './AddInstance/AddInstance';
 import { useGetInstances } from '../../API/Hooks/InstancesHook';
 import { Instances } from '../../API/Model/InstancesModel';
 import useActiveInstanceStore from '../../States/instancesStore';
@@ -45,12 +36,11 @@ import Rocket from '../../Assets/lotties/Rocket.json';
 import MenuSidebar from '../../Shared/SideMenu/SideMenu';
 import Instance from './Instance/Instance';
 import InstanceSettings from './Instance/InstanceSettings/InstanceSettings';
-import DataPoints from './DataPoints/DataPoints';
-import HistoryChart from './HistoryChart/HistoryChart';
+import DataPoints from './Instance/DataPoints/DataPoints';
+import HistoryChart from './Instance/HistoryChart/HistoryChart';
 import { Bug } from '../../API/Model/BugsModel';
-import Connects from './Connects/Connects';
-import Chat from './Chat/Chat';
-import DataStreams from './DataStreams/DataStreams';
+import Connects from './Instance/Connects/Connects';
+import Chat from './Instance/Chat/Chat';
 import InstanceCard from './InstanceCard/InstanceCard';
 
 interface DashboardProps {}
@@ -210,7 +200,7 @@ const Dashboard: FC<DashboardProps> = () => {
             <Box pt={5} px={3}>
               <AddInstance />
             </Box>
-            <Divider mt={8} />
+            <Divider my={5} />
             <GridItem
               colSpan={{ base: 6 }}
               overflowY="auto"
@@ -238,7 +228,7 @@ const Dashboard: FC<DashboardProps> = () => {
                 </Box>
               )}
             </GridItem>
-            {selectedInstance && (
+            {instances && instances?.length > 0 && selectedInstance && (
               <>
                 <Box mt={5}>
                   <DataPoints instance={selectedInstance} />
@@ -250,24 +240,32 @@ const Dashboard: FC<DashboardProps> = () => {
                 </Box>
                 <Divider mt={8} />
                 <Box mt={5}>
-                  <Connects />
+                  <Connects instance={selectedInstance} />
                 </Box>
               </>
             )}
           </GridItem>
-          <GridItem colSpan={{ base: selectedInstance ? 12 : 17 }} pl={0}>
-            {instances && instances?.length > 0 && selectedInstance ? (
-              <Routes>
-                <Route path="*" element={<Instance />} />
-                <Route path="instance/:id/*" element={<Instance />}>
-                  <Route
-                    path="chat"
-                    element={<Chat instance={selectedInstance} />}
-                  />
-                  <Route path="settings" element={<InstanceSettings />} />
-                </Route>
-              </Routes>
-            ) : (
+
+          {instances && instances?.length > 0 && selectedInstance ? (
+            <>
+              <GridItem colSpan={{ base: selectedInstance ? 12 : 17 }} pl={0}>
+                <Routes>
+                  <Route path="*" element={<Instance />} />
+                  <Route path="instance/:id/*" element={<Instance />}>
+                    <Route
+                      path="chat"
+                      element={<Chat instance={selectedInstance} />}
+                    />
+                    <Route path="settings" element={<InstanceSettings />} />
+                  </Route>
+                </Routes>
+              </GridItem>
+              <GridItem colSpan={{ base: 5 }} background="#000">
+                {/**Connect Widgets */}
+              </GridItem>
+            </>
+          ) : (
+            <GridItem colSpan={{ base: selectedInstance ? 12 : 17 }} pl={0}>
               <Box
                 style={{
                   textAlign: 'center',
@@ -296,11 +294,6 @@ const Dashboard: FC<DashboardProps> = () => {
                   <AddInstance />
                 </Box>
               </Box>
-            )}
-          </GridItem>
-          {selectedInstance && (
-            <GridItem colSpan={{ base: 5 }} background="#000">
-              <DataStreams instanceId={selectedInstance?.id as string} />
             </GridItem>
           )}
         </Grid>

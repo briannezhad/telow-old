@@ -9,19 +9,23 @@ import {
   Image,
   ModalHeader,
   ModalFooter,
+  Text,
 } from '@chakra-ui/react';
 import { FC } from 'react';
+import { Instances } from '../../../../../API/Model/InstancesModel';
 
 interface IntegrationProps {
   name: string;
   svgIcon?: string;
   AuthViewComponent?: FC;
+  instance?: Instances;
 }
 
 const Integration: FC<IntegrationProps> = ({
   name,
   svgIcon,
   AuthViewComponent,
+  instance,
 }) => {
   const AuthComponent = AuthViewComponent || (() => null);
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -56,6 +60,9 @@ const Integration: FC<IntegrationProps> = ({
             Connection
           </ModalHeader>
           <ModalBody>
+            <Text display="block" fontSize="14px" mb={2} fontWeight={800}>
+              {instance?.domain}
+            </Text>
             <p
               color="#858585"
               style={{

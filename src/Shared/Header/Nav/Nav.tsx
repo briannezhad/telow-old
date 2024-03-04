@@ -42,9 +42,6 @@ const Nav: FC<NavProps> = () => {
       <Spacer />
       {user ? (
         <Box>
-          <Button mr={4} size="sm" onClick={() => setIsOpen(true)}>
-            Start Tour
-          </Button>
           <Menu>
             <MenuButton
               as={Button}

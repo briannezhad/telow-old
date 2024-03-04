@@ -1,6 +1,6 @@
 import { FC } from 'react';
-import GoogleAnalyticsIcon from '../../../../Assets/thirdparty/google-analytics.svg';
-import JiraIcon from '../../../../Assets/thirdparty/jira.svg';
+import GoogleAnalyticsIcon from '../../../../../Assets/thirdparty/google-analytics.svg';
+import JiraIcon from '../../../../../Assets/thirdparty/jira.svg';
 import GAConnect from './Connections/GA';
 
 type IntegrationProps = {

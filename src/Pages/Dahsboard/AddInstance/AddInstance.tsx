@@ -24,8 +24,8 @@ import { StripeError } from '@stripe/stripe-js';
 import {
   CreateInstanceQuery,
   GetInstancesQuery,
-} from '../../API/GraphQL/InstancesGraphQL';
-import { Instances } from '../../API/Model/InstancesModel';
+} from '../../../API/GraphQL/InstancesGraphQL';
+import { Instances } from '../../../API/Model/InstancesModel';
 
 interface AddInstanceProps {}
 

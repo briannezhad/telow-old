@@ -1,7 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 import { Grid, GridItem, Heading, Text } from '@chakra-ui/react';
 import numeral from 'numeral';
-import { Instances } from '../../../API/Model/InstancesModel';
+import { Instances } from '../../../../API/Model/InstancesModel';
 
 interface DataPointsProps {
   instance: Instances | undefined;

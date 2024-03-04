@@ -5,8 +5,8 @@ import { gql } from '@apollo/client';
  */
 
 export const GetGAConnectQuery = gql`
-  query GetGAConnects {
-    ga_connects {
+  query GetGAConnects($instance_id: uuid!) {
+    ga_connects(where: { instance_id: { _eq: $instance_id } }) {
       id
       created_at
       updated_at

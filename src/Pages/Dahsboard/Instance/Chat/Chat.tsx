@@ -18,25 +18,25 @@ import { Assistant } from 'openai/resources/beta/assistants/assistants';
 import { Thread } from 'openai/resources/beta/threads/threads';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
 import moment from 'moment';
-import { Instances } from '../../../API/Model/InstancesModel';
-import TelowLogoGreen from '../../../Assets/images/square-icon-logo-green-background.jpg';
+import { Instances } from '../../../../API/Model/InstancesModel';
+import TelowLogoGreen from '../../../../Assets/images/square-icon-logo-green-background.jpg';
 import {
   CreateChatsQuery,
   UpdateChatsQuery,
-} from '../../../API/GraphQL/ChatsGraphQL';
-import { GetInstancesQuery } from '../../../API/GraphQL/InstancesGraphQL';
+} from '../../../../API/GraphQL/ChatsGraphQL';
+import { GetInstancesQuery } from '../../../../API/GraphQL/InstancesGraphQL';
 import {
   CreateAssistantQuery,
   DeleteAssistantByInstanceId,
-} from '../../../API/GraphQL/OpenAIAssistantsGraphQL';
-import { useOpenAI } from '../../../Contexts/OpenAIContext';
+} from '../../../../API/GraphQL/OpenAIAssistantsGraphQL';
+import { useOpenAI } from '../../../../Contexts/OpenAIContext';
 import Prompts from './Includes/Prompts';
 import Tools from './Includes/Tools';
 import {
   queryGoogleAnalytics,
   useGetSingleInstance,
 } from './Includes/AIFunctions';
-import useGetGAConnect from '../../../API/Hooks/Connects/GAHook';
+import useGetGAConnect from '../../../../API/Hooks/Connects/GAHook';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -343,6 +343,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   useEffect(() => {
     setMessages([...instanceStoredMessages]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [instance?.chats[0]]); // Re-run this effect if selectedInstance.id changes
 
   return (

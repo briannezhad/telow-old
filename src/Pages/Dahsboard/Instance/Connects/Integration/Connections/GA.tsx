@@ -10,9 +10,9 @@ import useGetGAConnect, {
   useCreateGAConnect,
   useUpdateViewIdGAConnect,
   useUpdateRefreshTokendGAConnect,
-} from '../../../../../API/Hooks/Connects/GAHook';
-import GoogleAnalyticsIcon from '../../../../../Assets/thirdparty/google-analytics.svg';
-import useActiveInstanceStore from '../../../../../States/instancesStore';
+} from '../../../../../../API/Hooks/Connects/GAHook';
+import GoogleAnalyticsIcon from '../../../../../../Assets/thirdparty/google-analytics.svg';
+import useActiveInstanceStore from '../../../../../../States/instancesStore';
 
 interface GAProperty {
   property: string;
@@ -20,18 +20,18 @@ interface GAProperty {
 }
 
 const GAConnect: FC = () => {
-  const getGAConnects = useGetGAConnect();
+  const activeInstance = useActiveInstanceStore((state) => state.instance);
+  const getGAConnect = useGetGAConnect(activeInstance!.id);
   const createGAConnect = useCreateGAConnect();
   const updateViewIdGAConnect = useUpdateViewIdGAConnect();
   const updateRefreshTokenGAConnect = useUpdateRefreshTokendGAConnect();
   const [gaProperties, setGAProperties] = useState<GAProperty[]>([]);
   const [selectedProperty, setSelectedProperty] = useState('');
   const toast = useToast();
-  const activeInstance = useActiveInstanceStore((state) => state.instance);
   const { user } = useAuthorizer();
 
   useEffect(() => {
-    if (!getGAConnects) return;
+    if (!getGAConnect) return;
     const setAuth = () => {
       const url: string = 'https://oauth2.googleapis.com/token';
       const params = new URLSearchParams({
@@ -39,7 +39,7 @@ const GAConnect: FC = () => {
         client_secret: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_SECRET,
         redirect_uri: import.meta.env.VITE_APP_URL,
         grant_type: 'refresh_token',
-        refresh_token: getGAConnects.refresh_token,
+        refresh_token: getGAConnect.refresh_token,
       });
 
       axios
@@ -81,10 +81,10 @@ const GAConnect: FC = () => {
     };
 
     gapi.load('client:auth2', setAuth);
-    if (getGAConnects && getGAConnects.view_id) {
-      setSelectedProperty(getGAConnects.view_id);
+    if (getGAConnect && getGAConnect.view_id) {
+      setSelectedProperty(getGAConnect.view_id);
     }
-  }, [getGAConnects]);
+  }, [activeInstance?.id, getGAConnect]);
 
   const handleGoogleLogin = useGoogleLogin({
     scope: 'https://www.googleapis.com/auth/analytics.readonly',
@@ -112,10 +112,9 @@ const GAConnect: FC = () => {
             },
           })
           .then(async (response: AxiosResponse) => {
-            (await updateRefreshTokenGAConnect)(
-              activeInstance!.id,
-              response.data.refresh_token
-            );
+            await (
+              await updateRefreshTokenGAConnect
+            )(activeInstance!.id, response.data.refresh_token);
           })
           .catch((error) => {
             throw new Error(
@@ -132,7 +131,7 @@ const GAConnect: FC = () => {
 
   return (
     <Box display="flex">
-      {getGAConnects ? (
+      {getGAConnect ? (
         <>
           <Select
             value={selectedProperty}
@@ -144,13 +143,15 @@ const GAConnect: FC = () => {
               setSelectedProperty(newValue);
               await (
                 await updateViewIdGAConnect
-              )(activeInstance!.id, newValue).then(() => {
-                toast({
-                  title: 'Property View Updated',
-                  status: 'success',
-                  duration: 1000,
-                  isClosable: true,
-                });
+              )(activeInstance!.id, newValue).then((updated) => {
+                if (updated.instance_id === activeInstance!.id) {
+                  toast({
+                    title: 'Property View Updated',
+                    status: 'success',
+                    duration: 1000,
+                    isClosable: true,
+                  });
+                }
               });
             }}
           >

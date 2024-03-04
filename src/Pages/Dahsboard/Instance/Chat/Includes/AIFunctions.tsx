@@ -1,7 +1,7 @@
 import axios, { AxiosResponse } from 'axios';
-import useApolloClient from '../../../../Service/Apollo';
-import { GetSingleInstanceQuery } from '../../../../API/GraphQL/InstancesGraphQL';
-import { GAConnect } from '../../../../API/Model/Connects/GAModel';
+import useApolloClient from '../../../../../Service/Apollo';
+import { GetSingleInstanceQuery } from '../../../../../API/GraphQL/InstancesGraphQL';
+import { GAConnect } from '../../../../../API/Model/Connects/GAModel';
 
 /**
  * Instance Information Query

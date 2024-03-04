@@ -11,8 +11,11 @@ import React, { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { IoIosSearch } from 'react-icons/io';
 import Integration from './Integration/Integration';
 import Integrations from './Integration/Integrations';
+import { Instances } from '../../../../API/Model/InstancesModel';
 
-interface ConnectsProps {}
+interface ConnectsProps {
+  instance?: Instances;
+}
 
 type IntegrationProps = {
   name: string;
@@ -20,7 +23,7 @@ type IntegrationProps = {
   AuthViewComponent?: FC;
 };
 
-const Connects: FC<ConnectsProps> = () => {
+const Connects: FC<ConnectsProps> = ({ instance }) => {
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -103,6 +106,7 @@ const Connects: FC<ConnectsProps> = () => {
               key={integration.name}
               name={integration.name}
               svgIcon={integration.svgIcon}
+              instance={instance}
               AuthViewComponent={integration.AuthViewComponent}
             />
           ))}

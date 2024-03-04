@@ -7,7 +7,7 @@ import Profile from '../Pages/Settings/Profile/Profile';
 import Advanced from '../Pages/Settings/Advanced/Advanced';
 import Billing from '../Pages/Settings/Billing/Billing';
 import NotFound from '../Pages/NotFound/NotFound';
-import Chat from '../Pages/Dahsboard/Chat/Chat';
+import Chat from '../Pages/Dahsboard/Instance/Chat/Chat';
 
 const MainRouter = createBrowserRouter([
   {
