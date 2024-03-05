@@ -5,7 +5,7 @@ import HighchartsReact from 'highcharts-react-official';
 import { Card, CardBody, Text } from '@chakra-ui/react';
 import _ from 'lodash';
 import moment from 'moment';
-import { Bug } from '../../../../API/Model/BugsModel';
+import { Bug } from '../../../../../../API/Model/BugsModel';
 
 AccessibilityModule(Highcharts);
 

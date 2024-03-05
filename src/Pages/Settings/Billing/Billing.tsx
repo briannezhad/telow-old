@@ -7,6 +7,7 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import CheckoutForm from './CheckoutForm/CheckoutForm';
 import PaymentMethods from './PaymentMethods/PaymentMethods';
 import AccountBalance from './AccountBalance/AccountBalance';
+import SubscriptionDetails from './SubscriptionDetails/SubscriptionDetails';
 
 interface BillingProps {}
 
@@ -66,6 +67,12 @@ const Billing: FC<BillingProps> = () => {
           <AccountBalance customer={stripeCustomer} />
           <Divider my={6} />
           <PaymentMethods />
+        </Box>
+      </GridItem>
+      <GridItem colSpan={{ base: 12, md: 9 }}>
+        <Divider my={9} />
+        <Box>
+          <SubscriptionDetails />
         </Box>
       </GridItem>
     </Grid>
