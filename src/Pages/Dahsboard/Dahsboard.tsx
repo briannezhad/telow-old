@@ -42,6 +42,7 @@ import { Bug } from '../../API/Model/BugsModel';
 import Connects from './Instance/Connects/Connects';
 import Chat from './Instance/Chat/Chat';
 import InstanceCard from './InstanceCard/InstanceCard';
+import ChatHistory from './Instance/Chat/ChatHistory/ChatHistory';
 
 interface DashboardProps {}
 

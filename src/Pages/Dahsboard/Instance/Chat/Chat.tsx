@@ -11,23 +11,22 @@ import {
   Avatar,
 } from '@chatscope/chat-ui-kit-react';
 import './Chat.scss';
-import { Box, Grid, GridItem } from '@chakra-ui/react';
+import { Box, Button, Grid, GridItem } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
 import { Assistant } from 'openai/resources/beta/assistants/assistants';
 import { Thread } from 'openai/resources/beta/threads/threads';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
 import moment from 'moment';
+import { IoAdd } from 'react-icons/io5';
 import { Instances } from '../../../../API/Model/InstancesModel';
 import TelowLogoGreen from '../../../../Assets/images/square-icon-logo-green-background.jpg';
-import {
-  CreateChatsQuery,
-  UpdateChatsQuery,
-} from '../../../../API/GraphQL/ChatsGraphQL';
+
 import { GetInstancesQuery } from '../../../../API/GraphQL/InstancesGraphQL';
 import {
   CreateAssistantQuery,
   DeleteAssistantByInstanceId,
+  UpdateAssistantMessageQuery,
 } from '../../../../API/GraphQL/OpenAIAssistantsGraphQL';
 import { useOpenAI } from '../../../../Contexts/OpenAIContext';
 import Prompts from './Includes/Prompts';
@@ -36,7 +35,7 @@ import {
   queryGoogleAnalytics,
   useGetSingleInstance,
 } from './Includes/AIFunctions';
-import useGetGAConnect from '../../../../API/Hooks/Connects/GAHook';
+import { useGetGAConnect } from '../../../../API/Hooks/Connects/GAHook';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -50,15 +49,15 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     sentTime: String(Date.now()),
     direction: 'incoming', // Assuming 'Telow' is the sender
   };
-  const instanceStoredMessages: [] = instance?.chats[0]
-    ? JSON.parse(instance?.chats[0].messages as string)
-    : [];
+  const instanceStoredMessages: MessageModel[] = JSON.parse(
+    (instance?.openai_assistants[0]?.messages as unknown as string) || '[]'
+  );
+
   const [messages, setMessages] = useState<MessageModel[]>([
     ...instanceStoredMessages,
   ]);
   const [isTyping, setIsTyping] = useState(false);
-  const [createMessage] = useMutation(CreateChatsQuery);
-  const [updateMessages] = useMutation(UpdateChatsQuery);
+  const [updateAssistantMessages] = useMutation(UpdateAssistantMessageQuery);
   const [createNewAssistant] = useMutation(CreateAssistantQuery);
   const [deleteExistingAssistantByInstanceId] = useMutation(
     DeleteAssistantByInstanceId
@@ -69,7 +68,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const openai = useOpenAI();
   const getSingleInstance = useGetSingleInstance(instance?.id as string);
   const messageListRef = useRef<HTMLDivElement>(null);
-  const getGAConnects = useGetGAConnect();
+  const getGAConnects = useGetGAConnect(instance!.id);
 
   /**
    * Assistant & Thread
@@ -295,33 +294,14 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                 setIsTyping(false);
                 const messagesJson = JSON.stringify(response);
 
-                if (messages.length > 1) {
-                  try {
-                    await updateMessages({
-                      variables: {
-                        instance_id: instance?.id,
-                        user_id: user?.id,
-                        messages: messagesJson,
-                      },
-                      refetchQueries: [{ query: GetInstancesQuery }],
-                    });
-                  } catch (error) {
-                    console.error(error);
-                  }
-                } else {
-                  try {
-                    await createMessage({
-                      variables: {
-                        messages: messagesJson,
-                        instance_id: instance?.id,
-                        user_id: user?.id,
-                      },
-                      refetchQueries: [{ query: GetInstancesQuery }],
-                    });
-                  } catch (error) {
-                    console.log(error);
-                  }
-                }
+                await updateAssistantMessages({
+                  variables: {
+                    messages: messagesJson,
+                    instance_id: instance?.id,
+                    user_id: user?.id,
+                  },
+                  refetchQueries: [{ query: GetInstancesQuery }],
+                });
               }
             });
         });
@@ -344,11 +324,11 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   useEffect(() => {
     setMessages([...instanceStoredMessages]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [instance?.chats[0]]); // Re-run this effect if selectedInstance.id changes
+  }, [instance?.openai_assistants[0]]); // Re-run this effect if selectedInstance.id changes
 
   return (
     <Grid templateColumns="repeat(12, 1fr)" height="100%">
-      <GridItem colSpan={12} borderRight="1px solid #292929">
+      <GridItem colSpan={12}>
         <MainContainer>
           <ChatContainer className="MainContainer">
             <MessageList
@@ -416,7 +396,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               onSend={handleSend}
             />
           </ChatContainer>
-          {/* <Button
+          <Button
             color="white"
             position="absolute"
             right={5}
@@ -424,11 +404,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             borderRadius="full"
             background="#262626"
             zIndex={1}
-            onClick={addNewChat}
             _hover={{ background: '#292929' }}
           >
             <IoAdd size={15} />
-          </Button> */}
+          </Button>
         </MainContainer>
       </GridItem>
     </Grid>

@@ -73,7 +73,9 @@ const DeleteInstance: FC<DeleteInstanceProps> = () => {
 
   return (
     <>
-      <Text as="b">Delete Instance</Text>
+      <Text color="gray.400" as="b">
+        Delete Instance
+      </Text>
       <Text color="gray.400">
         Once your instance is cancelled, it will not be available to view.
       </Text>

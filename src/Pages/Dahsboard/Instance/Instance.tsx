@@ -1,19 +1,32 @@
 import { FC } from 'react';
 import './Instance.scss';
-import { PiBrainThin, PiGear } from 'react-icons/pi';
+import { PiBrainLight, PiGear } from 'react-icons/pi';
+import { IoAddSharp } from 'react-icons/io5';
+import { RiHistoryFill } from 'react-icons/ri';
+
 import { Outlet } from 'react-router-dom';
-import { Box, Grid, GridItem, Spinner } from '@chakra-ui/react';
+import { As, Box, Grid, GridItem, Spinner } from '@chakra-ui/react';
 import MenuSidebar from '../../../Shared/SideMenu/SideMenu';
 import useActiveInstanceStore from '../../../States/instancesStore';
+import ChatHistory from './Chat/ChatHistory/ChatHistory';
 
 interface InstanceProps {}
 
+interface MenuItem {
+  name: string;
+  icon: As;
+  route: string;
+  handler: () => void;
+  external?: boolean;
+  popoverComponent?: JSX.Element;
+}
+
 const Instance: FC<InstanceProps> = () => {
   const activeInstance = useActiveInstanceStore((state) => state.instance);
-  const menu = [
+  const menu: MenuItem[] = [
     {
       name: 'Chat',
-      icon: PiBrainThin,
+      icon: PiBrainLight,
       route: `chat`,
       handler: () => {},
       external: true,
@@ -25,10 +38,18 @@ const Instance: FC<InstanceProps> = () => {
       handler: () => {},
       external: true,
     },
+    {
+      name: 'History',
+      icon: RiHistoryFill,
+      route: '',
+      handler: () => {},
+      popoverComponent: <ChatHistory instance={activeInstance} />,
+      external: true,
+    },
   ];
 
   return (
-    <Box>
+    <Box borderRight="1px solid #292929">
       <Grid templateColumns="repeat(24, 1fr)" background="#131313">
         {activeInstance ? (
           <GridItem

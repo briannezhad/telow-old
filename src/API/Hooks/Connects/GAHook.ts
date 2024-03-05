@@ -62,5 +62,3 @@ export const useCreateGAConnect = () => {
     return data.insert_ga_connects.returning[0];
   };
 };
-
-export default useGetGAConnect;

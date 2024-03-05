@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, ReactElement } from 'react';
 import './SideMenu.scss';
 import {
   As,
@@ -20,9 +20,10 @@ import MenuItemNotification from './Notifications/MenuItemNotification/MenuItemN
 interface MenuItem {
   name: string;
   icon: As;
-  route: string;
+  route?: string;
   handler: () => void;
   external?: boolean;
+  popoverComponent?: JSX.Element;
 }
 
 interface MenuSidebarProps {
@@ -45,16 +46,24 @@ const MenuSidebar: FC<MenuSidebarProps> = ({
   enablePopover,
 }) => {
   const renderLink = (item: MenuItem) => {
-    return item.external ? (
-      <a href={item.route} target="_blank" rel="noopener noreferrer">
+    if (item.route) {
+      return item.external ? (
+        <a href={item.route} target="_blank" rel="noopener noreferrer">
+          <ListIcon as={item.icon} fontSize="22px" />
+          <VisuallyHidden>{item.name}</VisuallyHidden>
+        </a>
+      ) : (
+        <NavLink to={item.route}>
+          <ListIcon as={item.icon} fontSize="22px" />
+          <VisuallyHidden>{item.name}</VisuallyHidden>
+        </NavLink>
+      );
+    }
+    return (
+      <span>
         <ListIcon as={item.icon} fontSize="22px" />
         <VisuallyHidden>{item.name}</VisuallyHidden>
-      </a>
-    ) : (
-      <NavLink to={item.route}>
-        <ListIcon as={item.icon} fontSize="22px" />
-        <VisuallyHidden>{item.name}</VisuallyHidden>
-      </NavLink>
+      </span>
     );
   };
 
@@ -65,23 +74,38 @@ const MenuSidebar: FC<MenuSidebarProps> = ({
         gap={7}
         justifyContent="space-between"
       >
-        {/* {notificationMenu && <MenuItemNotification popover />} */}
-
         {menuItems &&
           menuItems.map((item) => {
             return (
               <Popover key={item.name} trigger="hover" placement="right">
                 <PopoverTrigger>
                   <ListItem onClick={item.handler} cursor="pointer">
-                    <NavLink to={item.route}>
+                    {item.route ? (
+                      <NavLink to={item.route}>
+                        <ListIcon margin={0} as={item.icon} fontSize="22px" />
+                      </NavLink>
+                    ) : (
                       <ListIcon margin={0} as={item.icon} fontSize="22px" />
-                    </NavLink>
+                    )}
                   </ListItem>
                 </PopoverTrigger>
                 {enablePopover && (
                   <PopoverContent>
                     <PopoverArrow />
                     <PopoverBody>{item.name}</PopoverBody>
+                  </PopoverContent>
+                )}
+                {item.popoverComponent && (
+                  <PopoverContent borderColor="black">
+                    <PopoverArrow
+                      bg="black"
+                      border="black"
+                      boxShadow="-1px -1px 1px 0 black !important"
+                    />
+                    <PopoverBody background="#000">
+                      {React.isValidElement(item.popoverComponent) &&
+                        item.popoverComponent}
+                    </PopoverBody>
                   </PopoverContent>
                 )}
               </Popover>

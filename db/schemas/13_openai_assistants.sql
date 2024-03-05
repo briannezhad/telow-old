@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS public.openai_assistants
     instance_id uuid NOT NULL,
     user_id text COLLATE pg_catalog."default",
     thread json,
+    messages json,
     CONSTRAINT openai_assistants_pkey PRIMARY KEY (id),
     CONSTRAINT openai_assistants_instance_id_fkey FOREIGN KEY (instance_id)
         REFERENCES public.instances (id) MATCH SIMPLE

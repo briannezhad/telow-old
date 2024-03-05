@@ -1,3 +1,5 @@
+import { MessageModel } from '@chatscope/chat-ui-kit-react';
+
 export interface OpenAIAssistant {
   id: string;
   assistant: any;
@@ -6,4 +8,5 @@ export interface OpenAIAssistant {
   created_at: string;
   instance_id: string;
   user_id: string;
+  messages: MessageModel[];
 }

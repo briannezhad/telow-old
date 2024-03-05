@@ -59,7 +59,7 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
     return instances.filter((instance: { domain: string }) =>
       instance.domain.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  }, [searchTerm]);
+  }, [instances, searchTerm]);
 
   return (
     <>

@@ -6,7 +6,8 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { gapi } from 'gapi-script';
 import axios, { AxiosResponse } from 'axios';
-import useGetGAConnect, {
+import {
+  useGetGAConnect,
   useCreateGAConnect,
   useUpdateViewIdGAConnect,
   useUpdateRefreshTokendGAConnect,

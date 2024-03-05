@@ -37,8 +37,8 @@ const InstanceSettings: FC<InstanceSettingsProps> = () => {
     });
   };
   return (
-    <Box p="25px" pl={90} background="white" height="100%">
-      <Heading size="sm" mb={3}>
+    <Box p="25px" pl={90} height="100%">
+      <Heading size="sm" mb={3} color="gray.400">
         Instance ID:
       </Heading>
       <ButtonGroup
@@ -47,15 +47,23 @@ const InstanceSettings: FC<InstanceSettingsProps> = () => {
         variant="outline"
         onClick={InstanceIDCopied}
       >
-        <Button fontSize={13} fontWeight="400" fontFamily="monospace">
+        <Button
+          color="gray.400"
+          fontSize={13}
+          fontWeight="400"
+          borderColor="gray.400"
+          fontFamily="monospace"
+        >
           {value}
         </Button>
         <IconButton
+          borderColor="gray.400"
           aria-label="Add to friends"
+          color="#fff"
           icon={hasCopied ? <IoClipboard /> : <IoClipboardOutline />}
         />
       </ButtonGroup>
-      <Divider my={9} />
+      <Divider borderColor="black" my={9} />
       <Grid templateColumns="repeat(12, 1fr)">
         <GridItem colSpan={{ base: 12, md: 6 }}>
           <DeleteInstance />
