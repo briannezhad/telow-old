@@ -26,14 +26,6 @@ export const GetInstancesQuery = gql`
         resolved
         id
       }
-      chats {
-        instance_id
-        messages
-        user_id
-        updated_at
-        created_at
-        id
-      }
       openai_assistants {
         id
         assistant
@@ -76,14 +68,6 @@ export const GetSingleInstanceQuery = gql`
         language
         resolved
         note
-      }
-      chats {
-        instance_id
-        messages
-        user_id
-        updated_at
-        created_at
-        id
       }
       openai_assistants {
         id

@@ -20,13 +20,6 @@ array_relationships:
         table:
           name: bugs
           schema: public
-  - name: chats
-    using:
-      foreign_key_constraint_on:
-        column: instance_id
-        table:
-          name: chats
-          schema: public
   - name: ga_connects
     using:
       foreign_key_constraint_on:

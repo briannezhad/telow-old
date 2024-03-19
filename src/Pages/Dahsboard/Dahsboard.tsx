@@ -36,13 +36,9 @@ import Rocket from '../../Assets/lotties/Rocket.json';
 import MenuSidebar from '../../Shared/SideMenu/SideMenu';
 import Instance from './Instance/Instance';
 import InstanceSettings from './Instance/InstanceSettings/InstanceSettings';
-import DataPoints from './Instance/Widgets/Telow/DataPoints/DataPoints';
-import HistoryChart from './Instance/Widgets/Telow/HistoryChart/HistoryChart';
-import { Bug } from '../../API/Model/BugsModel';
 import Connects from './Instance/Connects/Connects';
 import Chat from './Instance/Chat/Chat';
 import InstanceCard from './InstanceCard/InstanceCard';
-import ChatHistory from './Instance/Chat/ChatHistory/ChatHistory';
 
 interface DashboardProps {}
 
@@ -230,15 +226,9 @@ const Dashboard: FC<DashboardProps> = () => {
               )}
             </GridItem>
             {instances && instances?.length > 0 && selectedInstance && (
-              <>
-                <Box mt={5}>
-                  <DataPoints instance={selectedInstance} />
-                </Box>
-                <Divider mt={8} />
-                <Box mt={5}>
-                  <Connects instance={selectedInstance} />
-                </Box>
-              </>
+              <Box mt={5}>
+                <Connects instance={selectedInstance} />
+              </Box>
             )}
           </GridItem>
 
@@ -258,13 +248,7 @@ const Dashboard: FC<DashboardProps> = () => {
               </GridItem>
               <GridItem colSpan={{ base: 5 }} background="#131313">
                 {instances && instances?.length > 0 && selectedInstance && (
-                  <>
-                    <Box mt={5}>
-                      <HistoryChart
-                        data={selectedInstance?.bugs as unknown as Bug[]}
-                      />
-                    </Box>
-                  </>
+                  <Box mt={5}>d</Box>
                 )}
               </GridItem>
             </>

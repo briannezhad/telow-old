@@ -101,31 +101,19 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
               <Text fontWeight={700} fontSize={14}>
                 {instance.domain}
               </Text>
-              <Text
-                alignItems="center"
-                fontWeight={700}
-                fontSize={14}
-                display="flex"
-                mt={1}
-              >
-                <IoBugOutline />
-                <Box ml={1}>
-                  {numeral(instance.bugs.length).format('0.00a')}
-                </Box>
-              </Text>
             </CardBody>
-            <CardFooter pt={1}>
-              <SimpleGrid>
-                {instance.ga_connect && (
+            {instance.ga_connect && (
+              <CardFooter pt={1}>
+                <SimpleGrid>
                   <Image
                     src={GoogleAnalyticsIcon}
                     width="15px"
                     height="15px"
                     mr={3}
                   />
-                )}
-              </SimpleGrid>
-            </CardFooter>
+                </SimpleGrid>
+              </CardFooter>
+            )}
           </Card>
         ))}
       </div>
