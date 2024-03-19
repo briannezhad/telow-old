@@ -54,12 +54,17 @@ export const CreateAssistantQuery = gql`
 
 export const UpdateAssistantMessageQuery = gql`
   mutation UpdateAssistantMessages(
+    $id: uuid!
     $user_id: String!
     $instance_id: uuid!
     $messages: json!
   ) {
     update_openai_assistants(
-      where: { user_id: { _eq: $user_id }, instance_id: { _eq: $instance_id } }
+      where: {
+        user_id: { _eq: $user_id }
+        instance_id: { _eq: $instance_id }
+        id: { _eq: $id }
+      }
       _set: { messages: $messages }
     ) {
       returning {

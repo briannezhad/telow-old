@@ -36,6 +36,7 @@ import {
   useGetSingleInstance,
 } from './Includes/AIFunctions';
 import { useGetGAConnect } from '../../../../API/Hooks/Connects/GAHook';
+import { OpenAIAssistant } from '../../../../API/Model/OpenAIAssistantModel';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -49,13 +50,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     sentTime: String(Date.now()),
     direction: 'incoming', // Assuming 'Telow' is the sender
   };
-  const instanceStoredMessages: MessageModel[] = JSON.parse(
-    (instance?.openai_assistants[0]?.messages as unknown as string) || '[]'
-  );
-
-  const [messages, setMessages] = useState<MessageModel[]>([
-    ...instanceStoredMessages,
-  ]);
+  const [messages, setMessages] = useState<MessageModel[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const [updateAssistantMessages] = useMutation(UpdateAssistantMessageQuery);
   const [createNewAssistant] = useMutation(CreateAssistantQuery);
@@ -63,6 +58,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     DeleteAssistantByInstanceId
   );
   const { user } = useAuthorizer();
+  const [activeAssistant, setActiveAssistant] = useState<OpenAIAssistant>();
   const [assistant, setAssistant] = useState<Assistant>();
   const [thread, setThread] = useState<Thread>();
   const openai = useOpenAI();
@@ -110,61 +106,71 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   );
 
   const hasCreatedAssistant = useRef(false);
+  /* eslint-disable */
+  const createAssistantAndThread = async (_instance: Instances) => {
+    if (!_instance) return;
+    hasCreatedAssistant.current = true;
+    const currentFormattedDate = formatDate(new Date());
+
+    setMessages([]);
+
+    try {
+      const newAssistant = await openai.beta.assistants.create({
+        name: `${_instance.id}:${_instance.domain}:${currentFormattedDate}`,
+        description: `Domain: ${_instance.domain} - Instance ID: ${_instance.id}`,
+        instructions: Prompts(),
+        tools: Tools,
+        model: 'gpt-3.5-turbo',
+      });
+
+      setAssistant(newAssistant);
+
+      const nThread = await openai.beta.threads.create();
+      setThread(nThread);
+
+      await createNewAssistant({
+        variables: {
+          instance_id: _instance.id,
+          user_id: user?.id,
+          assistant: newAssistant,
+          thread: nThread,
+        },
+        refetchQueries: [{ query: GetInstancesQuery }],
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  /* eslint-enable */
+
   const initAssistant = useCallback(async () => {
     if (instance?.openai_assistants && instance.openai_assistants.length > 0) {
-      const lastAssistant = instance.openai_assistants[0];
+      const sortedAssistants = [...instance.openai_assistants].sort((a, b) => {
+        return (
+          new Date(b.assistant.created_at).getTime() -
+          new Date(a.assistant.created_at).getTime()
+        );
+      });
+
+      const lastAssistant = sortedAssistants[0];
+      setActiveAssistant(lastAssistant);
       setAssistant(lastAssistant.assistant);
       setThread(lastAssistant.thread);
+
       if (isAssistantOutdated(lastAssistant as unknown as Assistant)) {
         await openai.beta.assistants.del(lastAssistant.assistant.id);
         await deleteInstanceOldAssistant(instance.id);
+        createAssistantAndThread(instance);
       }
     } else if (!assistant && !hasCreatedAssistant.current) {
-      hasCreatedAssistant.current = true;
-      if (!instance) {
-        throw new Error('Instance is undefined');
-      }
-      const currentFormattedDate = formatDate(new Date());
-      try {
-        await openai.beta.assistants
-          .create({
-            name: `Assistant:${instance.domain}:${currentFormattedDate}`,
-            description: `Domain: ${instance.domain} - Instance ID: ${instance.id}`,
-            instructions: Prompts(),
-            tools: Tools,
-            model: 'gpt-3.5-turbo',
-          })
-          .then(async (newAssistant) => {
-            setAssistant(newAssistant);
-            try {
-              const nThread = await openai.beta.threads.create();
-              setThread(nThread);
-              await createNewAssistant({
-                variables: {
-                  instance_id: instance.id,
-                  user_id: user?.id,
-                  assistant: newAssistant,
-                  thread: nThread,
-                },
-                refetchQueries: [{ query: GetInstancesQuery }],
-              });
-            } catch (error) {
-              console.error(error);
-            }
-          });
-      } catch (error) {
-        console.error(error);
-        throw error;
-      }
+      if (instance) createAssistantAndThread(instance);
     }
   }, [
     assistant,
-    createNewAssistant,
+    createAssistantAndThread,
     deleteInstanceOldAssistant,
     instance,
     openai.beta.assistants,
-    openai.beta.threads,
-    user?.id,
   ]);
 
   useEffect(() => {
@@ -172,6 +178,12 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       initAssistant();
     }
   }, [initAssistant, instance]);
+
+  useEffect(() => {
+    setMessages(
+      JSON.parse((activeAssistant?.messages as unknown as string) || '[]')
+    );
+  }, [activeAssistant]);
 
   /**
    * Messaging
@@ -191,7 +203,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
     try {
       await openai.beta.threads.messages
-        .create(instance?.openai_assistants[0].thread.id, {
+        .create(thread!.id, {
           role: 'user',
           content: message as string,
         })
@@ -296,6 +308,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
                 await updateAssistantMessages({
                   variables: {
+                    id: activeAssistant!.id,
                     messages: messagesJson,
                     instance_id: instance?.id,
                     user_id: user?.id,
@@ -320,11 +333,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       messageListElement.scrollTop = messageListElement.scrollHeight;
     }
   }, [messages]);
-
-  useEffect(() => {
-    setMessages([...instanceStoredMessages]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [instance?.openai_assistants[0]]); // Re-run this effect if selectedInstance.id changes
 
   return (
     <Grid templateColumns="repeat(12, 1fr)" height="100%">
@@ -405,6 +413,13 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             background="#262626"
             zIndex={1}
             _hover={{ background: '#292929' }}
+            onClick={() => {
+              if (instance) {
+                createAssistantAndThread(instance).catch(console.error);
+              } else {
+                console.error('Instance is undefined or not selected.');
+              }
+            }}
           >
             <IoAdd size={15} />
           </Button>
