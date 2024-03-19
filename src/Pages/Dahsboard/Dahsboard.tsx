@@ -181,7 +181,7 @@ const Dashboard: FC<DashboardProps> = () => {
                 {
                   name: 'Documentation',
                   icon: HiOutlineDocumentText,
-                  route: 'https://docs.telow.com/s/start',
+                  route: 'https://docs.telow.com',
                   handler: () => {},
                   external: true,
                 },

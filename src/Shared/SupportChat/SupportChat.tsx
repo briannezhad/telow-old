@@ -89,7 +89,7 @@ const SupportChat: FC<SupportChatProps> = ({ user }) => {
       });
 
       (function (d: any, t: any) {
-        const BASE_URL = 'https://support.telow.com';
+        const BASE_URL = 'https://agent.telow.com';
         const g = d.createElement(t);
         const s = d.getElementsByTagName(t)[0];
         g.src = `${BASE_URL}/packs/js/sdk.js`;
