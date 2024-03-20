@@ -39,6 +39,7 @@ import InstanceSettings from './Instance/InstanceSettings/InstanceSettings';
 import Connects from './Instance/Connects/Connects';
 import Chat from './Instance/Chat/Chat';
 import InstanceCard from './InstanceCard/InstanceCard';
+import Widgets from './Instance/Widgets/Widgets';
 
 interface DashboardProps {}
 
@@ -248,7 +249,7 @@ const Dashboard: FC<DashboardProps> = () => {
               </GridItem>
               <GridItem colSpan={{ base: 5 }} background="#131313">
                 {instances && instances?.length > 0 && selectedInstance && (
-                  <Box mt={5}>d</Box>
+                  <Widgets instance={selectedInstance} />
                 )}
               </GridItem>
             </>

@@ -1,47 +1,10 @@
 import { AssistantCreateParams } from 'openai/resources/beta/assistants/assistants';
+import GA from './AI:Tools/GA';
+import Instance from './AI:Tools/Instance';
 
 const Tools: (
   | AssistantCreateParams.AssistantToolsCode
   | AssistantCreateParams.AssistantToolsFunction
-)[] = [
-  {
-    type: 'function',
-    function: {
-      name: 'instance',
-      description: 'Get Instance Information',
-      parameters: {
-        type: 'object',
-        properties: {
-          instance: {
-            type: 'string',
-            description: 'A unique identifier for the instance.',
-          },
-          bugs: {
-            type: 'string',
-            description: 'List of reported items.',
-          },
-        },
-        required: ['instance'],
-      },
-    },
-  },
-  {
-    type: 'function',
-    function: {
-      name: 'google_analytics',
-      description: 'Google Analytics Information',
-      parameters: {
-        type: 'object',
-        properties: {
-          google_analytics: {
-            type: 'string',
-            description: 'Google Analytics information.',
-          },
-        },
-        required: ['ga_connect'],
-      },
-    },
-  },
-];
+)[] = [Instance(), GA()];
 
 export default Tools;

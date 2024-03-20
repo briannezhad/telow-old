@@ -31,12 +31,12 @@ import {
 import { useOpenAI } from '../../../../Contexts/OpenAIContext';
 import Prompts from './Includes/Prompts';
 import Tools from './Includes/Tools';
-import {
-  queryGoogleAnalytics,
-  useGetSingleInstance,
-} from './Includes/AIFunctions';
+
 import { useGetGAConnect } from '../../../../API/Hooks/Connects/GAHook';
 import { OpenAIAssistant } from '../../../../API/Model/OpenAIAssistantModel';
+
+import queryGoogleAnalytics from './Includes/AI:Functions/GA';
+import useGetSingleInstance from './Includes/AI:Functions/Instance';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -190,6 +190,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
    */
 
   const handleSend = async (message: string) => {
+    if (!thread || !assistant) return;
     setIsTyping(true);
     const newMessage: MessageModel = {
       position: 'last',

@@ -1,25 +1,5 @@
 import axios, { AxiosResponse } from 'axios';
-import useApolloClient from '../../../../../Service/Apollo';
-import { GetSingleInstanceQuery } from '../../../../../API/GraphQL/InstancesGraphQL';
-import { GAConnect } from '../../../../../API/Model/Connects/GAModel';
-
-/**
- * Instance Information Query
- * @param id
- * @returns
- */
-const useGetSingleInstance = async (id?: string): Promise<string> => {
-  const apolloClient = useApolloClient();
-  try {
-    const { data } = await apolloClient.query({
-      query: GetSingleInstanceQuery,
-      variables: { id },
-    });
-    return JSON.stringify(data?.instances[0]);
-  } catch (error) {
-    return error as string;
-  }
-};
+import { GAConnect } from '../../../../../../API/Model/Connects/GAModel';
 
 /**
  * Goolge Analytics API Query
@@ -58,15 +38,10 @@ const queryGoogleAnalytics = async (gaConnect: GAConnect): Promise<string> => {
             method: 'POST',
             path: `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
             body: JSON.stringify({
-              dateRanges: [{ startDate: '90daysAgo', endDate: 'today' }],
-              dimensions: [
-                { name: 'date' },
-                { name: 'hour' },
-                { name: 'minute' },
-              ],
+              dateRanges: [{ startDate: '360daysAgo', endDate: 'today' }],
+              dimensions: [{ name: 'country' }],
               metrics: [
                 { name: 'activeUsers' },
-                { name: 'newUsers' },
                 { name: 'sessions' },
                 { name: 'bounceRate' },
               ],
@@ -74,7 +49,7 @@ const queryGoogleAnalytics = async (gaConnect: GAConnect): Promise<string> => {
           })
           .then(
             (gaResponse) => {
-              console.log(gaResponse);
+              console.log(JSON.stringify(gaResponse.result));
               return JSON.stringify(gaResponse.result);
             },
             (error) => {
@@ -91,4 +66,4 @@ const queryGoogleAnalytics = async (gaConnect: GAConnect): Promise<string> => {
   return 'Success';
 };
 
-export { useGetSingleInstance, queryGoogleAnalytics };
+export default queryGoogleAnalytics;
