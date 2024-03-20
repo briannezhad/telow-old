@@ -4,28 +4,40 @@ const GA = (): AssistantCreateParams.AssistantToolsFunction => {
   return {
     type: 'function',
     function: {
-      name: 'google_analytics',
-      description: 'return google analytics (GA) data for the given view id.',
+      name: 'query_google_analytics',
+      description:
+        'Return Google Analytics (GA) data base on metrics and dimensions with option of date range, Google Analytics (GA) emphasizes events and user engagement metrics, providing a more granular view of user interactions.',
       parameters: {
         type: 'object',
         properties: {
-          activeUsers: {
-            type: 'string',
+          metrics: {
+            type: 'array',
+            items: {
+              type: 'string',
+            },
             description:
-              'The number of distinct users who visited your site or app.',
+              'Metrics are quantitative measurements. The metric Sessions is the total number of sessions. The metric Pages/Session is the average number of pages viewed per session, e.g. "activeUsers", "totalRevenue" to retrieve. Valid Metrics (API Name) can be found at https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#metrics',
           },
-          sessions: {
-            type: 'string',
+          dimensions: {
+            type: 'array',
+            items: {
+              type: 'string',
+            },
             description:
-              'The number of app screens or web pages your users viewed per session. Repeated views of a single page or screen are counted. (screen_view + page_view events) / sessions.',
+              'Dimensions are attributes of data. For example, the dimension City indicates the city, for example, "Paris" or "New York", from which a session originates. The dimension Page indicates the URL of a page that is viewed. Valid Dimensions (API Name) can be found at https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#dimensions.',
           },
-          bounceRate: {
+          startDate: {
             type: 'string',
             description:
-              'The percentage of sessions that were not engaged ((Sessions Minus Engaged sessions) divided by Sessions). This metric is returned as a fraction; for example, 0.2761 means 27.61% of sessions were bounces.',
+              'The start date for fetching analytics data (YYYY-MM-DD).',
+          },
+          endDate: {
+            type: 'string',
+            description:
+              'The end date for fetching analytics data (YYYY-MM-DD).',
           },
         },
-        required: ['google_analytics'],
+        required: ['dimensions', 'metrics'],
       },
     },
   };

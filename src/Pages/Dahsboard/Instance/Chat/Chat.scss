@@ -41,7 +41,7 @@
 }
 .cs-message-list .cs-message.cs-message--outgoing,
 .cs-message-list .cs-message-group.cs-message-group--outgoing {
-  background: #181818;
+  background: #0d1117;
 }
 
 .cs-message-list .cs-typing-indicator {
@@ -99,6 +99,7 @@
 .cs-message--incoming {
   .cs-message__content-wrapper {
     margin-left: 20px !important;
+    width: 85%;
   }
   .cs-message__content {
     border: 0px solid #dddddd !important;
@@ -134,7 +135,7 @@
 .cs-chat-container .cs-message-input,
 .MainContainer .cs-message-list,
 .cs-main-container .cs-chat-container {
-  background: #131313;
+  background: #0d1117;
 }
 .cs-main-container {
   border: solid 0px #d1dbe3;

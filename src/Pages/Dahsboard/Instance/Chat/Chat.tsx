@@ -21,7 +21,6 @@ import moment from 'moment';
 import { IoAdd } from 'react-icons/io5';
 import { Instances } from '../../../../API/Model/InstancesModel';
 import TelowLogoGreen from '../../../../Assets/images/square-icon-logo-green-background.jpg';
-
 import { GetInstancesQuery } from '../../../../API/GraphQL/InstancesGraphQL';
 import {
   CreateAssistantQuery,
@@ -31,10 +30,14 @@ import {
 import { useOpenAI } from '../../../../Contexts/OpenAIContext';
 import Prompts from './Includes/Prompts';
 import Tools from './Includes/Tools';
+import MarkdownRenderer from './Includes/Markdown/Markdown';
 
 import { useGetGAConnect } from '../../../../API/Hooks/Connects/GAHook';
 import { OpenAIAssistant } from '../../../../API/Model/OpenAIAssistantModel';
 
+/**
+ * Functions
+ */
 import queryGoogleAnalytics from './Includes/AI:Functions/GA';
 import useGetSingleInstance from './Includes/AI:Functions/Instance';
 
@@ -62,9 +65,14 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [assistant, setAssistant] = useState<Assistant>();
   const [thread, setThread] = useState<Thread>();
   const openai = useOpenAI();
-  const getSingleInstance = useGetSingleInstance(instance?.id as string);
   const messageListRef = useRef<HTMLDivElement>(null);
-  const getGAConnects = useGetGAConnect(instance!.id);
+  const gaConnects = useGetGAConnect(instance!.id);
+
+  /**
+   * Function Init
+   */
+
+  const getSingleInstance = useGetSingleInstance(instance?.id as string);
 
   /**
    * Assistant & Thread
@@ -244,6 +252,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                     nRun.required_action.submit_tool_outputs.tool_calls;
                   /* eslint-disable */
                   toolCalls.forEach(async (tool_call) => {
+                    /**
+                     * Function Available in Telow AI
+                     */
+
                     switch (tool_call.function.name) {
                       case 'instance':
                         await openai.beta.threads.runs.submitToolOutputs(
@@ -259,7 +271,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                           }
                         );
                         break;
-                      case 'google_analytics':
+                      case 'query_google_analytics':
                         await openai.beta.threads.runs.submitToolOutputs(
                           rThread!.id,
                           nRun!.id,
@@ -267,8 +279,11 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                             tool_outputs: [
                               {
                                 tool_call_id: tool_call.id,
-                                output:
-                                  await queryGoogleAnalytics(getGAConnects),
+                                output: await queryGoogleAnalytics(
+                                  gaConnects,
+                                  ['sessions'],
+                                  ['city', 'date', 'fullPageUrl']
+                                ),
                               },
                             ],
                           }
@@ -385,7 +400,9 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                       )}
 
                       <Message.CustomContent>
-                        {message.message ? message.message : ''}
+                        <MarkdownRenderer
+                          markdownText={message.message ? message.message : ''}
+                        />
                       </Message.CustomContent>
                       <Message.Footer>
                         {message.sentTime

@@ -27,7 +27,7 @@ const GAConnectWidget: FC = () => {
       .then(
         (response) => {
           setGAData(response.result);
-          //   console.log(response.result);
+          // console.log(response.result);
         },
         (error) => {
           console.error(error);

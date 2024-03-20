@@ -162,6 +162,7 @@ const Dashboard: FC<DashboardProps> = () => {
           templateColumns="repeat(24, 1fr)"
           height="96.2vh"
           style={{ backgroundColor: '#FFFFFF' }}
+          overflow="hidden"
         >
           <GridItem
             colSpan={{ base: 24, md: 1 }}

@@ -1,7 +1,6 @@
 import { FC } from 'react';
 import './Instance.scss';
 import { PiBrainLight, PiGear } from 'react-icons/pi';
-import { IoAddSharp } from 'react-icons/io5';
 import { RiHistoryFill } from 'react-icons/ri';
 
 import { Outlet } from 'react-router-dom';
