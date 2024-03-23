@@ -37,7 +37,7 @@ const GA = (): AssistantCreateParams.AssistantToolsFunction => {
               'The end date for fetching analytics data (YYYY-MM-DD).',
           },
         },
-        required: ['dimensions', 'metrics'],
+        required: ['metrics', 'dimensions'],
       },
     },
   };

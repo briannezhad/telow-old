@@ -6,19 +6,6 @@ import { anOldHope } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 import 'github-markdown-css';
 import './Markdown.scss';
 
-const renderers = {
-  code: ({ language, value }: { language: string; value: string }) => {
-    return (
-      <SyntaxHighlighter
-        wrapLines={true} 
-        style={anOldHope}
-        language={language}
-        children={value}
-      />
-    );
-  },
-};
-
 interface MarkdownRendererProps {
   markdownText: string;
 }
