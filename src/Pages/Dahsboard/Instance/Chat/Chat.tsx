@@ -128,7 +128,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         description: `Domain: ${_instance.domain} - Instance ID: ${_instance.id}`,
         instructions: Prompts(),
         tools: Tools,
-        model: 'gpt-3.5-turbo',
+        model: 'gpt-3.5-turbo-16k',
       });
 
       setAssistant(newAssistant);
@@ -223,7 +223,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             });
 
             while (nRun!.status !== 'completed' && nRun!.status !== 'requires_action') {
-                await new Promise(resolve => setTimeout(resolve, 500));
+                await new Promise(resolve => setTimeout(resolve, 1000));
                 nRun = await openai.beta.threads.runs.retrieve(rThread!.id, nRun!.id);
             }
 
@@ -256,7 +256,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
             // Continuation of your existing code to handle the response...
             while (nRun!.status !== 'completed') {
-                await new Promise(resolve => setTimeout(resolve, 500));
+                await new Promise(resolve => setTimeout(resolve, 1000));
                 nRun = await openai.beta.threads.runs.retrieve(rThread!.id, nRun!.id);
             }
 
@@ -299,149 +299,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         setIsTyping(false);
     }
 };
-
-
-  // const handleSend = async (message: string) => {
-  //   if (!thread || !assistant) return;
-  //   setIsTyping(true);
-  //   const newMessage: MessageModel = {
-  //     position: 'last',
-  //     message,
-  //     sender: user?.id,
-  //     sentTime: String(Number(Date.now())),
-  //     direction: 'outgoing' as MessageDirection,
-  //   };
-
-  //   setMessages([...messages, newMessage]);
-
-  //   try {
-  //     await openai.beta.threads.messages
-  //       .create(thread!.id, {
-  //         role: 'user',
-  //         content: message as string,
-  //       })
-  //       .then(async () => {
-  //         const rAssistant: Assistant = await openai.beta.assistants.retrieve(
-  //           assistant!.id
-  //         );
-
-  //         const rThread: Thread = await openai.beta.threads.retrieve(
-  //           thread!.id
-  //         );
-
-  //         let nRun = await openai.beta.threads.runs.create(rThread.id, {
-  //           assistant_id: rAssistant.id,
-  //         });
-
-  //         while (nRun!.status !== 'completed') {
-  //           // eslint-disable-next-line no-await-in-loop
-  //           await new Promise((resolve) => {
-  //             setTimeout(resolve, 500);
-  //           });
-  //           // eslint-disable-next-line no-await-in-loop
-
-  //           try {
-  //             // eslint-disable-next-line no-await-in-loop
-  //             nRun = await openai.beta.threads.runs.retrieve(
-  //               rThread!.id,
-  //               nRun!.id
-  //             );
-  //             if (nRun && nRun.status === 'requires_action') {
-  //               if (
-  //                 nRun &&
-  //                 nRun.status === 'requires_action' &&
-  //                 nRun.required_action
-  //               ) {
-  //                 const toolCalls =
-  //                   nRun.required_action.submit_tool_outputs.tool_calls;
-  //                 /* eslint-disable */
-  //                 toolCalls.forEach(async (tool_call) => {
-  //                   /**
-  //                    * Function Available in Telow AI
-  //                    */
-
-  //                   switch (tool_call.function.name) {
-  //                     case 'instance':
-  //                       await openai.beta.threads.runs.submitToolOutputs(
-  //                         rThread!.id,
-  //                         nRun!.id,
-  //                         {
-  //                           tool_outputs: [
-  //                             {
-  //                               tool_call_id: tool_call.id,
-  //                               output: await getSingleInstance,
-  //                             },
-  //                           ],
-  //                         }
-  //                       );
-  //                       break;
-  //                       case 'query_google_analytics':
-  //                         await openai.beta.threads.runs.submitToolOutputs(
-  //                           rThread!.id,
-  //                           nRun!.id,
-  //                           {
-  //                             tool_outputs: [
-  //                               {
-  //                                 tool_call_id: tool_call.id,
-  //                                 output: await queryGoogleAnalytics(
-  //                                   gaConnect,
-  //                                   newMessage,
-  //                                   messages
-  //                                 ),
-  //                               },
-  //                             ],
-  //                           }
-  //                         );
-  //                       break;
-  //                     default:
-  //                       break;
-  //                   }
-  //                 });
-  //                 /* eslint-enable */
-  //               }
-  //             }
-  //           } catch (error) {
-  //             console.log(error);
-  //           }
-  //         }
-
-  //         await openai.beta.threads.messages
-  //           .list(rThread.id)
-  //           .then(async (aiMessages) => {
-  //             if ('text' in aiMessages.data[0].content[0]) {
-  //               const newAIMessage: MessageModel = {
-  //                 message: aiMessages.data[0].content[0].text.value,
-  //                 sender: 'Telow',
-  //                 sentTime: String(Date.now()),
-  //                 direction: 'incoming' as MessageDirection,
-  //                 position: 'last',
-  //               };
-
-  //               const response: MessageModel[] = [
-  //                 ...messages,
-  //                 newMessage,
-  //                 newAIMessage,
-  //               ];
-  //               setMessages(response);
-  //               setIsTyping(false);
-  //               const messagesJson = JSON.stringify(response);
-
-  //               await updateAssistantMessages({
-  //                 variables: {
-  //                   id: activeAssistant!.id,
-  //                   messages: messagesJson,
-  //                   instance_id: instance?.id,
-  //                   user_id: user?.id,
-  //                 },
-  //                 refetchQueries: [{ query: GetInstancesQuery }],
-  //               });
-  //             }
-  //           });
-  //       });
-  //   } catch (error: unknown) {
-  //     console.log(error);
-  //   }
-  // };
 
   /**
    * Chat UI

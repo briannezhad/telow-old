@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { Box } from '@chakra-ui/react';
+import { Box, Divider } from '@chakra-ui/react';
 import { Instances } from '../../../../API/Model/InstancesModel';
 import GAConnectWidget from './Connects/GA';
 
@@ -7,10 +7,10 @@ interface WidgetsProps {
   instance: Instances;
 }
 
-const Widgets: FC<WidgetsProps> = () => {
+const Widgets: FC<WidgetsProps> = ({instance}) => {
   return (
     <Box p={5}>
-      <GAConnectWidget />
+      {instance.ga_connect && <><GAConnectWidget /><Divider borderColor={'#323232'} /></>}
     </Box>
   );
 };

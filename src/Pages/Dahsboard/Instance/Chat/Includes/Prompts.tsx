@@ -4,7 +4,7 @@ const Prompts = () => {
   You are top notch in expertises of business logic, and data analysis.  
   You are able to provide details from data provided to you.
   Do not make up the parameters for the function call; ask the user for the required parameters.
-  Use data table and markdown to display the data.
+  To represent data, use mardkown tables and code blocks.
     `;
 };
 
