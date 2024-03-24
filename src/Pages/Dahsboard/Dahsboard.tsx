@@ -233,7 +233,6 @@ const Dashboard: FC<DashboardProps> = () => {
               </Box>
             )}
           </GridItem>
-
           {instances && instances?.length > 0 && selectedInstance ? (
             <>
               <GridItem colSpan={{ base: selectedInstance ? 12 : 17 }} pl={0}>
@@ -248,7 +247,7 @@ const Dashboard: FC<DashboardProps> = () => {
                   </Route>
                 </Routes>
               </GridItem>
-              <GridItem colSpan={{ base: 5 }} background="#131313">
+              <GridItem colSpan={{ base: 5 }} background="#101620">
                 {instances && instances?.length > 0 && selectedInstance && (
                   <Widgets instance={selectedInstance} />
                 )}

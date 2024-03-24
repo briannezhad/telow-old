@@ -7,10 +7,15 @@ interface WidgetsProps {
   instance: Instances;
 }
 
-const Widgets: FC<WidgetsProps> = ({instance}) => {
+const Widgets: FC<WidgetsProps> = ({ instance }) => {
   return (
     <Box p={5}>
-      {instance.ga_connect && <><GAConnectWidget /><Divider borderColor={'#323232'} /></>}
+      {instance.ga_connect && (
+        <>
+          <GAConnectWidget />
+          <Divider borderColor="#323232" />
+        </>
+      )}
     </Box>
   );
 };

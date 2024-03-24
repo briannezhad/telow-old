@@ -40,7 +40,6 @@ import { OpenAIAssistant } from '../../../../API/Model/OpenAIAssistantModel';
  */
 import queryGoogleAnalytics from './Includes/AI:Functions/GA';
 import useGetSingleInstance from './Includes/AI:Functions/Instance';
-import { GAParams } from '../../../../API/Model/Connects/GAModel';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -201,66 +200,99 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     if (!thread || !assistant) return;
     setIsTyping(true);
     const newMessage: MessageModel = {
-        position: 'last',
-        message,
-        sender: user?.id,
-        sentTime: String(Number(Date.now())),
-        direction: 'outgoing' as MessageDirection,
+      position: 'last',
+      message,
+      sender: user?.id,
+      sentTime: String(Number(Date.now())),
+      direction: 'outgoing' as MessageDirection,
     };
 
     setMessages([...messages, newMessage]);
 
     try {
-        await openai.beta.threads.messages.create(thread!.id, {
-            role: 'user',
-            content: message as string,
-        }).then(async () => {
-            const rAssistant: Assistant = await openai.beta.assistants.retrieve(assistant!.id);
-            const rThread: Thread = await openai.beta.threads.retrieve(thread!.id);
+      await openai.beta.threads.messages
+        .create(thread!.id, {
+          role: 'user',
+          content: message as string,
+        })
+        .then(async () => {
+          const rAssistant: Assistant = await openai.beta.assistants.retrieve(
+            assistant!.id
+          );
+          const rThread: Thread = await openai.beta.threads.retrieve(
+            thread!.id
+          );
 
-            let nRun = await openai.beta.threads.runs.create(rThread.id, {
-                assistant_id: rAssistant.id,
-            });
+          let nRun = await openai.beta.threads.runs.create(rThread.id, {
+            assistant_id: rAssistant.id,
+          });
+          /* eslint-disable */
+          while (
+            nRun!.status !== 'completed' &&
+            nRun!.status !== 'requires_action'
+          ) {
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+            nRun = await openai.beta.threads.runs.retrieve(
+              rThread!.id,
+              nRun!.id
+            );
+          }
 
-            while (nRun!.status !== 'completed' && nRun!.status !== 'requires_action') {
-                await new Promise(resolve => setTimeout(resolve, 1000));
-                nRun = await openai.beta.threads.runs.retrieve(rThread!.id, nRun!.id);
-            }
-
-            if (nRun.status === 'requires_action' && nRun.required_action) {
-                for (const tool_call of nRun.required_action.submit_tool_outputs.tool_calls) {
-                    switch (tool_call.function.name) {
-                        case 'instance':
-                            const instanceOutput = await getSingleInstance;
-                            await openai.beta.threads.runs.submitToolOutputs(rThread!.id, nRun!.id, {
-                                tool_outputs: [{
-                                    tool_call_id: tool_call.id,
-                                    output: instanceOutput,
-                                }],
-                            });
-                            break;
-                        case 'query_google_analytics':
-                            const gaOutput = await queryGoogleAnalytics(gaConnect, newMessage, messages);
-                            await openai.beta.threads.runs.submitToolOutputs(rThread!.id, nRun!.id, {
-                                tool_outputs: [{
-                                    tool_call_id: tool_call.id,
-                                    output: gaOutput,
-                                }],
-                            });
-                            break;
-                        default:
-                            break;
+          if (nRun.status === 'requires_action' && nRun.required_action) {
+            for (const tool_call of nRun.required_action.submit_tool_outputs
+              .tool_calls) {
+              switch (tool_call.function.name) {
+                case 'instance':
+                  const instanceOutput = await getSingleInstance;
+                  await openai.beta.threads.runs.submitToolOutputs(
+                    rThread!.id,
+                    nRun!.id,
+                    {
+                      tool_outputs: [
+                        {
+                          tool_call_id: tool_call.id,
+                          output: instanceOutput,
+                        },
+                      ],
                     }
-                }
+                  );
+                  break;
+                case 'query_google_analytics':
+                  const gaOutput = await queryGoogleAnalytics(
+                    gaConnect,
+                    newMessage,
+                    messages
+                  );
+                  await openai.beta.threads.runs.submitToolOutputs(
+                    rThread!.id,
+                    nRun!.id,
+                    {
+                      tool_outputs: [
+                        {
+                          tool_call_id: tool_call.id,
+                          output: gaOutput,
+                        },
+                      ],
+                    }
+                  );
+                  break;
+                default:
+                  break;
+              }
             }
+          }
 
-            // Continuation of your existing code to handle the response...
-            while (nRun!.status !== 'completed') {
-                await new Promise(resolve => setTimeout(resolve, 1000));
-                nRun = await openai.beta.threads.runs.retrieve(rThread!.id, nRun!.id);
-            }
+          // Continuation of your existing code to handle the response...
+          while (nRun!.status !== 'completed') {
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+            nRun = await openai.beta.threads.runs.retrieve(
+              rThread!.id,
+              nRun!.id
+            );
+          }
+          /* eslint-enable */
 
-            await openai.beta.threads.messages
+          await openai.beta.threads.messages
             .list(rThread.id)
             .then(async (aiMessages) => {
               if ('text' in aiMessages.data[0].content[0]) {
@@ -292,13 +324,12 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                 });
               }
             });
-
         });
     } catch (error: unknown) {
-        console.error(error);
-        setIsTyping(false);
+      console.error(error);
+      setIsTyping(false);
     }
-};
+  };
 
   /**
    * Chat UI
@@ -323,11 +354,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               id="message-list"
               className="message-list-custom"
               scrollBehavior="auto"
-              typingIndicator={
-                isTyping ? (
-                  <TypingIndicator content="" />
-                ) : null
-              }
+              typingIndicator={isTyping ? <TypingIndicator content="" /> : null}
             >
               <Message
                 key={placeholderMessage.sentTime}
