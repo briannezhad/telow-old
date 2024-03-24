@@ -74,6 +74,7 @@ const Billing: FC<BillingProps> = () => {
         <Box>
           <SubscriptionDetails />
         </Box>
+        <Divider my={9} />
       </GridItem>
     </Grid>
   );

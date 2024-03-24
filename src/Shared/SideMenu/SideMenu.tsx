@@ -72,7 +72,7 @@ const MenuSidebar: FC<MenuSidebarProps> = ({
       <Stack
         direction={{ base: 'row', md: 'column' }}
         gap={7}
-        justifyContent="space-between"
+        justifyContent="flex-start"
       >
         {menuItems &&
           menuItems.map((item) => {
