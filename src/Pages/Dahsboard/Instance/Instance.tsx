@@ -54,7 +54,6 @@ const Instance: FC<InstanceProps> = () => {
           <GridItem
             className="InstanceContainer"
             height="96.2vh"
-            overflow="hidden"
             colSpan={{ base: 24 }}
             as="main"
             my={3}

@@ -162,14 +162,13 @@ const Dashboard: FC<DashboardProps> = () => {
           templateColumns="repeat(24, 1fr)"
           height="96.2vh"
           style={{ backgroundColor: '#FFFFFF' }}
-          overflow="hidden"
         >
           <GridItem
             colSpan={{ base: 24, md: 1 }}
-            overflowY="scroll"
             as="aside"
             justifyContent="space-between"
             borderRight="1px solid #ccc"
+            borderBottom={{ base: '1px solid #ccc', md: 'none' }}
             py="30px"
             alignItems={{ base: 'left' }}
             px={{ base: '30px', md: '0px' }}
@@ -191,8 +190,7 @@ const Dashboard: FC<DashboardProps> = () => {
             />
           </GridItem>
           <GridItem
-            colSpan={{ base: 6 }}
-            overflowY="auto"
+            colSpan={{ base: 24, md: 6 }}
             className="Instances"
             borderRight="1px solid #e3e3e3"
           >
@@ -202,7 +200,6 @@ const Dashboard: FC<DashboardProps> = () => {
             <Divider my={5} />
             <GridItem
               colSpan={{ base: 6 }}
-              overflowY="auto"
               className="Instances"
               borderRight="1px solid #e3e3e3"
             >
@@ -235,7 +232,10 @@ const Dashboard: FC<DashboardProps> = () => {
           </GridItem>
           {instances && instances?.length > 0 && selectedInstance ? (
             <>
-              <GridItem colSpan={{ base: selectedInstance ? 12 : 17 }} pl={0}>
+              <GridItem
+                colSpan={{ base: 24, md: selectedInstance ? 12 : 17 }}
+                pl={0}
+              >
                 <Routes>
                   <Route path="*" element={<Instance />} />
                   <Route path="instance/:id/*" element={<Instance />}>
@@ -247,7 +247,7 @@ const Dashboard: FC<DashboardProps> = () => {
                   </Route>
                 </Routes>
               </GridItem>
-              <GridItem colSpan={{ base: 5 }} background="#101620">
+              <GridItem colSpan={{ base: 24, md: 5 }} background="#101620">
                 {instances && instances?.length > 0 && selectedInstance && (
                   <Widgets instance={selectedInstance} />
                 )}
@@ -267,7 +267,6 @@ const Dashboard: FC<DashboardProps> = () => {
                     style={{
                       width: '30%',
                       zIndex: -1,
-                      overflow: 'hidden',
                       display: 'inline-block',
                     }}
                     animationData={Rocket}
