@@ -169,7 +169,7 @@ const Dashboard: FC<DashboardProps> = () => {
             justifyContent="space-between"
             borderRight="1px solid #ccc"
             borderBottom={{ base: '1px solid #ccc', md: 'none' }}
-            py="30px"
+            py="15px"
             alignItems={{ base: 'left' }}
             px={{ base: '30px', md: '0px' }}
           >

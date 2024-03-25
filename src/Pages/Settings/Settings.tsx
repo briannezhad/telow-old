@@ -42,7 +42,7 @@ const Settings: FC<SettingsProps> = () => {
           borderRight="1px solid #e8e8e8"
           borderWidth={{ base: 1 }}
           borderColor="#e8e8e8"
-          p="30px"
+          p="15px"
         >
           <MenuSidebar menuItems={menu} divider={false} />
         </GridItem>

@@ -64,12 +64,6 @@ const SubscriptionDetails: FC<SubscriptionDetailsProps> = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.email]);
 
-  useEffect(() => {
-    if (subscriptions) {
-      console.log(subscriptions);
-    }
-  }, [subscriptions]);
-
   const formatCurrency = (amount: number): string => {
     const amountInDollars = amount / 100;
     return new Intl.NumberFormat('en-US', {

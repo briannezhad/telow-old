@@ -6,161 +6,170 @@ import {
   CardBody,
   Divider,
   Flex,
+  Text,
   Grid,
   GridItem,
   Heading,
   Image,
-  Text,
+  Button,
+  List,
+  ListItem,
 } from '@chakra-ui/react';
 import './Auth.scss';
 import { Link } from 'react-router-dom';
-import { GiMultipleTargets } from 'react-icons/gi';
-import { MdOutlineAutoMode } from 'react-icons/md';
-import { CiDollar } from 'react-icons/ci';
-import { RiEmojiStickerLine } from 'react-icons/ri';
-import Lottie from 'lottie-react';
-import HoverRobot from '../../Assets/lotties/Hover_robot.json';
+import { HiOutlineDocumentText } from 'react-icons/hi2';
+import { FiHome } from 'react-icons/fi';
 import Logo from '../../Assets/images/telow-logo.svg';
+import MenuSidebar from '../../Shared/SideMenu/SideMenu';
 
 interface AuthProps {}
 
 const Auth: FC<AuthProps> = () => {
-  document.title = 'Login / Sign-Up | Telow';
-
+  document.title = 'Login | Telow';
   return (
-    <Grid
-      templateColumns="repeat(12, 1fr)"
-      gap={5}
-      style={{ backgroundColor: '#f7f7f7' }}
-      height="100vh"
-    >
-      <GridItem colSpan={{ base: 12, md: 12, lg: 7, xl: 6 }} p="25px">
-        <Flex justifyContent={{ base: 'center', lg: 'left' }}>
-          <Link to="https://telow.com">
-            <Image maxWidth="150px" src={Logo} mt="20%" />
-          </Link>
-        </Flex>
-        <Box>
-          <Box mt={{ base: '8%', lg: '20%' }} textAlign="center">
-            {/* <Heading>Coming Soon.</Heading>
-                  <small>Our developers are working hard to bring telow to the public.</small> */}
-            <Heading size="xl">Log In & Sign Up.</Heading>
-            <Text mt={5} style={{ color: '#bdc2c7', fontSize: '1.15rem' }}>
-              Log in or sign up for a Telow account through these channels.
-            </Text>
-            <Divider mt={5} mb={5} />
-            <Box mx="auto" mt={10} px={{ base: 4, lg: 12 }}>
-              <Authorizer />
-            </Box>
-            <Divider mt={5} mb={10} />
-          </Box>
-          <Grid
-            templateColumns="repeat(12, 1fr)"
-            gap={5}
-            textAlign="left"
-            px={12}
-          >
-            <GridItem colSpan={{ base: 12, lg: 3 }}>
-              <Card className="featured-card">
-                <CardBody>
-                  <Heading size="lg">5X</Heading>
-                  <Heading size="sm">Faster Bug Resolution</Heading>
-                </CardBody>
-              </Card>
-            </GridItem>
-            <GridItem colSpan={{ base: 12, lg: 3 }}>
-              <Card className="featured-card">
-                <CardBody>
-                  <Heading size="lg">32.5%</Heading>
-                  <Heading size="sm">Saving on Project Budget</Heading>
-                </CardBody>
-              </Card>
-            </GridItem>
-            <GridItem colSpan={{ base: 12, lg: 6 }}>
-              <Card className="featured-card">
-                <CardBody>
-                  <Heading size="lg" mb={1}>
-                    <GiMultipleTargets />
-                  </Heading>
-                  <Heading size="sm">
-                    Enhanced coding precision and improved practices through the
-                    use of AI.
-                  </Heading>
-                </CardBody>
-              </Card>
-            </GridItem>
-            <GridItem colSpan={{ base: 12, lg: 4 }}>
-              <Card className="featured-card">
-                <CardBody>
-                  <Heading size="lg" mb={1}>
-                    <MdOutlineAutoMode />
-                  </Heading>
-                  <Heading size="sm">Identify Issues Automatically</Heading>
-                </CardBody>
-              </Card>
-            </GridItem>
-            <GridItem colSpan={{ base: 12, lg: 4 }}>
-              <Card className="featured-card">
-                <CardBody>
-                  <Heading size="lg" mb={1}>
-                    <CiDollar />
-                  </Heading>
-                  <Heading size="sm">
-                    Enhance the usability of your platform to boost sales.
-                  </Heading>
-                </CardBody>
-              </Card>
-            </GridItem>
-            <GridItem colSpan={{ base: 12, lg: 4 }}>
-              <Card className="featured-card promotion-card">
-                <CardBody>
-                  <Heading size="lg" mb={1}>
-                    <RiEmojiStickerLine />
-                  </Heading>
-                  <Heading size="md">14 Days Free Trial</Heading>
-                </CardBody>
-              </Card>
-            </GridItem>
-          </Grid>
-        </Box>
+    <Grid templateColumns="repeat(13, 1fr)" gap={5} background="#f4ffdf">
+      <GridItem
+        colSpan={{ base: 13, md: 1 }}
+        as="aside"
+        justifyContent="space-between"
+        borderBottom={{ base: '1px solid #ccc', md: 'none' }}
+        py={{ base: '15px', md: '45px' }}
+        alignItems={{ base: 'left' }}
+        px={{ base: '30px', md: '0px' }}
+        zIndex={2}
+        background="#e8ffbe"
+      >
+        <MenuSidebar
+          divider
+          menuItems={[
+            {
+              name: 'Home',
+              icon: FiHome,
+              route: 'https://telow.com',
+              handler: () => {},
+              external: true,
+            },
+          ]}
+          notificationMenu
+          bottomIcons={[
+            {
+              name: 'Documentation',
+              icon: HiOutlineDocumentText,
+              route: 'https://docs.telow.com',
+              handler: () => {},
+              external: true,
+            },
+          ]}
+        />
       </GridItem>
       <GridItem
         p="25px"
         colSpan={{ base: 12, lg: 5, xl: 6 }}
-        background="#000000"
         backgroundPosition="55%"
         backgroundSize="cover"
-        display={{ base: 'none', md: 'initial' }}
-        textAlign="center"
         position="relative"
       >
-        <Box
-          style={{
-            textAlign: 'center',
-            display: 'inline-block',
-            width: '100%',
-          }}
-        >
-          <Box height="100%" display="inline-block" mt={10} width="80%">
-            <Lottie
-              style={{
-                width: '90%',
-                zIndex: -1,
-                overflow: 'hidden',
-                display: 'inline-block',
-              }}
-              animationData={HoverRobot}
-              loop
-            />
-            <Heading fontSize="4xl" fontWeight="600" color="white">
-              Start your project advanture with{' '}
-              <span style={{ color: '#A1FE01' }}>Telow</span>.
-            </Heading>
-            <Text mt={2} style={{ color: '#bdc2c7', fontSize: '1.65rem' }}>
-              Telow assists in app monitoring, provides insights on project
-              health, aids in issue resolution, and enhances coding practices.
+        <Flex>
+          <Link to="https://telow.com">
+            <Image maxWidth="150px" src={Logo} />
+          </Link>
+        </Flex>
+        <Box zIndex={1} position="relative">
+          <Box mt={40} pl={30}>
+            <Text
+              fontSize="xl"
+              fontWeight="bold"
+              display="flex"
+              alignItems="center"
+              zIndex={2}
+              position="relative"
+            >
+              <Box as="span" height="2px" width="8" bg="black" mr="2" />
+              Artificial Intelligence
             </Text>
+            <Heading
+              fontSize="5rem"
+              lineHeight="4rem"
+              position="relative"
+              zIndex={2}
+            >
+              Business Intelligence for Everyone
+            </Heading>
+            <Link to="https://telow.com/features/" target="_blank">
+              <Button
+                zIndex={2}
+                mt={10}
+                colorScheme="blackAlpha"
+                bg="black"
+                color="white"
+                px="10"
+                py="6"
+                borderRadius="5px" // Fully rounded corners
+                _hover={{ bg: 'blackAlpha.800' }} // Adjust hover state color
+                rightIcon={<Box as="span" height="1px" width="8" bg="white" />} // Right icon as a custom component
+              >
+                Learn Now
+              </Button>
+            </Link>
           </Box>
+          <Box
+            marginLeft="-200px"
+            top={-40}
+            transform="rotate(-30deg)"
+            position="absolute"
+            zIndex={0}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="873.984"
+              height="706.607"
+              viewBox="0 0 873.984 706.607"
+            >
+              <path
+                id="Path_2"
+                data-name="Path 2"
+                d="M618,0c341.312,0,618,263.955,618,589.56s-276.688-131.45-618-131.45S276.688,0,618,0Z"
+                transform="translate(-362.016)"
+                fill="#e8ffbe"
+              />
+            </svg>
+          </Box>
+        </Box>
+        <Box bottom={50} position="absolute">
+          <List display="flex">
+            <ListItem
+              fontWeight={800}
+              paddingRight={3}
+              borderRight="1px solid #000"
+            >
+              <Link to="https://telow.com/terms-conditions/" target="_blank">
+                Term & Conditions
+              </Link>
+            </ListItem>
+            <ListItem ml={3} fontWeight={800}>
+              <Link to="https://telow.com/privacy-policy/" target="_blank">
+                Privacy
+              </Link>
+            </ListItem>
+          </List>
+        </Box>
+      </GridItem>
+      <GridItem
+        colSpan={{ base: 13, md: 13, lg: 7, xl: 6 }}
+        p="25px"
+        height="100vh"
+      >
+        <Box maxWidth="520px" m="auto" mt="17%" position="relative" zIndex={2}>
+          <Card shadow="xl" borderRadius="20px" p={5}>
+            <CardBody>
+              <Heading size="lg">Login Now</Heading>
+              <Text mt={2} color="#7c7c7c">
+                Use providers below to login and create account.
+              </Text>
+              <Divider mt={5} mb={5} />
+              <Authorizer />
+            </CardBody>
+          </Card>
         </Box>
       </GridItem>
     </Grid>
