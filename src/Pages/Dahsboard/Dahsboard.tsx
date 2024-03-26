@@ -22,6 +22,8 @@ import { ApolloError, useMutation } from '@apollo/client';
 import Lottie from 'lottie-react';
 import { HiOutlineDocumentText } from 'react-icons/hi2';
 import { User } from '@authorizerdev/authorizer-js';
+import RobotSwing from '@assets/lotties/robot-swing.json';
+import Rocket from '@assets/lotties/Rocket.json';
 import Header from '../../Shared/Header/Header';
 import AddInstance from './AddInstance/AddInstance';
 import { useGetInstances } from '../../API/Hooks/InstancesHook';
@@ -31,8 +33,6 @@ import {
   GetUserOptionsQuery,
   CreateUserOptionsWithStripeIdQuery,
 } from '../../API/GraphQL/UserOptionsGraphQL';
-import RobotSwing from '../../Assets/lotties/robot-swing.json';
-import Rocket from '../../Assets/lotties/Rocket.json';
 import MenuSidebar from '../../Shared/SideMenu/SideMenu';
 import Instance from './Instance/Instance';
 import InstanceSettings from './Instance/InstanceSettings/InstanceSettings';

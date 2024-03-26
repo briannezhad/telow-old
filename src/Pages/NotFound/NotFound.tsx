@@ -1,8 +1,8 @@
 import { Box, Grid, GridItem } from '@chakra-ui/react';
 import React, { FC } from 'react';
 import Lottie from 'lottie-react';
+import Light404 from '@assets/lotties/light_404.json';
 import Header from '../../Shared/Header/Header';
-import Light404 from '../../Assets/lotties/light_404.json';
 
 interface NotFoundProps {}
 

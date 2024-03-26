@@ -19,8 +19,8 @@ import { Thread } from 'openai/resources/beta/threads/threads';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
 import moment from 'moment';
 import { IoAdd } from 'react-icons/io5';
+import TelowLogoGreen from '@assets/images/square-icon-logo-green-background.jpg';
 import { Instances } from '../../../../API/Model/InstancesModel';
-import TelowLogoGreen from '../../../../Assets/images/square-icon-logo-green-background.jpg';
 import { GetInstancesQuery } from '../../../../API/GraphQL/InstancesGraphQL';
 import {
   CreateAssistantQuery,

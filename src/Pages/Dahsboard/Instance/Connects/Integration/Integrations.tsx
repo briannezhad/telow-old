@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import GoogleAnalyticsIcon from '../../../../../Assets/thirdparty/google-analytics.svg';
+import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
 import GAConnect from './Connections/GA';
 
 type IntegrationProps = {

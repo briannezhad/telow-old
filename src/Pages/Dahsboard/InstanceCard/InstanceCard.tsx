@@ -11,8 +11,8 @@ import {
 import React, { FC, SetStateAction, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGesture } from 'react-use-gesture';
+import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
 import { Instances } from '../../../API/Model/InstancesModel';
-import GoogleAnalyticsIcon from '../../../Assets/thirdparty/google-analytics.svg';
 import useActiveInstanceStore from '../../../States/instancesStore';
 import './InstanceCard.scss';
 

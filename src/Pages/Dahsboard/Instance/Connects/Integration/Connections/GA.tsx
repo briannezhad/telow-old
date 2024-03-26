@@ -6,13 +6,13 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { gapi } from 'gapi-script';
 import axios, { AxiosResponse } from 'axios';
+import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
 import {
   useGetGAConnect,
   useCreateGAConnect,
   useUpdateViewIdGAConnect,
   useUpdateRefreshTokendGAConnect,
 } from '../../../../../../API/Hooks/Connects/GAHook';
-import GoogleAnalyticsIcon from '../../../../../../Assets/thirdparty/google-analytics.svg';
 import useActiveInstanceStore from '../../../../../../States/instancesStore';
 
 interface GAProperty {

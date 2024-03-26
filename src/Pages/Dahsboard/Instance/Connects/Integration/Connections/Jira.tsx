@@ -4,7 +4,7 @@ import { Box, Button, Flex, Image, Select, useToast } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import axios, { AxiosResponse } from 'axios';
-import JiraIcon from '../../../../../../Assets/thirdparty/jira.svg';
+import JiraIcon from '@assets/thirdparty/jira.svg';
 import useActiveInstanceStore from '../../../../../../States/instancesStore';
 
 const JiraConnect: FC = () => {
@@ -12,7 +12,7 @@ const JiraConnect: FC = () => {
   const toast = useToast();
   const { user } = useAuthorizer();
 
-  return <Box display="flex"></Box>;
+  return <Box display="flex" />;
 };
 
 export default JiraConnect;
