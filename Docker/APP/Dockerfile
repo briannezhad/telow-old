@@ -7,6 +7,7 @@ COPY . /app
 RUN yarn install
 
 RUN ls 
+RUN cd /app && ls
 
 RUN yarn build
 
