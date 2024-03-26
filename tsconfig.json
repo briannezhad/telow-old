@@ -15,6 +15,10 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
+    "baseUrl": "./",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["src", ".eslintrc.js", "ExpressAPI/server.js"],
+  "include": ["src", ".eslintrc.js"],
 }

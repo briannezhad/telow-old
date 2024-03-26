@@ -9,7 +9,7 @@ services:
       - .:/app
       - /app/node_modules
     working_dir: /app
-    command: yarn start
+    command: sh -c "yarn install && yarn start"
   db:
     image: docker.io/postgres:latest
     hostname: postgres

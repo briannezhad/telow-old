@@ -1,11 +1,21 @@
-FROM node:20.10.0
+# Build stage
+FROM node:20.10.0 AS builder
 
 WORKDIR /app
 COPY . .
 
 RUN yarn install
+RUN yarn build
 
-EXPOSE 3000
+# Serve stage
+FROM nginx:alpine
 
+# Copy the build output to replace the default nginx contents.
+COPY --from=builder /app/build /usr/share/nginx/html
 
-CMD ["yarn", "build"]
+# Expose port 80 to the Docker host, so we can access it
+# from the outside.
+EXPOSE 80
+
+# The default command of the nginx image starts nginx for us, so we don't need to add a CMD command
+# unless we want to customize the startup command or configuration.
