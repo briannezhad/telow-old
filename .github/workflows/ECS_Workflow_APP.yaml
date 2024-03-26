@@ -1,4 +1,4 @@
-name: ECS Workflow (CI/CD)
+name: ECS Workflow APP
 on:
   push:
     branches:
@@ -31,20 +31,20 @@ jobs:
           # Build a docker container and
           # push it to ECR so that it can
           # be deployed to ECS.
-          docker build -t $ECR_REGISTRY/$REPOSITORY:$IMAGE_TAG .
+          docker build -t $ECR_REGISTRY/$REPOSITORY:$IMAGE_TAG -f Docker/APP/Dockerfile .
           docker push $ECR_REGISTRY/$REPOSITORY:$IMAGE_TAG
           echo "image=$ECR_REGISTRY/$REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT    
       - name: Fill in the new image ID in the Amazon ECS task definition
         id: task-def
         uses: aws-actions/amazon-ecs-render-task-definition@v1
         with:
-          task-definition: NodeJS_Task_Telow.json 
-          container-name: NodeJS
+          task-definition: APP.json 
+          container-name: App
           image: ${{ steps.build-image.outputs.image }}    
       - name: Deploy Amazon ECS task definition
         uses: aws-actions/amazon-ecs-deploy-task-definition@v1
         with:
           task-definition: ${{ steps.task-def.outputs.task-definition }}
-          service: NodeJS_Service_Telow
+          service: Telow_App_Service
           cluster: Telow
           wait-for-service-stability: true   
