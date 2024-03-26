@@ -1,5 +1,5 @@
 import { Bug } from './BugsModel';
-import { GAConnect } from './GAConnect';
+import { GAConnect } from './Connects/GAModel';
 import { OpenAIAssistant } from './OpenAIAssistantModel';
 
 export interface Instances {

@@ -4,13 +4,13 @@ import { Instances } from '../../../../API/Model/InstancesModel';
 import GAConnectWidget from './Connects/GA';
 
 interface WidgetsProps {
-  instance: Instances;
+  instance?: Instances;
 }
 
 const Widgets: FC<WidgetsProps> = ({ instance }) => {
   return (
     <Box p={5}>
-      {instance.ga_connect && (
+      {instance!.ga_connect && (
         <>
           <GAConnectWidget />
           <Divider borderColor="#323232" />

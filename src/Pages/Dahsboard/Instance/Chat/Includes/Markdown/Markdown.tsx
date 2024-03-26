@@ -6,15 +6,32 @@ import { anOldHope } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 import 'github-markdown-css';
 import './Markdown.scss';
 
-const renderers = {
-  code: ({ language, value }: { language: string; value: string }) => {
-    return (
+interface CodeBlockProps {
+  node: unknown;
+  inline?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const components: any = {
+  code({ node, inline, className, children, ...props }: CodeBlockProps) {
+    const match = /language-(\w+)/.exec(className || '');
+    return !inline && match ? (
       <SyntaxHighlighter
-        wrapLines={true} 
         style={anOldHope}
-        language={language}
-        children={value}
-      />
+        language={match[1]}
+        PreTag="div"
+        // eslint-disable-next-line react/jsx-props-no-spreading
+        {...props}
+      >
+        {String(children).replace(/\n$/, '')}
+      </SyntaxHighlighter>
+    ) : (
+      // eslint-disable-next-line react/jsx-props-no-spreading
+      <code className={className} {...props}>
+        {children}
+      </code>
     );
   },
 };
@@ -27,8 +44,11 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
   markdownText,
 }) => {
   return (
-    <div className="markdown-body" style={{ wordWrap: 'break-word', whiteSpace: 'normal' }}>
-      <ReactMarkdown components={renderers}>{markdownText}</ReactMarkdown>
+    <div
+      className="markdown-body"
+      style={{ wordWrap: 'break-word', whiteSpace: 'normal' }}
+    >
+      <ReactMarkdown components={components}>{markdownText}</ReactMarkdown>
     </div>
   );
 };

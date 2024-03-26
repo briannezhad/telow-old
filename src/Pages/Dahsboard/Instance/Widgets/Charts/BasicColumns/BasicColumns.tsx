@@ -8,8 +8,6 @@ import {
   Text,
   Center,
   Spinner,
-  ListIcon,
-  ListItem,
   Popover,
   PopoverArrow,
   PopoverBody,
@@ -18,7 +16,6 @@ import {
   Badge,
 } from '@chakra-ui/react';
 import './BasicColumns.scss';
-import { NavLink } from 'react-router-dom';
 import { CiCircleInfo } from 'react-icons/ci';
 
 more(Highcharts);
@@ -83,13 +80,17 @@ const BasicColumns: FC<BasicColumnsProps> = ({ data, title, description }) => {
     const yMetricKey = metricKeys[0];
     const zMetricKey = metricKeys[1] || metricKeys[0];
 
-    const aggregatedData = data.reduce((acc, item) => {
+    const aggregatedData = data.reduce<{
+      [key: string]: { [key: string]: number };
+    }>((acc, item) => {
       const dimensionValue = item.dimensions[primaryDimensionKey] || 'Unknown';
       if (!acc[dimensionValue]) {
-        acc[dimensionValue] = metricKeys.reduce((metricsAcc, key) => {
-          metricsAcc[key] = 0;
-          return metricsAcc;
-        }, {});
+        acc[dimensionValue] = metricKeys.reduce<{ [key: string]: number }>(
+          (metricsAcc, key) => {
+            return { ...metricsAcc, [key]: 0 };
+          },
+          {}
+        );
       }
 
       metricKeys.forEach((metricKey) => {
@@ -101,10 +102,22 @@ const BasicColumns: FC<BasicColumnsProps> = ({ data, title, description }) => {
     }, {});
 
     const seriesData = Object.entries(aggregatedData).map(([name, metrics]) => {
-      const dataPoint = {
+      const dataPoint: {
+        states: { hover: { color: string } };
+        color: string;
+        name: string;
+        y: number;
+        z?: number;
+      } = {
         name,
         y: metrics[yMetricKey],
         ...metrics,
+        color: '',
+        states: {
+          hover: {
+            color: '',
+          },
+        },
       };
       if (zMetricKey !== yMetricKey) {
         dataPoint.z = metrics[zMetricKey];

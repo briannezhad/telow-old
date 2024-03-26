@@ -12,7 +12,6 @@ import {
 } from '@chakra-ui/react';
 import Stripe from 'stripe';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
-import { sub } from 'date-fns';
 import moment from 'moment';
 
 interface SubscriptionDetailsProps {}
@@ -86,7 +85,10 @@ const SubscriptionDetails: FC<SubscriptionDetailsProps> = () => {
           </Thead>
           <Tbody>
             {subscriptions &&
-              subscriptions?.data.map((subscription) => {
+              subscriptions?.data.map((subscription: Stripe.Subscription) => {
+                const firstItem = subscription.items.data[0];
+                const amount = firstItem.price.unit_amount;
+
                 return (
                   <Tr key={subscription.id}>
                     <Td>{subscription.metadata.domain}</Td>
@@ -94,7 +96,7 @@ const SubscriptionDetails: FC<SubscriptionDetailsProps> = () => {
                       {moment.unix(subscription.created).format('MMMM Do YYYY')}
                     </Td>
                     <Td isNumeric>
-                      {formatCurrency(subscription.plan.amount)} / Month
+                      {amount ? formatCurrency(amount) : 'N/A'} / Month
                     </Td>
                   </Tr>
                 );

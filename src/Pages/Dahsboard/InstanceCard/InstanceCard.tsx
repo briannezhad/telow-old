@@ -1,5 +1,4 @@
 import {
-  HStack,
   Card,
   CardBody,
   CardFooter,
@@ -9,9 +8,7 @@ import {
   Box,
   Input,
 } from '@chakra-ui/react';
-import numeral from 'numeral';
 import React, { FC, SetStateAction, useMemo, useRef, useState } from 'react';
-import { IoBugOutline } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
 import { useGesture } from 'react-use-gesture';
 import { Instances } from '../../../API/Model/InstancesModel';
@@ -39,18 +36,18 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
     }
   };
 
-  const scrollContainerRef = useRef(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
   const bind = useGesture({
     onDrag: ({
       movement: [mx],
-      down,
-      memo = scrollContainerRef.current.scrollLeft,
+      memo = scrollContainerRef.current?.scrollLeft,
     }) => {
       if (scrollContainerRef.current) {
         const newX = memo - mx;
         scrollContainerRef.current.scrollLeft = newX;
       }
-      return memo; // Returning memo to keep track of the scroll position between drags
+      return memo;
     },
   });
 
@@ -76,6 +73,7 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
         />
       </Box>
       <div
+        // eslint-disable-next-line react/jsx-props-no-spreading
         {...bind()}
         ref={scrollContainerRef}
         style={{

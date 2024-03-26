@@ -1,8 +1,10 @@
 import axios from 'axios';
-import { GAConnect, GAParams } from '../../../../../../API/Model/Connects/GAModel';
 import { MessageModel } from '@chatscope/chat-ui-kit-react';
 import OpenAI from 'openai';
-
+import {
+  GAConnect,
+  GAParams,
+} from '../../../../../../API/Model/Connects/GAModel';
 
 type DimensionHeader = {
   name: string;
@@ -27,11 +29,12 @@ type Data = {
 type TransformedRow = Record<string, string>;
 
 const transformDataset: (data: Data) => TransformedRow[] = (data) => {
-  // Check if data.rows is defined and is an array
   if (!data.rows || !Array.isArray(data.rows)) {
-    return [{
-      QueryRespond: `As of now, there is no data for ${data.dimensionHeaders.map((d)=>d.name+', ')} and ${data.metricHeaders.map((m)=>m.name+', ')} `,
-    }];
+    return [
+      {
+        QueryRespond: `As of now, there is no data for ${data.dimensionHeaders.map((d) => `${d.name}, `)} and ${data.metricHeaders.map((m) => `${m.name}, `)} `,
+      },
+    ];
   }
 
   try {
@@ -59,7 +62,6 @@ const transformDataset: (data: Data) => TransformedRow[] = (data) => {
   }
 };
 
-
 /**
  * Google Analytics API Query
  * @param gaConnect
@@ -71,7 +73,7 @@ const queryGoogleAnalytics = async (
   message: MessageModel,
   previousMessages: MessageModel[] = []
 ): Promise<string> => {
-  console.log(previousMessages)
+  console.log(previousMessages);
   if (!gaConnect) {
     return 'You must connect to Google Analytics first.';
   }
@@ -82,30 +84,24 @@ const queryGoogleAnalytics = async (
     dangerouslyAllowBrowser: true,
   });
 
-  const parseChatMessageForGAParameters = async (message: MessageModel): Promise<GAParams> => {
-    console.log('The Message: ', message.message);
+  const parseChatMessageForGAParameters = async (
+    nMessage: MessageModel
+  ): Promise<GAParams> => {
+    console.log('The Message: ', nMessage.message);
 
     const today = new Date();
     const lastYear = new Date(new Date().setFullYear(today.getFullYear() - 1));
-    const formatDate = (date: { toISOString: () => string; }) => date.toISOString().split('T')[0];
-    
+    const formatDate = (date: { toISOString: () => string }) =>
+      date.toISOString().split('T')[0];
+
     try {
-      // Assuming message.message is the text content of the MessageModel
       const response = await openai.chat.completions.create({
-        model: "gpt-3.5-turbo",
+        model: 'gpt-3.5-turbo',
         messages: [
           {
-            role: "system",
+            role: 'system',
             content: `Extract Google Analytics 4 (GA4) query parameters from the user's request based on the API schema (https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema), considering any context from previous messages. Return only the parameters as a strictly valid JSON object, without any additional text or explanations. The JSON object must strictly follow JSON syntax, with keys and string values in double quotes, properly separated by commas. Include metrics, dimensions, startDate, and endDate. Curren real time date is ${formatDate(today)}`,
           },
-          {
-            role: "user",
-            content: message.message,
-          },
-          ...previousMessages.map((prevMessage) => ({
-            role: 'user',
-            content: prevMessage.message,
-          })),
           {
             role: 'assistant',
             content: `Directly provide a JSON object in response to the user's latest message, considering the context of previous conversations. The JSON should only contain the extracted Google Analytics 4 query parameters, including a default date range of the past 365 days if not specified by the user, without any prefatory text, explanations, or markdown. Example of valid JSON structure: {"metrics":["activeUsers"],"dimensions":["date"],"startDate":"${formatDate(lastYear)}","endDate":"${formatDate(today)}"}. and only return the parameters as a strictly valid JSON object, without any additional text or explanations before or after it. The JSON object must strictly follow JSON syntax, with keys and string values in double quotes, properly separated by commas. Include metrics, dimensions, startDate, and endDate.`,
@@ -116,35 +112,50 @@ const queryGoogleAnalytics = async (
           },
           {
             role: 'assistant',
+            // eslint-disable-next-line @typescript-eslint/no-use-before-define
             content: `For dimensions, use this list to generate correct dimension values base on APIName: ${DefinedDemensions}`,
           },
           {
             role: 'assistant',
+            // eslint-disable-next-line @typescript-eslint/no-use-before-define
             content: `For metrics, use this list to generate correct metrics values base on APIName: ${DefinedMetrics}`,
           },
-        ],              
+          {
+            role: 'user',
+            content: nMessage.message || '',
+          },
+          ...previousMessages.map(
+            (prevMessage) =>
+              ({
+                role: 'user',
+                content: prevMessage.message || '',
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              }) as any
+          ),
+        ],
         temperature: 0.5,
         max_tokens: 200,
         top_p: 1.0,
         frequency_penalty: 0.0,
         presence_penalty: 0.0,
       });
-      
-      // Validate the structure of the response
+
       if (!response || !response.choices || response.choices.length === 0) {
-        throw new Error("OpenAI response is empty or malformed");
+        throw new Error('OpenAI response is empty or malformed');
       }
-      
-      // Assuming the response is correctly formatted as JSON in the expected structure
-      console.log(response.choices[0].message.content)
-      const parsedResponse = JSON.parse(response.choices[0].message.content);
+
+      console.log(response.choices[0].message.content);
+      const parsedResponse = JSON.parse(
+        response.choices[0].message.content !== null
+          ? response.choices[0].message.content
+          : ''
+      );
       console.log('AI Params: ', parsedResponse);
-  
-      // Basic validation to ensure necessary fields are present
+
       if (!parsedResponse.metrics || !parsedResponse.dimensions) {
-        throw new Error("Parsed response is missing required fields.");
+        throw new Error('Parsed response is missing required fields.');
       }
-  
+
       return parsedResponse;
     } catch (error) {
       console.error('Error parsing chat message for parameters:', error);
@@ -155,12 +166,15 @@ const queryGoogleAnalytics = async (
   try {
     const gaParams = await parseChatMessageForGAParameters(message);
 
-    // Ensure gaParams.metrics and gaParams.dimensions are arrays
-    if (!Array.isArray(gaParams.metrics) || !Array.isArray(gaParams.dimensions)) {
-      throw new Error("GA parameters 'metrics' or 'dimensions' are not arrays.");
+    if (
+      !Array.isArray(gaParams.metrics) ||
+      !Array.isArray(gaParams.dimensions)
+    ) {
+      throw new Error(
+        "GA parameters 'metrics' or 'dimensions' are not arrays."
+      );
     }
 
-    // Preparing for the Google Analytics API request
     const url: string = 'https://oauth2.googleapis.com/token';
     const params = new URLSearchParams({
       client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
@@ -175,7 +189,6 @@ const queryGoogleAnalytics = async (
       },
     });
 
-    // Validate the auth response to ensure an access token was received
     if (!authResponse.data || !authResponse.data.access_token) {
       console.error('Failed to obtain access token from Google OAuth');
       return 'Error: Failed to authenticate with Google Analytics.';
@@ -186,9 +199,13 @@ const queryGoogleAnalytics = async (
     const gaResponse = await axios.post(
       `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
       {
-        dateRanges: [{ startDate: gaParams.startDate, endDate: gaParams.endDate }],
+        dateRanges: [
+          { startDate: gaParams.startDate, endDate: gaParams.endDate },
+        ],
         metrics: gaParams.metrics.map((metric) => ({ name: metric })),
-        dimensions: gaParams.dimensions.map((dimension) => ({ name: dimension })),
+        dimensions: gaParams.dimensions.map((dimension) => ({
+          name: dimension,
+        })),
       },
       {
         headers: {
@@ -198,13 +215,12 @@ const queryGoogleAnalytics = async (
       }
     );
 
-    // Optional: Validate gaResponse structure before proceeding
     if (!gaResponse.data) {
       console.error('Google Analytics response is empty or malformed');
       return 'Error: Google Analytics query failed.';
     }
 
-    console.log('GA Res: ', gaResponse)
+    console.log('GA Res: ', gaResponse);
 
     console.log(JSON.stringify(transformDataset(gaResponse.data)));
     return JSON.stringify(transformDataset(gaResponse.data));
@@ -215,11 +231,6 @@ const queryGoogleAnalytics = async (
 };
 
 export default queryGoogleAnalytics;
-
-
-
-
-
 
 /**
  * Dimensions Value / API Names
@@ -384,14 +395,6 @@ const DefinedDemensions = `
 - yearWeek: The combined values of year and week. Example values include 202253 or 202301.
 `;
 
-
-
-
-
-
-
-
-
 /**
  * Metrics Value / API Names
  */
@@ -483,4 +486,4 @@ const DefinedMetrics = `
 - userConversionRate: The percentage of users who triggered any conversion event.
 - userEngagementDuration: The total amount of time (in seconds) your website or app was in the foreground of users' devices.
 - wauPerMau: The rolling percent of 30-day active users who are also 7-day active users. This metric is returned as a fraction; for example, 0.234 means 23.4% of 30-day active users were also 7-day active users.
-`
+`;
