@@ -1,10 +1,10 @@
-name: ECS Workflow APP
+name: ECS Workflow (CI/CD )
 on:
   push:
     branches:
       - main
 jobs:
-  build-and-deploy:
+  ECS_APP:
     runs-on: [ ubuntu-latest ]
     steps:
       - name: Checkout source

@@ -18,7 +18,7 @@ RUN yarn build
 FROM nginx:alpine
 
 # Copy the build output to replace the default nginx contents.
-COPY --from=builder /app/build /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Expose port 80 to the Docker host, so we can access it
 # from the outside.
