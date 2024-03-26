@@ -15,4 +15,4 @@ RUN yarn install
 EXPOSE 3000
 
 # Run the app when the container launches
-CMD ["yarn", "start"]
+CMD ["yarn", "build"]
