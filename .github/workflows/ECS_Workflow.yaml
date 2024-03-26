@@ -2,7 +2,7 @@ name: ECS Workflow (CI/CD)
 on:
   push:
     branches:
-      - telow-ai
+      - main
 jobs:
   build-and-deploy:
     runs-on: [ ubuntu-latest ]
