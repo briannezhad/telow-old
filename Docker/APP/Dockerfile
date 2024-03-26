@@ -2,9 +2,12 @@
 FROM node:20.10.0 AS builder
 
 WORKDIR /app
-COPY . .
+COPY . /app
 
 RUN yarn install
+
+RUN ls 
+
 RUN yarn build
 
 # Serve stage
