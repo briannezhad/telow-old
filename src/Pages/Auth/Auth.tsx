@@ -19,7 +19,7 @@ import './Auth.scss';
 import { Link } from 'react-router-dom';
 import { HiOutlineDocumentText } from 'react-icons/hi2';
 import { FiHome } from 'react-icons/fi';
-import Logo from '../../Assets/images/telow-logo.svg';
+import Logo from '@assets/images/telow-logo.svg';
 import MenuSidebar from '../../Shared/SideMenu/SideMenu';
 
 interface AuthProps {}
