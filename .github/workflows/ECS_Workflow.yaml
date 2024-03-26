@@ -1,4 +1,4 @@
-name: ECS_Workflow
+name: ECS Workflow (CI/CD)
 on:
   push:
     branches:
