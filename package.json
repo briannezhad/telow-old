@@ -1,6 +1,7 @@
 {
   "name": "telow",
   "version": "0.1.0",
+  "license": "Telow, Inc.",
   "private": true,
   "dependencies": {
     "@apollo/client": "^3.8.1",
