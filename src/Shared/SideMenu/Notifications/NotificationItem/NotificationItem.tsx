@@ -1,13 +1,12 @@
 import { Flex, GridItem, Heading, Text, useToast } from '@chakra-ui/react';
 import React, { FC } from 'react';
-import { bool } from 'aws-sdk/clients/signer';
 import { Novu } from '@novu/node';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import moment from 'moment';
 
 interface NotificationItemProps {
   message?: any;
-  active?: bool;
+  active?: boolean;
 }
 
 const NotificationItem: FC<NotificationItemProps> = (props) => {
