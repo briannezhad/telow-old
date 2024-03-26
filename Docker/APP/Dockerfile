@@ -10,7 +10,7 @@ RUN yarn install
 RUN ls src
 
 # Optionally, to specifically check the Assets/images directory:
-RUN ls src/Assets/images
+RUN ls src/assets/images
 
 RUN yarn build
 
