@@ -103,6 +103,7 @@
   "scripts": {
     "start": "vite",
     "build": "tsc && vite build",
+    "preview": "vite preview",
     "server": "node ./ExpressAPI/server.js",
     "prepare": "husky install"
   },
