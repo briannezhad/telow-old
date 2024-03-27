@@ -21,14 +21,50 @@
             "volumesFrom": [],
             "secrets": [
                 {
-                    "name": "DATABASE_TYPE",
-                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                  "name": "CUSTOM_ACCESS_TOKEN_SCRIPT",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
                 },
                 {
-                    "name": "DATABASE_URL",
-                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                  "name": "ACCESS_TOKEN_EXPIRY_TIME",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                },
+                {
+                  "name": "ADMIN_SECRET",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                },
+                {
+                  "name": "JWT_TYPE",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                },
+                {
+                  "name": "DATABASE_URL",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                },
+                {
+                  "name": "DATABASE_TYPE",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                },
+                {
+                  "name": "REDIS_URL",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                },
+                {
+                  "name": "GOOGLE_CLIENT_ID",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                },
+                {
+                  "name": "GOOGLE_CLIENT_SECRET",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                },
+                {
+                  "name": "ROLES",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
+                },
+                {
+                  "name": "JWT_SECRET",
+                  "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
                 }
-            ],
+            ],              
             "ulimits": [],
             "logConfiguration": {
                 "logDriver": "awslogs",
