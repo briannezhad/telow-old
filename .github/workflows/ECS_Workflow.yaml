@@ -88,7 +88,7 @@ jobs:
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           IMAGE_TAG: ${{ github.sha }}
-          REPOSITORY: app
+          REPOSITORY: authorizer
         run: |
           # Build a docker container and
           # push it to ECR so that it can
@@ -107,6 +107,6 @@ jobs:
         uses: aws-actions/amazon-ecs-deploy-task-definition@v1
         with:
           task-definition: ${{ steps.task-def.outputs.task-definition }}
-          service: Telow_App_Service
+          service: Telow_Authorizer_Service
           cluster: Telow
           wait-for-service-stability: true   
