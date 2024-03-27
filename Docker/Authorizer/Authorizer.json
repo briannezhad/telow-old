@@ -15,12 +15,7 @@
                 }
             ],
             "essential": true,
-            "environment": [
-                {
-                    "name": "DATABASE_URL",
-                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer:DATABASE_URL"
-                }
-            ],
+            "environment": [],
             "environmentFiles": [],
             "mountPoints": [],
             "volumesFrom": [],
@@ -28,6 +23,10 @@
                 {
                     "name": "DATABASE_TYPE",
                     "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer:DATABASE_TYPE"
+                },
+                {
+                    "name": "DATABASE_URL",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer:DATABASE_URL"
                 }
             ],
             "ulimits": [],
