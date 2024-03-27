@@ -1,5 +1,5 @@
 {
-    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/App_Task:12",
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/App_Task:13",
     "containerDefinitions": [
         {
             "name": "App",
@@ -19,12 +19,6 @@
             "environmentFiles": [],
             "mountPoints": [],
             "volumesFrom": [],
-            "secrets": [
-                {
-                    "name": "Secrets ",
-                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:Telow-dnTco0"
-                }
-            ],
             "ulimits": [],
             "logConfiguration": {
                 "logDriver": "awslogs",
@@ -40,10 +34,9 @@
         }
     ],
     "family": "App_Task",
-    "taskRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "executionRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "networkMode": "awsvpc",
-    "revision": 12,
+    "revision": 13,
     "volumes": [],
     "status": "ACTIVE",
     "requiresAttributes": [
@@ -58,12 +51,6 @@
         },
         {
             "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
-        },
-        {
-            "name": "ecs.capability.secrets.asm.environment-variables"
-        },
-        {
-            "name": "com.amazonaws.ecs.capability.task-iam-role"
         },
         {
             "name": "ecs.capability.execution-role-ecr-pull"
@@ -92,7 +79,7 @@
         "cpuArchitecture": "X86_64",
         "operatingSystemFamily": "LINUX"
     },
-    "registeredAt": "2024-03-27T00:57:46.701Z",
+    "registeredAt": "2024-03-27T01:19:01.799Z",
     "registeredBy": "arn:aws:iam::427752606654:root",
     "tags": []
 }
