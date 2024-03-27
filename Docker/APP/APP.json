@@ -1,9 +1,9 @@
 {
-    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/App_Task:6",
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/App_Task:7",
     "containerDefinitions": [
         {
             "name": "App",
-            "image": "427752606654.dkr.ecr.us-east-1.amazonaws.com/app",
+            "image": "427752606654.dkr.ecr.us-east-1.amazonaws.com/app:efe96b4cd486a4c7ded874e5c6c43928dedabc25",
             "cpu": 0,
             "portMappings": [
                 {
@@ -24,7 +24,6 @@
             ],
             "mountPoints": [],
             "volumesFrom": [],
-            "ulimits": [],
             "logConfiguration": {
                 "logDriver": "awslogs",
                 "options": {
@@ -32,8 +31,7 @@
                     "awslogs-group": "/ecs/App_Task",
                     "awslogs-region": "us-east-1",
                     "awslogs-stream-prefix": "ecs"
-                },
-                "secretOptions": []
+                }
             },
             "systemControls": []
         }
@@ -42,7 +40,7 @@
     "taskRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "executionRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "networkMode": "awsvpc",
-    "revision": 6,
+    "revision": 7,
     "volumes": [],
     "status": "ACTIVE",
     "requiresAttributes": [
@@ -97,7 +95,7 @@
         "cpuArchitecture": "X86_64",
         "operatingSystemFamily": "LINUX"
     },
-    "registeredAt": "2024-03-26T22:48:31.372Z",
-    "registeredBy": "arn:aws:iam::427752606654:root",
+    "registeredAt": "2024-03-26T22:52:18.290Z",
+    "registeredBy": "arn:aws:iam::427752606654:user/Telow_Github",
     "tags": []
 }
