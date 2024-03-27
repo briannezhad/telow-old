@@ -20,7 +20,7 @@ jobs:
         uses: aws-actions/amazon-ecr-login@v1
         with:
           mask-password: 'true'
-      - name: Read secrets from AWS Secrets Manager into environment variables
+      - name: Create .env File from AWS Secrets Manager
         uses: say8425/aws-secrets-manager-actions@v1
         env:
           ACTIONS_ALLOW_UNSECURE_COMMANDS: true
