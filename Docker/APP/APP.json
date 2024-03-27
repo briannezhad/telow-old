@@ -1,5 +1,5 @@
 {
-    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/App_Task:10",
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/App_Task:12",
     "containerDefinitions": [
         {
             "name": "App",
@@ -21,7 +21,7 @@
             "volumesFrom": [],
             "secrets": [
                 {
-                    "name": "VITE_AUTH_URL",
+                    "name": "Secrets ",
                     "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:Telow-dnTco0"
                 }
             ],
@@ -43,7 +43,7 @@
     "taskRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "executionRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "networkMode": "awsvpc",
-    "revision": 10,
+    "revision": 12,
     "volumes": [],
     "status": "ACTIVE",
     "requiresAttributes": [
@@ -92,7 +92,7 @@
         "cpuArchitecture": "X86_64",
         "operatingSystemFamily": "LINUX"
     },
-    "registeredAt": "2024-03-27T00:42:40.023Z",
+    "registeredAt": "2024-03-27T00:57:46.701Z",
     "registeredBy": "arn:aws:iam::427752606654:root",
     "tags": []
 }

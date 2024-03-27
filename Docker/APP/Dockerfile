@@ -6,10 +6,6 @@ COPY . /app
 
 RUN yarn install
 
-# Create .env file
-RUN touch .env
-RUN cat .env
-
 RUN yarn build
 
 # Serve stage
