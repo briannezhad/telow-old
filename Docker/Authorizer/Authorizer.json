@@ -1,5 +1,5 @@
 {
-    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/Authorizer_Task:31",
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/Authorizer_Task:33",
     "containerDefinitions": [
         {
             "name": "Authorizer",
@@ -17,13 +17,19 @@
             "essential": true,
             "environment": [
                 {
-                    "name": "DATABASE_TYPE",
-                    "value": "postgres"
+                    "name": "DATABASE_URL",
+                    "value": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer:DATABASE_URL"
                 }
             ],
             "environmentFiles": [],
             "mountPoints": [],
             "volumesFrom": [],
+            "secrets": [
+                {
+                    "name": "DATABASE_TYPE",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer:DATABASE_TYPE"
+                }
+            ],
             "ulimits": [],
             "logConfiguration": {
                 "logDriver": "awslogs",
@@ -42,7 +48,7 @@
     "taskRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "executionRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "networkMode": "awsvpc",
-    "revision": 31,
+    "revision": 33,
     "volumes": [],
     "status": "ACTIVE",
     "requiresAttributes": [
@@ -57,6 +63,9 @@
         },
         {
             "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+        },
+        {
+            "name": "ecs.capability.secrets.asm.environment-variables"
         },
         {
             "name": "com.amazonaws.ecs.capability.task-iam-role"
@@ -88,7 +97,7 @@
         "cpuArchitecture": "X86_64",
         "operatingSystemFamily": "LINUX"
     },
-    "registeredAt": "2024-03-27T15:15:20.727Z",
+    "registeredAt": "2024-03-27T15:58:40.060Z",
     "registeredBy": "arn:aws:iam::427752606654:root",
     "tags": []
 }
