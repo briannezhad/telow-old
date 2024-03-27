@@ -1,5 +1,5 @@
 {
-    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/Authorizer_Task:21",
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/Authorizer_Task:24",
     "containerDefinitions": [
         {
             "name": "Authorizer",
@@ -7,7 +7,7 @@
             "cpu": 0,
             "portMappings": [
                 {
-                    "name": "8080",
+                    "name": "1000",
                     "containerPort": 1000,
                     "hostPort": 1000,
                     "protocol": "tcp",
@@ -19,6 +19,12 @@
             "environmentFiles": [],
             "mountPoints": [],
             "volumesFrom": [],
+            "secrets": [
+                {
+                    "name": "Authorizer",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer-XtNYut"
+                }
+            ],
             "ulimits": [],
             "logConfiguration": {
                 "logDriver": "awslogs",
@@ -37,7 +43,7 @@
     "taskRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "executionRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "networkMode": "awsvpc",
-    "revision": 21,
+    "revision": 24,
     "volumes": [],
     "status": "ACTIVE",
     "requiresAttributes": [
@@ -52,6 +58,9 @@
         },
         {
             "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+        },
+        {
+            "name": "ecs.capability.secrets.asm.environment-variables"
         },
         {
             "name": "com.amazonaws.ecs.capability.task-iam-role"
@@ -77,13 +86,13 @@
     "requiresCompatibilities": [
         "FARGATE"
     ],
-    "cpu": "1024",
+    "cpu": "512",
     "memory": "2048",
     "runtimePlatform": {
         "cpuArchitecture": "X86_64",
         "operatingSystemFamily": "LINUX"
     },
-    "registeredAt": "2024-03-27T13:29:19.182Z",
+    "registeredAt": "2024-03-27T13:51:47.674Z",
     "registeredBy": "arn:aws:iam::427752606654:root",
     "tags": []
 }
