@@ -22,11 +22,11 @@
             "secrets": [
                 {
                     "name": "DATABASE_TYPE",
-                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer:DATABASE_TYPE"
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
                 },
                 {
                     "name": "DATABASE_URL",
-                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer:DATABASE_URL"
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer"
                 }
             ],
             "ulimits": [],
