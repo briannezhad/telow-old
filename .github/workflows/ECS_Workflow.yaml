@@ -54,7 +54,7 @@ jobs:
         uses: aws-actions/amazon-ecs-deploy-task-definition@v1
         with:
           task-definition: ${{ steps.task-def.outputs.task-definition }}
-          service: Telow_App_Service
+          service: App_Service
           cluster: Telow
           wait-for-service-stability: true
   Authorizer:
@@ -107,6 +107,6 @@ jobs:
         uses: aws-actions/amazon-ecs-deploy-task-definition@v1
         with:
           task-definition: ${{ steps.task-def.outputs.task-definition }}
-          service: Telow_Authorizer_Service
+          service: Authorizer_Service
           cluster: Telow
           wait-for-service-stability: true   

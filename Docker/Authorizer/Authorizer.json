@@ -1,5 +1,5 @@
 {
-    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/Authorizer_Task:29",
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/Authorizer_Task:31",
     "containerDefinitions": [
         {
             "name": "Authorizer",
@@ -17,7 +17,7 @@
             "essential": true,
             "environment": [
                 {
-                    "name": "DATABASE_TYP",
+                    "name": "DATABASE_TYPE",
                     "value": "postgres"
                 }
             ],
@@ -42,7 +42,7 @@
     "taskRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "executionRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "networkMode": "awsvpc",
-    "revision": 29,
+    "revision": 31,
     "volumes": [],
     "status": "ACTIVE",
     "requiresAttributes": [
@@ -88,7 +88,7 @@
         "cpuArchitecture": "X86_64",
         "operatingSystemFamily": "LINUX"
     },
-    "registeredAt": "2024-03-27T14:42:48.794Z",
+    "registeredAt": "2024-03-27T15:15:20.727Z",
     "registeredBy": "arn:aws:iam::427752606654:root",
     "tags": []
 }
