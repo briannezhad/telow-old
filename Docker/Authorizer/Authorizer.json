@@ -1,5 +1,5 @@
 {
-    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/Authorizer_Task:26",
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/Authorizer_Task:29",
     "containerDefinitions": [
         {
             "name": "Authorizer",
@@ -7,24 +7,23 @@
             "cpu": 0,
             "portMappings": [
                 {
-                    "name": "authorizer-1000-tcp",
-                    "containerPort": 1000,
-                    "hostPort": 1000,
+                    "name": "authorizer-8080-tcp",
+                    "containerPort": 8080,
+                    "hostPort": 8080,
                     "protocol": "tcp",
                     "appProtocol": "http"
                 }
             ],
             "essential": true,
-            "environment": [],
+            "environment": [
+                {
+                    "name": "DATABASE_TYP",
+                    "value": "postgres"
+                }
+            ],
             "environmentFiles": [],
             "mountPoints": [],
             "volumesFrom": [],
-            "secrets": [
-                {
-                    "name": "DATABASE_TYPE",
-                    "valueFrom": "arn:aws:secretsmanager:us-east-1:427752606654:secret:prod/telow/authorizer-XtNYut"
-                }
-            ],
             "ulimits": [],
             "logConfiguration": {
                 "logDriver": "awslogs",
@@ -43,7 +42,7 @@
     "taskRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "executionRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "networkMode": "awsvpc",
-    "revision": 26,
+    "revision": 29,
     "volumes": [],
     "status": "ACTIVE",
     "requiresAttributes": [
@@ -58,9 +57,6 @@
         },
         {
             "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
-        },
-        {
-            "name": "ecs.capability.secrets.asm.environment-variables"
         },
         {
             "name": "com.amazonaws.ecs.capability.task-iam-role"
@@ -86,13 +82,13 @@
     "requiresCompatibilities": [
         "FARGATE"
     ],
-    "cpu": "512",
+    "cpu": "1024",
     "memory": "2048",
     "runtimePlatform": {
         "cpuArchitecture": "X86_64",
         "operatingSystemFamily": "LINUX"
     },
-    "registeredAt": "2024-03-27T14:09:38.635Z",
+    "registeredAt": "2024-03-27T14:42:48.794Z",
     "registeredBy": "arn:aws:iam::427752606654:root",
     "tags": []
 }
