@@ -73,16 +73,6 @@ jobs:
         uses: aws-actions/amazon-ecr-login@v1
         with:
           mask-password: 'true'
-      - name: Create .env File from AWS Secrets Manager
-        uses: say8425/aws-secrets-manager-actions@v1
-        env:
-          ACTIONS_ALLOW_UNSECURE_COMMANDS: true
-        with:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: us-east-1
-          SECRET_NAME: prod/telow/authorizer
-          OUTPUT_PATH: '.env'
       - name: Build, tag, and push image to Amazon ECR
         id: build-image
         env:
