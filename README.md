@@ -1,6 +1,6 @@
 
 # Telow
-This repository server code for https://app.telow.com
+This repository server code for https://ai.telow.com
 
 ## Requirements
     - Docker
