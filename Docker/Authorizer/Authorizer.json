@@ -1,9 +1,9 @@
 {
-    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/Authorizer_Task:1",
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:427752606654:task-definition/Authorizer_Task:17",
     "containerDefinitions": [
         {
             "name": "Authorizer",
-            "image": "427752606654.dkr.ecr.us-east-1.amazonaws.com/authorizer",
+            "image": "427752606654.dkr.ecr.us-east-1.amazonaws.com/authorizer:4bf467698ee9aea3b051e32e1c7b538957d72de3",
             "cpu": 0,
             "portMappings": [
                 {
@@ -24,7 +24,6 @@
             ],
             "mountPoints": [],
             "volumesFrom": [],
-            "ulimits": [],
             "logConfiguration": {
                 "logDriver": "awslogs",
                 "options": {
@@ -32,8 +31,7 @@
                     "awslogs-group": "/ecs/Authorizer_Task",
                     "awslogs-region": "us-east-1",
                     "awslogs-stream-prefix": "ecs"
-                },
-                "secretOptions": []
+                }
             },
             "systemControls": []
         }
@@ -42,7 +40,7 @@
     "taskRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "executionRoleArn": "arn:aws:iam::427752606654:role/ecsTaskExecutionRole",
     "networkMode": "awsvpc",
-    "revision": 1,
+    "revision": 17,
     "volumes": [],
     "status": "ACTIVE",
     "requiresAttributes": [
@@ -91,7 +89,7 @@
         "cpuArchitecture": "X86_64",
         "operatingSystemFamily": "LINUX"
     },
-    "registeredAt": "2024-03-26T20:53:34.317Z",
-    "registeredBy": "arn:aws:iam::427752606654:root",
+    "registeredAt": "2024-03-27T01:40:13.173Z",
+    "registeredBy": "arn:aws:iam::427752606654:user/Telow_Github",
     "tags": []
 }
