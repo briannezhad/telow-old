@@ -4,7 +4,7 @@ import Auth from '../Pages/Auth/Auth'; // Auth
 
 const AuthRouter = createBrowserRouter([
   {
-    path: '/',
+    path: '*',
     element: <Auth />,
   },
 ]);
