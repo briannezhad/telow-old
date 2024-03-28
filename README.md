@@ -10,7 +10,7 @@ This repository server code for https://ai.telow.com
 
 ## Start
 1. Instal Docker Desktop on your machine
-2. run `./start.sh` in root
+2. run `./start.sh` in root or `docker compose up`
 
 ## Setup
 
