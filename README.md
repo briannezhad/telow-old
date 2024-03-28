@@ -6,7 +6,7 @@ This repository server code for https://ai.telow.com
     - Docker
     - Node 18.5+
     - Yarn
-    - .env File (Ask Developers)
+    - Dev .env File (Ask Developers)
 
 ## Start
 1. Instal Docker Desktop on your machine
