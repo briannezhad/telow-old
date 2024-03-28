@@ -27,13 +27,6 @@ array_relationships:
         table:
           name: ga_connects
           schema: public
-  - name: jira_connects
-    using:
-      foreign_key_constraint_on:
-        column: instance_id
-        table:
-          name: jira_connect
-          schema: public
   - name: openai_assistants
     using:
       foreign_key_constraint_on:
