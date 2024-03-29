@@ -254,7 +254,12 @@ const Dashboard: FC<DashboardProps> = () => {
               </GridItem>
             </>
           ) : (
-            <GridItem colSpan={{ base: selectedInstance ? 12 : 17 }} pl={0}>
+            <GridItem
+              colSpan={{ base: selectedInstance ? 17 : 24, md: 12 }}
+              height="96.2vh"
+              px={4}
+            >
+              <Divider />
               <Box
                 style={{
                   textAlign: 'center',
