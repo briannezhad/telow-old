@@ -187,7 +187,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
     <>
       <Button
         size="md"
-        zIndex={9}
+        zIndex={0}
         onClick={() => {
           onOpen();
           setCurrentStep(2);
