@@ -2,7 +2,6 @@ import { AddIcon } from '@chakra-ui/icons';
 import './AddInstance.scss';
 import {
   Button,
-  Text,
   useToast,
   FormControl,
   FormHelperText,
@@ -31,7 +30,7 @@ interface AddInstanceProps {}
 
 const AddInstance: FC<AddInstanceProps> = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const [domain, setDomain] = useState<string>();
+  const [domain, setDomain] = useState<string>('');
   const [domainScreenshot, setDomainScreenshot] = useState<string>('');
   const [createInstance, { loading }] = useMutation(CreateInstanceQuery);
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -161,7 +160,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
               isClosable: true,
             });
           }
-          return null; // Add this line
+          return null;
         });
     } catch (error) {
       console.log(error);
@@ -177,6 +176,11 @@ const AddInstance: FC<AddInstanceProps> = () => {
     if (checkStripeUser) {
       createInstanceSubscription(checkStripeUser?.data[0].id);
     }
+  };
+
+  const onChangeDomain = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const inputValue = event.target.value.trim();
+    setDomain(inputValue);
   };
 
   return (
@@ -208,12 +212,18 @@ const AddInstance: FC<AddInstanceProps> = () => {
                   type="url"
                   placeholder="Enter your site URL"
                   height={50}
-                  onChange={(event) => setDomain(event.target.value)}
+                  onChange={onChangeDomain}
                 />
+                <Button
+                  width="100%"
+                  borderRadius={0}
+                  type="submit"
+                  isDisabled={domain!.length === 0 || formSubmitted}
+                >
+                  Create
+                </Button>
                 <FormHelperText position="fixed" color="white">
-                  <Text as="b">Enter</Text> once you&lsquo;re done. or{' '}
-                  <Text as="b">esc</Text> to dismiss. Please include
-                  &quot;https&quot; or &quot;http&quot;.
+                  Please include &quot;https&quot; or &quot;http&quot;.
                 </FormHelperText>
               </FormControl>
             </Form>
