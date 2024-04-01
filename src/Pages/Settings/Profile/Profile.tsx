@@ -148,6 +148,20 @@ const Profile: FC<ProfileProps> = () => {
     }
   };
 
+  const onUpdateUserName = async (name: string, phone: string) => {
+    await stripe?.customers.list({ email: user!.email }).then(async (list) => {
+      if (list.data.length > 0) {
+        const customer = list.data[0];
+        await stripe.customers.update(customer.id, {
+          name: `${name}`,
+          metadata: {
+            phone,
+          },
+        });
+      }
+    });
+  };
+
   return (
     <Container maxW="container.xl" mx={0} px={0}>
       <Grid templateColumns="repeat(12, 1fr)" mt={5} gap={5} px={5}>
@@ -187,8 +201,11 @@ const Profile: FC<ProfileProps> = () => {
                       }
                     )
                     .then((data) => {
+                      onUpdateUserName(
+                        `${values.firstName} ${values.lastName}`,
+                        phoneValue as string
+                      );
                       if (data) {
-                        window.location.reload();
                         toast({
                           title: 'Account Updated',
                           status: 'success',
