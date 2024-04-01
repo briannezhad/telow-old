@@ -1,4 +1,4 @@
-import React, { FC, ReactElement } from 'react';
+import React, { FC } from 'react';
 import './SideMenu.scss';
 import {
   As,
@@ -15,7 +15,6 @@ import {
   VisuallyHidden,
 } from '@chakra-ui/react';
 import { NavLink } from 'react-router-dom';
-import MenuItemNotification from './Notifications/MenuItemNotification/MenuItemNotification';
 
 interface MenuItem {
   name: string;
@@ -27,7 +26,6 @@ interface MenuItem {
 }
 
 interface MenuSidebarProps {
-  notificationMenu?: boolean;
   menuItems: MenuItem[];
   bottomIcons?: MenuItem[];
   divider: boolean;
@@ -37,7 +35,6 @@ interface MenuSidebarProps {
 }
 
 const MenuSidebar: FC<MenuSidebarProps> = ({
-  notificationMenu,
   menuItems,
   bottomIcons,
   divider,
@@ -77,7 +74,7 @@ const MenuSidebar: FC<MenuSidebarProps> = ({
         {menuItems &&
           menuItems.map((item) => {
             return (
-              <Popover key={item.name} trigger="hover" placement="right">
+              <Popover key={item.name} trigger="hover" placement="auto">
                 <PopoverTrigger>
                   <ListItem onClick={item.handler} cursor="pointer">
                     {item.route ? (
@@ -114,7 +111,7 @@ const MenuSidebar: FC<MenuSidebarProps> = ({
         {divider && <Divider borderColor={iconColor} opacity={0.2} />}
         {bottomIcons &&
           bottomIcons.map((icon) => (
-            <Popover key={icon.name} trigger="hover" placement="right">
+            <Popover key={icon.name} trigger="hover" placement="auto">
               <PopoverTrigger>
                 <ListItem onClick={icon.handler} cursor="pointer">
                   {renderLink(icon)}
