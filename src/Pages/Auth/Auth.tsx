@@ -50,7 +50,6 @@ const Auth: FC<AuthProps> = () => {
                 external: true,
               },
             ]}
-            notificationMenu
             bottomIcons={[
               {
                 name: 'Documentation',
