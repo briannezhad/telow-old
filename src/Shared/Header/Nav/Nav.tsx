@@ -16,14 +16,12 @@ import { ChevronDownIcon } from '@chakra-ui/icons';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Nav.scss';
-import { useTour } from '@reactour/tour';
 import Logo from '@assets/images/telow-logo.svg';
 
 interface NavProps {}
 
 const Nav: FC<NavProps> = () => {
   const route = useNavigate();
-  const { setIsOpen } = useTour();
 
   const { user, setUser, setToken, authorizerRef } = useAuthorizer();
 

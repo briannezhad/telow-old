@@ -80,7 +80,6 @@ const Instance: FC<InstanceProps> = () => {
                   menuItems={menu}
                   divider={false}
                   iconColor="#fff"
-                  notificationMenu={false}
                 />
               </Box>
             </Box>

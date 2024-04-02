@@ -176,7 +176,6 @@ const Dashboard: FC<DashboardProps> = () => {
             <MenuSidebar
               divider
               menuItems={[]}
-              notificationMenu
               bottomIcons={[
                 {
                   name: 'Documentation',
