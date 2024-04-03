@@ -27,7 +27,7 @@ interface AuthProps {}
 const Auth: FC<AuthProps> = () => {
   document.title = 'Login | Telow';
   return (
-    <Box background="#f4ffdf" height="100vh">
+    <Box>
       <Grid templateColumns="repeat(13, 1fr)" gap={5}>
         <GridItem
           colSpan={{ base: 13, md: 1 }}
@@ -160,6 +160,7 @@ const Auth: FC<AuthProps> = () => {
                 <Text mt={2} color="#7c7c7c">
                   Use providers below to login and create account.
                 </Text>
+
                 <Divider mt={5} mb={5} />
                 <Authorizer />
               </CardBody>
