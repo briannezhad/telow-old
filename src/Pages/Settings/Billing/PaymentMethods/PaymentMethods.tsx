@@ -12,7 +12,7 @@ import {
   useToast,
 } from '@chakra-ui/react';
 import { BsCreditCard2Back } from 'react-icons/bs';
-import { MdCreditCardOff } from 'react-icons/md';
+import { MdDeleteOutline } from 'react-icons/md';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 
 interface PaymentMethodsProps {}
@@ -151,7 +151,7 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
                         deAttachedPaymentMethod(method.id);
                       }}
                     >
-                      <MdCreditCardOff />
+                      <MdDeleteOutline />
                     </Button>
                     {stripeCustomer!.invoice_settings.default_payment_method !==
                       method.id && (

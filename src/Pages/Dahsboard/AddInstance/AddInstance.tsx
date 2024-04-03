@@ -14,7 +14,7 @@ import {
   Spinner,
 } from '@chakra-ui/react';
 import { FC, FormEventHandler, useEffect, useState } from 'react';
-import { Form } from 'react-router-dom';
+import { Form, useNavigate } from 'react-router-dom';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
 import Stripe from 'stripe';
@@ -38,6 +38,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
   const { user } = useAuthorizer();
   const toast = useToast();
   const { setCurrentStep } = useTour();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (
@@ -151,10 +152,11 @@ const AddInstance: FC<AddInstanceProps> = () => {
             setDomain('');
             setDomainScreenshot('');
             setFormSubmitted(false);
+            navigate('/settings/billing');
             toast({
               title: 'Set Default Payment',
               description:
-                'Please go to billing and set your default payment before creating an instance.',
+                'Default payment require in order to crear a new instance.',
               status: 'error',
               duration: 9000,
               isClosable: true,

@@ -1,19 +1,36 @@
-import React, { FC, FormEventHandler, useState } from 'react';
+import React, { FC, FormEventHandler, useEffect, useState } from 'react';
 import {
   PaymentElement,
   useStripe,
   useElements,
 } from '@stripe/react-stripe-js';
 import { Button, useToast } from '@chakra-ui/react';
+import Stripe from 'stripe';
+import { useAuthorizer } from '@authorizerdev/authorizer-react';
 
 interface CheckoutFormProps {}
 
 const CheckoutForm: FC<CheckoutFormProps> = () => {
   const stripe = useStripe();
+  const [lStripe, setLStripe] = useState<Stripe>();
   const elements = useElements();
-  const [message, setMessage] = useState<string>();
+  const [message] = useState<string>();
   const [isProcessing, setIsProcessing] = useState<boolean>();
   const toast = useToast();
+  const { user } = useAuthorizer();
+
+  useEffect(() => {
+    if (
+      import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY &&
+      import.meta.env.VITE_STRIPE_SECRET_KEY
+    ) {
+      setLStripe(
+        new Stripe(import.meta.env.VITE_STRIPE_SECRET_KEY, {
+          apiVersion: '2023-08-16',
+        })
+      );
+    }
+  }, []);
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault();
@@ -22,37 +39,53 @@ const CheckoutForm: FC<CheckoutFormProps> = () => {
     }
 
     setIsProcessing(true);
-    const { error, setupIntent } = await stripe.confirmSetup({
-      elements,
-      confirmParams: {
-        return_url: `${window.location.origin}${window.location.pathname}`,
-      },
-      redirect: 'if_required',
-    });
-
-    if (error) {
-      toast({
-        title: 'Payment Failed',
-        description: error.message,
-        status: 'error',
-        duration: 9000,
-        isClosable: true,
+    await stripe
+      .confirmSetup({
+        elements,
+        confirmParams: {
+          return_url: `${window.location.origin}${window.location.pathname}`,
+        },
+        redirect: 'if_required',
+      })
+      .then(async (result) => {
+        const checkStripeUser = await lStripe?.customers.list({
+          email: user?.email,
+        });
+        try {
+          await lStripe!.customers
+            .update(checkStripeUser?.data[0]?.id as string, {
+              invoice_settings: {
+                default_payment_method: result.setupIntent
+                  ?.payment_method as string,
+              },
+            })
+            .then((data: Stripe.Response<Stripe.Customer>) => {
+              if (data) {
+                window.location.reload();
+                toast({
+                  title: 'Default Payment Method Changed.',
+                  status: 'success',
+                  duration: 9000,
+                  isClosable: true,
+                });
+              }
+            });
+        } catch (error: unknown) {
+          console.log(error);
+        }
+        setIsProcessing(false);
+      })
+      .catch((error) => {
+        toast({
+          title: 'Payment Failed',
+          description: error.message,
+          status: 'error',
+          duration: 9000,
+          isClosable: true,
+        });
+        setIsProcessing(false);
+        setIsProcessing(false);
       });
-      setIsProcessing(false);
-      setIsProcessing(false);
-    } else if (setupIntent && setupIntent.status === 'succeeded') {
-      toast({
-        title: 'Payment',
-        description: setupIntent.status,
-        status: 'success',
-        duration: 9000,
-        isClosable: true,
-      });
-      window.location.reload();
-      setIsProcessing(false);
-    } else {
-      setMessage('Unexpected Status.');
-    }
   };
 
   return (
