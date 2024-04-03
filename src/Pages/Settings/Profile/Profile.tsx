@@ -269,25 +269,27 @@ const Profile: FC<ProfileProps> = () => {
                         )}
                       </Field>
                     </GridItem>
-                    <GridItem colSpan={{ base: 12 }}>
-                      <Field name="email">
-                        {({ field, form }: FieldProps) => (
-                          <FormControl>
-                            <FormLabel>Email</FormLabel>
-                            <Input
-                              border="2px solid #d2e0f1"
-                              // eslint-disable-next-line react/jsx-props-no-spreading
-                              {...field}
-                              variant="filled"
-                              size="lg"
-                            />
-                            <FormHelperText color="red.800">
-                              {form.errors.email}
-                            </FormHelperText>
-                          </FormControl>
-                        )}
-                      </Field>
-                    </GridItem>
+                    {user?.signup_methods.includes('basic_auth') && (
+                      <GridItem colSpan={{ base: 12 }}>
+                        <Field name="email">
+                          {({ field, form }: FieldProps) => (
+                            <FormControl>
+                              <FormLabel>Email</FormLabel>
+                              <Input
+                                border="2px solid #d2e0f1"
+                                // eslint-disable-next-line react/jsx-props-no-spreading
+                                {...field}
+                                variant="filled"
+                                size="lg"
+                              />
+                              <FormHelperText color="red.800">
+                                {form.errors.email}
+                              </FormHelperText>
+                            </FormControl>
+                          )}
+                        </Field>
+                      </GridItem>
+                    )}
                     <GridItem colSpan={{ base: 12 }}>
                       <Field name="phone">
                         {({ field }: FieldProps) => (
