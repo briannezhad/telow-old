@@ -31,7 +31,7 @@ const Settings: FC<SettingsProps> = () => {
   ];
 
   return (
-    <div>
+    <Box background="#fff">
       <Header title="Settings | Telow" />
       <Grid templateColumns="repeat(18, 1fr)">
         <GridItem
@@ -66,7 +66,7 @@ const Settings: FC<SettingsProps> = () => {
           </Routes>
         </GridItem>
       </Grid>
-    </div>
+    </Box>
   );
 };
 
