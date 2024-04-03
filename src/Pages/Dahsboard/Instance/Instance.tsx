@@ -48,7 +48,7 @@ const Instance: FC<InstanceProps> = () => {
   ];
 
   return (
-    <Box borderRight="1px solid #292929">
+    <Box borderRight="1px solid #292929" backgroundColor="#ffffff">
       <Grid templateColumns="repeat(24, 1fr)" background="#131313">
         {activeInstance ? (
           <GridItem

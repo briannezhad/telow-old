@@ -212,6 +212,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
                   type="url"
                   placeholder="Enter your site URL"
                   height={50}
+                  borderRadius={0}
                   onChange={onChangeDomain}
                 />
                 <Button

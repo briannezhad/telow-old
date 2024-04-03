@@ -154,7 +154,7 @@ const Dashboard: FC<DashboardProps> = () => {
   }, [instances, instanceIdFromUrl, addActiveInstance, navigate]);
 
   return (
-    <Box>
+    <Box backgroundColor="#ffffff">
       <Header title="Dashboard | Telow" />
       <Divider borderColor="blackAlpha.200" />
       {!delinquent ? (
@@ -207,7 +207,7 @@ const Dashboard: FC<DashboardProps> = () => {
                   <Divider />
                 </>
               ) : (
-                <Box textAlign="center">
+                <Box textAlign="center" py={8}>
                   <Lottie
                     style={{
                       width: '50%',
@@ -253,6 +253,7 @@ const Dashboard: FC<DashboardProps> = () => {
             </>
           ) : (
             <GridItem
+              backgroundColor="#ffffff"
               colSpan={{ base: selectedInstance ? 17 : 24, md: 12 }}
               height="96.2vh"
               px={4}
