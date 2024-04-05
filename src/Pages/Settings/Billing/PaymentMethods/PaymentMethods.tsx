@@ -10,24 +10,30 @@ import {
   Text,
   Button,
   useToast,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
 } from '@chakra-ui/react';
 import { BsCreditCard2Back } from 'react-icons/bs';
 import { MdDeleteOutline } from 'react-icons/md';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 
-interface PaymentMethodsProps {}
-
-const PaymentMethods: FC<PaymentMethodsProps> = () => {
-  const [stripe, setStripe] = useState<Stripe>();
+const PaymentMethods: FC = () => {
+  const [stripe, setStripe] = useState<Stripe | null>(null);
   const [paymentMethodList, setPaymentMethodList] = useState<PaymentMethod[]>(
     []
   );
   const [methodRemoveRequest, setMethodRemoveRequest] = useState<unknown>();
-  const [stripeCustomer, setStripeCustomer] = useState<Stripe.Customer>();
-  const [defaultPaymentTo, setDefaultPaymentTo] =
-    useState<Stripe.Response<Stripe.Customer>>();
+  const [stripeCustomer, setStripeCustomer] = useState<Stripe.Customer | null>(
+    null
+  );
   const toast = useToast();
   const { user } = useAuthorizer();
+  const [activeModalId, setActiveModalId] = useState<string | null>(null);
 
   useEffect(() => {
     if (
@@ -43,69 +49,70 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
   }, [methodRemoveRequest]);
 
   useEffect(() => {
-    if (stripe && user) {
-      const getpaymentMethodList = async () => {
-        const checkStripeUser = await stripe?.customers.list({
-          email: user?.email,
+    const getpaymentMethodList = async () => {
+      if (stripe && user?.email) {
+        const checkStripeUser = await stripe.customers.list({
+          email: user.email,
         });
-        if (checkStripeUser) {
+        const customerId = checkStripeUser.data[0]?.id;
+        if (customerId) {
           try {
-            if (stripe) {
-              const paymentMethods = await stripe?.paymentMethods.list({
-                customer: checkStripeUser?.data[0]?.id,
-              });
+            const paymentMethods = await stripe.paymentMethods.list({
+              customer: customerId,
+              type: 'card', // Assuming card type for this example
+            });
 
-              const sCustomer = await stripe.customers.retrieve(
-                checkStripeUser?.data[0]?.id
-              );
-              setStripeCustomer(sCustomer as Stripe.Customer);
+            setPaymentMethodList(paymentMethods.data as PaymentMethod[]);
 
-              if (paymentMethods) {
-                setPaymentMethodList(paymentMethods?.data as PaymentMethod[]);
-              }
-            }
+            const sCustomer = await stripe.customers.retrieve(customerId);
+            setStripeCustomer(sCustomer as Stripe.Customer);
           } catch (error) {
-            console.log(error);
+            console.error(error);
           }
         }
-      };
-      getpaymentMethodList();
-    }
-  }, [methodRemoveRequest, stripe, defaultPaymentTo, user]);
+      }
+    };
+    getpaymentMethodList();
+  }, [stripe, user, methodRemoveRequest]);
 
   const setDefaultPayment = async (id: string) => {
-    const checkStripeUser = await stripe?.customers.list({
-      email: user?.email,
-    });
-    if (checkStripeUser && stripe) {
-      try {
-        await stripe.customers
-          .update(checkStripeUser?.data[0]?.id, {
+    if (stripe && user?.email) {
+      const checkStripeUser = await stripe.customers.list({
+        email: user.email,
+      });
+      const customerId = checkStripeUser.data[0]?.id;
+      if (customerId) {
+        try {
+          await stripe.customers.update(customerId, {
             invoice_settings: {
               default_payment_method: id,
             },
-          })
-          .then((data: Stripe.Response<Stripe.Customer>) => {
-            if (data) {
-              setDefaultPaymentTo(data);
-              toast({
-                title: 'Default Payment Changed.',
-                status: 'success',
-                duration: 9000,
-                isClosable: true,
-              });
-            }
           });
-      } catch (error: unknown) {
-        console.log(error);
+          toast({
+            title: 'Default Payment Changed.',
+            status: 'success',
+            duration: 9000,
+            isClosable: true,
+          });
+          setMethodRemoveRequest({});
+        } catch (error) {
+          console.error(error);
+        }
       }
     }
   };
 
   const deAttachedPaymentMethod = async (id: string) => {
     if (stripe) {
-      const paymentMethod = await stripe.paymentMethods.detach(id);
-      setMethodRemoveRequest(paymentMethod);
+      await stripe.paymentMethods.detach(id);
+      setMethodRemoveRequest({});
+      toast({
+        title: 'Payment Method Removed.',
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      });
+      setActiveModalId(null); // Close the modal
     }
   };
 
@@ -113,66 +120,85 @@ const PaymentMethods: FC<PaymentMethodsProps> = () => {
     <Box pl={{ base: 0, md: 6 }}>
       <Heading size="sm">Active Payments</Heading>
       <small>Default payment is required on account to create instances.</small>
-      {paymentMethodList ? (
+      {paymentMethodList.length > 0 ? (
         <Box mt={4}>
-          {paymentMethodList?.map((method: PaymentMethod) => {
-            return (
-              <Card
-                key={method.id}
-                mb={3}
-                style={{
-                  backgroundColor:
-                    stripeCustomer!.invoice_settings.default_payment_method ===
-                    method.id
-                      ? '#A1FE01'
-                      : 'white',
-                }}
-              >
-                <CardBody>
-                  <Flex alignItems="center" justifyContent="space-between">
-                    <Box>
-                      <Flex alignItems="center">
-                        <Box mr={4}>
-                          <BsCreditCard2Back />
-                        </Box>
-                        <Text fontWeight="bold" textTransform="uppercase">
-                          {method.card?.brand}
-                        </Text>{' '}
-                        /
-                        <Text ml={3} fontFamily="monospace">
-                          xxxx {method.card?.last4}
-                        </Text>
-                      </Flex>
-                    </Box>
+          {paymentMethodList.map((method) => (
+            <Card
+              key={method.id}
+              mb={3}
+              style={{
+                backgroundColor:
+                  stripeCustomer?.invoice_settings.default_payment_method ===
+                  method.id
+                    ? '#A1FE01'
+                    : 'white',
+              }}
+            >
+              <CardBody>
+                <Flex alignItems="center" justifyContent="space-between">
+                  <Box>
+                    <Flex alignItems="center">
+                      <Box mr={4}>
+                        <BsCreditCard2Back />
+                      </Box>
+                      <Text fontWeight="bold" textTransform="uppercase">
+                        {method.card?.brand}
+                      </Text>{' '}
+                      /
+                      <Text ml={3} fontFamily="monospace">
+                        xxxx {method.card?.last4}
+                      </Text>
+                    </Flex>
+                  </Box>
+                  <Button onClick={() => setActiveModalId(method.id)}>
+                    <MdDeleteOutline />
+                  </Button>
+                  <Modal
+                    isOpen={activeModalId === method.id}
+                    onClose={() => setActiveModalId(null)}
+                  >
+                    <ModalOverlay />
+                    <ModalContent>
+                      <ModalHeader>Confirm</ModalHeader>
+                      <ModalCloseButton />
+                      <ModalBody>
+                        <Text>Are you sure you want to delete this card?</Text>
+                      </ModalBody>
+                      <ModalFooter>
+                        <Button
+                          size="sm"
+                          mr={3}
+                          onClick={() => setActiveModalId(null)}
+                        >
+                          Close
+                        </Button>
+                        <Button
+                          colorScheme="red"
+                          size="sm"
+                          onClick={() => deAttachedPaymentMethod(method.id)}
+                        >
+                          Delete
+                        </Button>
+                      </ModalFooter>
+                    </ModalContent>
+                  </Modal>
+                  {stripeCustomer?.invoice_settings.default_payment_method !==
+                    method.id && (
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => {
-                        deAttachedPaymentMethod(method.id);
-                      }}
+                      onClick={() => setDefaultPayment(method.id)}
                     >
-                      <MdDeleteOutline />
+                      Make Default
                     </Button>
-                    {stripeCustomer!.invoice_settings.default_payment_method !==
-                      method.id && (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                          setDefaultPayment(method.id);
-                        }}
-                      >
-                        Make Default
-                      </Button>
-                    )}
-                  </Flex>
-                </CardBody>
-              </Card>
-            );
-          })}
+                  )}
+                </Flex>
+              </CardBody>
+            </Card>
+          ))}
         </Box>
       ) : (
-        <>No payment Method Attached to your account.</>
+        <Text>No payment method attached to your account.</Text>
       )}
     </Box>
   );
