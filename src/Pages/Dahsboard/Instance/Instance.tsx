@@ -50,6 +50,17 @@ const Instance: FC<InstanceProps> = () => {
   return (
     <Box borderRight="1px solid #292929" backgroundColor="#ffffff">
       <Grid templateColumns="repeat(24, 1fr)" background="#131313">
+        <GridItem
+          colSpan={24}
+          p={3}
+          backgroundColor="#0d1116"
+          color="white"
+          fontSize={13}
+          fontWeight={600}
+          borderBottom="1px solid #373737"
+        >
+          {activeInstance?.domain}
+        </GridItem>
         {activeInstance ? (
           <GridItem
             className="InstanceContainer"
