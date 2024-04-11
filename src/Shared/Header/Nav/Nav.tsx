@@ -33,7 +33,7 @@ const Nav: FC<NavProps> = () => {
   };
 
   return (
-    <Flex as="nav" className="navigation" px={3} py={1}>
+    <Flex as="nav" className="navigation" px={3} py={1} fontWeight={500}>
       <Link to="/">
         <Image maxWidth="120px" src={Logo} />
       </Link>
@@ -60,9 +60,11 @@ const Nav: FC<NavProps> = () => {
             </MenuButton>
             <MenuList>
               <Link to="/settings">
-                <MenuItem>Settings</MenuItem>
+                <MenuItem fontWeight={600}>Settings</MenuItem>
               </Link>
-              <MenuItem onClick={logout}>Logout</MenuItem>
+              <MenuItem fontWeight={600} onClick={logout}>
+                Logout
+              </MenuItem>
             </MenuList>
           </Menu>
         </Box>

@@ -154,7 +154,7 @@ const Dashboard: FC<DashboardProps> = () => {
   }, [instances, instanceIdFromUrl, addActiveInstance, navigate]);
 
   return (
-    <Box height="100%">
+    <Box height="100%" fontWeight={500}>
       <Header title="Dashboard | Telow" />
       <Divider borderColor="blackAlpha.200" />
       {!delinquent ? (

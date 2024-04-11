@@ -27,7 +27,7 @@ interface AuthProps {}
 const Auth: FC<AuthProps> = () => {
   document.title = 'Login | Telow';
   return (
-    <Box>
+    <Box fontWeight={500}>
       <Grid templateColumns="repeat(13, 1fr)" gap={5}>
         <GridItem
           colSpan={{ base: 13, md: 1 }}
@@ -170,12 +170,12 @@ const Auth: FC<AuthProps> = () => {
       </Grid>
       <Box position="relative" textAlign="center" p="25px" pt={{ md: 100 }}>
         <List display="flex" justifyContent="center" gap={4}>
-          <ListItem fontWeight={800}>
+          <ListItem fontWeight={600}>
             <Link to="https://telow.com/terms-conditions/" target="_blank">
               Term & Conditions
             </Link>
           </ListItem>
-          <ListItem fontWeight={800}>
+          <ListItem fontWeight={600}>
             <Link to="https://telow.com/privacy-policy/" target="_blank">
               Privacy
             </Link>

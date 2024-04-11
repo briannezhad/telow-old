@@ -34,7 +34,7 @@ const AccountBalance: FC<AccountBalanceProps> = ({ customer }) => {
               <Box>
                 <Flex alignItems="center">
                   <Text
-                    fontWeight="bold"
+                    fontWeight={800}
                     textTransform="uppercase"
                     color={balanceColor}
                   >
