@@ -24,4 +24,16 @@
 
 .woot-widget-bubble.woot-elements--left {
   left: 10px !important;
+  bottom: 10px !important;
+}
+
+.woot-widget-bubble {
+  height: 30px !important;
+  width: 30px !important;
+}
+
+.woot-widget-bubble svg {
+  height: 13px !important;
+  margin: 8px !important;
+  width: 12px !important;
 }

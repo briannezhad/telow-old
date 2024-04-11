@@ -154,14 +154,14 @@ const Dashboard: FC<DashboardProps> = () => {
   }, [instances, instanceIdFromUrl, addActiveInstance, navigate]);
 
   return (
-    <Box backgroundColor="#ffffff">
+    <Box height="100%">
       <Header title="Dashboard | Telow" />
       <Divider borderColor="blackAlpha.200" />
       {!delinquent ? (
         <Grid
           templateColumns="repeat(24, 1fr)"
-          height="96.2vh"
-          style={{ backgroundColor: '#FFFFFF' }}
+          templateRows={{ base: '0fr', md: '1fr' }}
+          height="95%"
         >
           <GridItem
             colSpan={{ base: 24, md: 1 }}
@@ -195,7 +195,6 @@ const Dashboard: FC<DashboardProps> = () => {
             <Box pt={5} px={3}>
               <AddInstance />
             </Box>
-            <Divider my={5} />
             <GridItem
               colSpan={{ base: 6 }}
               className="Instances"
@@ -203,11 +202,16 @@ const Dashboard: FC<DashboardProps> = () => {
             >
               {instances && instances.length > 0 ? (
                 <>
+                  <Divider my={5} />
                   <InstanceCard instances={instances} />
                   <Divider />
                 </>
               ) : (
-                <Box textAlign="center" py={8}>
+                <Box
+                  textAlign="center"
+                  pb={5}
+                  display={{ base: 'none', md: 'block' }}
+                >
                   <Lottie
                     style={{
                       width: '50%',
@@ -223,7 +227,7 @@ const Dashboard: FC<DashboardProps> = () => {
               )}
             </GridItem>
             {instances && instances?.length > 0 && selectedInstance && (
-              <Box mt={5}>
+              <Box my={5}>
                 <Connects instance={selectedInstance} />
               </Box>
             )}
@@ -245,7 +249,11 @@ const Dashboard: FC<DashboardProps> = () => {
                   </Route>
                 </Routes>
               </GridItem>
-              <GridItem colSpan={{ base: 24, md: 5 }} background="#101620">
+              <GridItem
+                display={{ base: 'none', lg: 'initial' }}
+                colSpan={{ base: 24, md: 5 }}
+                background="#101620"
+              >
                 {instances && instances?.length > 0 && selectedInstance && (
                   <Widgets instance={selectedInstance} />
                 )}
@@ -253,9 +261,7 @@ const Dashboard: FC<DashboardProps> = () => {
             </>
           ) : (
             <GridItem
-              backgroundColor="#ffffff"
               colSpan={{ base: selectedInstance ? 17 : 24, md: 12 }}
-              height="96.2vh"
               px={4}
             >
               <Divider />
@@ -266,7 +272,7 @@ const Dashboard: FC<DashboardProps> = () => {
                   width: '100%',
                 }}
               >
-                <Box height="100%" display="inline-block" mt={10}>
+                <Box height="100%" display="inline-block" mt={0} mb={20}>
                   <Lottie
                     style={{
                       width: '30%',

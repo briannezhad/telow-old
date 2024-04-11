@@ -38,7 +38,6 @@ const Settings: FC<SettingsProps> = () => {
           colSpan={{ base: 18, md: 1 }}
           as="aside"
           bg="#fff"
-          minHeight={{ md: '100vh' }}
           borderRight="1px solid #e8e8e8"
           borderWidth={{ base: 1 }}
           borderColor="#e8e8e8"

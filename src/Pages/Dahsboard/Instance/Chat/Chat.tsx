@@ -343,10 +343,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   }, [messages]);
 
   return (
-    <Grid templateColumns="repeat(12, 1fr)" height="100%">
+    <Grid templateColumns="repeat(12, 1fr)">
       <GridItem colSpan={12}>
-        <MainContainer>
-          <ChatContainer className="MainContainer">
+        <MainContainer className="main-container">
+          <ChatContainer>
             <MessageList
               ref={messageListRef}
               autoScrollToBottom
@@ -406,6 +406,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             </MessageList>
             <MessageInput
               attachButton={false}
+              style={{
+                fontSize: '14px',
+                paddingBottom: '40px',
+              }}
               placeholder={`Hi ${user?.given_name}, How can I help you in regard to ${instance!.domain}?`}
               onSend={handleSend}
             />

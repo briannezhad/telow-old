@@ -14,7 +14,6 @@ const NotFound: FC<NotFoundProps> = () => {
         templateColumns="repeat(12, 1fr)"
         gap={5}
         style={{ backgroundColor: '#000' }}
-        height="100vh"
         p="25px"
       >
         <GridItem colSpan={{ base: 12 }} width="60%" margin="auto">

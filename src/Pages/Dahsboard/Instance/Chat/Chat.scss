@@ -1,11 +1,10 @@
-.MainContainer {
+.main-container {
   display: block;
   border: 0;
   z-index: 0 !important;
-  height: 100%;
+  height: 91vh;
 
   .cs-message-list {
-    max-height: 90vh;
     display: flex;
     flex-direction: column-reverse;
     overflow-y: auto;
@@ -29,7 +28,7 @@
 
     .cs-message-input__content-editor-container,
     .cs-message-input__content-editor {
-      background: #2e2e2e;
+      background: none;
       color: white;
       font-size: 16px;
     }
@@ -41,14 +40,14 @@
 }
 .cs-message-list .cs-message.cs-message--outgoing,
 .cs-message-list .cs-message-group.cs-message-group--outgoing {
-  background: #0d1117;
+  background: none;
 }
 
 .cs-message-list .cs-typing-indicator {
   background: #ffffff00;
   color: #fff;
   font-size: 16px;
-  padding: 0.1em 2.1em;
+  padding: 0.1em 1.1em;
 }
 
 .cs-message-list__scroll-wrapper > .cs-message:nth-last-child(4) {
@@ -74,32 +73,31 @@
   flex-basis: min-content;
 }
 
-.ps__rail-y:hover > .ps__thumb-y,
-.ps__rail-y:focus > .ps__thumb-y,
-.ps__rail-y.ps--clicking .ps__thumb-y {
-  background-color: #000 !important;
-  width: 7px !important;
-}
+// .ps__rail-y:hover > .ps__thumb-y,
+// .ps__rail-y:focus > .ps__thumb-y,
+// .ps__rail-y.ps--clicking .ps__thumb-y {
+//   background-color: #000 !important;
+//   width: 7px !important;
+// }
 
-.ps__thumb-y {
-  background-color: #dadada !important;
-  width: 7px !important;
-}
+// .ps__thumb-y {
+//   background-color: #dadada !important;
+//   width: 7px !important;
+// }
 
-.ps .ps__rail-x:hover,
-.ps .ps__rail-y:hover,
-.ps .ps__rail-x:focus,
-.ps .ps__rail-y:focus,
-.ps .ps__rail-x.ps--clicking,
-.ps .ps__rail-y.ps--clicking {
-  background-color: #fafafa !important;
-  width: 12px !important;
-}
+// .ps .ps__rail-x:hover,
+// .ps .ps__rail-y:hover,
+// .ps .ps__rail-x:focus,
+// .ps .ps__rail-y:focus,
+// .ps .ps__rail-x.ps--clicking,
+// .ps .ps__rail-y.ps--clicking {
+//   background-color: #fafafa !important;
+//   width: 12px !important;
+// }
 
 .cs-message--incoming {
   .cs-message__content-wrapper {
-    margin-left: 20px !important;
-    width: 85%;
+    width: 90%;
   }
   .cs-message__content {
     border: 0px solid #dddddd !important;
@@ -133,7 +131,7 @@
   border-top: solid 0px #d1dbe3;
 }
 .cs-chat-container .cs-message-input,
-.MainContainer .cs-message-list,
+.main-container .cs-message-list,
 .cs-main-container .cs-chat-container {
   background: #0d1117;
 }

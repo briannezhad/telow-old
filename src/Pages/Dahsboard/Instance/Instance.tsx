@@ -48,8 +48,13 @@ const Instance: FC<InstanceProps> = () => {
   ];
 
   return (
-    <Box borderRight="1px solid #292929" backgroundColor="#ffffff">
-      <Grid templateColumns="repeat(24, 1fr)" background="#131313">
+    <Box borderRight="1px solid #292929" height="100%">
+      <Grid
+        templateColumns="repeat(24, 1fr)"
+        templateRows="0fr"
+        background="#131313"
+        height="100%"
+      >
         <GridItem
           colSpan={24}
           p={3}
@@ -57,21 +62,13 @@ const Instance: FC<InstanceProps> = () => {
           color="white"
           fontSize={13}
           fontWeight={600}
+          height={45}
           borderBottom="1px solid #373737"
         >
           {activeInstance?.domain}
         </GridItem>
         {activeInstance ? (
-          <GridItem
-            className="InstanceContainer"
-            height="96.2vh"
-            colSpan={{ base: 24 }}
-            as="main"
-            my={3}
-            mt={0}
-            mx={0}
-            p={0}
-          >
+          <GridItem className="InstanceContainer" colSpan={{ base: 24 }}>
             <Box
               position="absolute"
               zIndex={10}
@@ -80,10 +77,9 @@ const Instance: FC<InstanceProps> = () => {
               mt={3}
               borderRadius="7px"
               boxShadow="md"
-              py="30px"
-              width="50px"
+              py={3}
               height="fit-content"
-              px={3}
+              px={{ base: 5, md: 4 }}
               ml={3}
             >
               <Box className="InstanceMenu">
