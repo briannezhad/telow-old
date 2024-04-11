@@ -131,13 +131,14 @@ const GAConnect: FC = () => {
   });
 
   return (
-    <Box display="flex">
+    <Box display="flex" flexDirection={{ base: 'column', md: 'row' }}>
       {getGAConnect ? (
         <>
           <Select
             value={selectedProperty}
             placeholder="Select Property View"
-            maxWidth="250px"
+            maxWidth={{ base: '100%', md: '220px' }}
+            marginBottom={{ base: '10px', md: '0' }}
             mr={2}
             onChange={async (event) => {
               const newValue = event.target.value;
