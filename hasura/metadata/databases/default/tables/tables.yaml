@@ -10,5 +10,6 @@
 - '!include public_bugs.yaml'
 - '!include public_ga_connects.yaml'
 - '!include public_instances.yaml'
+- '!include public_conversations.yaml'
 - '!include public_openai_assistants.yaml'
 - '!include public_user_options.yaml'

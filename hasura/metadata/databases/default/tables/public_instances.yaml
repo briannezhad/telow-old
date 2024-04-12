@@ -34,6 +34,13 @@ array_relationships:
         table:
           name: openai_assistants
           schema: public
+  - name: conversations
+    using:
+      foreign_key_constraint_on:
+        column: instance_id
+        table:
+          name: conversations
+          schema: public
 insert_permissions:
   - role: user
     permission:

@@ -20,20 +20,28 @@ const ChatHistory: FC<HistoryProps> = ({ instance }) => {
       >
         <RiHistoryFill /> <Box ml={1}>Chats</Box>
       </Heading>
-      {instance?.openai_assistants?.map((assistant) => {
-        if (!assistant.messages) return null;
+      {instance?.conversations?.map((conversation) => {
+        if (!conversation.messages) return null;
         const randomMessage = JSON.parse(
-          assistant.messages as unknown as string
+          conversation.messages as unknown as string
         )[
           Math.floor(
             Math.random() *
-              JSON.parse(assistant.messages as unknown as string).length
+              JSON.parse(conversation.messages as unknown as string).length
           )
         ];
 
+        let displayMessage = 'No message';
+        if (randomMessage && randomMessage.message) {
+          const words = randomMessage.message.split(' ');
+          displayMessage =
+            words.length > 5
+              ? `${words.slice(0, 4).join(' ')}...`
+              : randomMessage.message;
+        }
         return (
           <Box
-            key={assistant.id}
+            key={conversation.id}
             color="white"
             mt={2}
             fontSize={15}
@@ -41,16 +49,13 @@ const ChatHistory: FC<HistoryProps> = ({ instance }) => {
             p={3}
             borderRadius={7}
           >
-            {assistant.created_at
-              ? moment(assistant.created_at).fromNow()
+            {conversation.created_at
+              ? moment(conversation.created_at).fromNow()
               : 'just now'}{' '}
-            -{' '}
-            {randomMessage.message.split(' ').length > 5
-              ? `${randomMessage.message.split(' ').slice(0, 4).join(' ')}...`
-              : randomMessage.message}
+            - {displayMessage}
             <Text fontSize={10} color="#929292">
-              {assistant.created_at &&
-                moment(assistant.created_at).format('ddd, MMMM Do, YYYY')}
+              {conversation.created_at &&
+                moment(conversation.created_at).format('ddd, MMMM Do, YYYY')}
             </Text>
           </Box>
         );
