@@ -1,11 +1,4 @@
-import React, {
-  FC,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { FC, useCallback, useEffect, useRef, useState } from 'react';
 import '@chatscope/chat-ui-kit-styles/dist/default/styles.min.css';
 import {
   MainContainer,
@@ -24,7 +17,14 @@ import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions'
 import moment from 'moment';
 import { IoAdd } from 'react-icons/io5';
 import TelowLogoGreen from '@assets/images/square-icon-logo-green-background.jpg';
-import { Ollama } from 'ollama/src/browser';
+/* eslint-disable */
+import { ChatOllama } from '@langchain/community/chat_models/ollama';
+import {
+  ChatPromptTemplate,
+  MessagesPlaceholder,
+} from '@langchain/core/prompts';
+import { AIMessage, HumanMessage } from '@langchain/core/messages';
+/* eslint-enable */
 import { useMutation } from '@apollo/client';
 import { Instances } from '../../../../API/Model/InstancesModel';
 import MarkdownRenderer from './Includes/Markdown/Markdown';
@@ -49,6 +49,9 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     direction: 'incoming', // Assuming 'Telow' is the sender
   };
   const [messages, setMessages] = useState<MessageModel[]>([]);
+  const [chatHistory, setChatHistory] = useState<AIMessage[] | HumanMessage>(
+    []
+  );
   const [isTyping, setIsTyping] = useState(false);
   const [createNewConversation] = useMutation(CreateConversationQuery);
   const [updateConversation] = useMutation(UpdateConversationMessageQuery);
@@ -56,19 +59,27 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [conversation, setConversation] = useState<Conversation>();
   const { user } = useAuthorizer();
   const messageListRef = useRef<HTMLDivElement>(null);
-  const submissionMessages = useMemo(
-    () => [
-      {
-        role: 'system',
-        content: Prompts(),
-      },
-    ],
-    []
-  );
+  // eslint-disable-next-line react-hooks/exhaustive-deps
 
-  const ollama = new Ollama({
-    host: import.meta.env.VITE_OLLAMA_HOST as string,
+  /**
+   * Ollama and Langchain
+   */
+  const chatModel = new ChatOllama({
+    baseUrl: import.meta.env.VITE_OLLAMA_HOST as string,
+    model: 'llama2',
   });
+
+  const prompt = ChatPromptTemplate.fromMessages([
+    ['system', Prompts()],
+    new MessagesPlaceholder('chatHistory'),
+    ['user', '{input}'],
+  ]);
+
+  const telow = prompt.pipe(chatModel);
+
+  /**
+   * Conversation
+   */
 
   const hasCreatedConversation = useRef(false);
   /* eslint-disable */
@@ -115,28 +126,37 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     }
   }, [initConversation, instance]);
 
+  /**
+   * Messaging
+   */
+
   useEffect(() => {
     try {
-      setMessages(
-        JSON.parse((activeConversation?.messages as unknown as string) || '[]')
+      const JSONMessages = JSON.parse(
+        (activeConversation?.messages as unknown as string) || '[]'
       );
+      setMessages(JSONMessages);
+      if (JSONMessages.length > 0) {
+        const createChatHistory: AIMessage[] | HumanMessage = [];
+        JSONMessages?.forEach((msg: { sender: string; message: string }) => {
+          if (msg.sender === 'user') {
+            createChatHistory.push(
+              new HumanMessage(msg.message || 'user message not found.')
+            );
+          }
+
+          if (msg.sender === 'assistant') {
+            createChatHistory.push(
+              new AIMessage(msg.message || 'assistant message not found.')
+            );
+          }
+        });
+        setChatHistory(createChatHistory);
+      }
     } catch (error) {
       console.error('Error parsing messages:', error);
     }
   }, [activeConversation]);
-
-  useEffect(() => {
-    messages?.map((msg) => {
-      return submissionMessages.push({
-        role: msg.sender as 'user' | 'assistant' | 'system',
-        content: msg.message || 'user message not found.',
-      });
-    });
-  }, [messages, submissionMessages]);
-
-  /**
-   * Messaging
-   */
 
   const handleSend = async (message: string) => {
     setIsTyping(true);
@@ -150,19 +170,18 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
     setMessages([...messages, newMessage]);
 
-    submissionMessages.push({ role: 'user', content: message });
+    console.log('Chat History:', chatHistory);
 
     try {
-      await ollama
-        .chat({
-          model: 'llama2',
-          stream: false,
-          messages: submissionMessages,
+      await telow
+        .invoke({
+          input: message,
+          chatHistory,
         })
         .then(async (response) => {
-          if (response && response.message) {
+          if (response && response.content) {
             const newAIMessage: MessageModel = {
-              message: response.message.content,
+              message: response.content as string,
               sender: 'assistant',
               sentTime: String(Date.now()),
               direction: 'incoming' as MessageDirection,
@@ -173,6 +192,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               newMessage,
               newAIMessage,
             ];
+
             setMessages(combinedMessages);
             setIsTyping(false);
 
