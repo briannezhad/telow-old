@@ -19,6 +19,7 @@ import { IoAdd } from 'react-icons/io5';
 import TelowLogoGreen from '@assets/images/square-icon-logo-green-background.jpg';
 /* eslint-disable */
 import { ChatOllama } from '@langchain/community/chat_models/ollama';
+import { OllamaFunctions } from 'langchain/experimental/chat_models/ollama_functions';
 import {
   ChatPromptTemplate,
   MessagesPlaceholder,
@@ -35,6 +36,10 @@ import {
 } from '../../../../API/GraphQL/ConversationsGraphQL';
 import { Conversation } from '../../../../API/Model/Converations';
 import Prompts from './Includes/Prompts';
+import Instance from './Includes/AI:Tools/Instance';
+import GA from './Includes/AI:Tools/GA';
+import None from './Includes/AI:Tools/None';
+import useGetSingleInstance from './Includes/AI:Functions/Instance';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -62,20 +67,47 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
 
   /**
+   * Function Init
+   */
+
+  const getSingleInstance = useGetSingleInstance(instance?.id as string);
+
+  /**
    * Ollama and Langchain
    */
-  const chatModel = new ChatOllama({
+
+  const functions = [None(), Instance(), GA()];
+
+  const functionalModel = new OllamaFunctions({
+    temperature: 0.001,
     baseUrl: import.meta.env.VITE_OLLAMA_HOST as string,
-    model: 'llama2',
+    model: 'wizardlm2:7b-q5_K_M',
+  }).bind({
+    functions,
+  });
+
+  const contextualChatModel = new ChatOllama({
+    baseUrl: import.meta.env.VITE_OLLAMA_HOST as string,
+    model: 'wizardlm2:7b-q5_K_M',
   });
 
   const prompt = ChatPromptTemplate.fromMessages([
     ['system', Prompts()],
+    ['system', 'Return none function if no function is found.'],
     new MessagesPlaceholder('chatHistory'),
-    ['user', '{input}'],
+    ['human', '{input}'],
   ]);
 
-  const telow = prompt.pipe(chatModel);
+  const promptWithTool = ChatPromptTemplate.fromMessages([
+    ['system', Prompts()],
+    new MessagesPlaceholder('chatHistory'),
+    ['human', '{functionResponse}'],
+    ['human', '{input}'],
+  ]);
+
+  const telowFunc = prompt.pipe(functionalModel);
+  const telowContext = prompt.pipe(contextualChatModel);
+  const telowContextWithTool = promptWithTool.pipe(contextualChatModel);
 
   /**
    * Conversation
@@ -170,42 +202,97 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
     setMessages([...messages, newMessage]);
 
-    console.log('Chat History:', chatHistory);
-
     try {
-      await telow
+      await telowFunc
         .invoke({
           input: message,
           chatHistory,
         })
         .then(async (response) => {
-          if (response && response.content) {
-            const newAIMessage: MessageModel = {
-              message: response.content as string,
-              sender: 'assistant',
-              sentTime: String(Date.now()),
-              direction: 'incoming' as MessageDirection,
-              position: 'last',
-            };
-            const combinedMessages: MessageModel[] = [
-              ...messages,
-              newMessage,
-              newAIMessage,
-            ];
+          const functionName = response.additional_kwargs.function_call?.name;
 
-            setMessages(combinedMessages);
-            setIsTyping(false);
+          console.log(response.additional_kwargs.function_call?.name);
+          console.log(response.additional_kwargs.function_call?.arguments);
 
-            const messagesJson = JSON.stringify(combinedMessages);
-            await updateConversation({
-              variables: {
-                id: activeConversation!.id,
-                messages: messagesJson,
-                instance_id: instance?.id,
-                user_id: user?.id,
-              },
-              refetchQueries: [{ query: GetInstancesQuery }],
+          /**
+           * Function Callings from user Input
+           */
+
+          if (functionName === 'instance') {
+            await getSingleInstance.then(async (instanceInformation) => {
+              if (instanceInformation) {
+                await telowContextWithTool
+                  .invoke({
+                    input: message,
+                    chatHistory,
+                    functionResponse: instanceInformation,
+                  })
+                  .then(async (contextualResponse) => {
+                    if (contextualResponse && contextualResponse.content) {
+                      const newAIMessage: MessageModel = {
+                        message: contextualResponse.content as string,
+                        sender: 'assistant',
+                        sentTime: String(Date.now()),
+                        direction: 'incoming' as MessageDirection,
+                        position: 'last',
+                      };
+                      const combinedMessages: MessageModel[] = [
+                        ...messages,
+                        newMessage,
+                        newAIMessage,
+                      ];
+                      setMessages(combinedMessages);
+                      setIsTyping(false);
+                      const messagesJson = JSON.stringify(combinedMessages);
+                      await updateConversation({
+                        variables: {
+                          id: activeConversation!.id,
+                          messages: messagesJson,
+                          instance_id: instance?.id,
+                          user_id: user?.id,
+                        },
+                        refetchQueries: [{ query: GetInstancesQuery }],
+                      });
+                    }
+                  });
+              }
             });
+          }
+
+          if (functionName === 'none') {
+            await telowContext
+              .invoke({
+                input: message,
+                chatHistory,
+              })
+              .then(async (contextualResponse) => {
+                if (contextualResponse && contextualResponse.content) {
+                  const newAIMessage: MessageModel = {
+                    message: contextualResponse.content as string,
+                    sender: 'assistant',
+                    sentTime: String(Date.now()),
+                    direction: 'incoming' as MessageDirection,
+                    position: 'last',
+                  };
+                  const combinedMessages: MessageModel[] = [
+                    ...messages,
+                    newMessage,
+                    newAIMessage,
+                  ];
+                  setMessages(combinedMessages);
+                  setIsTyping(false);
+                  const messagesJson = JSON.stringify(combinedMessages);
+                  await updateConversation({
+                    variables: {
+                      id: activeConversation!.id,
+                      messages: messagesJson,
+                      instance_id: instance?.id,
+                      user_id: user?.id,
+                    },
+                    refetchQueries: [{ query: GetInstancesQuery }],
+                  });
+                }
+              });
           }
         });
     } catch (error: unknown) {

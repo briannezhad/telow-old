@@ -74,7 +74,6 @@ const BasicColumns: FC<BasicColumnsProps> = ({ data, title, description }) => {
     const sampleItem = tData[0];
     const dimensionKeys = Object.keys(sampleItem.dimensions);
     const metricKeys = Object.keys(sampleItem.metrics);
-
     const primaryDimensionKey = dimensionKeys[0];
 
     const yMetricKey = metricKeys[0];
@@ -222,7 +221,7 @@ const BasicColumns: FC<BasicColumnsProps> = ({ data, title, description }) => {
   }, [data]);
   return (
     <Box pb={3}>
-      <Text fontSize="1.25rem" color="#fff" className="title">
+      <Box fontSize="1.25rem" color="#fff" className="title">
         {isLoading ? (
           <Spinner margin="auto" size="md" />
         ) : (
@@ -230,11 +229,11 @@ const BasicColumns: FC<BasicColumnsProps> = ({ data, title, description }) => {
             {title} <Badge variant="outline">GenAI</Badge>
           </Box>
         )}
-      </Text>
+      </Box>
 
       <Popover trigger="hover" placement="right">
         <PopoverTrigger>
-          <Text
+          <Box
             fontSize="0.75rem"
             color="#fff"
             display="flex"
@@ -242,7 +241,7 @@ const BasicColumns: FC<BasicColumnsProps> = ({ data, title, description }) => {
           >
             <CiCircleInfo />
             <Box ml={1}>Generative AI</Box>
-          </Text>
+          </Box>
         </PopoverTrigger>
         <PopoverContent>
           <PopoverArrow />
@@ -253,7 +252,8 @@ const BasicColumns: FC<BasicColumnsProps> = ({ data, title, description }) => {
         <Center w="100%" py="5" color="#fff">
           <Spinner size="md" />
           <Text fontSize="0.65rem" color="#fff" ml="3">
-            GenAI | Generating AI base chart.
+            GenAI | Generating AI base chart. The chart is being generated, more
+            data, will result in faster generation.
           </Text>
         </Center>
       ) : (

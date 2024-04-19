@@ -73,7 +73,6 @@ const queryGoogleAnalytics = async (
   message: MessageModel,
   previousMessages: MessageModel[] = []
 ): Promise<string> => {
-  console.log(previousMessages);
   if (!gaConnect) {
     return 'You must connect to Google Analytics first.';
   }
@@ -87,8 +86,6 @@ const queryGoogleAnalytics = async (
   const parseChatMessageForGAParameters = async (
     nMessage: MessageModel
   ): Promise<GAParams> => {
-    console.log('The Message: ', nMessage.message);
-
     const today = new Date();
     const lastYear = new Date(new Date().setFullYear(today.getFullYear() - 1));
     const formatDate = (date: { toISOString: () => string }) =>
