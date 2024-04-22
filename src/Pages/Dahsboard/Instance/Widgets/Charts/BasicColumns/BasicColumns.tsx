@@ -249,11 +249,11 @@ const BasicColumns: FC<BasicColumnsProps> = ({ data, title, description }) => {
         </PopoverContent>
       </Popover>
       {isLoading ? (
-        <Center w="100%" py="5" color="#fff">
+        <Center py="5" color="#fff">
           <Spinner size="md" />
           <Text fontSize="0.65rem" color="#fff" ml="3">
-            GenAI | Generating AI base chart. The chart is being generated, more
-            data, will result in faster generation.
+            GenAI | Generating AI base chart (If applicable). The chart is being
+            generated, more data, will result in faster generation.
           </Text>
         </Center>
       ) : (
