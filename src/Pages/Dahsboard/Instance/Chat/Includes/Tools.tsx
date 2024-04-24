@@ -1,6 +1,6 @@
 import { AssistantCreateParams } from 'openai/resources/beta/assistants/assistants';
-import GA from './AI:Tools/GA';
-import Instance from './AI:Tools/Instance';
+import GA from './AITools/GA';
+import Instance from './AITools/Instance';
 
 const Tools: (
   | AssistantCreateParams.AssistantToolsCode

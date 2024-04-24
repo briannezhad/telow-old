@@ -38,8 +38,8 @@ import { OpenAIAssistant } from '../../../../API/Model/OpenAIAssistantModel';
 /**
  * Functions
  */
-import queryGoogleAnalytics from './Includes/AI:Functions/GA';
-import useGetSingleInstance from './Includes/AI:Functions/Instance';
+import queryGoogleAnalytics from './Includes/AIFunctions/GA';
+import useGetSingleInstance from './Includes/AIFunctions/Instance';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -127,7 +127,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         description: `Domain: ${_instance.domain} - Instance ID: ${_instance.id}`,
         instructions: Prompts(),
         tools: Tools,
-        model: 'gpt-3.5-turbo-16k',
+        model: 'gpt-3.5-turbo-0125',
       });
 
       setAssistant(newAssistant);
