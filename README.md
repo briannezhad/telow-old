@@ -26,6 +26,7 @@ Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
 Resource Access:
+
     - localhost:1000 (Authorizer)
     - localhost:2000 (Hasura API/Creation [If you are editing columns, make sure to add it in db/schemas corresponded .sql file])
     - localhost:3000 (Telow App)
