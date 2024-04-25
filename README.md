@@ -14,8 +14,6 @@ This repository server code for https://ai.telow.com
 
 ## Setup
 
-### Authorizor
-Go to http://localhost:1000/dashboard/jwt-config and select "HS256" and enter HASURA_GRAPHQL_JWT_SECRET "key" value from your .env file in Authorizer "JWT Secret".
 
 ### Billing Setting
 You can use any test card from Stripe to start creating instances and testing different variations of the billing system: https://docs.stripe.com/testing
@@ -30,6 +28,7 @@ Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 Resource Access:
     - localhost:1000 (Authorizer)
     - localhost:2000 (Hasura API/Creation [If you are editing columns, make sure to add it in db/schemas corresponded .sql file])
+    - localhost:3000 (Telow App)
 
 The page will reload if you make edits.\
 You will also see any lint errors in the console.
