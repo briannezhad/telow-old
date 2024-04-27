@@ -86,34 +86,38 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
         }}
         className="hide-scrollbar"
       >
-        {filteredInstances!.map((instance) => (
-          <Card
-            border="1px solid #e3e3e3"
-            minW="min-content"
-            boxShadow="lg"
-            key={instance.id}
-            onClick={() => handleCardClick(instance.id)}
-            cursor="pointer"
-          >
-            <CardBody>
-              <Text fontWeight={700} fontSize={14}>
-                {instance.domain}
-              </Text>
-            </CardBody>
-            {instance.ga_connect && (
-              <CardFooter pt={1}>
-                <SimpleGrid>
-                  <Image
-                    src={GoogleAnalyticsIcon}
-                    width="15px"
-                    height="15px"
-                    mr={3}
-                  />
-                </SimpleGrid>
-              </CardFooter>
-            )}
-          </Card>
-        ))}
+        {filteredInstances.length > 0 ? (
+          filteredInstances!.map((instance) => (
+            <Card
+              border="1px solid #e3e3e3"
+              minW="min-content"
+              boxShadow="lg"
+              key={instance.id}
+              onClick={() => handleCardClick(instance.id)}
+              cursor="pointer"
+            >
+              <CardBody>
+                <Text fontWeight={700} fontSize={14}>
+                  {instance.domain}
+                </Text>
+              </CardBody>
+              {instance.ga_connect && (
+                <CardFooter pt={1}>
+                  <SimpleGrid>
+                    <Image
+                      src={GoogleAnalyticsIcon}
+                      width="15px"
+                      height="15px"
+                      mr={3}
+                    />
+                  </SimpleGrid>
+                </CardFooter>
+              )}
+            </Card>
+          ))
+        ) : (
+          <Text>No instances found</Text>
+        )}
       </div>
     </>
   );
