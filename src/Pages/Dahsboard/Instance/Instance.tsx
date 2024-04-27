@@ -48,22 +48,16 @@ const Instance: FC<InstanceProps> = () => {
   ];
 
   return (
-    <Box borderRight="1px solid #292929" height="100%">
-      <Grid
-        templateColumns="repeat(24, 1fr)"
-        templateRows="0fr"
-        background="#131313"
-        height="100%"
-      >
+    <Box height="100%">
+      <Grid templateColumns="repeat(24, 1fr)" templateRows="0fr" height="100%">
         <GridItem
-          colSpan={24}
-          p={3}
-          backgroundColor="#0d1116"
-          color="white"
+          colSpan={6}
+          p={4}
+          color="black"
+          mb={2}
+          borderRadius={4}
           fontSize={13}
           fontWeight={600}
-          height={45}
-          borderBottom="1px solid #373737"
         >
           {activeInstance?.domain}
         </GridItem>
@@ -73,7 +67,11 @@ const Instance: FC<InstanceProps> = () => {
               position="absolute"
               zIndex={10}
               as="aside"
-              background="#262626"
+              background="linear-gradient(
+                90deg,
+                rgba(241, 242, 245, 1) 0%,
+                rgba(248, 250, 251, 1) 100%
+              );"
               mt={3}
               borderRadius="7px"
               boxShadow="md"
@@ -86,7 +84,7 @@ const Instance: FC<InstanceProps> = () => {
                 <MenuSidebar
                   menuItems={menu}
                   divider={false}
-                  iconColor="#fff"
+                  iconColor="#000"
                 />
               </Box>
             </Box>

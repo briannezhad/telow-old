@@ -1,9 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import Nav from './Nav';
+import SideNav from './SideNav';
 
 it('It should mount', () => {
   const div = document.createElement('div');
-  ReactDOM.render(<Nav />, div);
+  ReactDOM.render(<SideNav />, div);
   ReactDOM.unmountComponentAtNode(div);
 });

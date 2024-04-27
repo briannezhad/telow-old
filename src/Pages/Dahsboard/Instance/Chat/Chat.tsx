@@ -11,13 +11,12 @@ import {
   Avatar,
 } from '@chatscope/chat-ui-kit-react';
 import './Chat.scss';
-import { Box, Button, Grid, GridItem } from '@chakra-ui/react';
+import { Box, Button, Grid, GridItem, Text } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { useMutation } from '@apollo/client';
 import { Assistant } from 'openai/resources/beta/assistants/assistants';
 import { Thread } from 'openai/resources/beta/threads/threads';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
-import moment from 'moment';
 import { IoAdd } from 'react-icons/io5';
 import TelowLogoGreen from '@assets/images/square-icon-logo-green-background.jpg';
 import { Instances } from '../../../../API/Model/InstancesModel';
@@ -360,46 +359,46 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                 key={placeholderMessage.sentTime}
                 model={placeholderMessage}
               >
-                <Avatar size="sm" src={TelowLogoGreen} name="Telow" />
                 <Message.CustomContent>
-                  {placeholderMessage.message}
+                  <Avatar size="md" src={TelowLogoGreen} name="Telow" />
+                  <Box style={{ alignContent: 'center' }}>
+                    {placeholderMessage.message}
+                  </Box>
                 </Message.CustomContent>
               </Message>
               {messages &&
                 messages.map((message: MessageModel) => {
                   return (
                     <Message
+                      className={
+                        message.direction === 'incoming'
+                          ? 'custom-incoming'
+                          : 'custom-outgoing'
+                      }
                       key={`${message.sentTime}-${message.sender}`}
                       model={{
                         sentTime: message.sentTime,
                         sender: message.sender,
-                        direction: message.direction,
+                        direction: 'incoming',
                         position: message.position,
                       }}
                     >
-                      {message.direction === 'incoming' ? (
-                        <Avatar size="sm" src={TelowLogoGreen} name="Telow" />
-                      ) : (
-                        <Avatar
-                          size="sm"
-                          src={user?.picture ? user?.picture : ''}
-                          name={user?.given_name ? user?.given_name : ''}
-                        />
-                      )}
-
                       <Message.CustomContent>
+                        {message.direction === 'incoming' ? (
+                          <Avatar size="md" src={TelowLogoGreen} name="Telow" />
+                        ) : (
+                          <Avatar
+                            size="md"
+                            src={user?.picture ? user?.picture : ''}
+                            name={user?.given_name ? user?.given_name : ''}
+                          />
+                        )}
+
                         <MarkdownRenderer
                           markdownText={message.message ? message.message : ''}
                         />
                       </Message.CustomContent>
-                      <Message.Footer>
-                        {message.sentTime
-                          ? moment(Number(message.sentTime)).fromNow()
-                          : 'just now'}
-                        <Box ml={2}>
-                          {message.sender !== user?.id && 'Telow'}
-                        </Box>
-                      </Message.Footer>
+                      <Message.Footer />
                     </Message>
                   );
                 })}
@@ -410,29 +409,27 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                 fontSize: '14px',
                 paddingBottom: '40px',
               }}
-              placeholder={`Hi ${user?.given_name}, How can I help you in regard to ${instance!.domain}?`}
+              placeholder={`How can I help you ${user?.given_name}?`}
               onSend={handleSend}
             />
           </ChatContainer>
-          <Button
-            color="white"
-            position="absolute"
-            right={5}
-            top={5}
-            borderRadius="full"
-            background="#262626"
-            zIndex={1}
-            _hover={{ background: '#292929' }}
-            onClick={() => {
-              if (instance) {
-                createAssistantAndThread(instance).catch(console.error);
-              } else {
-                console.error('Instance is undefined or not selected.');
-              }
-            }}
-          >
-            <IoAdd size={15} />
-          </Button>
+          <Box className="add-button">
+            <Button
+              boxShadow="lg"
+              position="absolute"
+              right={5}
+              top={5}
+              onClick={() => {
+                if (instance) {
+                  createAssistantAndThread(instance).catch(console.error);
+                } else {
+                  console.error('Instance is undefined or not selected.');
+                }
+              }}
+            >
+              <IoAdd size={25} color="#b4d455" /> <Text ml={1}>New Chat</Text>
+            </Button>
+          </Box>
         </MainContainer>
       </GridItem>
     </Grid>

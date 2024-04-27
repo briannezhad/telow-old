@@ -4,7 +4,6 @@ import Instance from '../Pages/Dahsboard/Instance/Instance';
 import InstanceSettings from '../Pages/Dahsboard/Instance/InstanceSettings/InstanceSettings';
 import Settings from '../Pages/Settings/Settings';
 import Profile from '../Pages/Settings/Profile/Profile';
-import Advanced from '../Pages/Settings/Advanced/Advanced';
 import Billing from '../Pages/Settings/Billing/Billing';
 import NotFound from '../Pages/NotFound/NotFound';
 import Chat from '../Pages/Dahsboard/Instance/Chat/Chat';
@@ -34,13 +33,12 @@ const MainRouter = createBrowserRouter([
     ],
   },
   {
-    path: '/settings/*',
+    path: 'settings/*',
     element: <Settings />,
     errorElement: <NotFound />,
     children: [
       { path: 'profile', element: <Profile />, errorElement: <NotFound /> },
       { path: 'billing', element: <Billing />, errorElement: <NotFound /> },
-      { path: 'AI', element: <Advanced />, errorElement: <NotFound /> },
     ],
   },
 ]);
