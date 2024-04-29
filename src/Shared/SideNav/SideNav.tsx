@@ -120,7 +120,6 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
         border={active ? '1px solid #465467' : '1px solid transparent'}
         _hover={{
           color: 'black',
-          background: 'white',
           borderRadius: 'full',
           border: '1px solid #465467',
         }}
