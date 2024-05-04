@@ -1,4 +1,4 @@
-import useApolloClient from '../../../../../../Service/Apollo';
+import { useQuery } from '@apollo/client';
 import { GetSingleInstanceQuery } from '../../../../../../API/GraphQL/InstancesGraphQL';
 
 /**
@@ -7,10 +7,9 @@ import { GetSingleInstanceQuery } from '../../../../../../API/GraphQL/InstancesG
  * @returns
  */
 const useGetSingleInstance = async (id?: string): Promise<string> => {
-  const apolloClient = useApolloClient();
   try {
-    const { data } = await apolloClient.query({
-      query: GetSingleInstanceQuery,
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const { data } = await useQuery(GetSingleInstanceQuery, {
       variables: { id },
     });
     return JSON.stringify(data?.instances[0]);

@@ -9,7 +9,7 @@ import LiveSupport from './Shared/SupportChat/SupportChat';
 import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
 import { OpenAIProvider } from './Contexts/OpenAIContext';
-import useApolloClient from './Service/Apollo';
+import getApolloClient from './Service/Apollo';
 
 const steps = [
   {
@@ -42,8 +42,8 @@ const steps = [
 ];
 
 const App = () => {
-  const { user, loading } = useAuthorizer();
-  const apollo = useApolloClient();
+  const { user, loading, token } = useAuthorizer();
+  const apollo = getApolloClient(token?.id_token as string);
 
   if (loading) {
     return (

@@ -3,11 +3,8 @@ import { WebSocketLink } from '@apollo/client/link/ws';
 import { getMainDefinition } from '@apollo/client/utilities';
 import { createHttpLink } from '@apollo/client/link/http';
 import { setContext } from '@apollo/client/link/context';
-import { useAuthorizer } from '@authorizerdev/authorizer-react';
 
-const useApolloClient = () => {
-  const { token } = useAuthorizer();
-
+const getApolloClient = (token: string) => {
   const httpLink = createHttpLink({
     uri: import.meta.env.VITE_HASURA_HTTP_URL, // Your Hasura GraphQL endpoint
   });
@@ -15,7 +12,7 @@ const useApolloClient = () => {
   const authLink = setContext((_, { headers }) => ({
     headers: {
       ...headers,
-      authorization: token ? `Bearer ${token.id_token}` : '',
+      authorization: token ? `Bearer ${token}` : '',
     },
   }));
 
@@ -25,7 +22,7 @@ const useApolloClient = () => {
       reconnect: true,
       connectionParams: {
         headers: {
-          Authorization: token ? `Bearer ${token.id_token}` : '',
+          Authorization: token ? `Bearer ${token}` : '',
         },
       },
     },
@@ -51,4 +48,4 @@ const useApolloClient = () => {
   return client;
 };
 
-export default useApolloClient;
+export default getApolloClient;

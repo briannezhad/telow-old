@@ -17,13 +17,18 @@ import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions'
 import { IoAdd } from 'react-icons/io5';
 import TelowLogoGreen from '@assets/images/square-icon-logo-green-background.jpg';
 /* eslint-disable */
-import { ChatOllama } from '@langchain/community/chat_models/ollama';
-import { OllamaFunctions } from 'langchain/experimental/chat_models/ollama_functions';
+import { ChatOpenAI } from '@langchain/openai';
 import {
   ChatPromptTemplate,
   MessagesPlaceholder,
 } from '@langchain/core/prompts';
-import { AIMessage, HumanMessage } from '@langchain/core/messages';
+import { AIMessage, HumanMessage, BaseMessage } from '@langchain/core/messages';
+import { convertToOpenAIFunction } from '@langchain/core/utils/function_calling';
+import { RunnableSequence } from '@langchain/core/runnables';
+import { AgentExecutor, type AgentStep } from 'langchain/agents';
+
+import { formatToOpenAIFunctionMessages } from 'langchain/agents/format_scratchpad';
+import { OpenAIFunctionsAgentOutputParser } from 'langchain/agents/openai/output_parser';
 /* eslint-enable */
 import { useMutation } from '@apollo/client';
 import { Instances } from '../../../../API/Model/InstancesModel';
@@ -35,10 +40,8 @@ import {
 } from '../../../../API/GraphQL/ConversationsGraphQL';
 import { Conversation } from '../../../../API/Model/Converations';
 import Prompts from './Includes/Prompts';
-import Instance from './Includes/AITools/Instance';
-import GA from './Includes/AITools/GA';
-import None from './Includes/AITools/None';
-import useGetSingleInstance from './Includes/AIFunctions/Instance';
+import InstanceTool from './Includes/Tools/InstanceTool';
+import GoogleAnalyticsTool from './Includes/Tools/GoogleAnalyticsTool';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -53,60 +56,56 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     direction: 'incoming', // Assuming 'Telow' is the sender
   };
   const [messages, setMessages] = useState<MessageModel[]>([]);
-  const [chatHistory, setChatHistory] = useState<AIMessage[] | HumanMessage>(
-    []
-  );
+  const [chatHistory, setChatHistory] = useState<BaseMessage[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const [createNewConversation] = useMutation(CreateConversationQuery);
   const [updateConversation] = useMutation(UpdateConversationMessageQuery);
   const [activeConversation, setActiveConversation] = useState<Conversation>();
   const [conversation, setConversation] = useState<Conversation>();
-  const { user } = useAuthorizer();
+  const { user, token } = useAuthorizer();
   const messageListRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line react-hooks/exhaustive-deps
 
   /**
-   * Function Init
+   * OpenAI & Langchain
    */
 
-  const getSingleInstance = useGetSingleInstance(instance?.id as string);
-
-  /**
-   * Ollama and Langchain
-   */
-
-  const functions = [None(), Instance(), GA()];
-
-  const functionalModel = new OllamaFunctions({
-    temperature: 0.001,
-    baseUrl: import.meta.env.VITE_OLLAMA_HOST as string,
-    model: 'wizardlm2:7b-q5_K_M',
-  }).bind({
-    functions,
+  const openai = new ChatOpenAI({
+    openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
+    model: 'gpt-3.5-turbo',
   });
 
-  const contextualChatModel = new ChatOllama({
-    baseUrl: import.meta.env.VITE_OLLAMA_HOST as string,
-    model: 'wizardlm2:7b-q5_K_M',
-  });
+  const tools = [
+    InstanceTool(instance?.id as string, token?.id_token as string),
+    GoogleAnalyticsTool(),
+  ];
 
   const prompt = ChatPromptTemplate.fromMessages([
     ['system', Prompts()],
-    ['system', 'Return none function if no function is found.'],
-    new MessagesPlaceholder('chatHistory'),
+    new MessagesPlaceholder('chat_history'),
     ['human', '{input}'],
+    new MessagesPlaceholder('agent_scratchpad'),
   ]);
 
-  const promptWithTool = ChatPromptTemplate.fromMessages([
-    ['system', Prompts()],
-    new MessagesPlaceholder('chatHistory'),
-    ['human', '{functionResponse}'],
-    ['human', '{input}'],
+  const openAIWithFunction = openai.bind({
+    functions: tools.map((tool) => convertToOpenAIFunction(tool)),
+  });
+
+  const runnableAgent = RunnableSequence.from([
+    {
+      input: (i) => i.input,
+      agent_scratchpad: (i) => formatToOpenAIFunctionMessages(i.steps),
+      chat_history: (i) => i.chat_history,
+    },
+    prompt,
+    openAIWithFunction,
+    new OpenAIFunctionsAgentOutputParser(),
   ]);
 
-  const telowFunc = prompt.pipe(functionalModel);
-  const telowContext = prompt.pipe(contextualChatModel);
-  const telowContextWithTool = promptWithTool.pipe(contextualChatModel);
+  const telow = AgentExecutor.fromAgentAndTools({
+    agent: runnableAgent,
+    tools,
+  });
 
   /**
    * Conversation
@@ -186,6 +185,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       }
     } catch (error) {
       console.error('Error parsing messages:', error);
+      setChatHistory([]);
     }
   }, [activeConversation]);
 
@@ -202,96 +202,42 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     setMessages([...messages, newMessage]);
 
     try {
-      await telowFunc
+      await telow
         .invoke({
           input: message,
-          chatHistory,
+          chat_history: chatHistory,
         })
         .then(async (response) => {
-          const functionName = response.additional_kwargs.function_call?.name;
-
-          console.log(response.additional_kwargs.function_call?.name);
-          console.log(response.additional_kwargs.function_call?.arguments);
-
+          console.log(response);
           /**
            * Function Callings from user Input
            */
 
-          if (functionName === 'instance') {
-            await getSingleInstance.then(async (instanceInformation) => {
-              if (instanceInformation) {
-                await telowContextWithTool
-                  .invoke({
-                    input: message,
-                    chatHistory,
-                    functionResponse: instanceInformation,
-                  })
-                  .then(async (contextualResponse) => {
-                    if (contextualResponse && contextualResponse.content) {
-                      const newAIMessage: MessageModel = {
-                        message: contextualResponse.content as string,
-                        sender: 'assistant',
-                        sentTime: String(Date.now()),
-                        direction: 'incoming' as MessageDirection,
-                        position: 'last',
-                      };
-                      const combinedMessages: MessageModel[] = [
-                        ...messages,
-                        newMessage,
-                        newAIMessage,
-                      ];
-                      setMessages(combinedMessages);
-                      setIsTyping(false);
-                      const messagesJson = JSON.stringify(combinedMessages);
-                      await updateConversation({
-                        variables: {
-                          id: activeConversation!.id,
-                          messages: messagesJson,
-                          instance_id: instance?.id,
-                          user_id: user?.id,
-                        },
-                        refetchQueries: [{ query: GetInstancesQuery }],
-                      });
-                    }
-                  });
-              }
+          if (response && response.output) {
+            const newAIMessage: MessageModel = {
+              message: response.output as string,
+              sender: 'assistant',
+              sentTime: String(Date.now()),
+              direction: 'incoming' as MessageDirection,
+              position: 'last',
+            };
+            const combinedMessages: MessageModel[] = [
+              ...messages,
+              newMessage,
+              newAIMessage,
+            ];
+            setMessages(combinedMessages);
+            setIsTyping(false);
+            const messagesJson = JSON.stringify(combinedMessages);
+            await updateConversation({
+              variables: {
+                id: activeConversation!.id,
+                messages: messagesJson,
+                instance_id: instance?.id,
+                user_id: user?.id,
+              },
+              refetchQueries: [{ query: GetInstancesQuery }],
             });
-          }
-
-          if (functionName === 'none') {
-            await telowContext
-              .invoke({
-                input: message,
-                chatHistory,
-              })
-              .then(async (contextualResponse) => {
-                if (contextualResponse && contextualResponse.content) {
-                  const newAIMessage: MessageModel = {
-                    message: contextualResponse.content as string,
-                    sender: 'assistant',
-                    sentTime: String(Date.now()),
-                    direction: 'incoming' as MessageDirection,
-                    position: 'last',
-                  };
-                  const combinedMessages: MessageModel[] = [
-                    ...messages,
-                    newMessage,
-                    newAIMessage,
-                  ];
-                  setMessages(combinedMessages);
-                  setIsTyping(false);
-                  const messagesJson = JSON.stringify(combinedMessages);
-                  await updateConversation({
-                    variables: {
-                      id: activeConversation!.id,
-                      messages: messagesJson,
-                      instance_id: instance?.id,
-                      user_id: user?.id,
-                    },
-                    refetchQueries: [{ query: GetInstancesQuery }],
-                  });
-                }
-              });
           }
         });
     } catch (error: unknown) {
