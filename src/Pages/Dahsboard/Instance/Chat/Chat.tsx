@@ -42,6 +42,7 @@ import { Conversation } from '../../../../API/Model/Converations';
 import Prompts from './Includes/Prompts';
 import InstanceTool from './Includes/Tools/InstanceTool';
 import GoogleAnalyticsTool from './Includes/Tools/GoogleAnalyticsTool';
+import { useGetGAConnect } from '../../../../API/Hooks/Connects/GAHook';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -64,6 +65,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [conversation, setConversation] = useState<Conversation>();
   const { user, token } = useAuthorizer();
   const messageListRef = useRef<HTMLDivElement>(null);
+  const gaConnect = useGetGAConnect(instance!.id);
   // eslint-disable-next-line react-hooks/exhaustive-deps
 
   /**
@@ -77,7 +79,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   const tools = [
     InstanceTool(instance?.id as string, token?.id_token as string),
-    GoogleAnalyticsTool(),
+    GoogleAnalyticsTool(gaConnect),
   ];
 
   const prompt = ChatPromptTemplate.fromMessages([
