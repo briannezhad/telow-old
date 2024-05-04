@@ -14,7 +14,6 @@ import './Chat.scss';
 import { Box, Button, Grid, GridItem } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
-import moment from 'moment';
 import { IoAdd } from 'react-icons/io5';
 import TelowLogoGreen from '@assets/images/square-icon-logo-green-background.jpg';
 /* eslint-disable */
@@ -36,10 +35,10 @@ import {
 } from '../../../../API/GraphQL/ConversationsGraphQL';
 import { Conversation } from '../../../../API/Model/Converations';
 import Prompts from './Includes/Prompts';
-import Instance from './Includes/AI:Tools/Instance';
-import GA from './Includes/AI:Tools/GA';
-import None from './Includes/AI:Tools/None';
-import useGetSingleInstance from './Includes/AI:Functions/Instance';
+import Instance from './Includes/AITools/Instance';
+import GA from './Includes/AITools/GA';
+import None from './Includes/AITools/None';
+import useGetSingleInstance from './Includes/AIFunctions/Instance';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -330,46 +329,46 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                 key={placeholderMessage.sentTime}
                 model={placeholderMessage}
               >
-                <Avatar size="sm" src={TelowLogoGreen} name="Telow" />
                 <Message.CustomContent>
-                  {placeholderMessage.message}
+                  <Avatar size="md" src={TelowLogoGreen} name="Telow" />
+                  <Box style={{ alignContent: 'center' }}>
+                    {placeholderMessage.message}
+                  </Box>
                 </Message.CustomContent>
               </Message>
               {messages &&
                 messages.map((message: MessageModel) => {
                   return (
                     <Message
+                      className={
+                        message.direction === 'incoming'
+                          ? 'custom-incoming'
+                          : 'custom-outgoing'
+                      }
                       key={`${message.sentTime}-${message.sender}`}
                       model={{
                         sentTime: message.sentTime,
                         sender: message.sender,
-                        direction: message.direction,
+                        direction: 'incoming',
                         position: message.position,
                       }}
                     >
-                      {message.direction === 'incoming' ? (
-                        <Avatar size="sm" src={TelowLogoGreen} name="Telow" />
-                      ) : (
-                        <Avatar
-                          size="sm"
-                          src={user?.picture ? user?.picture : ''}
-                          name={user?.given_name ? user?.given_name : ''}
-                        />
-                      )}
-
                       <Message.CustomContent>
+                        {message.direction === 'incoming' ? (
+                          <Avatar size="md" src={TelowLogoGreen} name="Telow" />
+                        ) : (
+                          <Avatar
+                            size="md"
+                            src={user?.picture ? user?.picture : ''}
+                            name={user?.given_name ? user?.given_name : ''}
+                          />
+                        )}
+
                         <MarkdownRenderer
                           markdownText={message.message ? message.message : ''}
                         />
                       </Message.CustomContent>
-                      <Message.Footer>
-                        {message.sentTime
-                          ? moment(Number(message.sentTime)).fromNow()
-                          : 'just now'}
-                        <Box ml={2}>
-                          {message.sender !== user?.id && 'Telow'}
-                        </Box>
-                      </Message.Footer>
+                      <Message.Footer />
                     </Message>
                   );
                 })}
@@ -380,7 +379,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                 fontSize: '14px',
                 paddingBottom: '40px',
               }}
-              placeholder={`Hi ${user?.given_name}, How can I help you in regard to ${instance!.domain}?`}
+              placeholder={`How can I help you ${user?.given_name}?`}
               onSend={handleSend}
             />
           </ChatContainer>
