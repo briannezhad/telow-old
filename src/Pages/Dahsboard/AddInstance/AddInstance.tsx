@@ -242,7 +242,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
                 <Input
                   disabled={formSubmitted}
                   type="url"
-                  placeholder="Enter your site URL"
+                  placeholder="Enter your project url. | https://example.com"
                   height={50}
                   borderRadius={0}
                   onChange={onChangeDomain}
@@ -252,11 +252,13 @@ const AddInstance: FC<AddInstanceProps> = () => {
                   borderRadius={0}
                   type="submit"
                   isDisabled={domain!.length === 0 || formSubmitted}
+                  bg={domain!.length === 0 ? 'gray.300' : '#E8FFBE'}
                 >
                   Create
                 </Button>
-                <FormHelperText position="fixed">
-                  Please include &quot;https&quot; or &quot;http&quot;.
+                <FormHelperText p={4} pt={2}>
+                  Please include &ldquo;https://&ldquo; or
+                  &ldquo;http://&ldquo;.
                 </FormHelperText>
               </FormControl>
             </Form>
