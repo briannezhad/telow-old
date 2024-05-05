@@ -20,6 +20,7 @@ import { useMutation } from '@apollo/client';
 import Stripe from 'stripe';
 import { useTour } from '@reactour/tour';
 import { StripeError } from '@stripe/stripe-js';
+
 import {
   CreateInstanceQuery,
   GetInstancesQuery,
@@ -40,6 +41,17 @@ const AddInstance: FC<AddInstanceProps> = () => {
   const { setCurrentStep } = useTour();
   const navigate = useNavigate();
 
+  const dnsLookup = async (dnsDomain: string) => {
+    const url = `https://dns.google/resolve?name=${dnsDomain}`;
+    try {
+      const response = await fetch(url);
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      return `DNS Lookup failed: ${error}`;
+    }
+  };
+
   useEffect(() => {
     if (
       import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY &&
@@ -55,6 +67,24 @@ const AddInstance: FC<AddInstanceProps> = () => {
 
   const createInstanceSubscription = async (stripeCustomer: string) => {
     try {
+      const domainExist = await dnsLookup(
+        domain.replace(/^(https?:\/\/)/, '')
+      ).then((data) => data.Status);
+
+      if (domainExist !== 0) {
+        toast({
+          title: 'Check your domain, and make sure it is correct.',
+          description:
+            'Your domain might not be registered or have standard DNS record (example: A record setup).',
+          status: 'error',
+          duration: 9000,
+          isClosable: true,
+        });
+        setDomain('');
+        setDomainScreenshot('');
+        setFormSubmitted(false);
+        return;
+      }
       await stripe?.customers
         .retrieve(stripeCustomer)
         .then(async (response: unknown) => {
@@ -225,7 +255,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
                 >
                   Create
                 </Button>
-                <FormHelperText position="fixed" color="white">
+                <FormHelperText position="fixed">
                   Please include &quot;https&quot; or &quot;http&quot;.
                 </FormHelperText>
               </FormControl>
