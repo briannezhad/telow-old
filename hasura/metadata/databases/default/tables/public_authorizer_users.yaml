@@ -17,6 +17,13 @@ array_relationships:
         table:
           name: ga_connects
           schema: public
+  - name: woocommerce_connects
+    using:
+      foreign_key_constraint_on:
+        column: user_id
+        table:
+          name: woocommerce_connects
+          schema: public
   - name: instances
     using:
       foreign_key_constraint_on:
