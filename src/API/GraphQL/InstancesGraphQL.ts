@@ -9,33 +9,11 @@ export const GetInstancesQuery = gql`
     instances(where: { status: { _eq: "active" } }) {
       domain
       created_at
-      domain_screenshot
       subscription_id
       id
       updated_at
       user_id
       status
-      bugs {
-        url
-        domain
-        created_at
-        instance_id
-        message
-        type
-        language
-        resolved
-        id
-      }
-      openai_assistants {
-        id
-        assistant
-        thread
-        created_at
-        updated_at
-        instance_id
-        user_id
-        messages
-      }
       conversations {
         id
         created_at
@@ -58,35 +36,12 @@ export const GetSingleInstanceQuery = gql`
   query GetSingleInstance($id: uuid!) {
     instances(where: { id: { _eq: $id }, status: { _eq: "active" } }) {
       domain
-      domain_screenshot
       id
       subscription_id
       user_id
       updated_at
       created_at
       status
-      bugs {
-        url
-        id
-        domain
-        created_at
-        instance_id
-        message
-        type
-        language
-        resolved
-        note
-      }
-      openai_assistants {
-        id
-        assistant
-        thread
-        created_at
-        updated_at
-        instance_id
-        user_id
-        messages
-      }
       conversations {
         id
         created_at
@@ -111,14 +66,12 @@ export const GetSingleInstanceQuery = gql`
 export const CreateInstanceQuery = gql`
   mutation CreateInstance(
     $domain: String!
-    $domain_screenshot: String!
     $user_id: String!
     $subscription_id: String!
   ) {
     insert_instances(
       objects: {
         domain: $domain
-        domain_screenshot: $domain_screenshot
         user_id: $user_id
         subscription_id: $subscription_id
       }
@@ -141,7 +94,6 @@ export const UpdateInstanceStatusQuery = gql`
         user_id
         created_at
         domain
-        domain_screenshot
         subscription_id
       }
     }

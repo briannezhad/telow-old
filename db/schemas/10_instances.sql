@@ -5,7 +5,6 @@
 CREATE TABLE IF NOT EXISTS public.instances
 (
     id uuid NOT NULL DEFAULT gen_random_uuid(),
-    domain_screenshot text COLLATE pg_catalog."default" NOT NULL,
     user_id text COLLATE pg_catalog."default" NOT NULL,
     domain text COLLATE pg_catalog."default" NOT NULL,
     created_at timestamp with time zone NOT NULL DEFAULT now(),

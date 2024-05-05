@@ -334,8 +334,8 @@ const Profile: FC<ProfileProps> = () => {
           <Box px="25px" py="50px">
             <Text as="b">Deactivate Account</Text>
             <Text color="gray.400">
-              Once your account is deactivated all of your instances will not
-              track any bugs
+              Once your account is deactivated all of your instances will be
+              removed.
             </Text>
             <Box py="15px">
               <Button colorScheme="red" py="20px" onClick={onOpenDeleteModal}>

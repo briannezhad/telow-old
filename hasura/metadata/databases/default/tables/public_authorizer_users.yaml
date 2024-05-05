@@ -24,13 +24,6 @@ array_relationships:
         table:
           name: instances
           schema: public
-  - name: openai_assistants
-    using:
-      foreign_key_constraint_on:
-        column: user_id
-        table:
-          name: openai_assistants
-          schema: public
   - name: conversations
     using:
       foreign_key_constraint_on:

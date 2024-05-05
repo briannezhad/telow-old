@@ -32,7 +32,6 @@ interface AddInstanceProps {}
 const AddInstance: FC<AddInstanceProps> = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [domain, setDomain] = useState<string>('');
-  const [domainScreenshot, setDomainScreenshot] = useState<string>('');
   const [createInstance, { loading }] = useMutation(CreateInstanceQuery);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [stripe, setStripe] = useState<Stripe>();
@@ -81,7 +80,6 @@ const AddInstance: FC<AddInstanceProps> = () => {
           isClosable: true,
         });
         setDomain('');
-        setDomainScreenshot('');
         setFormSubmitted(false);
         return;
       }
@@ -115,7 +113,6 @@ const AddInstance: FC<AddInstanceProps> = () => {
                     createInstance({
                       variables: {
                         domain,
-                        domain_screenshot: domainScreenshot,
                         user_id: user?.id,
                         subscription_id: data.id,
                       },
@@ -123,7 +120,6 @@ const AddInstance: FC<AddInstanceProps> = () => {
                         if (instance) {
                           onClose();
                           setDomain('');
-                          setDomainScreenshot('');
                           setFormSubmitted(false);
                           setCurrentStep(3);
                           toast({
@@ -148,7 +144,6 @@ const AddInstance: FC<AddInstanceProps> = () => {
                   } catch (error: unknown) {
                     onClose();
                     setDomain('');
-                    setDomainScreenshot('');
                     setFormSubmitted(false);
                     toast({
                       title: 'Failed to Add Instance.',
@@ -162,7 +157,6 @@ const AddInstance: FC<AddInstanceProps> = () => {
                 .catch((error: StripeError) => {
                   onClose();
                   setDomain('');
-                  setDomainScreenshot('');
                   setFormSubmitted(false);
                   if (error.code === 'resource_missing') {
                     toast({
@@ -180,7 +174,6 @@ const AddInstance: FC<AddInstanceProps> = () => {
           } else {
             onClose();
             setDomain('');
-            setDomainScreenshot('');
             setFormSubmitted(false);
             navigate('/settings/billing');
             toast({

@@ -13,26 +13,12 @@ object_relationships:
           name: ga_connects
           schema: public
 array_relationships:
-  - name: bugs
-    using:
-      foreign_key_constraint_on:
-        column: instance_id
-        table:
-          name: bugs
-          schema: public
   - name: ga_connects
     using:
       foreign_key_constraint_on:
         column: instance_id
         table:
           name: ga_connects
-          schema: public
-  - name: openai_assistants
-    using:
-      foreign_key_constraint_on:
-        column: instance_id
-        table:
-          name: openai_assistants
           schema: public
   - name: conversations
     using:
@@ -49,7 +35,6 @@ insert_permissions:
           _eq: X-Hasura-User-Id
       columns:
         - domain
-        - domain_screenshot
         - status
         - subscription_id
         - user_id
@@ -61,7 +46,6 @@ select_permissions:
     permission:
       columns:
         - domain
-        - domain_screenshot
         - status
         - subscription_id
         - user_id
@@ -76,7 +60,6 @@ update_permissions:
     permission:
       columns:
         - domain
-        - domain_screenshot
         - status
         - subscription_id
         - user_id
