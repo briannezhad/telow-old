@@ -90,12 +90,6 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
         .describe('The end date for fetching analytics data (YYYY-MM-DD).'),
     }),
     func: async ({ metrics, dimensions, startDate, endDate }) => {
-      if (!Array.isArray(metrics) || !Array.isArray(dimensions)) {
-        throw new Error(
-          "GA parameters 'metrics' or 'dimensions' are not arrays."
-        );
-      }
-
       const url: string = 'https://oauth2.googleapis.com/token';
       const params = new URLSearchParams({
         client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
@@ -104,43 +98,40 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
         refresh_token: gaConnect.refresh_token,
       });
 
-      const authResponse = await axios.post(url, params.toString(), {
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-      });
-
-      if (!authResponse.data || !authResponse.data.access_token) {
-        console.error('Failed to obtain access token from Google OAuth');
-        return 'Error: Failed to authenticate with Google Analytics.';
-      }
-
-      const accessToken = authResponse.data.access_token;
-
-      const gaResponse = await axios.post(
-        `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
-        {
-          dateRanges: [{ startDate, endDate }],
-          metrics: metrics.map((metric) => ({ name: metric })),
-          dimensions: dimensions.map((dimension) => ({
-            name: dimension,
-          })),
-        },
-        {
+      console.log('report request');
+      try {
+        const authResponse = await axios.post(url, params.toString(), {
           headers: {
-            Authorization: `Bearer ${accessToken}`,
-            'Content-Type': 'application/json',
+            'Content-Type': 'application/x-www-form-urlencoded',
           },
-        }
-      );
+        });
 
-      if (!gaResponse.data) {
-        console.error('Google Analytics response is empty or malformed');
-        return 'Error: Google Analytics query failed.';
+        const accessToken = authResponse.data.access_token;
+
+        const gaResponse = await axios.post(
+          `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
+          {
+            dateRanges: [{ startDate, endDate }],
+            metrics: metrics.map((metric) => ({ name: metric })),
+            dimensions: dimensions.map((dimension) => ({
+              name: dimension,
+            })),
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              'Content-Type': 'application/json',
+            },
+          }
+        );
+
+        console.log(JSON.stringify(transformDataset(gaResponse.data)));
+        return JSON.stringify(transformDataset(gaResponse.data));
+      } catch (error) {
+        return JSON.stringify({
+          error: 'Error fetching Google Analytics data',
+        });
       }
-
-      console.log(JSON.stringify(transformDataset(gaResponse.data)));
-      return JSON.stringify(transformDataset(gaResponse.data));
     },
   });
   return tool;

@@ -74,6 +74,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   const openai = new ChatOpenAI({
     openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
+    temperature: 0.2,
     model: 'gpt-3.5-turbo',
   });
 

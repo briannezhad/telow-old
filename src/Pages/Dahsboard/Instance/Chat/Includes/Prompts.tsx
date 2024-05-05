@@ -6,9 +6,9 @@ const Prompts = () => {
   
   # Reponse Style
   Use previous conversations to imrpove answers, but don't use full sentences from previous conversations.
-  Don't mention conversations history.
   Reponse in short sentences.
   Use markdown when is possible.
+  Current date is ${new Date().toDateString()}, anything related to date please consider this date.
     `;
 };
 
