@@ -1,7 +1,16 @@
 import React, { FC, useEffect, useState } from 'react';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { useGoogleLogin } from '@react-oauth/google';
-import { Box, Button, Flex, Image, Select, useToast } from '@chakra-ui/react';
+import {
+  Alert,
+  AlertIcon,
+  Box,
+  Button,
+  Flex,
+  Image,
+  Select,
+  useToast,
+} from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { gapi } from 'gapi-script';
@@ -131,39 +140,60 @@ const GAConnect: FC = () => {
   });
 
   return (
-    <Box display="flex" flexDirection={{ base: 'column', md: 'row' }}>
-      {getGAConnect ? (
-        <>
-          <Select
-            value={selectedProperty}
-            placeholder="Select Property View"
-            maxWidth={{ base: '100%', md: '220px' }}
-            marginBottom={{ base: '10px', md: '0' }}
-            mr={2}
-            onChange={async (event) => {
-              const newValue = event.target.value;
-              setSelectedProperty(newValue);
-              await (
-                await updateViewIdGAConnect
-              )(activeInstance!.id, newValue).then((updated) => {
-                if (updated.instance_id === activeInstance!.id) {
-                  toast({
-                    title: 'Property View Updated',
-                    status: 'success',
-                    duration: 1000,
-                    isClosable: true,
-                  });
-                }
-              });
-            }}
-          >
-            {gaProperties.map((view) => (
-              <option key={view.property} value={view.property}>
-                {view.displayName} - {view.property}
-              </option>
-            ))}
-          </Select>
-          <Button color="white" background="black" minWidth="220px">
+    <>
+      {getGAConnect && (
+        <Alert status="info" mb={3}>
+          <AlertIcon />
+          Select property view id to connect Google Analytics.
+        </Alert>
+      )}
+
+      <Box display="flex" flexDirection={{ base: 'column', md: 'row' }}>
+        {getGAConnect ? (
+          <>
+            <Select
+              value={selectedProperty}
+              placeholder="Select Property View"
+              maxWidth={{ base: '100%', md: '220px' }}
+              marginBottom={{ base: '10px', md: '0' }}
+              mr={2}
+              onChange={async (event) => {
+                const newValue = event.target.value;
+                setSelectedProperty(newValue);
+                await (
+                  await updateViewIdGAConnect
+                )(activeInstance!.id, newValue).then((updated) => {
+                  if (updated.instance_id === activeInstance!.id) {
+                    toast({
+                      title: 'Property View Updated',
+                      status: 'success',
+                      duration: 1000,
+                      isClosable: true,
+                    });
+                  }
+                });
+              }}
+            >
+              {gaProperties.map((view) => (
+                <option key={view.property} value={view.property}>
+                  {view.displayName} - {view.property}
+                </option>
+              ))}
+            </Select>
+            <Button color="white" background="black" minWidth="220px">
+              <Flex textAlign="left">
+                <Image
+                  src={GoogleAnalyticsIcon}
+                  width="20px"
+                  height="20px"
+                  mr={3}
+                />
+                You are connected
+              </Flex>
+            </Button>
+          </>
+        ) : (
+          <Button onClick={() => handleGoogleLogin()}>
             <Flex textAlign="left">
               <Image
                 src={GoogleAnalyticsIcon}
@@ -171,24 +201,12 @@ const GAConnect: FC = () => {
                 height="20px"
                 mr={3}
               />
-              You are connected
+              Authenticate Google Analytics
             </Flex>
           </Button>
-        </>
-      ) : (
-        <Button onClick={() => handleGoogleLogin()}>
-          <Flex textAlign="left">
-            <Image
-              src={GoogleAnalyticsIcon}
-              width="20px"
-              height="20px"
-              mr={3}
-            />
-            Authenticate Google Analytics
-          </Flex>
-        </Button>
-      )}
-    </Box>
+        )}
+      </Box>
+    </>
   );
 };
 

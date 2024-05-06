@@ -20,7 +20,7 @@ export const useUpdateViewIdGAConnect = async () => {
       refetchQueries: [
         {
           query: GetGAConnectQuery,
-          variables: { instance_id }, // Assuming GetGAConnectQuery requires instance_id as a variable
+          variables: { instance_id },
         },
       ],
       awaitRefetchQueries: true,
@@ -37,7 +37,7 @@ export const useUpdateRefreshTokendGAConnect = async () => {
       refetchQueries: [
         {
           query: GetGAConnectQuery,
-          variables: { instance_id }, // Assuming GetGAConnectQuery requires instance_id as a variable
+          variables: { instance_id },
         },
       ],
       awaitRefetchQueries: true,

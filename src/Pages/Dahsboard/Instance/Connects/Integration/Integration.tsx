@@ -8,7 +8,6 @@ import {
   useDisclosure,
   Image,
   ModalHeader,
-  ModalFooter,
   Text,
 } from '@chakra-ui/react';
 import { FC } from 'react';
@@ -61,7 +60,7 @@ const Integration: FC<IntegrationProps> = ({
           </ModalHeader>
           <ModalBody>
             <Text display="block" fontSize="14px" mb={2} fontWeight={800}>
-              {instance?.domain}
+              You are connecting {name} to {instance?.domain}.
             </Text>
             <p
               color="#858585"
@@ -74,9 +73,9 @@ const Integration: FC<IntegrationProps> = ({
               authentication process below.
             </p>
           </ModalBody>
-          <ModalFooter>
+          <ModalBody pb={6}>
             <AuthComponent />
-          </ModalFooter>
+          </ModalBody>
         </ModalContent>
       </Modal>
     </>

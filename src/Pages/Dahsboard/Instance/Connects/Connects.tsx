@@ -70,7 +70,7 @@ const Connects: FC<ConnectsProps> = ({ instance }) => {
         <Heading display="inline" size="lg">
           Connects
         </Heading>
-        {/* <Button
+        <Button
           bg="none"
           display="inline"
           _hover={{ bg: 'none' }}
@@ -93,7 +93,7 @@ const Connects: FC<ConnectsProps> = ({ instance }) => {
             onChange={(e) => setSearchTerm(e.target.value)}
             onBlur={() => setSearchOpen(false)}
           />
-        )} */}
+        )}
         {!searchOpen && (
           <Text color="#AFAFAF" fontSize="md">
             Leverage connects for insights on project logic with Telow, enabling

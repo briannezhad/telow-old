@@ -180,6 +180,7 @@ const Profile: FC<ProfileProps> = () => {
             </Box>
             <Formik
               validationSchema={ProfileSchema}
+              enableReinitialize
               initialValues={{
                 firstName: user?.given_name,
                 lastName: user?.family_name,
