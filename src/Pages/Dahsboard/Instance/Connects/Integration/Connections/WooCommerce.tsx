@@ -210,17 +210,37 @@ const WooCommerce: FC = () => {
                   </Field>
                 </GridItem>
               </Grid>
-              <Button isLoading={isSubmitting} mt={3} type="submit">
-                <Flex textAlign="left">
-                  <Image
-                    src={WooCommerceIcon}
-                    width="20px"
-                    height="20px"
-                    mr={3}
-                  />
-                  Authenticate WooCommerce
-                </Flex>
-              </Button>
+              {getWooCommerceConnect ? (
+                <Button
+                  isLoading={isSubmitting}
+                  mt={3}
+                  type="submit"
+                  color="white"
+                  background="black"
+                >
+                  <Flex textAlign="left">
+                    <Image
+                      src={WooCommerceIcon}
+                      width="20px"
+                      height="20px"
+                      mr={3}
+                    />
+                    You are Connected. | Update
+                  </Flex>
+                </Button>
+              ) : (
+                <Button isLoading={isSubmitting} mt={3} type="submit">
+                  <Flex textAlign="left">
+                    <Image
+                      src={WooCommerceIcon}
+                      width="20px"
+                      height="20px"
+                      mr={3}
+                    />
+                    Authenticate WooCommerce
+                  </Flex>
+                </Button>
+              )}
             </Form>
           )}
         </Formik>
