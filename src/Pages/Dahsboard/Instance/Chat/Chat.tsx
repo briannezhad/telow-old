@@ -42,7 +42,9 @@ import { Conversation } from '../../../../API/Model/Converations';
 import Prompts from './Includes/Prompts';
 import InstanceTool from './Includes/Tools/InstanceTool';
 import GoogleAnalyticsTool from './Includes/Tools/GoogleAnalyticsTool';
+import WooCommerceTool from './Includes/Tools/WooCommerceTool';
 import { useGetGAConnect } from '../../../../API/Hooks/Connects/GAHook';
+import { useGetWooCommerceConnect } from '../../../../API/Hooks/Connects/WooCommerceHook';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -66,6 +68,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const { user, token } = useAuthorizer();
   const messageListRef = useRef<HTMLDivElement>(null);
   const gaConnect = useGetGAConnect(instance!.id);
+  const wooCommerceConnect = useGetWooCommerceConnect(instance!.id);
   // eslint-disable-next-line react-hooks/exhaustive-deps
 
   /**
@@ -81,6 +84,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const tools = [
     InstanceTool(instance?.id as string, token?.id_token as string),
     GoogleAnalyticsTool(gaConnect),
+    WooCommerceTool(wooCommerceConnect),
   ];
 
   const prompt = ChatPromptTemplate.fromMessages([
@@ -211,7 +215,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
           chat_history: chatHistory,
         })
         .then(async (response) => {
-          console.log(response);
           /**
            * Function Callings from user Input
            */

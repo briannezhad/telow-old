@@ -12,54 +12,55 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
 
   const DefinedDemensions = `achievementId, adFormat, adSourceName, adUnitName, appVersion, audienceId, audienceName, audienceResourceName, brandingInterest, browser, campaignId, campaignName, character, city, cityId, cohort, cohortNthDay, cohortNthMonth, cohortNthWeek, contentGroup, contentId, contentType, continent, continentId, country, countryId, currencyCode, date, dateHour, dateHourMinute, day, dayOfWeek, dayOfWeekName, defaultChannelGroup, deviceCategory, deviceModel, eventName, fileExtension, fileName, firstSessionDate, firstUserCampaignId, firstUserCampaignName, firstUserDefaultChannelGroup, firstUserGoogleAdsAccountName, firstUserGoogleAdsAdGroupId, firstUserGoogleAdsAdGroupName, firstUserGoogleAdsAdNetworkType, firstUserGoogleAdsCampaignId, firstUserGoogleAdsCampaignName, firstUserGoogleAdsCampaignType, firstUserGoogleAdsCreativeId, firstUserGoogleAdsCustomerId, firstUserGoogleAdsKeyword, firstUserGoogleAdsQuery, firstUserManualAdContent, firstUserManualTerm, firstUserMedium, firstUserPrimaryChannelGroup, firstUserSource, firstUserSourceMedium, firstUserSourcePlatform, fullPageUrl, googleAdsAccountName, googleAdsAdGroupId, googleAdsAdGroupName, googleAdsAdNetworkType, googleAdsCampaignId, googleAdsCampaignName, googleAdsCampaignType, googleAdsCreativeId, googleAdsCustomerId, googleAdsKeyword, googleAdsQuery, groupId, hostName, hour, isConversionEvent, isoWeek, isoYear, isoYearIsoWeek, itemAffiliation, itemBrand, itemCategory, itemCategory2, itemCategory3, itemCategory4, itemCategory5, itemId, itemListId, itemListName, itemListPosition, itemLocationID, itemName, itemPromotionCreativeName, itemPromotionCreativeSlot, itemPromotionId, itemPromotionName, itemVariant, landingPage, landingPagePlusQueryString, language, languageCode, level, linkClasses, linkDomain, linkId, linkText, linkUrl, manualAdContent, manualTerm, medium, method, minute, mobileDeviceBranding, mobileDeviceMarketingName, mobileDeviceModel, month, newVsReturning, nthDay, nthHour, nthMinute, nthMonth, nthWeek, nthYear, operatingSystem, operatingSystemVersion, operatingSystemWithVersion, orderCoupon, outbound, pageLocation, pagePath, pagePathPlusQueryString, pageReferrer, pageTitle, percentScrolled, platform, platformDeviceCategory, primaryChannelGroup, region, screenResolution, searchTerm, sessionCampaignId, sessionSource, sessionSourceMedium, sessionSourcePlatform, shippingTier, signedInWithUserId, source, sourceMedium, sourcePlatform, streamId, streamName, testDataFilterId, testDataFilterName, transactionId, unifiedPagePathScreen, unifiedScreenName, userAgeBracket, userGender, videoProvider, videoTitle, videoUrl, virtualCurrencyName, visible, week, year, yearMonth, yearWeek`;
   const DefinedMetrics = `active1DayUsers, active28DayUsers, active7DayUsers, activeUsers, adUnitExposure, addToCarts, advertiserAdClicks, advertiserAdCost, advertiserAdCostPerClick, advertiserAdCostPerConversion, advertiserAdImpressions, averagePurchaseRevenue, averagePurchaseRevenuePerPayingUser, averagePurchaseRevenuePerUser, averageRevenuePerUser, averageSessionDuration, bounceRate, cartToViewRate, checkouts, cohortActiveUsers, cohortTotalUsers, conversions, crashAffectedUsers, crashFreeUsersRate, dauPerMau, dauPerWau, ecommercePurchases, engagedSessions, engagementRate, eventCount, eventCountPerUser, eventValue, eventsPerSession, firstTimePurchaserConversionRate, firstTimePurchasers, firstTimePurchasersPerNewUser, grossItemRevenue, grossPurchaseRevenue, itemDiscountAmount, itemListClickEvents, itemListClickThroughRate, itemListViewEvents, itemPromotionClickThroughRate, itemRefundAmount, itemRevenue, itemViewEvents, itemsAddedToCart, itemsCheckedOut, itemsClickedInList, itemsClickedInPromotion, itemsPurchased, itemsViewed, itemsViewedInList, itemsViewedInPromotion, newUsers, organicGoogleSearchAveragePosition, organicGoogleSearchClickThroughRate, organicGoogleSearchClicks, organicGoogleSearchImpressions, promotionClicks, promotionViews, publisherAdClicks, publisherAdImpressions, purchaseRevenue, purchaseToViewRate, purchaserConversionRate, refundAmount, returnOnAdSpend, screenPageViews, screenPageViewsPerSession, screenPageViewsPerUser, scrolledUsers, sessionConversionRate, sessions, sessionsPerUser, shippingAmount, taxAmount, totalAdRevenue, totalPurchasers, totalRevenue, totalUsers, transactions, transactionsPerPurchaser, userConversionRate, userEngagementDuration, wauPerMau`;
-  type DimensionHeader = {
-    name: string;
-  };
 
-  type MetricHeader = {
-    name: string;
-    type: string;
-  };
-
-  type Row = {
-    dimensionValues: Array<{ value: string }>;
-    metricValues: Array<{ value: string }>;
-  };
-
-  type Data = {
-    dimensionHeaders: DimensionHeader[];
-    metricHeaders: MetricHeader[];
-    rows: Row[];
-  };
-
-  type TransformedRow = Record<string, string>;
+  /**
+   * Trabsform the data into a more readable format
+   * @param data
+   */
 
   const transformDataset: (data: Data) => TransformedRow[] = (data) => {
     if (!data.rows || !Array.isArray(data.rows)) {
-      return [
-        {
-          QueryRespond: `As of now, there is no data for ${data.dimensionHeaders.map((d) => `${d.name}, `)} and ${data.metricHeaders.map((m) => `${m.name}, `)} `,
-        },
-      ];
+      const noDataMessageParts = [];
+      if (data.dimensionHeaders && Array.isArray(data.dimensionHeaders)) {
+        noDataMessageParts.push(
+          `dimensions: ${data.dimensionHeaders.map((d) => d.name).join(', ')}`
+        );
+      }
+      if (data.metricHeaders && Array.isArray(data.metricHeaders)) {
+        noDataMessageParts.push(
+          `metrics: ${data.metricHeaders.map((m) => m.name).join(', ')}`
+        );
+      }
+
+      const noDataMessage =
+        noDataMessageParts.length > 0
+          ? `As of now, there is no data for ${noDataMessageParts.join(' and ')}`
+          : 'As of now, there is no data available';
+
+      return [{ QueryRespond: noDataMessage }];
     }
 
     try {
       return data.rows.map((row) => {
         const transformed: TransformedRow = {};
 
-        row.dimensionValues.forEach((dimension, index) => {
-          const headerName = data.dimensionHeaders[index]?.name;
-          if (headerName) {
-            transformed[headerName] = dimension.value;
-          }
-        });
+        if (data.dimensionHeaders && Array.isArray(data.dimensionHeaders)) {
+          row.dimensionValues.forEach((dimension, index) => {
+            const headerName = data.dimensionHeaders[index]?.name;
+            if (headerName) {
+              transformed[headerName] = dimension.value;
+            }
+          });
+        }
 
-        row.metricValues.forEach((metric, index) => {
-          const headerName = data.metricHeaders[index]?.name;
-          if (headerName) {
-            transformed[headerName] = metric.value;
-          }
-        });
+        if (data.metricHeaders && Array.isArray(data.metricHeaders)) {
+          row.metricValues.forEach((metric, index) => {
+            const headerName = data.metricHeaders[index]?.name;
+            if (headerName) {
+              transformed[headerName] = metric.value;
+            }
+          });
+        }
 
         return transformed;
       });
@@ -67,6 +68,62 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
       throw new Error(`Failed to transform Google Analytics dataset. ${error}`);
     }
   };
+
+  /**
+   *  Run the report based on the metrics and dimensions and date range
+   * @param metrics
+   * @param dimensions
+   * @param startDate
+   * @param endDate
+   * @returns {Promise<string>} A promise that resolves to a string containing the Google Analytics data.
+   */
+  const runReport = async (
+    metrics: string[],
+    dimensions: string[],
+    startDate: string,
+    endDate: string
+  ) => {
+    const url: string = 'https://oauth2.googleapis.com/token';
+    const params = new URLSearchParams({
+      client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
+      client_secret: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_SECRET,
+      grant_type: 'refresh_token',
+      refresh_token: gaConnect.refresh_token,
+    });
+
+    try {
+      const authResponse = await axios.post(url, params.toString(), {
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+      });
+
+      const accessToken = authResponse.data.access_token;
+
+      const gaResponse = await axios.post(
+        `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
+        {
+          dateRanges: [{ startDate, endDate }],
+          metrics: metrics.map((metric) => ({ name: metric })),
+          dimensions: dimensions.map((dimension) => ({
+            name: dimension,
+          })),
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+      return JSON.stringify(transformDataset(gaResponse.data));
+    } catch (error) {
+      return JSON.stringify({
+        error: 'Error fetching Google Analytics data',
+      });
+    }
+  };
+
   const tool = new DynamicStructuredTool({
     name: 'google_analytics',
     description:
@@ -90,50 +147,31 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
         .describe('The end date for fetching analytics data (YYYY-MM-DD).'),
     }),
     func: async ({ metrics, dimensions, startDate, endDate }) => {
-      const url: string = 'https://oauth2.googleapis.com/token';
-      const params = new URLSearchParams({
-        client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
-        client_secret: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_SECRET,
-        grant_type: 'refresh_token',
-        refresh_token: gaConnect.refresh_token,
-      });
-
-      console.log('report request');
-      try {
-        const authResponse = await axios.post(url, params.toString(), {
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-          },
-        });
-
-        const accessToken = authResponse.data.access_token;
-
-        const gaResponse = await axios.post(
-          `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
-          {
-            dateRanges: [{ startDate, endDate }],
-            metrics: metrics.map((metric) => ({ name: metric })),
-            dimensions: dimensions.map((dimension) => ({
-              name: dimension,
-            })),
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${accessToken}`,
-              'Content-Type': 'application/json',
-            },
-          }
-        );
-
-        console.log(JSON.stringify(transformDataset(gaResponse.data)));
-        return JSON.stringify(transformDataset(gaResponse.data));
-      } catch (error) {
-        return JSON.stringify({
-          error: 'Error fetching Google Analytics data',
-        });
-      }
+      return runReport(metrics, dimensions, startDate, endDate);
     },
   });
   return tool;
 };
 export default GoogleAnalyticsTool;
+
+type DimensionHeader = {
+  name: string;
+};
+
+type MetricHeader = {
+  name: string;
+  type: string;
+};
+
+type Row = {
+  dimensionValues: Array<{ value: string }>;
+  metricValues: Array<{ value: string }>;
+};
+
+type Data = {
+  dimensionHeaders: DimensionHeader[];
+  metricHeaders: MetricHeader[];
+  rows: Row[];
+};
+
+type TransformedRow = Record<string, string>;

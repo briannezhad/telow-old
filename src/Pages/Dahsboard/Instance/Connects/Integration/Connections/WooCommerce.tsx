@@ -68,7 +68,7 @@ const WooCommerce: FC = () => {
             setTimeout(async () => {
               const url = `${values.shopUrl}/wp-json/wc/v3/products?consumer_key=${values.consumerKey}&consumer_secret=${values.consumerSecret}`;
               axios
-                .post(url)
+                .get(url)
                 .then(async () => {
                   try {
                     if (getWooCommerceConnect) {

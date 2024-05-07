@@ -9,6 +9,7 @@ const Prompts = () => {
   Reponse in short sentences.
   Use markdown when is possible.
   Current date is ${new Date().toDateString()}, anything related to date please consider this date.
+  Use only provided data and not prior knowledge
     `;
 };
 
