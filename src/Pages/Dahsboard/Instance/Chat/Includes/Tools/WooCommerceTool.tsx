@@ -27,7 +27,7 @@ const WooCommerceTool = (wooCommerceConnect: WooCommerceConnect) => {
   const tool = new DynamicStructuredTool({
     name: 'woocommerce',
     description:
-      'Return WooCommerce data, woocommerce is a ecommerce platform that helps merchants build successful businesses for the long term.',
+      'Capture and analyze data from your WooCommerce store online. This stores are ecommerces stores setup by user to sell product online.',
     schema: z.object({
       operation: z
         .enum([

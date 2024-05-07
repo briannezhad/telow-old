@@ -70,7 +70,7 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
   };
 
   /**
-   *  Run the report based on the metrics and dimensions and date range
+   * Run the report based on the metrics and dimensions and date range
    * @param metrics
    * @param dimensions
    * @param startDate

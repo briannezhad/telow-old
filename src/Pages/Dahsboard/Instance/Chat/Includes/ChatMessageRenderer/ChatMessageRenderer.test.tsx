@@ -1,9 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import Markdown from './Markdown';
+import ChatMessageRenderer from './ChatMessageRenderer';
 
 it('It should mount', () => {
   const div = document.createElement('div');
-  ReactDOM.render(<Markdown markdownText="" />, div);
+  ReactDOM.render(<ChatMessageRenderer message="" />, div);
   ReactDOM.unmountComponentAtNode(div);
 });

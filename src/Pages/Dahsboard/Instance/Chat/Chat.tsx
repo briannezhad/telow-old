@@ -32,7 +32,8 @@ import { OpenAIFunctionsAgentOutputParser } from 'langchain/agents/openai/output
 /* eslint-enable */
 import { useMutation } from '@apollo/client';
 import { Instances } from '../../../../API/Model/InstancesModel';
-import MarkdownRenderer from './Includes/Markdown/Markdown';
+import ChatMessageRenderer from './Includes/ChatMessageRenderer/ChatMessageRenderer';
+
 import { GetInstancesQuery } from '../../../../API/GraphQL/InstancesGraphQL';
 import {
   CreateConversationQuery,
@@ -77,7 +78,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   const openai = new ChatOpenAI({
     openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
-    temperature: 0.2,
     model: 'gpt-3.5-turbo',
   });
 
@@ -315,9 +315,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                             name={user?.given_name ? user?.given_name : ''}
                           />
                         )}
-
-                        <MarkdownRenderer
-                          markdownText={message.message ? message.message : ''}
+                        <ChatMessageRenderer
+                          message={message.message ? message.message : ''}
                         />
                       </Message.CustomContent>
                       <Message.Footer />
