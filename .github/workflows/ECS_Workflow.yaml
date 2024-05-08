@@ -4,6 +4,26 @@ on:
     branches:
       - main
 jobs:
+  database_migration:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Install dependencies
+      run: |
+        pip install psycopg2-binary
+
+    - name: Apply database migrations
+      env:
+        DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      run: |
+        python ./scripts/apply_migrations.py
   APP:
     runs-on: [ ubuntu-latest ]
     steps:
