@@ -4,7 +4,7 @@ on:
     branches:
       - main
 jobs:
-  database_migration:
+  RDS_Migrations:
     runs-on: ubuntu-latest
     steps:
     - name: Check out code
