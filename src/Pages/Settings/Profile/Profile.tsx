@@ -394,7 +394,8 @@ export default Profile;
 interface FieldProps {
   field: {
     name: string;
-    value: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    value: string | any;
     onChange: (event: React.ChangeEvent<unknown>) => void;
     onBlur: (event: React.FocusEvent<unknown>) => void;
   };

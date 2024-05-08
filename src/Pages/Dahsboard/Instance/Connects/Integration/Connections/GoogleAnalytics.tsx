@@ -70,7 +70,8 @@ const GAConnect: FC = () => {
               path: 'https://analyticsadmin.googleapis.com/v1beta/accountSummaries',
             })
             .then(
-              (clientResponse) => {
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              (clientResponse: { result: any }) => {
                 const accounts = clientResponse.result.accountSummaries;
                 accounts.forEach(
                   (account: {
@@ -80,7 +81,7 @@ const GAConnect: FC = () => {
                   }
                 );
               },
-              (reason) => {
+              (reason: { result: { error: { message: string } } }) => {
                 console.error(`Error: ${reason.result.error.message}`);
               }
             );

@@ -4,6 +4,7 @@ import SideNav from './SideNav';
 
 it('It should mount', () => {
   const div = document.createElement('div');
-  ReactDOM.render(<SideNav />, div);
+  // eslint-disable-next-line react/no-children-prop
+  ReactDOM.render(<SideNav children={undefined} />, div);
   ReactDOM.unmountComponentAtNode(div);
 });
