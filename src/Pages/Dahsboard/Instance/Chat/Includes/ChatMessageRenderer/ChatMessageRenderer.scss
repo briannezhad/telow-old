@@ -1,4 +1,9 @@
 .markdown-body {
     background: none;
     color: black;
+    align-content: center;
+}
+
+.markdown-body p, .markdown-body blockquote, .markdown-body ul, .markdown-body ol, .markdown-body dl, .markdown-body table, .markdown-body pre, .markdown-body details {
+    margin-bottom: 0;
 }

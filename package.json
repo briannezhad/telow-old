@@ -95,7 +95,7 @@
     "rehype-highlight": "^7.0.0",
     "rehype-raw": "^7.0.0",
     "rehype-react": "^8.0.0",
-    "remark-gfm": "^4.0.0",
+    "remark-gfm": "3.0.1",
     "sass": "^1.66.1",
     "stripe": "^13.6.0",
     "styled-components": "^6.1.0",
@@ -165,6 +165,6 @@
     ]
   },
   "resolutions": {
-    "**/vfile": "5.3.7"
+    "**/vfile": "^6.0.0"
   }
 }

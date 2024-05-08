@@ -100,23 +100,29 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
 
       const accessToken = authResponse.data.access_token;
 
-      const gaResponse = await axios.post(
-        `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
-        {
-          dateRanges: [{ startDate, endDate }],
-          metrics: metrics.map((metric) => ({ name: metric })),
-          dimensions: dimensions.map((dimension) => ({
-            name: dimension,
-          })),
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            'Content-Type': 'application/json',
+      return await axios
+        .post(
+          `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
+          {
+            dateRanges: [{ startDate, endDate }],
+            metrics: metrics.map((metric) => ({ name: metric })),
+            dimensions: dimensions.map((dimension) => ({
+              name: dimension,
+            })),
           },
-        }
-      );
-      return JSON.stringify(transformDataset(gaResponse.data));
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              'Content-Type': 'application/json',
+            },
+          }
+        )
+        .then((response) => JSON.stringify(transformDataset(response.data)))
+        .catch((error) => {
+          return JSON.stringify({
+            error: error.response.data.error.message,
+          });
+        });
     } catch (error) {
       return JSON.stringify({
         error: 'Error fetching Google Analytics data',
