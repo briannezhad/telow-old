@@ -1,7 +1,5 @@
 -- Table: public.authorizer_webhook_logs
 
--- DROP TABLE IF EXISTS public.authorizer_webhook_logs;
-
 CREATE TABLE IF NOT EXISTS public.authorizer_webhook_logs
 (
     key text COLLATE pg_catalog."default",

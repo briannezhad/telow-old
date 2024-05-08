@@ -1,7 +1,5 @@
 -- Table: public.authorizer_sessions
 
--- DROP TABLE IF EXISTS public.authorizer_sessions;
-
 CREATE TABLE IF NOT EXISTS public.authorizer_sessions
 (
     key text COLLATE pg_catalog."default",

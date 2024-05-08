@@ -1,7 +1,5 @@
 -- Table: public.authorizer_verification_requests
 
--- DROP TABLE IF EXISTS public.authorizer_verification_requests;
-
 CREATE TABLE IF NOT EXISTS public.authorizer_verification_requests
 (
     key text COLLATE pg_catalog."default",
@@ -24,8 +22,6 @@ ALTER TABLE IF EXISTS public.authorizer_verification_requests
 
 GRANT ALL ON TABLE public.authorizer_verification_requests TO postgres;
 -- Index: idx_email_identifier
-
--- DROP INDEX IF EXISTS public.idx_email_identifier;
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_email_identifier
     ON public.authorizer_verification_requests USING btree

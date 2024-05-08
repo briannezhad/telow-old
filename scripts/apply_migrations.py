@@ -11,7 +11,7 @@ def apply_migrations(db_url):
         # Assuming all your SQL files are in a directory called 'db/schemas'
         migration_files = sorted(os.listdir('db/schemas'))  # Sort files to maintain order
         for file in migration_files:
-            if file.endswith('.sql'):
+            if file.endswith('.sql') and file != '00_roles.sql':
                 print(f"Applying {file}...")
                 with open(f'db/schemas/{file}', 'r') as f:
                     sql = f.read()

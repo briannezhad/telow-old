@@ -1,6 +1,5 @@
 -- Table: public.ga_connects
 
--- DROP TABLE IF EXISTS public.ga_connects;
 CREATE SEQUENCE IF NOT EXISTS public.ga_connects_id_seq
     INCREMENT 1
     START 1
@@ -29,3 +28,10 @@ CREATE TABLE IF NOT EXISTS public.ga_connects
         ON UPDATE CASCADE
         ON DELETE CASCADE
 )
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.ga_connects
+    OWNER to postgres;
+
+GRANT ALL ON TABLE public.ga_connects TO postgres;

@@ -1,7 +1,5 @@
 -- Table: public.authorizer_email_templates
 
--- DROP TABLE IF EXISTS public.authorizer_email_templates;
-
 CREATE TABLE IF NOT EXISTS public.authorizer_email_templates
 (
     key text COLLATE pg_catalog."default",

@@ -1,7 +1,5 @@
 -- Table: public.conversations
 
--- DROP TABLE IF EXISTS public.conversations;
-
 CREATE TABLE IF NOT EXISTS public.conversations
 (
     created_at timestamp with time zone NOT NULL DEFAULT now(),
@@ -20,3 +18,10 @@ CREATE TABLE IF NOT EXISTS public.conversations
         ON UPDATE CASCADE
         ON DELETE CASCADE
 )
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.conversations
+    OWNER to postgres;
+
+GRANT ALL ON TABLE public.conversations TO postgres;

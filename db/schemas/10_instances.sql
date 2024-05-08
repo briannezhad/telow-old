@@ -1,7 +1,5 @@
 -- Table: public.instances
 
--- DROP TABLE IF EXISTS public.instances;
-
 CREATE TABLE IF NOT EXISTS public.instances
 (
     id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -17,3 +15,10 @@ CREATE TABLE IF NOT EXISTS public.instances
         ON UPDATE CASCADE
         ON DELETE CASCADE
 )
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.instances
+    OWNER to postgres;
+
+GRANT ALL ON TABLE public.instances TO postgres;

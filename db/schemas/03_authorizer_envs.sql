@@ -1,7 +1,5 @@
 -- Table: public.authorizer_envs
 
--- DROP TABLE IF EXISTS public.authorizer_envs;
-
 CREATE TABLE IF NOT EXISTS public.authorizer_envs
 (
     key text COLLATE pg_catalog."default",

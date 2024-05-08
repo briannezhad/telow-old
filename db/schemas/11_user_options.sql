@@ -1,7 +1,5 @@
 -- Table: public.user_options
 
--- DROP TABLE IF EXISTS public.user_options;
-
 CREATE TABLE IF NOT EXISTS public.user_options
 (
     user_id text COLLATE pg_catalog."default" NOT NULL,
@@ -14,3 +12,10 @@ CREATE TABLE IF NOT EXISTS public.user_options
         ON UPDATE CASCADE
         ON DELETE CASCADE
 )
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.user_options
+    OWNER to postgres;
+
+GRANT ALL ON TABLE public.user_options TO postgres;

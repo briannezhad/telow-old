@@ -1,7 +1,5 @@
 -- Table: public.authorizer_users
 
--- DROP TABLE IF EXISTS public.authorizer_users;
-
 CREATE TABLE IF NOT EXISTS public.authorizer_users
 (
     key text COLLATE pg_catalog."default",
@@ -36,8 +34,6 @@ ALTER TABLE IF EXISTS public.authorizer_users
 
 GRANT ALL ON TABLE public.authorizer_users TO postgres;
 -- Index: idx_authorizer_users_phone_number
-
--- DROP INDEX IF EXISTS public.idx_authorizer_users_phone_number;
 
 CREATE INDEX IF NOT EXISTS idx_authorizer_users_phone_number
     ON public.authorizer_users USING btree
