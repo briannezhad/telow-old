@@ -24,6 +24,8 @@ import Logo from '@assets/images/White_logo_no_background.svg';
 import LogoHead from '@assets/images/Telow-White-Head.svg';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { RiMenuFoldLine, RiMenuUnfoldLine } from 'react-icons/ri';
+import Lottie from 'lottie-react';
+import BetaIcon from '../../assets/lotties/beta.json';
 
 interface SideNavProps {
   children: ReactNode;
@@ -197,6 +199,16 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
             justifyContent="space-between"
           >
             <Link to="/">
+              <Lottie
+                style={{
+                  position: 'absolute',
+                  width: '40px',
+                  right: '3rem',
+                  overflow: 'hidden',
+                  display: 'inline-block',
+                }}
+                animationData={BetaIcon}
+              />
               <Image maxWidth="120px" src={Logo} />
             </Link>
           </Flex>
@@ -210,6 +222,15 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
             justifyContent="space-between"
           >
             <Link to="/">
+              <Lottie
+                style={{
+                  position: 'relative',
+                  width: '35px',
+                  overflow: 'hidden',
+                  display: 'inline-block',
+                }}
+                animationData={BetaIcon}
+              />
               <Image width="35px" src={LogoHead} />
             </Link>
           </Flex>
