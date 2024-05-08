@@ -20,5 +20,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", ".eslintrc.js", "declarations.d.ts"],
+  "include": ["src", ".eslintrc.js", "declarations.d.ts"]
 }
