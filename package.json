@@ -13,6 +13,8 @@
     "@chatscope/chat-ui-kit-styles": "^1.4.0",
     "@emotion/react": "^11.11.4",
     "@emotion/styled": "^11.11.5",
+    "@formbricks/api": "^1.7.0",
+    "@formbricks/js": "^1.6.5",
     "@react-oauth/google": "^0.12.1",
     "@reactour/tour": "^3.6.1",
     "@stripe/react-stripe-js": "^2.3.0",

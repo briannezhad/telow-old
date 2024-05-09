@@ -25,6 +25,7 @@ import LogoHead from '@assets/images/Telow-White-Head.svg';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { RiMenuFoldLine, RiMenuUnfoldLine } from 'react-icons/ri';
 import Lottie from 'lottie-react';
+import { MdOutlineFeedback } from 'react-icons/md';
 import BetaIcon from '../../assets/lotties/beta.json';
 
 interface SideNavProps {
@@ -66,6 +67,14 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
       icon: HiOutlineWallet,
       route: '/settings/billing',
       handler: () => {},
+    },
+    {
+      name: 'Feedback',
+      icon: MdOutlineFeedback,
+      route: 'https://feedback.telow.com',
+      handler: () => {},
+      external: true,
+      position: 'bottom',
     },
     {
       name: 'Documentation',
@@ -282,7 +291,11 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
             </Flex>
           </Link>
           {bottomLinkItems.map((link) => (
-            <Link key={link.name} to={link.route as string}>
+            <Link
+              key={link.name}
+              to={link.route as string}
+              target={link.external ? '_blank' : '_self'}
+            >
               <BottomNavItem
                 route={link.route as string}
                 key={link.name}
