@@ -1,15 +1,17 @@
 import { RouterProvider } from 'react-router-dom';
 import './App.scss';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
-import { Center, Spinner } from '@chakra-ui/react';
+import { Box, Center, Spinner, Text } from '@chakra-ui/react';
 import { ApolloProvider } from '@apollo/client';
 import { TourProvider } from '@reactour/tour';
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import Lottie from 'lottie-react';
 import LiveSupport from './Shared/SupportChat/SupportChat';
 import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
 import { OpenAIProvider } from './Contexts/OpenAIContext';
 import getApolloClient from './Service/Apollo';
+import MobileToDesktop from './assets/lotties/MobileToDesktop.json';
 
 const steps = [
   {
@@ -63,6 +65,30 @@ const App = () => {
             clientId={import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID}
           >
             <OpenAIProvider>
+              <Box
+                display={{ lg: 'none' }}
+                style={{
+                  position: 'fixed',
+                  zIndex: 10000,
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100%',
+                  backgroundColor: 'rgba(0,0,0,1)',
+                  alignContent: 'center',
+                  color: 'white',
+                }}
+                px={10}
+                textAlign="center"
+              >
+                <Box maxW="400px" margin="auto">
+                  <Lottie animationData={MobileToDesktop} loop />
+                  <Text>
+                    Telow is currently not available on mobile devices. Please
+                    use a desktop or laptop to access the platform.
+                  </Text>
+                </Box>
+              </Box>
               <RouterProvider router={MainRouter} />
               <LiveSupport user={user} />
             </OpenAIProvider>
