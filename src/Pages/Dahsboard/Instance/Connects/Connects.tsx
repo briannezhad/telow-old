@@ -8,7 +8,7 @@ import {
   Text,
 } from '@chakra-ui/react';
 import React, { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { IoIosSearch } from 'react-icons/io';
+import { CiSearch } from 'react-icons/ci';
 import Integration from './Integration/Integration';
 import Integrations from './Integration/Integrations';
 import { Instances } from '../../../../API/Model/InstancesModel';
@@ -79,7 +79,7 @@ const Connects: FC<ConnectsProps> = ({ instance }) => {
           borderRadius="full"
           onClick={toggleSearch}
         >
-          <IoIosSearch />
+          <CiSearch />
         </Button>
         {searchOpen && (
           <Input

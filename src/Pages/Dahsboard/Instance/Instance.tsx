@@ -1,8 +1,6 @@
 import { FC } from 'react';
 import './Instance.scss';
-import { PiBrainLight, PiGear } from 'react-icons/pi';
-import { RiHistoryFill } from 'react-icons/ri';
-
+import { CiChat2, CiSettings, CiViewTimeline } from 'react-icons/ci';
 import { Outlet } from 'react-router-dom';
 import { As, Box, Grid, GridItem, Spinner } from '@chakra-ui/react';
 import MenuSidebar from '../../../Shared/SideMenu/SideMenu';
@@ -25,21 +23,21 @@ const Instance: FC<InstanceProps> = () => {
   const menu: MenuItem[] = [
     {
       name: 'Chat',
-      icon: PiBrainLight,
+      icon: CiChat2,
       route: `chat`,
       handler: () => {},
       external: true,
     },
     {
       name: 'Settings',
-      icon: PiGear,
+      icon: CiSettings,
       route: 'settings',
       handler: () => {},
       external: true,
     },
     {
       name: 'History',
-      icon: RiHistoryFill,
+      icon: CiViewTimeline,
       route: '',
       handler: () => {},
       popoverComponent: <ChatHistory instance={activeInstance} />,

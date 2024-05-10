@@ -1,4 +1,3 @@
-import { AddIcon } from '@chakra-ui/icons';
 import './AddInstance.scss';
 import {
   Button,
@@ -12,6 +11,7 @@ import {
   ModalOverlay,
   useDisclosure,
   Spinner,
+  Box,
 } from '@chakra-ui/react';
 import { FC, FormEventHandler, useEffect, useState } from 'react';
 import { Form, useNavigate } from 'react-router-dom';
@@ -21,6 +21,7 @@ import Stripe from 'stripe';
 import { useTour } from '@reactour/tour';
 import { StripeError } from '@stripe/stripe-js';
 
+import { CiCirclePlus } from 'react-icons/ci';
 import {
   CreateInstanceQuery,
   GetInstancesQuery,
@@ -108,7 +109,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
                     domain,
                   },
                 })
-                .then((data: Stripe.Subscription) => {
+                .then(async (data: Stripe.Subscription) => {
                   try {
                     createInstance({
                       variables: {
@@ -145,6 +146,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
                     onClose();
                     setDomain('');
                     setFormSubmitted(false);
+                    await stripe.subscriptions.cancel(data.id);
                     toast({
                       title: 'Failed to Add Instance.',
                       description: error as string,
@@ -223,7 +225,9 @@ const AddInstance: FC<AddInstanceProps> = () => {
         className="addInstance"
       >
         Create New Instance
-        <AddIcon ml={2} />
+        <Box ml={2}>
+          <CiCirclePlus />
+        </Box>
       </Button>
       <Modal isOpen={isOpen} onClose={onClose} size="lg">
         <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />

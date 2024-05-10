@@ -19,8 +19,8 @@ import {
   ModalOverlay,
 } from '@chakra-ui/react';
 import { BsCreditCard2Back } from 'react-icons/bs';
-import { MdDeleteOutline } from 'react-icons/md';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
+import { CiTrash } from 'react-icons/ci';
 
 const PaymentMethods: FC = () => {
   const [stripe, setStripe] = useState<Stripe | null>(null);
@@ -151,7 +151,7 @@ const PaymentMethods: FC = () => {
                     </Flex>
                   </Box>
                   <Button onClick={() => setActiveModalId(method.id)}>
-                    <MdDeleteOutline />
+                    <CiTrash />
                   </Button>
                   <Modal
                     isOpen={activeModalId === method.id}

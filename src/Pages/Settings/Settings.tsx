@@ -18,6 +18,7 @@ const Settings: FC<SettingsProps> = () => {
         ml={0}
         position="absolute"
         height="96%"
+        width="95%"
         overflow="hidden"
         borderRadius={20}
         p={10}

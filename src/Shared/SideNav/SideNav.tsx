@@ -11,21 +11,21 @@ import {
   Text,
   IconButton,
 } from '@chakra-ui/react';
-import React, { FC, ReactNode } from 'react';
+import React, { FC, ReactNode, useEffect, useRef } from 'react';
 import { IconType } from 'react-icons';
-import {
-  HiOutlineChatBubbleLeft,
-  HiOutlineWallet,
-  HiOutlineDocumentText,
-} from 'react-icons/hi2';
-import { IoMdLogOut } from 'react-icons/io';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Logo from '@assets/images/White_logo_no_background.svg';
 import LogoHead from '@assets/images/Telow-White-Head.svg';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { RiMenuFoldLine, RiMenuUnfoldLine } from 'react-icons/ri';
 import Lottie from 'lottie-react';
-import { MdOutlineFeedback } from 'react-icons/md';
+import {
+  CiChat1,
+  CiCreditCard2,
+  CiLogout,
+  CiMemoPad,
+  CiVolumeHigh,
+} from 'react-icons/ci';
 import BetaIcon from '../../assets/lotties/beta.json';
 
 interface SideNavProps {
@@ -38,6 +38,7 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
   const { user, setUser, setToken, authorizerRef } = useAuthorizer();
   const route = useNavigate();
   const location = useLocation();
+  const sidebarRef = useRef<HTMLDivElement>(null);
 
   const logout = () => {
     authorizerRef.logout();
@@ -45,6 +46,21 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
     setToken(null);
     route('/');
   };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        isOpen &&
+        sidebarRef.current &&
+        !sidebarRef.current.contains(event.target as Node)
+      ) {
+        onToggle();
+      }
+    };
+
+    window.addEventListener('mousedown', handleClickOutside);
+    return () => window.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen, onToggle]);
 
   interface LinkItemProps {
     name: string;
@@ -57,20 +73,20 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
   const LinkItems: Array<LinkItemProps> = [
     {
       name: 'Dashboard',
-      icon: HiOutlineChatBubbleLeft,
+      icon: CiChat1,
       route: '/instance',
       handler: () => {},
     },
 
     {
       name: 'Subscription',
-      icon: HiOutlineWallet,
+      icon: CiCreditCard2,
       route: '/settings/billing',
       handler: () => {},
     },
     {
       name: 'Feedback',
-      icon: MdOutlineFeedback,
+      icon: CiVolumeHigh,
       route: 'https://feedback.telow.com',
       handler: () => {},
       external: true,
@@ -78,7 +94,7 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
     },
     {
       name: 'Documentation',
-      icon: HiOutlineDocumentText,
+      icon: CiMemoPad,
       route: 'https://docs.telow.com',
       handler: () => {},
       external: true,
@@ -86,7 +102,7 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
     },
     {
       name: 'Logout',
-      icon: IoMdLogOut,
+      icon: CiLogout,
       route: '#',
       handler: logout,
       position: 'bottom',
@@ -314,10 +330,12 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
   };
   return (
     <Box minH="100vh">
-      <SidebarContent
-        onClose={() => onToggle()}
-        display={{ base: 'none', md: 'block' }}
-      />
+      <Box ref={sidebarRef} display={{ base: 'none', md: 'block' }}>
+        <SidebarContent
+          onClose={() => onToggle()}
+          display={{ base: 'none', md: 'block' }}
+        />
+      </Box>
       <Box
         transition="all 0.5s"
         ml={{ base: 0, md: isOpen ? '15em' : '4.6rem' }}
