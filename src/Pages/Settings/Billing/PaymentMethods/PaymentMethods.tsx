@@ -130,7 +130,7 @@ const PaymentMethods: FC = () => {
                 backgroundColor:
                   stripeCustomer?.invoice_settings.default_payment_method ===
                   method.id
-                    ? '#A1FE01'
+                    ? '#E8FFBE'
                     : 'white',
               }}
             >

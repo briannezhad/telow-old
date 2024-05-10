@@ -5,12 +5,14 @@ import { FC } from 'react';
  */
 import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
 import WooCommerceIcon from '@assets/thirdparty/WooCommerce.svg';
+import GoogleSearchConsoleIcon from '@assets/thirdparty/google-search-console.svg';
 
 /**
  * Importing all the connections for the integrations
  */
 import GAConnect from './Connections/GoogleAnalytics';
 import WooCommerce from './Connections/WooCommerce';
+import GoogleSearchConsole from './Connections/GoogleSearchConsole';
 
 type IntegrationProps = {
   name: string;
@@ -31,6 +33,11 @@ const Integrations: IntegrationProps[] = [
     name: 'WooCommerce',
     svgIcon: WooCommerceIcon,
     AuthViewComponent: WooCommerce,
+  },
+  {
+    name: 'Google Search Console ',
+    svgIcon: GoogleSearchConsoleIcon,
+    AuthViewComponent: GoogleSearchConsole,
   },
 ];
 

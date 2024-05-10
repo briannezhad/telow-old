@@ -12,3 +12,4 @@
 - '!include public_user_options.yaml'
 - '!include public_ga_connects.yaml'
 - '!include public_woocommerce_connects.yaml'
+- '!include public_google_search_console_connects.yaml'

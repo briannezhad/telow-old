@@ -95,7 +95,7 @@ const CheckoutForm: FC<CheckoutFormProps> = () => {
         disabled={isProcessing || !stripe || !elements}
         mt={4}
         id="submit"
-        backgroundColor="#A1FE01"
+        backgroundColor="#E8FFBE"
         isLoading={isProcessing}
         type="submit"
       >

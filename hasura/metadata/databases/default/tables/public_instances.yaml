@@ -12,6 +12,13 @@ object_relationships:
         table:
           name: ga_connects
           schema: public
+  - name: google_search_console_connect
+    using:
+      foreign_key_constraint_on:
+        column: instance_id
+        table:
+          name: google_search_console_connects
+          schema: public
   - name: woocommerce_connect
     using:
       foreign_key_constraint_on:
@@ -26,6 +33,13 @@ array_relationships:
         column: instance_id
         table:
           name: ga_connects
+          schema: public
+  - name: google_search_console_connects
+    using:
+      foreign_key_constraint_on:
+        column: instance_id
+        table:
+          name: google_search_console_connects
           schema: public
   - name: woocommerce_connects
     using:
