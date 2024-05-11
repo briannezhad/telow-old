@@ -160,7 +160,7 @@ const Dashboard: FC<DashboardProps> = () => {
         ml={0}
         position="absolute"
         height="96%"
-        width="95%"
+        width="92.5%"
         overflow="hidden"
         borderRadius={20}
       >
