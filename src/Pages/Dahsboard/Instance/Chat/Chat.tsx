@@ -46,6 +46,8 @@ import GoogleAnalyticsTool from './Includes/Tools/GoogleAnalyticsTool';
 import WooCommerceTool from './Includes/Tools/WooCommerceTool';
 import { useGetGAConnect } from '../../../../API/Hooks/Connects/GAHook';
 import { useGetWooCommerceConnect } from '../../../../API/Hooks/Connects/WooCommerceHook';
+import { useGetGoogleSearchConsole } from '../../../../API/Hooks/Connects/GoogleSearchConsoleHook';
+import GoogleSearchConsoleTool from './Includes/Tools/GoogleSearchConsoleTool';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -70,6 +72,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const messageListRef = useRef<HTMLDivElement>(null);
   const gaConnect = useGetGAConnect(instance!.id);
   const wooCommerceConnect = useGetWooCommerceConnect(instance!.id);
+  const googleSearchConsoleConnect = useGetGoogleSearchConsole(instance!.id);
+
   // eslint-disable-next-line react-hooks/exhaustive-deps
 
   /**
@@ -85,6 +89,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     InstanceTool(instance?.id as string, token?.id_token as string),
     GoogleAnalyticsTool(gaConnect),
     WooCommerceTool(wooCommerceConnect),
+    GoogleSearchConsoleTool(googleSearchConsoleConnect),
   ];
 
   const prompt = ChatPromptTemplate.fromMessages([

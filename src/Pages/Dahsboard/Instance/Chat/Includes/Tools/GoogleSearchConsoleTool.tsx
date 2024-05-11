@@ -3,92 +3,32 @@ import { DynamicStructuredTool } from '@langchain/core/tools';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { z } from 'zod';
 import axios from 'axios';
-import { GAConnect } from '../../../../../../API/Model/Connects/GAModel';
+import { GoogleSearchConsoleConnect } from '../../../../../../API/Model/Connects/GoogleSearchConsoleModel';
 
-const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
+const GoogleSearchConsoleTool = (
+  googleSearchConsoleConnect: GoogleSearchConsoleConnect
+) => {
   /**
-   * Dimensions & Metrics Values Predefined / API Names
-   */
-
-  const DefinedDemensions = `achievementId, adFormat, adSourceName, adUnitName, appVersion, audienceId, audienceName, audienceResourceName, brandingInterest, browser, campaignId, campaignName, character, city, cityId, cohort, cohortNthDay, cohortNthMonth, cohortNthWeek, contentGroup, contentId, contentType, continent, continentId, country, countryId, currencyCode, date, dateHour, dateHourMinute, day, dayOfWeek, dayOfWeekName, defaultChannelGroup, deviceCategory, deviceModel, eventName, fileExtension, fileName, firstSessionDate, firstUserCampaignId, firstUserCampaignName, firstUserDefaultChannelGroup, firstUserGoogleAdsAccountName, firstUserGoogleAdsAdGroupId, firstUserGoogleAdsAdGroupName, firstUserGoogleAdsAdNetworkType, firstUserGoogleAdsCampaignId, firstUserGoogleAdsCampaignName, firstUserGoogleAdsCampaignType, firstUserGoogleAdsCreativeId, firstUserGoogleAdsCustomerId, firstUserGoogleAdsKeyword, firstUserGoogleAdsQuery, firstUserManualAdContent, firstUserManualTerm, firstUserMedium, firstUserPrimaryChannelGroup, firstUserSource, firstUserSourceMedium, firstUserSourcePlatform, fullPageUrl, googleAdsAccountName, googleAdsAdGroupId, googleAdsAdGroupName, googleAdsAdNetworkType, googleAdsCampaignId, googleAdsCampaignName, googleAdsCampaignType, googleAdsCreativeId, googleAdsCustomerId, googleAdsKeyword, googleAdsQuery, groupId, hostName, hour, isConversionEvent, isoWeek, isoYear, isoYearIsoWeek, itemAffiliation, itemBrand, itemCategory, itemCategory2, itemCategory3, itemCategory4, itemCategory5, itemId, itemListId, itemListName, itemListPosition, itemLocationID, itemName, itemPromotionCreativeName, itemPromotionCreativeSlot, itemPromotionId, itemPromotionName, itemVariant, landingPage, landingPagePlusQueryString, language, languageCode, level, linkClasses, linkDomain, linkId, linkText, linkUrl, manualAdContent, manualTerm, medium, method, minute, mobileDeviceBranding, mobileDeviceMarketingName, mobileDeviceModel, month, newVsReturning, nthDay, nthHour, nthMinute, nthMonth, nthWeek, nthYear, operatingSystem, operatingSystemVersion, operatingSystemWithVersion, orderCoupon, outbound, pageLocation, pagePath, pagePathPlusQueryString, pageReferrer, pageTitle, percentScrolled, platform, platformDeviceCategory, primaryChannelGroup, region, screenResolution, searchTerm, sessionCampaignId, sessionSource, sessionSourceMedium, sessionSourcePlatform, shippingTier, signedInWithUserId, source, sourceMedium, sourcePlatform, streamId, streamName, testDataFilterId, testDataFilterName, transactionId, unifiedPagePathScreen, unifiedScreenName, userAgeBracket, userGender, videoProvider, videoTitle, videoUrl, virtualCurrencyName, visible, week, year, yearMonth, yearWeek`;
-  const DefinedMetrics = `active1DayUsers, active28DayUsers, active7DayUsers, activeUsers, adUnitExposure, addToCarts, advertiserAdClicks, advertiserAdCost, advertiserAdCostPerClick, advertiserAdCostPerConversion, advertiserAdImpressions, averagePurchaseRevenue, averagePurchaseRevenuePerPayingUser, averagePurchaseRevenuePerUser, averageRevenuePerUser, averageSessionDuration, bounceRate, cartToViewRate, checkouts, cohortActiveUsers, cohortTotalUsers, conversions, crashAffectedUsers, crashFreeUsersRate, dauPerMau, dauPerWau, ecommercePurchases, engagedSessions, engagementRate, eventCount, eventCountPerUser, eventValue, eventsPerSession, firstTimePurchaserConversionRate, firstTimePurchasers, firstTimePurchasersPerNewUser, grossItemRevenue, grossPurchaseRevenue, itemDiscountAmount, itemListClickEvents, itemListClickThroughRate, itemListViewEvents, itemPromotionClickThroughRate, itemRefundAmount, itemRevenue, itemViewEvents, itemsAddedToCart, itemsCheckedOut, itemsClickedInList, itemsClickedInPromotion, itemsPurchased, itemsViewed, itemsViewedInList, itemsViewedInPromotion, newUsers, organicGoogleSearchAveragePosition, organicGoogleSearchClickThroughRate, organicGoogleSearchClicks, organicGoogleSearchImpressions, promotionClicks, promotionViews, publisherAdClicks, publisherAdImpressions, purchaseRevenue, purchaseToViewRate, purchaserConversionRate, refundAmount, returnOnAdSpend, screenPageViews, screenPageViewsPerSession, screenPageViewsPerUser, scrolledUsers, sessionConversionRate, sessions, sessionsPerUser, shippingAmount, taxAmount, totalAdRevenue, totalPurchasers, totalRevenue, totalUsers, transactions, transactionsPerPurchaser, userConversionRate, userEngagementDuration, wauPerMau`;
-
-  /**
-   * Trabsform the data into a more readable format
-   * @param data
-   */
-
-  const transformDataset: (data: Data) => TransformedRow[] = (data) => {
-    if (!data.rows || !Array.isArray(data.rows)) {
-      const noDataMessageParts = [];
-      if (data.dimensionHeaders && Array.isArray(data.dimensionHeaders)) {
-        noDataMessageParts.push(
-          `dimensions: ${data.dimensionHeaders.map((d) => d.name).join(', ')}`
-        );
-      }
-      if (data.metricHeaders && Array.isArray(data.metricHeaders)) {
-        noDataMessageParts.push(
-          `metrics: ${data.metricHeaders.map((m) => m.name).join(', ')}`
-        );
-      }
-
-      const noDataMessage =
-        noDataMessageParts.length > 0
-          ? `As of now, there is no data for ${noDataMessageParts.join(' and ')}`
-          : 'As of now, there is no data available';
-
-      return [{ QueryRespond: noDataMessage }];
-    }
-
-    try {
-      return data.rows.map((row) => {
-        const transformed: TransformedRow = {};
-
-        if (data.dimensionHeaders && Array.isArray(data.dimensionHeaders)) {
-          row.dimensionValues.forEach((dimension, index) => {
-            const headerName = data.dimensionHeaders[index]?.name;
-            if (headerName) {
-              transformed[headerName] = dimension.value;
-            }
-          });
-        }
-
-        if (data.metricHeaders && Array.isArray(data.metricHeaders)) {
-          row.metricValues.forEach((metric, index) => {
-            const headerName = data.metricHeaders[index]?.name;
-            if (headerName) {
-              transformed[headerName] = metric.value;
-            }
-          });
-        }
-
-        return transformed;
-      });
-    } catch (error) {
-      throw new Error(`Failed to transform Google Analytics dataset. ${error}`);
-    }
-  };
-
-  /**
-   * Run the report based on the metrics and dimensions and date range
-   * @param metrics
+   * Run the report based on the dimensions and date range
    * @param dimensions
    * @param startDate
    * @param endDate
    * @returns {Promise<string>} A promise that resolves to a string containing the Google Analytics data.
    */
   const runReport = async (
-    metrics: string[],
-    dimensions: string[],
     startDate: string,
-    endDate: string
+    endDate: string,
+    dimensions: string[],
+    type: string,
+    rowLimit: number,
+    startRow: number
   ) => {
     const url: string = 'https://oauth2.googleapis.com/token';
     const params = new URLSearchParams({
       client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
       client_secret: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_SECRET,
       grant_type: 'refresh_token',
-      refresh_token: gaConnect.refresh_token,
+      refresh_token: googleSearchConsoleConnect.refresh_token,
     });
 
     try {
@@ -102,13 +42,14 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
 
       return await axios
         .post(
-          `https://analyticsdata.googleapis.com/v1beta/${gaConnect.view_id}:runReport`,
+          `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(googleSearchConsoleConnect.property)}/searchAnalytics/query`,
           {
-            dateRanges: [{ startDate, endDate }],
-            metrics: metrics.map((metric) => ({ name: metric })),
-            dimensions: dimensions.map((dimension) => ({
-              name: dimension,
-            })),
+            startDate,
+            endDate,
+            dimensions,
+            type,
+            rowLimit,
+            startRow,
           },
           {
             headers: {
@@ -117,7 +58,7 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
             },
           }
         )
-        .then((response) => JSON.stringify(transformDataset(response.data)))
+        .then((response) => JSON.stringify(response.data))
         .catch((error) => {
           return JSON.stringify({
             error: error.response.data.error.message,
@@ -131,53 +72,69 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
   };
 
   const tool = new DynamicStructuredTool({
-    name: 'google_analytics',
+    name: 'google_search_console',
     description:
-      'Return Google Analytics (GA) data base on metrics and dimensions with option of date range, Google Analytics (GA) emphasizes events and user engagement metrics, providing a more granular view of user interactions.',
+      'Query your google search traffic data with filters and parameters that you define.',
     schema: z.object({
-      metrics: z
-        .array(z.string())
+      startDate: z
+        .string()
         .describe(
-          `Metrics are quantitative measurements. The metric Sessions is the total number of sessions. The metric Pages/Session is the average number of pages viewed per session, e.g. "activeUsers", "totalRevenue" to retrieve. Valid Metrics (API Name) are ${DefinedMetrics}`
+          'Start date of the requested date range, in YYYY-MM-DD format, in PT time (UTC - 7:00/8:00). Must be less than or equal to the end date. This value is included in the range.'
+        ),
+      endDate: z
+        .string()
+        .describe(
+          'End date of the requested date range, in YYYY-MM-DD format, in PT time (UTC - 7:00/8:00). Must be greater than or equal to the start date. This value is included in the range.'
         ),
       dimensions: z
         .array(z.string())
+        .optional()
         .describe(
-          `Dimensions are attributes of data. For example, the dimension City indicates the city, for example, "Paris" or "New York", from which a session originates. The dimension Page indicates the URL of a page that is viewed. Valid Dimensions (API Name) are ${DefinedDemensions}`
+          `Zero or more dimensions to group results by. Results are grouped in the order that you supply these dimensions. You can use any dimension name in dimensionFilterGroups[].filters[].dimension as well as "date". The grouping dimension values are combined to create a unique key for each result row. If no dimensions are specified, all values will be combined into a single row. There is no limit to the number of dimensions that you can group by, but you cannot group by the same dimension twice. Example: [country, device]}`
         ),
-      startDate: z
+      type: z
         .string()
-        .describe('The start date for fetching analytics data (YYYY-MM-DD).'),
-      endDate: z
+        .optional()
+        .describe(
+          `Filter results to the following type: "discover": Discover results "googleNews": Results from news.google.com and the Google News app on Android and iOS. Doesn't include results from the "News" tab in Google Search. "news": Search results from the "News" tab in Google Search. "image": Search results from the "Image" tab in Google Search. "video": Video search results "web": [Default] Filter results to the combined ("All") tab in Google Search. Does not include Discover or Google News results.`
+        ),
+      rowLimit: z
+        .number()
+        .optional()
+        .describe(
+          'Valid range is 1–25,000; Default is 1,000] The maximum number of rows to return. To page through results, use the startRow offset.'
+        ),
+      startRow: z
+        .number()
+        .optional()
+        .describe(
+          'Zero-based index of the first row in the response. Must be a non-negative number. If startRow exceeds the number of results for the query, the response will be a successful response with zero rows.'
+        ),
+      dataState: z
         .string()
-        .describe('The end date for fetching analytics data (YYYY-MM-DD).'),
+        .optional()
+        .describe(
+          'If "all" (case-insensitive), data will include fresh data. If "final" (case-insensitive) or if this parameter is omitted, the returned data will include only finalized data.'
+        ),
     }),
-    func: async ({ metrics, dimensions, startDate, endDate }) => {
-      return runReport(metrics, dimensions, startDate, endDate);
+    func: async ({
+      startDate,
+      endDate,
+      dimensions,
+      type,
+      rowLimit,
+      startRow,
+    }) => {
+      return runReport(
+        startDate,
+        endDate,
+        dimensions || [],
+        type || 'web',
+        rowLimit || 1000,
+        startRow || 0
+      );
     },
   });
   return tool;
 };
-export default GoogleAnalyticsTool;
-
-type DimensionHeader = {
-  name: string;
-};
-
-type MetricHeader = {
-  name: string;
-  type: string;
-};
-
-type Row = {
-  dimensionValues: Array<{ value: string }>;
-  metricValues: Array<{ value: string }>;
-};
-
-type Data = {
-  dimensionHeaders: DimensionHeader[];
-  metricHeaders: MetricHeader[];
-  rows: Row[];
-};
-
-type TransformedRow = Record<string, string>;
+export default GoogleSearchConsoleTool;
