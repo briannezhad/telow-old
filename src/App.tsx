@@ -19,29 +19,27 @@ const steps = [
   {
     selector: '.Instances',
     content:
-      'Instances are the things you want to keep track of when identifying bugs.',
+      'Welcome to your Instances—the command center of your digital domain within Telow. Each Instance represents a unique entity where your data sources converge, allowing you to seamlessly interact with Telow AI. This is where all your conversations take place and settings are customized to your needs.',
   },
   {
     selector: '.addInstance',
-    content: 'Lets create a new instance.',
+    content:
+      'Let’s get started by creating a new Instance! This will be your own personalized workspace where you can connect your data sources and begin interacting with Telow AI.',
   },
   {
     selector: '.addInstanceInput',
     content:
-      "Please enter your website address, ensuring that you use the correct protocol like 'http' or 'https,' and then press the 'Enter/Return' key on your keyboard.",
+      "Please enter your website address, including the correct protocol (e.g., 'http' or 'https'). After entering the address, press the 'Create' button to proceed.",
   },
   {
-    selector: '.InstanceCard',
-    content: 'Now, choose the instance you recently created.',
-  },
-  {
-    selector: '.InstanceMenu',
-    content: 'This is your Instance menu.',
-  },
-  {
-    selector: '.InstanceContainer',
+    selector: '.InstanceCards',
     content:
-      'This is the instance container where you can view all the bugs, details, search for bugs, or perform any actions related to identifying issues and finding solutions.',
+      'Now, please select the instance you recently created from the list below to continue.',
+  },
+  {
+    selector: '.ActiveInstance',
+    content:
+      'From here, you can begin adding connections to your instance and start engaging with Telow AI about yout data. Enjoy the experience!',
   },
 ];
 
@@ -72,7 +70,22 @@ const App = () => {
   return (
     <ApolloProvider client={apollo}>
       {user ? (
-        <TourProvider steps={steps}>
+        <TourProvider
+          steps={steps}
+          styles={{
+            badge: (base) => ({
+              ...base,
+              backgroundColor: '#E8FFBE',
+              color: 'black',
+            }),
+            dot: (base, state) => ({
+              ...base,
+              background: state.current
+                ? 'linear-gradient(180deg, #303030, #565656)'
+                : 'linear-gradient(180deg, #a6a6a6, #c7c7c7)',
+            }),
+          }}
+        >
           <GoogleOAuthProvider
             clientId={import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID}
           >

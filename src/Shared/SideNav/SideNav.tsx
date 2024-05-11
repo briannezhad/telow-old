@@ -20,12 +20,14 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { RiMenuFoldLine, RiMenuUnfoldLine } from 'react-icons/ri';
 import Lottie from 'lottie-react';
 import {
+  CiAirportSign1,
   CiChat1,
   CiCreditCard2,
   CiLogout,
   CiMemoPad,
   CiVolumeHigh,
 } from 'react-icons/ci';
+import { useTour } from '@reactour/tour';
 import BetaIcon from '../../assets/lotties/beta.json';
 
 interface SideNavProps {
@@ -33,6 +35,7 @@ interface SideNavProps {
 }
 
 const SideNav: FC<SideNavProps> = ({ children }) => {
+  const { setIsOpen } = useTour();
   const { isOpen, onToggle } = useDisclosure();
 
   const { user, setUser, setToken, authorizerRef } = useAuthorizer();
@@ -90,6 +93,14 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
       route: 'https://feedback.telow.com',
       handler: () => {},
       external: true,
+      position: 'bottom',
+    },
+    {
+      name: 'Tour',
+      icon: CiAirportSign1,
+      route: '#',
+      handler: () => setIsOpen(true),
+      external: false,
       position: 'bottom',
     },
     {

@@ -12,6 +12,7 @@ import React, { FC, SetStateAction, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGesture } from 'react-use-gesture';
 import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
+import { useTour } from '@reactour/tour';
 import { Instances } from '../../../API/Model/InstancesModel';
 import useActiveInstanceStore from '../../../States/instancesStore';
 import './InstanceCard.scss';
@@ -22,6 +23,7 @@ interface InstanceCardProps {
 
 const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
   const navigate = useNavigate();
+  const { setCurrentStep } = useTour();
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const addActiveInstance = useActiveInstanceStore(
@@ -30,6 +32,7 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
 
   const handleCardClick = (instanceId: SetStateAction<string>) => {
     const selected = instances!.find((inst) => inst.id === instanceId);
+    setCurrentStep(4);
     if (selected) {
       addActiveInstance(selected);
       navigate(`instance/${instanceId}/chat`);
@@ -89,6 +92,7 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
         {filteredInstances.length > 0 ? (
           filteredInstances!.map((instance) => (
             <Card
+              className="InstanceCards"
               border="1px solid #e3e3e3"
               minW="min-content"
               boxShadow="lg"

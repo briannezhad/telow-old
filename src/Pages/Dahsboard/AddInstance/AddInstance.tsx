@@ -122,7 +122,9 @@ const AddInstance: FC<AddInstanceProps> = () => {
                           onClose();
                           setDomain('');
                           setFormSubmitted(false);
-                          setCurrentStep(3);
+                          setTimeout(() => {
+                            setCurrentStep(3);
+                          }, 500);
                           toast({
                             title: 'Site Added',
                             description:

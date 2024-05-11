@@ -8,6 +8,7 @@ import {
   useToast,
   Box,
   Text,
+  Button,
 } from '@chakra-ui/react';
 import {
   Navigate,
@@ -23,6 +24,8 @@ import Lottie from 'lottie-react';
 import { User } from '@authorizerdev/authorizer-js';
 import RobotSwing from '@assets/lotties/robot-swing.json';
 import Rocket from '@assets/lotties/Rocket.json';
+import { CiAirportSign1 } from 'react-icons/ci';
+import { useTour } from '@reactour/tour';
 import Header from '../../Shared/Header/Header';
 import AddInstance from './AddInstance/AddInstance';
 import { useGetInstances } from '../../API/Hooks/InstancesHook';
@@ -44,6 +47,7 @@ interface DashboardProps {}
 const Dashboard: FC<DashboardProps> = () => {
   const { user } = useAuthorizer();
   const instances = useGetInstances();
+  const { setIsOpen } = useTour();
   const addActiveInstance = useActiveInstanceStore(
     (state) => state.addInstance
   );
@@ -168,6 +172,7 @@ const Dashboard: FC<DashboardProps> = () => {
 
         {!delinquent ? (
           <Grid
+            className="ActiveInstance"
             templateColumns="repeat(24, 1fr)"
             templateRows={{ base: '0fr', md: '1fr' }}
             p={6}
@@ -249,13 +254,31 @@ const Dashboard: FC<DashboardProps> = () => {
                       loop
                     />
                     <Heading fontSize="xl" fontWeight="600">
-                      Set up your initial Instance and embark on your Telow AI
-                      adventure.
+                      Set up your initial Instance and begin your journey with
+                      Telow AI.
                     </Heading>
                     <Text mb={7} mt={2}>
-                      Add your first Telow Instance to start using Telow.
+                      Add your first Telow Instance or start a tour to learn
+                      more.
                     </Text>
                     <AddInstance />
+                    <Button
+                      ml={2}
+                      size="md"
+                      zIndex={0}
+                      onClick={() => {
+                        setIsOpen(true);
+                      }}
+                      variant="outline"
+                      background="#E8FFBE"
+                      boxShadow="lg"
+                      className="addInstance"
+                    >
+                      Start Tour
+                      <Box ml={2}>
+                        <CiAirportSign1 />
+                      </Box>
+                    </Button>
                   </Box>
                 </Box>
               </GridItem>
