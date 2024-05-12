@@ -49,7 +49,7 @@ const Instance: FC<InstanceProps> = () => {
     <Box height="100%">
       <Grid templateColumns="repeat(24, 1fr)" templateRows="0fr" height="100%">
         <GridItem
-          colSpan={6}
+          colSpan={12}
           p={4}
           color="black"
           mb={2}

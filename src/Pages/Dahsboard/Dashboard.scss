@@ -1,0 +1,14 @@
+.resizable-instance {
+  border-right: 1px solid #e2e8f0;
+  &::after {
+    content: '';
+    height: 100px; //You can change this if you want smaller/bigger borders
+    width: 4px;
+    top: 50%;
+    border-radius: 10px;
+
+    position: absolute;
+    right: -3px;
+    background-color: #e2e8f0; // The color of your border
+  }
+}

@@ -26,6 +26,8 @@ import RobotSwing from '@assets/lotties/robot-swing.json';
 import Rocket from '@assets/lotties/Rocket.json';
 import { CiAirportSign1 } from 'react-icons/ci';
 import { useTour } from '@reactour/tour';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { Resizable } from 're-resizable';
 import Header from '../../Shared/Header/Header';
 import AddInstance from './AddInstance/AddInstance';
 import { useGetInstances } from '../../API/Hooks/InstancesHook';
@@ -173,51 +175,67 @@ const Dashboard: FC<DashboardProps> = () => {
         {!delinquent ? (
           <Grid
             className="ActiveInstance"
+            height="100%"
             templateColumns="repeat(24, 1fr)"
             templateRows={{ base: '0fr', md: '1fr' }}
             p={6}
           >
-            <GridItem colSpan={{ base: 24, md: 6 }} className="Instances">
-              <Box pt={5} px={3}>
-                <AddInstance />
-              </Box>
-              <GridItem colSpan={{ base: 6 }} className="Instances">
-                {instances && instances.length > 0 ? (
-                  <>
-                    <Divider my={5} />
-                    <InstanceCard instances={instances} />
-                    <Divider />
-                  </>
-                ) : (
-                  <Box
-                    textAlign="center"
-                    pb={5}
-                    display={{ base: 'none', md: 'block' }}
-                  >
-                    <Lottie
-                      style={{
-                        width: '50%',
-                        zIndex: -1,
-                        overflow: 'hidden',
-                        display: 'inline-block',
-                      }}
-                      animationData={RobotSwing}
-                      loop
-                    />
-                    <Text>Create Instance to get started.</Text>
+            <Resizable
+              enable={{
+                right: true,
+                bottom: false,
+                left: false,
+                top: false,
+              }}
+              className="resizable-instance"
+              minWidth="360px"
+              defaultSize={{
+                width: window.innerWidth / 4.5,
+                height: '100%',
+              }}
+            >
+              <GridItem colSpan={{ base: 24, md: 6 }} className="Instances">
+                <Box pt={5} px={3}>
+                  <AddInstance />
+                </Box>
+                <GridItem colSpan={{ base: 6 }} className="Instances">
+                  {instances && instances.length > 0 ? (
+                    <>
+                      <Divider my={5} />
+                      <InstanceCard instances={instances} />
+                      <Divider />
+                    </>
+                  ) : (
+                    <Box
+                      textAlign="center"
+                      pb={5}
+                      display={{ base: 'none', md: 'block' }}
+                    >
+                      <Lottie
+                        style={{
+                          width: '50%',
+                          zIndex: -1,
+                          overflow: 'hidden',
+                          display: 'inline-block',
+                        }}
+                        animationData={RobotSwing}
+                        loop
+                      />
+                      <Text>Create Instance to get started.</Text>
+                    </Box>
+                  )}
+                </GridItem>
+                {instances && instances?.length > 0 && selectedInstance && (
+                  <Box my={5}>
+                    <Connects instance={selectedInstance} />
                   </Box>
                 )}
               </GridItem>
-              {instances && instances?.length > 0 && selectedInstance && (
-                <Box my={5}>
-                  <Connects instance={selectedInstance} />
-                </Box>
-              )}
-            </GridItem>
+            </Resizable>
             {instances && instances?.length > 0 && selectedInstance ? (
               <GridItem
-                colSpan={{ base: 24, md: selectedInstance ? 18 : 18 }}
-                pl={0}
+                colSpan={{ base: 24, md: selectedInstance ? 23 : 23 }}
+                pl={6}
               >
                 <Routes>
                   <Route path="*" element={<Instance />} />
@@ -235,7 +253,6 @@ const Dashboard: FC<DashboardProps> = () => {
                 colSpan={{ base: selectedInstance ? 17 : 24, md: 12 }}
                 px={4}
               >
-                <Divider />
                 <Box
                   style={{
                     textAlign: 'center',
