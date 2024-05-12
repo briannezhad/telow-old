@@ -92,10 +92,13 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
         {filteredInstances.length > 0 ? (
           filteredInstances!.map((instance) => (
             <Card
+              _hover={{
+                background: '#f9f9f9',
+              }}
               className="InstanceCards"
               border="1px solid #e3e3e3"
               minW="min-content"
-              boxShadow="lg"
+              boxShadow="md"
               key={instance.id}
               onClick={() => handleCardClick(instance.id)}
               cursor="pointer"

@@ -80,7 +80,7 @@ const App = () => {
             }),
             dot: (base, state) => ({
               ...base,
-              background: state.current
+              background: state?.current
                 ? 'linear-gradient(180deg, #303030, #565656)'
                 : 'linear-gradient(180deg, #a6a6a6, #c7c7c7)',
             }),

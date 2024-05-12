@@ -1,12 +1,4 @@
-import {
-  Box,
-  Button,
-  Grid,
-  GridItem,
-  Heading,
-  Input,
-  Text,
-} from '@chakra-ui/react';
+import { Button, Grid, GridItem, Heading, Input, Text } from '@chakra-ui/react';
 import React, { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { CiSearch } from 'react-icons/ci';
 import Integration from './Integration/Integration';
@@ -100,7 +92,7 @@ const Connects: FC<ConnectsProps> = ({ instance }) => {
             smarter decisions.
           </Text>
         )}
-        <Box mt={5}>
+        <Grid templateColumns="repeat(12, 1fr)" mt={5}>
           {filteredIntegrations.map((integration: IntegrationProps) => (
             <Integration
               key={integration.name}
@@ -110,7 +102,7 @@ const Connects: FC<ConnectsProps> = ({ instance }) => {
               AuthViewComponent={integration.AuthViewComponent}
             />
           ))}
-        </Box>
+        </Grid>
       </GridItem>
     </Grid>
   );

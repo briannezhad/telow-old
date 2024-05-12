@@ -1,5 +1,4 @@
 import {
-  Button,
   Flex,
   Modal,
   ModalBody,
@@ -9,6 +8,7 @@ import {
   Image,
   ModalHeader,
   Text,
+  GridItem,
 } from '@chakra-ui/react';
 import { FC } from 'react';
 import { Instances } from '../../../../../API/Model/InstancesModel';
@@ -30,23 +30,36 @@ const Integration: FC<IntegrationProps> = ({
   const { isOpen, onOpen, onClose } = useDisclosure();
   return (
     <>
-      <Button
-        size="md"
+      <GridItem
+        cursor="pointer"
+        _hover={{
+          background: '#f9f9f9',
+        }}
+        borderRadius="5px"
         m={2}
+        p={4}
+        colSpan={6}
         justifyContent="flex-start"
         onClick={() => {
           onOpen();
         }}
-        variant="outline"
         background="white"
-        boxShadow="lg"
+        boxShadow="md"
+        border="1px solid #ebebeb"
         className="addInstance"
       >
-        <Flex textAlign="left">
+        <Flex
+          textAlign="center"
+          flexFlow="column"
+          gap={3}
+          alignItems="center"
+          lineHeight="20px"
+          fontSize="14px"
+        >
           <Image src={svgIcon} width="20px" height="20px" mr={3} />
           {name}
         </Flex>
-      </Button>
+      </GridItem>
       <Modal isOpen={isOpen} onClose={onClose} size="lg">
         <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
         <ModalContent mx={5} className="addInstanceInput">
