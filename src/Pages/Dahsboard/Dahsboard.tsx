@@ -189,6 +189,7 @@ const Dashboard: FC<DashboardProps> = () => {
               }}
               className="resizable-instance"
               minWidth="360px"
+              maxWidth={window.innerWidth / 3}
               defaultSize={{
                 width: window.innerWidth / 4.5,
                 height: '100%',

@@ -35,7 +35,7 @@ const Integrations: IntegrationProps[] = [
     AuthViewComponent: WooCommerce,
   },
   {
-    name: 'Google Search Console ',
+    name: 'Google Search Console',
     svgIcon: GoogleSearchConsoleIcon,
     AuthViewComponent: GoogleSearchConsole,
   },

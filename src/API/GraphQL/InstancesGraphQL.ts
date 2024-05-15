@@ -22,12 +22,6 @@ export const GetInstancesQuery = gql`
         user_id
         messages
       }
-      ga_connect {
-        view_id
-        user_id
-        created_at
-        id
-      }
     }
   }
 `;
@@ -49,12 +43,6 @@ export const GetSingleInstanceQuery = gql`
         instance_id
         user_id
         messages
-      }
-      ga_connect {
-        view_id
-        user_id
-        created_at
-        id
       }
     }
   }

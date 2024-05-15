@@ -1,4 +1,3 @@
-import { GAConnect } from './Connects/GAModel';
 import { Conversation } from './Converations';
 
 export interface Instances {
@@ -10,5 +9,4 @@ export interface Instances {
   created_at: string;
   status: string;
   conversations: Conversation[];
-  ga_connect: GAConnect;
 }

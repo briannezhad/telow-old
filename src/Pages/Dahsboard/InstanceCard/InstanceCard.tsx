@@ -1,17 +1,7 @@
-import {
-  Card,
-  CardBody,
-  CardFooter,
-  SimpleGrid,
-  Text,
-  Image,
-  Box,
-  Input,
-} from '@chakra-ui/react';
+import { Card, CardBody, Text, Box, Input } from '@chakra-ui/react';
 import React, { FC, SetStateAction, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGesture } from 'react-use-gesture';
-import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
 import { useTour } from '@reactour/tour';
 import { Instances } from '../../../API/Model/InstancesModel';
 import useActiveInstanceStore from '../../../States/instancesStore';
@@ -108,18 +98,6 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
                   {instance.domain}
                 </Text>
               </CardBody>
-              {instance.ga_connect && (
-                <CardFooter pt={1}>
-                  <SimpleGrid>
-                    <Image
-                      src={GoogleAnalyticsIcon}
-                      width="15px"
-                      height="15px"
-                      mr={3}
-                    />
-                  </SimpleGrid>
-                </CardFooter>
-              )}
             </Card>
           ))
         ) : (

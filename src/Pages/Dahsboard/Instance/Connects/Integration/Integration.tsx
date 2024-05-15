@@ -9,9 +9,15 @@ import {
   ModalHeader,
   Text,
   GridItem,
+  Box,
 } from '@chakra-ui/react';
 import { FC } from 'react';
+import { CiCircleCheck } from 'react-icons/ci';
 import { Instances } from '../../../../../API/Model/InstancesModel';
+import useActiveInstanceStore from '../../../../../States/instancesStore';
+import { useGetWooCommerceConnect } from '../../../../../API/Hooks/Connects/WooCommerceHook';
+import { useGetGoogleSearchConsole } from '../../../../../API/Hooks/Connects/GoogleSearchConsoleHook';
+import { useGetGAConnect } from '../../../../../API/Hooks/Connects/GAHook';
 
 interface IntegrationProps {
   name: string;
@@ -28,9 +34,24 @@ const Integration: FC<IntegrationProps> = ({
 }) => {
   const AuthComponent = AuthViewComponent || (() => null);
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const activeInstance = useActiveInstanceStore((state) => state.instance);
+
+  /**
+   * Get Current Active Instance Connected Integration
+   */
+  const getWooCommerceConnect = useGetWooCommerceConnect(activeInstance!.id);
+  const getGoogleSearchConsole = useGetGoogleSearchConsole(activeInstance!.id);
+  const getGAConnect = useGetGAConnect(activeInstance!.id);
+
+  const connectModules = [
+    { name: 'Google Analytics', module: getGAConnect },
+    { name: 'Google Search Console', module: getGoogleSearchConsole },
+    { name: 'WooCommerce', module: getWooCommerceConnect },
+  ];
   return (
     <>
       <GridItem
+        position="relative"
         cursor="pointer"
         _hover={{
           background: '#f9f9f9',
@@ -48,6 +69,24 @@ const Integration: FC<IntegrationProps> = ({
         border="1px solid #ebebeb"
         className="addInstance"
       >
+        {connectModules.map(
+          (m) =>
+            m.name === name &&
+            m.module && (
+              <Box
+                position="absolute"
+                right={2}
+                top={2}
+                key={m.name}
+                background="#E8FFBE"
+                display="inline-block"
+                borderRadius="25px"
+                p={1}
+              >
+                <CiCircleCheck />
+              </Box>
+            )
+        )}
         <Flex
           textAlign="center"
           flexFlow="column"

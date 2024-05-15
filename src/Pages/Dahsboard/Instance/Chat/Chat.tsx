@@ -82,7 +82,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   const openai = new ChatOpenAI({
     openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
-    model: 'gpt-3.5-turbo',
+    model: import.meta.env.VIRE_OPENAI_MODEL as string,
   });
 
   const tools = [
