@@ -24,7 +24,6 @@ import {
   CiChat1,
   CiCreditCard2,
   CiLogout,
-  CiMemoPad,
   CiVolumeHigh,
 } from 'react-icons/ci';
 import { useTour } from '@reactour/tour';
@@ -101,14 +100,6 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
       route: '#',
       handler: () => setIsOpen(true),
       external: false,
-      position: 'bottom',
-    },
-    {
-      name: 'Documentation',
-      icon: CiMemoPad,
-      route: 'https://docs.telow.com',
-      handler: () => {},
-      external: true,
       position: 'bottom',
     },
     {

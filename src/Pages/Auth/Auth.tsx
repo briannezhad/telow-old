@@ -17,7 +17,6 @@ import {
 } from '@chakra-ui/react';
 import './Auth.scss';
 import { Link } from 'react-router-dom';
-import { HiOutlineDocumentText } from 'react-icons/hi2';
 import { FiHome } from 'react-icons/fi';
 import Logo from '@assets/images/telow-logo.svg';
 import MenuSidebar from '../../Shared/SideMenu/SideMenu';
@@ -50,15 +49,7 @@ const Auth: FC<AuthProps> = () => {
                 external: true,
               },
             ]}
-            bottomIcons={[
-              {
-                name: 'Documentation',
-                icon: HiOutlineDocumentText,
-                route: 'https://docs.telow.com',
-                handler: () => {},
-                external: true,
-              },
-            ]}
+            bottomIcons={[]}
           />
         </GridItem>
         <GridItem
