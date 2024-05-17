@@ -86,9 +86,9 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
                 background: '#f9f9f9',
               }}
               className="InstanceCards"
-              border="1px solid #e3e3e3"
+              background="#f4f5f7"
               minW="min-content"
-              boxShadow="md"
+              boxShadow="none"
               key={instance.id}
               onClick={() => handleCardClick(instance.id)}
               cursor="pointer"

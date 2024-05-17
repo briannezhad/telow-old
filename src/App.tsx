@@ -6,8 +6,6 @@ import { ApolloProvider } from '@apollo/client';
 import { TourProvider } from '@reactour/tour';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import Lottie from 'lottie-react';
-// eslint-disable-next-line
-import formbricks from '@formbricks/js';
 import LiveSupport from './Shared/SupportChat/SupportChat';
 import AuthRouter from './Routers/Auth';
 import MainRouter from './Routers/Main';
@@ -55,16 +53,6 @@ const App = () => {
         </Center>
       </div>
     );
-  }
-
-  if (window !== undefined) {
-    formbricks.init({
-      environmentId: import.meta.env.VITE_FORMBRICKS_ENVIRONMENT_ID,
-      apiHost: 'https://forms.telow.com',
-      userId: user?.email,
-    });
-  } else {
-    console.error('Window object not accessible to init Formbricks');
   }
 
   return (

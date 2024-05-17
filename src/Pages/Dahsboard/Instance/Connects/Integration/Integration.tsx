@@ -64,9 +64,7 @@ const Integration: FC<IntegrationProps> = ({
         onClick={() => {
           onOpen();
         }}
-        background="white"
-        boxShadow="md"
-        border="1px solid #ebebeb"
+        background="#f4f5f7"
         className="addInstance"
       >
         {connectModules.map(

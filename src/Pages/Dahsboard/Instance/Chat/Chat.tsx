@@ -5,13 +5,23 @@ import {
   ChatContainer,
   MessageList,
   Message,
-  MessageInput,
   MessageModel,
   TypingIndicator,
   Avatar,
 } from '@chatscope/chat-ui-kit-react';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import {
+  Mention,
+  MentionSearchEvent,
+  MentionItemTemplateOptions,
+} from 'primereact/mention';
+
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { Button as PrimeButton } from 'primereact/button';
+
+// eslint-disable-next-line import/no-extraneous-dependencies
 import './Chat.scss';
-import { Box, Button, Grid, GridItem } from '@chakra-ui/react';
+import { Box, Button, Grid, GridItem, Image } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
 import { IoAdd } from 'react-icons/io5';
@@ -26,14 +36,17 @@ import { AIMessage, HumanMessage, BaseMessage } from '@langchain/core/messages';
 import { convertToOpenAIFunction } from '@langchain/core/utils/function_calling';
 import { RunnableSequence } from '@langchain/core/runnables';
 import { AgentExecutor, type AgentStep } from 'langchain/agents';
-
 import { formatToOpenAIFunctionMessages } from 'langchain/agents/format_scratchpad';
 import { OpenAIFunctionsAgentOutputParser } from 'langchain/agents/openai/output_parser';
 /* eslint-enable */
 import { useMutation } from '@apollo/client';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
+import WooCommerceIcon from '@assets/thirdparty/WooCommerce.svg';
+import GoogleSearchConsoleIcon from '@assets/thirdparty/google-search-console.svg';
+import { CiCircleChevRight } from 'react-icons/ci';
 import { Instances } from '../../../../API/Model/InstancesModel';
 import ChatMessageRenderer from './Includes/ChatMessageRenderer/ChatMessageRenderer';
-
 import { GetInstancesQuery } from '../../../../API/GraphQL/InstancesGraphQL';
 import {
   CreateConversationQuery,
@@ -59,7 +72,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     message: 'Welcome to Telow chat! How can we assist you today?',
     sender: 'Telow',
     sentTime: String(Date.now()),
-    direction: 'incoming', // Assuming 'Telow' is the sender
+    direction: 'incoming',
   };
   const [messages, setMessages] = useState<MessageModel[]>([]);
   const [chatHistory, setChatHistory] = useState<BaseMessage[]>([]);
@@ -70,6 +83,12 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [conversation, setConversation] = useState<Conversation>();
   const { user, token } = useAuthorizer();
   const messageListRef = useRef<HTMLDivElement>(null);
+  const [inputMessage, setInputMessage] = useState<string>('');
+  const [overlayVisible, setOverlayVisible] = useState(false);
+  const [multipleSuggestions, setMultipleSuggestions] = useState<
+    { connect: string; image: string }[]
+  >([]);
+
   const gaConnect = useGetGAConnect(instance!.id);
   const wooCommerceConnect = useGetWooCommerceConnect(instance!.id);
   const googleSearchConsoleConnect = useGetGoogleSearchConsole(instance!.id);
@@ -169,12 +188,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     }
   }, [initConversation, instance]);
 
-  const handlePaste = (event: React.ClipboardEvent) => {
-    event.preventDefault();
-    const pastedData = event.clipboardData.getData('text/plain');
-    document.execCommand('insertText', false, pastedData);
-  };
-
   /**
    * Messaging
    */
@@ -209,6 +222,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   }, [activeConversation]);
 
   const handleSend = async (message: string) => {
+    if (!message) return;
+    setInputMessage('');
     setIsTyping(true);
     const newMessage: MessageModel = {
       position: 'last',
@@ -275,6 +290,72 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     }
   }, [messages]);
 
+  /**
+   * Mention
+   */
+  const connectSuggestions = [
+    { connect: 'WooCommerce', image: WooCommerceIcon },
+    { connect: 'Google Search Console', image: GoogleSearchConsoleIcon },
+    { connect: 'Google Analytics', image: GoogleAnalyticsIcon },
+  ];
+  const onMultipleSearch = (event: MentionSearchEvent) => {
+    const { trigger } = event;
+    if (trigger === '@') {
+      setTimeout(() => {
+        const { query } = event;
+        let suggestions;
+
+        if (!query.trim().length) {
+          suggestions = [...connectSuggestions];
+        } else {
+          suggestions = connectSuggestions.filter((tag) => {
+            return tag.connect.toLowerCase().startsWith(query.toLowerCase());
+          });
+        }
+
+        setMultipleSuggestions(
+          suggestions.map((suggestion) => {
+            return {
+              connect: suggestion.connect,
+              image: suggestion.image,
+            };
+          })
+        );
+      }, 250);
+    }
+  };
+
+  const connectMentionTemplate = (suggestion: {
+    connect: string;
+    image: string;
+  }) => {
+    return (
+      <Box style={{ display: 'flex', fontFamily: 'graphie', fontWeight: 600 }}>
+        <Image src={suggestion.image} width="20px" height="20px" mr={3} />
+        <span className="flex flex-column ml-2">
+          <small
+            style={{ fontSize: '1rem', color: 'var(--text-color-secondary)' }}
+          >
+            {suggestion.connect}
+          </small>
+        </span>
+      </Box>
+    );
+  };
+
+  const multipleItemTemplate = (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    suggestion: any,
+    options: MentionItemTemplateOptions
+  ) => {
+    const { trigger } = options;
+    if (trigger === '@') {
+      return connectMentionTemplate(suggestion);
+    }
+
+    return null;
+  };
+
   return (
     <Grid templateColumns="repeat(12, 1fr)">
       <GridItem colSpan={12}>
@@ -336,16 +417,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                   );
                 })}
             </MessageList>
-            <MessageInput
-              attachButton={false}
-              style={{
-                fontSize: '14px',
-                paddingBottom: '40px',
-              }}
-              placeholder={`How can I help you ${user?.given_name}?`}
-              onSend={handleSend}
-              onPaste={handlePaste}
-            />
           </ChatContainer>
           <Button
             color="white"
@@ -369,6 +440,56 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             <IoAdd size={15} />
           </Button>
         </MainContainer>
+
+        <Box display="flex" alignItems="center">
+          <Mention
+            panelClassName="mentions-panel-custom"
+            panelStyle={{}}
+            onKeyDown={(event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+              if (event.key === 'Enter' && !overlayVisible) {
+                event.preventDefault();
+                handleSend(inputMessage);
+              }
+            }}
+            style={{ fontFamily: 'graphie', fontWeight: 600 }}
+            className="mentions-input-custom"
+            value={inputMessage}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              setInputMessage(e.target.value)
+            }
+            trigger={['@']}
+            suggestions={multipleSuggestions}
+            onSearch={(e) => {
+              onMultipleSearch(e);
+            }}
+            onShow={() => {
+              setOverlayVisible(true);
+            }}
+            onHide={() => {
+              setOverlayVisible(false);
+            }}
+            field={['connect']}
+            placeholder="Ask or search for anything. Use @ to tag a connect."
+            itemTemplate={multipleItemTemplate}
+          />
+          <PrimeButton
+            icon="pi pi-check"
+            rounded
+            aria-label="Filter"
+            style={{
+              height: '50px',
+              width: '50px',
+              border: '1px solid #ccc',
+              background: !inputMessage ? '#f7f8f9' : '#000',
+              color: !inputMessage ? '#000' : '#fff',
+              transition: 'all 0.3s',
+            }}
+            onClick={() => handleSend(inputMessage)}
+            disabled={!inputMessage}
+          >
+            <CiCircleChevRight style={{ margin: 'auto' }} size={20} />
+          </PrimeButton>
+        </Box>
       </GridItem>
     </Grid>
   );
