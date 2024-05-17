@@ -83,6 +83,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const openai = new ChatOpenAI({
     openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
     model: import.meta.env.VIRE_OPENAI_MODEL as string,
+    temperature: 0.001,
   });
 
   const tools = [
@@ -167,6 +168,12 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       initConversation();
     }
   }, [initConversation, instance]);
+
+  const handlePaste = (event: React.ClipboardEvent) => {
+    event.preventDefault();
+    const pastedData = event.clipboardData.getData('text/plain');
+    document.execCommand('insertText', false, pastedData);
+  };
 
   /**
    * Messaging
@@ -337,6 +344,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               }}
               placeholder={`How can I help you ${user?.given_name}?`}
               onSend={handleSend}
+              onPaste={handlePaste}
             />
           </ChatContainer>
           <Button

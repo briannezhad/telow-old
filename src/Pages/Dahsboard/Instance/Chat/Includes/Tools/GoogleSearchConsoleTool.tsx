@@ -60,14 +60,10 @@ const GoogleSearchConsoleTool = (
         )
         .then((response) => JSON.stringify(response.data))
         .catch((error) => {
-          return JSON.stringify({
-            error: error.response.data.error.message,
-          });
+          return JSON.stringify(error);
         });
     } catch (error) {
-      return JSON.stringify({
-        error: 'Error fetching Google Analytics data',
-      });
+      return JSON.stringify(error);
     }
   };
 

@@ -28,51 +28,52 @@ const WooCommerceTool = (wooCommerceConnect: WooCommerceConnect) => {
     name: 'woocommerce',
     description:
       'Capture and analyze data from your WooCommerce store online. This stores are ecommerces stores setup by user to sell product online.',
-    schema: z.object({
-      operation: z
-        .enum([
-          'list-all-coupons',
-          'list-all-customers',
-          'list-all-orders',
-          'list-all-order-notes',
-          'list-all-refunds',
-          'list-all-products',
-          'list-all-product-variations',
-          'list-all-product-attributes',
-          'list-all-attribute-terms',
-          'list-all-product-categories',
-          'list-all-shipping-classes',
-          'list-all-product-tags',
-          'list-all-product-reviews',
-          'list-all-reports',
-          'list-all-tax-rates',
-          'list-all-tax-classes',
-          'list-all-settings-groups',
-          'list-all-setting-options',
-          'list-all-payment-gateways',
-          'list-all-shipping-zones',
-          'list-all-locations-of-a-shipping-zone',
-          'list-all-shipping-methods-from-a-shipping-zone',
-          'list-all-shipping-methods',
-          'list-all-system-status-items',
-          'list-all-tools-from-system-status',
-          'list-all-data',
-          'list-all-continents',
-          'list-all-countries',
-          'list-all-currencies',
-        ])
-        .describe(
-          'The type of operation to execute in regarding eCommerce store online.'
-        ),
-      id: z
-        .string()
-        .optional()
-        .describe(
-          'The id is used for attributes, variations, settings, and product. Ids can either be number or string.'
-        ),
-    }),
+    schema: z
+      .object({
+        operation: z
+          .enum([
+            'list-all-coupons',
+            'list-all-customers',
+            'list-all-orders',
+            'list-all-order-notes',
+            'list-all-refunds',
+            'list-all-products',
+            'list-all-product-variations',
+            'list-all-product-attributes',
+            'list-all-attribute-terms',
+            'list-all-product-categories',
+            'list-all-shipping-classes',
+            'list-all-product-tags',
+            'list-all-product-reviews',
+            'list-all-reports',
+            'list-all-tax-rates',
+            'list-all-tax-classes',
+            'list-all-settings-groups',
+            'list-all-setting-options',
+            'list-all-payment-gateways',
+            'list-all-shipping-zones',
+            'list-all-locations-of-a-shipping-zone',
+            'list-all-shipping-methods-from-a-shipping-zone',
+            'list-all-shipping-methods',
+            'list-all-system-status-items',
+            'list-all-tools-from-system-status',
+            'list-all-data',
+            'list-all-continents',
+            'list-all-countries',
+            'list-all-currencies',
+          ])
+          .describe(
+            'The type of operation to execute in regarding eCommerce store online.'
+          ),
+        id: z
+          .string()
+          .optional()
+          .describe(
+            'The id is used for attributes, variations, settings, and product. Ids can either be number or string.'
+          ),
+      })
+      .required(['operation']),
     func: async ({ operation, id }) => {
-      console.log(operation, id);
       switch (operation) {
         case 'list-all-coupons':
           return callEndpoint('coupons');

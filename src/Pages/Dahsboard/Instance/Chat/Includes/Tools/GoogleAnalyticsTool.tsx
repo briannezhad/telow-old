@@ -6,18 +6,13 @@ import axios from 'axios';
 import { GAConnect } from '../../../../../../API/Model/Connects/GAModel';
 
 const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
-  /**
-   * Dimensions & Metrics Values Predefined / API Names
-   */
-
   const DefinedDemensions = `achievementId, adFormat, adSourceName, adUnitName, appVersion, audienceId, audienceName, audienceResourceName, brandingInterest, browser, campaignId, campaignName, character, city, cityId, cohort, cohortNthDay, cohortNthMonth, cohortNthWeek, contentGroup, contentId, contentType, continent, continentId, country, countryId, currencyCode, date, dateHour, dateHourMinute, day, dayOfWeek, dayOfWeekName, defaultChannelGroup, deviceCategory, deviceModel, eventName, fileExtension, fileName, firstSessionDate, firstUserCampaignId, firstUserCampaignName, firstUserDefaultChannelGroup, firstUserGoogleAdsAccountName, firstUserGoogleAdsAdGroupId, firstUserGoogleAdsAdGroupName, firstUserGoogleAdsAdNetworkType, firstUserGoogleAdsCampaignId, firstUserGoogleAdsCampaignName, firstUserGoogleAdsCampaignType, firstUserGoogleAdsCreativeId, firstUserGoogleAdsCustomerId, firstUserGoogleAdsKeyword, firstUserGoogleAdsQuery, firstUserManualAdContent, firstUserManualTerm, firstUserMedium, firstUserPrimaryChannelGroup, firstUserSource, firstUserSourceMedium, firstUserSourcePlatform, fullPageUrl, googleAdsAccountName, googleAdsAdGroupId, googleAdsAdGroupName, googleAdsAdNetworkType, googleAdsCampaignId, googleAdsCampaignName, googleAdsCampaignType, googleAdsCreativeId, googleAdsCustomerId, googleAdsKeyword, googleAdsQuery, groupId, hostName, hour, isConversionEvent, isoWeek, isoYear, isoYearIsoWeek, itemAffiliation, itemBrand, itemCategory, itemCategory2, itemCategory3, itemCategory4, itemCategory5, itemId, itemListId, itemListName, itemListPosition, itemLocationID, itemName, itemPromotionCreativeName, itemPromotionCreativeSlot, itemPromotionId, itemPromotionName, itemVariant, landingPage, landingPagePlusQueryString, language, languageCode, level, linkClasses, linkDomain, linkId, linkText, linkUrl, manualAdContent, manualTerm, medium, method, minute, mobileDeviceBranding, mobileDeviceMarketingName, mobileDeviceModel, month, newVsReturning, nthDay, nthHour, nthMinute, nthMonth, nthWeek, nthYear, operatingSystem, operatingSystemVersion, operatingSystemWithVersion, orderCoupon, outbound, pageLocation, pagePath, pagePathPlusQueryString, pageReferrer, pageTitle, percentScrolled, platform, platformDeviceCategory, primaryChannelGroup, region, screenResolution, searchTerm, sessionCampaignId, sessionSource, sessionSourceMedium, sessionSourcePlatform, shippingTier, signedInWithUserId, source, sourceMedium, sourcePlatform, streamId, streamName, testDataFilterId, testDataFilterName, transactionId, unifiedPagePathScreen, unifiedScreenName, userAgeBracket, userGender, videoProvider, videoTitle, videoUrl, virtualCurrencyName, visible, week, year, yearMonth, yearWeek`;
   const DefinedMetrics = `active1DayUsers, active28DayUsers, active7DayUsers, activeUsers, adUnitExposure, addToCarts, advertiserAdClicks, advertiserAdCost, advertiserAdCostPerClick, advertiserAdCostPerConversion, advertiserAdImpressions, averagePurchaseRevenue, averagePurchaseRevenuePerPayingUser, averagePurchaseRevenuePerUser, averageRevenuePerUser, averageSessionDuration, bounceRate, cartToViewRate, checkouts, cohortActiveUsers, cohortTotalUsers, conversions, crashAffectedUsers, crashFreeUsersRate, dauPerMau, dauPerWau, ecommercePurchases, engagedSessions, engagementRate, eventCount, eventCountPerUser, eventValue, eventsPerSession, firstTimePurchaserConversionRate, firstTimePurchasers, firstTimePurchasersPerNewUser, grossItemRevenue, grossPurchaseRevenue, itemDiscountAmount, itemListClickEvents, itemListClickThroughRate, itemListViewEvents, itemPromotionClickThroughRate, itemRefundAmount, itemRevenue, itemViewEvents, itemsAddedToCart, itemsCheckedOut, itemsClickedInList, itemsClickedInPromotion, itemsPurchased, itemsViewed, itemsViewedInList, itemsViewedInPromotion, newUsers, organicGoogleSearchAveragePosition, organicGoogleSearchClickThroughRate, organicGoogleSearchClicks, organicGoogleSearchImpressions, promotionClicks, promotionViews, publisherAdClicks, publisherAdImpressions, purchaseRevenue, purchaseToViewRate, purchaserConversionRate, refundAmount, returnOnAdSpend, screenPageViews, screenPageViewsPerSession, screenPageViewsPerUser, scrolledUsers, sessionConversionRate, sessions, sessionsPerUser, shippingAmount, taxAmount, totalAdRevenue, totalPurchasers, totalRevenue, totalUsers, transactions, transactionsPerPurchaser, userConversionRate, userEngagementDuration, wauPerMau`;
-
   /**
-   * Trabsform the data into a more readable format
-   * @param data
+   * Transform the Google Analytics dataset into a more readable format.
+   * @param data The Google Analytics dataset.
+   * @returns {TransformedRow[]} The transformed dataset.
    */
-
   const transformDataset: (data: Data) => TransformedRow[] = (data) => {
     if (!data.rows || !Array.isArray(data.rows)) {
       const noDataMessageParts = [];
@@ -70,12 +65,12 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
   };
 
   /**
-   * Run the report based on the metrics and dimensions and date range
-   * @param metrics
-   * @param dimensions
-   * @param startDate
-   * @param endDate
-   * @returns {Promise<string>} A promise that resolves to a string containing the Google Analytics data.
+   * Run a Google Analytics report.
+   * @param metrics The metrics to retrieve.
+   * @param dimensions The dimensions to retrieve.
+   * @param startDate The start date for fetching analytics data (YYYY-MM-DD).
+   * @param endDate The end date for fetching analytics data (YYYY-MM-DD).
+   * @returns {string} The report data.
    */
   const runReport = async (
     metrics: string[],
@@ -119,14 +114,10 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
         )
         .then((response) => JSON.stringify(transformDataset(response.data)))
         .catch((error) => {
-          return JSON.stringify({
-            error: error.response.data.error.message,
-          });
+          return JSON.stringify(error);
         });
     } catch (error) {
-      return JSON.stringify({
-        error: 'Error fetching Google Analytics data',
-      });
+      return JSON.stringify(error);
     }
   };
 

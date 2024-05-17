@@ -18,6 +18,7 @@
     color: white;
     font-size: 16px;
     padding-left: 0px;
+    user-select: text; /* Ensure text content is selectable */
   }
 
   .cs-message-input__content-editor-wrapper {
@@ -147,6 +148,7 @@
 
 .cs-message__avatar {
   justify-content: center;
+  user-select: none; /* Prevent copying of avatar */
 }
 
 .cs-chat-container .cs-message-input {
