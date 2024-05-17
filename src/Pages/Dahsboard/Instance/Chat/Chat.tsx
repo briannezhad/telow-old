@@ -18,13 +18,12 @@ import {
 
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { Button as PrimeButton } from 'primereact/button';
-
 // eslint-disable-next-line import/no-extraneous-dependencies
 import './Chat.scss';
-import { Box, Button, Grid, GridItem, Image } from '@chakra-ui/react';
+import { Box, Button, Grid, GridItem, Image, useToast } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
-import { IoAdd } from 'react-icons/io5';
+import { PiMagicWandThin } from 'react-icons/pi';
 import TelowLogoGreen from '@assets/images/square-icon-logo-green-background.jpg';
 /* eslint-disable */
 import { ChatOpenAI } from '@langchain/openai';
@@ -74,6 +73,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     sentTime: String(Date.now()),
     direction: 'incoming',
   };
+  const toast = useToast();
   const [messages, setMessages] = useState<MessageModel[]>([]);
   const [chatHistory, setChatHistory] = useState<BaseMessage[]>([]);
   const [isTyping, setIsTyping] = useState(false);
@@ -419,25 +419,32 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             </MessageList>
           </ChatContainer>
           <Button
-            color="white"
-            position="absolute"
+            border="1px solid #ccc"
             right={5}
             top={5}
-            borderRadius="full"
-            background="#262626"
-            zIndex={1}
-            _hover={{ background: '#292929' }}
+            position="absolute"
+            display="flex"
+            bg="none"
             onClick={() => {
               if (instance) {
-                /**
-                 * Create New Chat Thread
-                 */
+                if (messages.length > 0) {
+                  createConversation(instance);
+                } else {
+                  toast({
+                    position: 'top-right',
+                    title: 'New chat is already open.',
+                    status: 'info',
+                    duration: 3000,
+                    isClosable: true,
+                  });
+                }
               } else {
                 console.error('Instance is undefined or not selected.');
               }
             }}
           >
-            <IoAdd size={15} />
+            <PiMagicWandThin size={20} style={{ marginRight: '5px' }} /> New
+            Chat
           </Button>
         </MainContainer>
 
