@@ -183,7 +183,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
             toast({
               title: 'Set Default Payment',
               description:
-                'Default payment require in order to crear a new instance.',
+                'Default payment require in order to create a new instance.',
               status: 'error',
               duration: 9000,
               isClosable: true,
