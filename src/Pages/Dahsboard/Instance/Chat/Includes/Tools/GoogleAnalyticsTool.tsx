@@ -78,6 +78,9 @@ const GoogleAnalyticsTool = (gaConnect: GAConnect) => {
     startDate: string,
     endDate: string
   ) => {
+    if (!gaConnect) {
+      return 'Google Analytics connect is not set up.';
+    }
     const url: string = 'https://oauth2.googleapis.com/token';
     const params = new URLSearchParams({
       client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,

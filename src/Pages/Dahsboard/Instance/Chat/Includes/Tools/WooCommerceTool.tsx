@@ -11,6 +11,9 @@ const WooCommerceTool = (wooCommerceConnect: WooCommerceConnect) => {
    * @returns {Promise<string>} A promise that resolves to a string containing all the items <endpoint> in the WooCommerce store.
    */
   const callEndpoint = (endpoint: string) => {
+    if (!wooCommerceConnect) {
+      return 'WooCommerce connect is not set up.';
+    }
     const url = `${wooCommerceConnect.shop_url}/wp-json/wc/v3/${endpoint}?consumer_key=${wooCommerceConnect.consumer_key}&consumer_secret=${wooCommerceConnect.consumer_secret}`;
     return axios
       .get(url)
@@ -72,6 +75,7 @@ const WooCommerceTool = (wooCommerceConnect: WooCommerceConnect) => {
         ),
     }),
     func: async ({ operation, id }) => {
+      console.log(operation, id);
       switch (operation) {
         case 'list-all-coupons':
           return callEndpoint('coupons');

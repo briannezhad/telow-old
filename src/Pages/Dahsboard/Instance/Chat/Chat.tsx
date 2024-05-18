@@ -271,7 +271,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         const eventType = event.event;
         if (eventType === 'on_chain_start') {
           if (event.name === 'Telow') {
-            setAiState('Working on it...');
+            setAiState("I'm checking...");
           }
         } else if (eventType === 'on_chain_end') {
           if (event.name === 'Telow') {

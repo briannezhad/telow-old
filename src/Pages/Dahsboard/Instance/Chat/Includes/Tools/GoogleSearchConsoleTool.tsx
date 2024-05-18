@@ -23,6 +23,9 @@ const GoogleSearchConsoleTool = (
     rowLimit: number,
     startRow: number
   ) => {
+    if (!googleSearchConsoleConnect) {
+      return 'Google Search Console connect is not set up.';
+    }
     const url: string = 'https://oauth2.googleapis.com/token';
     const params = new URLSearchParams({
       client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
@@ -60,7 +63,7 @@ const GoogleSearchConsoleTool = (
         )
         .then((response) => JSON.stringify(response.data))
         .catch((error) => {
-          return JSON.stringify(error);
+          return JSON.stringify(error.response.data.error);
         });
     } catch (error) {
       return JSON.stringify(error);
@@ -86,7 +89,7 @@ const GoogleSearchConsoleTool = (
         .array(z.string())
         .optional()
         .describe(
-          `Zero or more dimensions to group results by. Results are grouped in the order that you supply these dimensions. You can use any dimension name in dimensionFilterGroups[].filters[].dimension as well as "date". The grouping dimension values are combined to create a unique key for each result row. If no dimensions are specified, all values will be combined into a single row. There is no limit to the number of dimensions that you can group by, but you cannot group by the same dimension twice. Example: [country, device]}`
+          `Zero or more dimensions to group results by. Results are grouped in the order that you supply these dimensions. You can use any dimension name in dimensionFilterGroups[].filters[].dimension as well as "date". The grouping dimension values are combined to create a unique key for each result row. If no dimensions are specified, all values will be combined into a single row. There is no limit to the number of dimensions that you can group by, but you cannot group by the same dimension twice. Example: [country, device]}. Valid values are: aggregationType, country, country_code, country_code_alpha_3, dataFreshness, dataSource, dataSourceLogo, date_actual, date, day_of_month, day_of_week, device, executionId, hour, lastDownloaded, lastSubmitted, month_only, month_day, page, quarter, query, search_appearance, searchType, configName, siteUrl, path, type, week, year, month, year_quarter, year_week`
         ),
       type: z
         .string()
