@@ -76,6 +76,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const toast = useToast();
   const [messages, setMessages] = useState<MessageModel[]>([]);
   const [chatHistory, setChatHistory] = useState<BaseMessage[]>([]);
+  const [aiState, setAiState] = useState<string>('');
+  const [streamedMessage, setStreamedMessage] = useState<string>('');
   const [isTyping, setIsTyping] = useState(false);
   const [createNewConversation] = useMutation(CreateConversationQuery);
   const [updateConversation] = useMutation(UpdateConversationMessageQuery);
@@ -99,10 +101,11 @@ const Chat: FC<ChatProps> = ({ instance }) => {
    * OpenAI & Langchain
    */
 
-  const openai = new ChatOpenAI({
+  const model = new ChatOpenAI({
     openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
     model: import.meta.env.VIRE_OPENAI_MODEL as string,
-    temperature: 0.001,
+    streaming: true,
+    temperature: 0,
   });
 
   const tools = [
@@ -119,7 +122,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     new MessagesPlaceholder('agent_scratchpad'),
   ]);
 
-  const openAIWithFunction = openai.bind({
+  const openAIWithFunction = model.bind({
     functions: tools.map((tool) => convertToOpenAIFunction(tool)),
   });
 
@@ -135,8 +138,11 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   ]);
 
   const telow = AgentExecutor.fromAgentAndTools({
+    returnIntermediateSteps: true,
     agent: runnableAgent,
     tools,
+  }).withConfig({
+    runName: 'Telow',
   });
 
   /**
@@ -236,19 +242,29 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     setMessages([...messages, newMessage]);
 
     try {
-      await telow
-        .invoke({
+      const stream = await telow.streamEvents(
+        {
           input: message,
           chat_history: chatHistory,
-        })
-        .then(async (response) => {
-          /**
-           * Function Callings from user Input
-           */
+        },
+        { version: 'v1' }
+      );
 
-          if (response && response.output) {
+      let incomingMessage = '';
+
+      // eslint-disable-next-line no-restricted-syntax
+      for await (const event of stream) {
+        const eventType = event.event;
+        if (eventType === 'on_chain_start') {
+          if (event.name === 'Telow') {
+            setAiState('Working on it...');
+          }
+        } else if (eventType === 'on_chain_end') {
+          if (event.name === 'Telow') {
+            setAiState('Done');
+            setIsTyping(false);
             const newAIMessage: MessageModel = {
-              message: response.output as string,
+              message: incomingMessage,
               sender: 'assistant',
               sentTime: String(Date.now()),
               direction: 'incoming' as MessageDirection,
@@ -271,8 +287,20 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               },
               refetchQueries: [{ query: GetInstancesQuery }],
             });
+            setStreamedMessage('');
           }
-        });
+        } else if (eventType === 'on_llm_stream') {
+          const content = event.data?.chunk?.message?.content;
+          if (content !== undefined && content !== '') {
+            incomingMessage += content; // Append new content chunk to the incoming message
+            setStreamedMessage(incomingMessage); // Update state with the new content
+          }
+        } else if (eventType === 'on_tool_start') {
+          setAiState(`Retrieving data from ${event.name}`);
+        } else if (eventType === 'on_tool_end') {
+          setAiState(`Data retrieved ${event.name}`);
+        }
+      }
     } catch (error: unknown) {
       console.error(error);
       setIsTyping(false);
@@ -368,7 +396,9 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               id="message-list"
               className="message-list-custom"
               scrollBehavior="auto"
-              typingIndicator={isTyping ? <TypingIndicator content="" /> : null}
+              typingIndicator={
+                isTyping ? <TypingIndicator content={aiState} /> : null
+              }
             >
               <Message
                 key={placeholderMessage.sentTime}
@@ -381,41 +411,54 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                   </Box>
                 </Message.CustomContent>
               </Message>
-              {messages &&
-                messages.map((message: MessageModel) => {
-                  return (
-                    <Message
-                      className={
-                        message.direction === 'incoming'
-                          ? 'custom-incoming'
-                          : 'custom-outgoing'
-                      }
-                      key={`${message.sentTime}-${message.sender}`}
-                      model={{
-                        sentTime: message.sentTime,
-                        sender: message.sender,
-                        direction: 'incoming',
-                        position: message.position,
-                      }}
-                    >
-                      <Message.CustomContent>
-                        {message.direction === 'incoming' ? (
-                          <Avatar size="md" src={TelowLogoGreen} name="Telow" />
-                        ) : (
-                          <Avatar
-                            size="md"
-                            src={user?.picture ? user?.picture : ''}
-                            name={user?.given_name ? user?.given_name : ''}
-                          />
-                        )}
-                        <ChatMessageRenderer
-                          message={message.message ? message.message : ''}
-                        />
-                      </Message.CustomContent>
-                      <Message.Footer />
-                    </Message>
-                  );
-                })}
+              {messages.map((message: MessageModel) => (
+                <Message
+                  className={
+                    message.direction === 'incoming'
+                      ? 'custom-incoming'
+                      : 'custom-outgoing'
+                  }
+                  key={`${message.sentTime}-${message.sender}`}
+                  model={{
+                    sentTime: message.sentTime,
+                    sender: message.sender,
+                    direction: 'incoming',
+                    position: message.position,
+                  }}
+                >
+                  <Message.CustomContent>
+                    {message.direction === 'incoming' ? (
+                      <Avatar size="md" src={TelowLogoGreen} name="Telow" />
+                    ) : (
+                      <Avatar
+                        size="md"
+                        src={user?.picture ? user?.picture : ''}
+                        name={user?.given_name ? user?.given_name : ''}
+                      />
+                    )}
+                    <ChatMessageRenderer message={message.message || ''} />
+                  </Message.CustomContent>
+                  <Message.Footer />
+                </Message>
+              ))}
+              {streamedMessage && (
+                <Message
+                  className="custom-incoming"
+                  key="streaming-message"
+                  model={{
+                    sentTime: String(Date.now()),
+                    sender: 'Telow',
+                    direction: 'incoming',
+                    position: 'single',
+                  }}
+                >
+                  <Message.CustomContent>
+                    <Avatar size="md" src={TelowLogoGreen} name="Telow" />
+                    <ChatMessageRenderer message={streamedMessage} />
+                  </Message.CustomContent>
+                  <Message.Footer />
+                </Message>
+              )}
             </MessageList>
           </ChatContainer>
           <Button
