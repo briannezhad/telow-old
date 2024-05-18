@@ -133,7 +133,13 @@ const GoogleSearchConsole: FC = () => {
     },
     flow: 'auth-code',
     onError: (error) => {
-      console.log(error);
+      toast({
+        title: 'Error',
+        description: error.error_description,
+        status: 'error',
+        duration: 1000,
+        isClosable: true,
+      });
     },
   });
 

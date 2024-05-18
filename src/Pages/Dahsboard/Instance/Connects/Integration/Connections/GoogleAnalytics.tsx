@@ -136,7 +136,13 @@ const GAConnect: FC = () => {
     },
     flow: 'auth-code',
     onError: (error) => {
-      console.log(error);
+      toast({
+        title: 'Error',
+        description: error.error_description,
+        status: 'error',
+        duration: 9000,
+        isClosable: true,
+      });
     },
   });
 

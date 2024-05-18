@@ -51,6 +51,17 @@ const CheckoutForm: FC<CheckoutFormProps> = () => {
         const checkStripeUser = await lStripe?.customers.list({
           email: user?.email,
         });
+        if (result.error) {
+          toast({
+            title: 'Payment Failed',
+            description: result.error.message,
+            status: 'error',
+            duration: 9000,
+            isClosable: true,
+          });
+          setIsProcessing(false);
+          return;
+        }
         try {
           await lStripe!.customers
             .update(checkStripeUser?.data[0]?.id as string, {
@@ -60,8 +71,8 @@ const CheckoutForm: FC<CheckoutFormProps> = () => {
               },
             })
             .then((data: Stripe.Response<Stripe.Customer>) => {
+              window.location.reload();
               if (data) {
-                window.location.reload();
                 toast({
                   title: 'Default Payment Method Changed.',
                   status: 'success',
@@ -84,7 +95,6 @@ const CheckoutForm: FC<CheckoutFormProps> = () => {
           isClosable: true,
         });
         setIsProcessing(false);
-        setIsProcessing(false);
       });
   };
 
@@ -101,7 +111,6 @@ const CheckoutForm: FC<CheckoutFormProps> = () => {
       >
         {isProcessing ? 'Processing ... ' : 'Add Payment Method'}
       </Button>
-      {/* Show any error or success messages */}
       {message && <div id="payment-message">{message}</div>}
     </form>
   );

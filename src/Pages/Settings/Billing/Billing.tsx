@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
-import { Box, Divider, Grid, GridItem } from '@chakra-ui/react';
+import { Box, Divider, Grid, GridItem, Heading } from '@chakra-ui/react';
 import Stripe from 'stripe';
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
@@ -24,59 +24,65 @@ const Billing: FC<BillingProps> = () => {
     return null;
   });
   const { user } = useAuthorizer();
+  const createPaymentSetupGetBalance = async () => {
+    if (!stripePromise || !user?.email) return;
 
-  useEffect(() => {
-    const createPaymentSetupGetBalance = async () => {
-      if (!stripePromise || !user?.email) return;
-
-      const checkStripeUser = await stripe?.customers.list({
-        email: user?.email,
-      });
-      if (checkStripeUser) {
-        setStripeCustomer(checkStripeUser?.data[0]);
-        try {
-          const setuptIntent = await stripe?.setupIntents.create({
-            customer: checkStripeUser?.data[0]?.id,
-            automatic_payment_methods: { enabled: true },
-          });
-          if (setuptIntent) {
-            setClientSecret(setuptIntent.client_secret as string);
-          }
-        } catch (error) {
-          console.log(error);
+    const checkStripeUser = await stripe?.customers.list({
+      email: user?.email,
+    });
+    if (checkStripeUser) {
+      setStripeCustomer(checkStripeUser?.data[0]);
+      try {
+        const setuptIntent = await stripe?.setupIntents.create({
+          customer: checkStripeUser?.data[0]?.id,
+          automatic_payment_methods: { enabled: true },
+        });
+        if (setuptIntent) {
+          setClientSecret(setuptIntent.client_secret as string);
         }
+      } catch (error) {
+        console.log(error);
       }
-    };
+    }
+  };
+  useEffect(() => {
     createPaymentSetupGetBalance();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.email]);
 
   return (
-    <Grid templateColumns="repeat(12, 1fr)" mt={5} gap={5} px={5}>
-      <GridItem colSpan={{ base: 12, md: 5 }}>
-        <Box>
-          {stripePromise && clientSecret && (
-            <Elements stripe={stripePromise} options={{ clientSecret }}>
-              <CheckoutForm />
-            </Elements>
-          )}
-        </Box>
-      </GridItem>
-      <GridItem colSpan={{ base: 12, md: 4 }}>
-        <Box>
-          <AccountBalance customer={stripeCustomer} />
-          <Divider my={6} />
-          <PaymentMethods />
-        </Box>
-      </GridItem>
-      <GridItem colSpan={{ base: 12, md: 9 }}>
-        <Divider my={9} />
-        <Box>
-          <SubscriptionDetails />
-        </Box>
-        <Divider my={9} />
-      </GridItem>
-    </Grid>
+    <>
+      <Heading size="md" mb={6}>
+        Billings
+      </Heading>
+      {stripeCustomer && (
+        <Grid templateColumns="repeat(12, 1fr)" mt={5} gap={5} px={5}>
+          <GridItem colSpan={{ base: 12, md: 5 }}>
+            <Box>
+              {stripePromise && clientSecret && (
+                <Elements stripe={stripePromise} options={{ clientSecret }}>
+                  <CheckoutForm />
+                </Elements>
+              )}
+            </Box>
+          </GridItem>
+          <GridItem colSpan={{ base: 12, md: 4 }}>
+            <Box>
+              <AccountBalance customer={stripeCustomer} />
+              <Divider my={6} />
+              <PaymentMethods />
+            </Box>
+          </GridItem>
+          <GridItem colSpan={{ base: 12, md: 9 }}>
+            <Divider my={9} />
+            <Box>
+              <SubscriptionDetails />
+            </Box>
+            <Divider my={9} />
+          </GridItem>
+        </Grid>
+      )}
+    </>
   );
 };
 

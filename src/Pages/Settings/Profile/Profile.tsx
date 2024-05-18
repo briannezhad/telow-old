@@ -134,7 +134,15 @@ const Profile: FC<ProfileProps> = () => {
                   });
               });
           } catch (error) {
-            console.log(error);
+            if (error instanceof Error) {
+              toast({
+                title: 'Something is wrong!',
+                description: error.message,
+                status: 'error',
+                duration: 9000,
+                isClosable: true,
+              });
+            }
           }
         }
       } else {

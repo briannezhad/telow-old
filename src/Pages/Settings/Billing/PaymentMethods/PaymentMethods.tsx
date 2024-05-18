@@ -17,6 +17,9 @@ import {
   ModalFooter,
   ModalHeader,
   ModalOverlay,
+  Input,
+  Divider,
+  Badge,
 } from '@chakra-ui/react';
 import { BsCreditCard2Back } from 'react-icons/bs';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
@@ -27,6 +30,8 @@ const PaymentMethods: FC = () => {
   const [paymentMethodList, setPaymentMethodList] = useState<PaymentMethod[]>(
     []
   );
+  const [couponCode, setCouponCode] = useState<string>('');
+  const [isProcessing, setIsProcessing] = useState<boolean>();
   const [methodRemoveRequest, setMethodRemoveRequest] = useState<unknown>();
   const [stripeCustomer, setStripeCustomer] = useState<Stripe.Customer | null>(
     null
@@ -63,7 +68,6 @@ const PaymentMethods: FC = () => {
             });
 
             setPaymentMethodList(paymentMethods.data as PaymentMethod[]);
-
             const sCustomer = await stripe.customers.retrieve(customerId);
             setStripeCustomer(sCustomer as Stripe.Customer);
           } catch (error) {
@@ -116,8 +120,146 @@ const PaymentMethods: FC = () => {
     }
   };
 
+  const handleApplyCredit = async () => {
+    if (!stripe) {
+      return;
+    }
+
+    if (couponCode === '') {
+      toast({
+        title: 'Coupon Code Required',
+        description: 'Please enter a coupon code.',
+        status: 'error',
+        duration: 9000,
+        isClosable: true,
+      });
+      return;
+    }
+    if (stripeCustomer?.discount !== null) {
+      toast({
+        title: 'Coupon Already Applied',
+        description: 'You already have a coupon applied.',
+        status: 'error',
+        duration: 9000,
+        isClosable: true,
+      });
+      return;
+    }
+
+    setIsProcessing(true);
+
+    let discountId = '';
+    if (couponCode) {
+      try {
+        const couponResponse = await stripe?.coupons.retrieve(couponCode);
+        if (couponResponse?.valid) {
+          discountId = couponResponse.id;
+        } else {
+          toast({
+            title: 'Invalid Coupon',
+            description: 'The coupon code entered is invalid or expired.',
+            status: 'error',
+            duration: 9000,
+            isClosable: true,
+          });
+          setIsProcessing(false);
+          return;
+        }
+      } catch (error) {
+        if (error instanceof Error) {
+          toast({
+            title: 'Error',
+            description: error.message,
+            status: 'error',
+            duration: 9000,
+            isClosable: true,
+          });
+          setIsProcessing(false);
+          return;
+        }
+      }
+    }
+
+    try {
+      const checkStripeUser = await stripe?.customers.list({
+        email: user?.email,
+      });
+      await stripe!.customers
+        .update(checkStripeUser?.data[0]?.id as string, {
+          coupon: discountId,
+        })
+        .then((data: Stripe.Response<Stripe.Customer>) => {
+          if (data) {
+            setStripeCustomer(data as Stripe.Customer);
+            toast({
+              title: 'Credit Applied.',
+              status: 'success',
+              duration: 9000,
+              isClosable: true,
+            });
+          }
+        });
+    } catch (error: unknown) {
+      toast({
+        title: 'Error',
+        description: 'There was an error applying the coupon code.',
+        status: 'error',
+        duration: 9000,
+        isClosable: true,
+      });
+      setIsProcessing(false);
+    }
+    setIsProcessing(false);
+  };
+
+  const formatCurrency = (amount: number): string => {
+    const amountInDollars = amount / 100;
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(amountInDollars);
+  };
+
   return (
     <Box pl={{ base: 0, md: 6 }}>
+      <Box mb={10}>
+        {stripeCustomer && (
+          <>
+            <form id="payment-form" onSubmit={(e) => e.preventDefault()}>
+              {!stripeCustomer?.discount ? (
+                <>
+                  <Input
+                    placeholder="Coupon Code"
+                    value={couponCode}
+                    onChange={(e) => setCouponCode(e.target.value)}
+                    mt={4}
+                  />
+                  <Button
+                    disabled
+                    onClick={handleApplyCredit}
+                    mt={4}
+                    isLoading={isProcessing}
+                    type="submit"
+                  >
+                    {isProcessing ? 'Processing ... ' : 'Apply Credit'}
+                  </Button>
+                </>
+              ) : (
+                <>
+                  {formatCurrency(
+                    Number(stripeCustomer.discount.coupon.amount_off)
+                  )}{' '}
+                  - Credit Applied
+                  <Badge ml={2} textTransform="uppercase" bg="#E8FFBE">
+                    {stripeCustomer.discount.coupon.id}
+                  </Badge>
+                </>
+              )}
+            </form>
+            <Divider mt={4} my={5} />
+          </>
+        )}
+      </Box>
       <Heading size="sm">Active Payments</Heading>
       <small>Default payment is required on account to create instances.</small>
       {paymentMethodList.length > 0 ? (

@@ -109,7 +109,6 @@ const WooCommerce: FC = () => {
                       });
                     }
                   } catch (error) {
-                    console.log(error);
                     toast({
                       title: 'Error',
                       description: 'Failed to authenticate WooCommerce',

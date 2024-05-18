@@ -88,7 +88,11 @@ const AddInstance: FC<AddInstanceProps> = () => {
         .retrieve(stripeCustomer)
         .then(async (response: unknown) => {
           const customer = response as Stripe.Customer;
-          if (customer.invoice_settings.default_payment_method) {
+          if (
+            customer.invoice_settings.default_payment_method ||
+            customer.balance < -4999 ||
+            (customer.discount?.coupon?.amount_off ?? 0) >= 5000
+          ) {
             if (stripe && domain) {
               await stripe.subscriptions
                 .create({
@@ -181,9 +185,9 @@ const AddInstance: FC<AddInstanceProps> = () => {
             setFormSubmitted(false);
             navigate('/settings/billing');
             toast({
-              title: 'Set Default Payment',
+              title: 'Apply Balance Credit / Set Default Payment',
               description:
-                'Default payment require in order to create a new instance.',
+                'Balance credit or default payment require in order to create a new instance.',
               status: 'error',
               duration: 9000,
               isClosable: true,
@@ -192,7 +196,13 @@ const AddInstance: FC<AddInstanceProps> = () => {
           return null;
         });
     } catch (error) {
-      console.log(error);
+      toast({
+        title: 'Failed to Add Instance.',
+        description: error as string,
+        status: 'error',
+        duration: 9000,
+        isClosable: true,
+      });
     }
   };
 
