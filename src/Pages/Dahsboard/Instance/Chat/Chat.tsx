@@ -16,8 +16,6 @@ import {
   MentionItemTemplateOptions,
 } from 'primereact/mention';
 // eslint-disable-next-line import/no-extraneous-dependencies
-import { Chip } from 'primereact/chip';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { Button as PrimeButton } from 'primereact/button';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import './Chat.scss';
@@ -504,16 +502,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             Chat
           </Button>
         </MainContainer>
-        <Box display="flex" flexWrap="initial" gap={2}>
-          <Chip label="Action" />
-          <Chip label="Comedy" />
-          <Chip label="Mystery" />
-        </Box>
 
         <Box display="flex" alignItems="center">
           <Mention
             panelClassName="mentions-panel-custom"
-            panelStyle={{}}
             onKeyDown={(event: React.KeyboardEvent<HTMLTextAreaElement>) => {
               if (event.key === 'Enter' && !overlayVisible) {
                 event.preventDefault();
