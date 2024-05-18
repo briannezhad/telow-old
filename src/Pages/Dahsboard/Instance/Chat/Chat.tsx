@@ -15,7 +15,8 @@ import {
   MentionSearchEvent,
   MentionItemTemplateOptions,
 } from 'primereact/mention';
-
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { Chip } from 'primereact/chip';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { Button as PrimeButton } from 'primereact/button';
 // eslint-disable-next-line import/no-extraneous-dependencies
@@ -90,6 +91,21 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [multipleSuggestions, setMultipleSuggestions] = useState<
     { connect: string; image: string }[]
   >([]);
+
+  const connects = [
+    { connect: 'Instance', image: TelowLogoGreen, handler: 'instance' },
+    { connect: 'WooCommerce', image: WooCommerceIcon, handler: 'woocommerce' },
+    {
+      connect: 'Google Search Console',
+      image: GoogleSearchConsoleIcon,
+      handler: 'google_search_console',
+    },
+    {
+      connect: 'Google Analytics',
+      image: GoogleAnalyticsIcon,
+      handler: 'google_analytics',
+    },
+  ];
 
   const gaConnect = useGetGAConnect(instance!.id);
   const wooCommerceConnect = useGetWooCommerceConnect(instance!.id);
@@ -276,7 +292,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               newAIMessage,
             ];
             setMessages(combinedMessages);
-            setIsTyping(false);
             const messagesJson = JSON.stringify(combinedMessages);
             await updateConversation({
               variables: {
@@ -296,9 +311,13 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             setStreamedMessage(incomingMessage); // Update state with the new content
           }
         } else if (eventType === 'on_tool_start') {
-          setAiState(`Retrieving data from ${event.name}`);
+          setAiState(
+            `Retrieving data from ${connects.filter((suggestions) => suggestions.handler === event.name).map((suggestion) => suggestion.connect)}...`
+          );
         } else if (eventType === 'on_tool_end') {
-          setAiState(`Data retrieved ${event.name}`);
+          setAiState(
+            `Retrieved ${connects.filter((suggestions) => suggestions.handler === event.name).map((suggestion) => suggestion.connect)} data...`
+          );
         }
       }
     } catch (error: unknown) {
@@ -321,11 +340,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   /**
    * Mention
    */
-  const connectSuggestions = [
-    { connect: 'WooCommerce', image: WooCommerceIcon },
-    { connect: 'Google Search Console', image: GoogleSearchConsoleIcon },
-    { connect: 'Google Analytics', image: GoogleAnalyticsIcon },
-  ];
   const onMultipleSearch = (event: MentionSearchEvent) => {
     const { trigger } = event;
     if (trigger === '@') {
@@ -334,9 +348,9 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         let suggestions;
 
         if (!query.trim().length) {
-          suggestions = [...connectSuggestions];
+          suggestions = [...connects];
         } else {
-          suggestions = connectSuggestions.filter((tag) => {
+          suggestions = connects.filter((tag) => {
             return tag.connect.toLowerCase().startsWith(query.toLowerCase());
           });
         }
@@ -490,6 +504,11 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             Chat
           </Button>
         </MainContainer>
+        <Box display="flex" flexWrap="initial" gap={2}>
+          <Chip label="Action" />
+          <Chip label="Comedy" />
+          <Chip label="Mystery" />
+        </Box>
 
         <Box display="flex" alignItems="center">
           <Mention
