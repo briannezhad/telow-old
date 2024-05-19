@@ -66,7 +66,6 @@ const Integration: FC<IntegrationProps> = ({
         }}
         boxShadow="sm"
         background="#FCFFFF"
-        className="addInstance"
       >
         {connectModules.map(
           (m) =>

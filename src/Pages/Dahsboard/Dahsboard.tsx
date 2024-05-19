@@ -178,48 +178,47 @@ const Dashboard: FC<DashboardProps> = () => {
             templateColumns="repeat(24, 1fr)"
             templateRows={{ base: '0fr', md: '1fr' }}
           >
-            <Resizable
-              enable={{
-                right: true,
-                bottom: false,
-                left: false,
-                top: false,
-              }}
-              style={{
-                display: instances && instances.length > 0 ? 'initial' : 'none',
-              }}
-              className="resizable-instance"
-              minWidth="340px"
-              maxWidth={window.innerWidth / 3}
-              defaultSize={{
-                width: '400px',
-                height: '100%',
-              }}
-            >
-              <GridItem
-                colSpan={{ base: 24, md: 6 }}
-                className="Instances"
-                p={6}
+            {instances && instances.length > 0 && (
+              <Resizable
+                enable={{
+                  right: true,
+                  bottom: false,
+                  left: false,
+                  top: false,
+                }}
+                className="resizable-instance"
+                minWidth="340px"
+                maxWidth={window.innerWidth / 3}
+                defaultSize={{
+                  width: '400px',
+                  height: '100%',
+                }}
               >
-                <Box pt={5} px={3}>
-                  <AddInstance text="New Instance" />
-                </Box>
-                <GridItem colSpan={{ base: 6 }} className="Instances">
-                  {instances && instances.length > 0 && (
-                    <>
-                      <Divider my={5} />
-                      <InstanceCard instances={instances} />
-                      <Divider />
-                    </>
+                <GridItem
+                  colSpan={{ base: 24, md: 6 }}
+                  className="Instances"
+                  p={6}
+                >
+                  <Box pt={5} px={3}>
+                    <AddInstance text="New Instance" />
+                  </Box>
+                  <GridItem colSpan={{ base: 6 }} className="Instances">
+                    {instances && instances.length > 0 && (
+                      <>
+                        <Divider my={5} />
+                        <InstanceCard instances={instances} />
+                        <Divider />
+                      </>
+                    )}
+                  </GridItem>
+                  {instances && instances?.length > 0 && selectedInstance && (
+                    <Box my={5}>
+                      <Connects instance={selectedInstance} />
+                    </Box>
                   )}
                 </GridItem>
-                {instances && instances?.length > 0 && selectedInstance && (
-                  <Box my={5}>
-                    <Connects instance={selectedInstance} />
-                  </Box>
-                )}
-              </GridItem>
-            </Resizable>
+              </Resizable>
+            )}
             {instances && instances?.length > 0 && selectedInstance ? (
               <GridItem
                 colSpan={{ base: 24, md: selectedInstance ? 23 : 23 }}
@@ -277,7 +276,6 @@ const Dashboard: FC<DashboardProps> = () => {
                       variant="outline"
                       background="#E8FFBE"
                       boxShadow="lg"
-                      className="addInstance"
                     >
                       Tour
                       <Box ml={2}>
