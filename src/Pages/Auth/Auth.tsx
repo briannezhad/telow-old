@@ -143,7 +143,7 @@ const Auth: FC<AuthProps> = () => {
             position="relative"
             zIndex={2}
             maxWidth="500px"
-            mt={{ base: 0, md: '1%', lg: '35%' }}
+            mt={{ base: 0, md: '1%', lg: '15%' }}
           >
             <Card shadow="xl" borderRadius="20px" p={5}>
               <CardBody>
