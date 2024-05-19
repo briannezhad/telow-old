@@ -1,4 +1,22 @@
 .resizable-instance {
+  border-radius: 25px;
+  background: rgb(241, 242, 245);
+  background: -moz-linear-gradient(
+    90deg,
+    rgba(241, 242, 245, 1) 0%,
+    rgba(248, 250, 251, 1) 100%
+  );
+  background: -webkit-linear-gradient(
+    90deg,
+    rgba(241, 242, 245, 1) 0%,
+    rgba(248, 250, 251, 1) 100%
+  );
+  background: linear-gradient(
+    90deg,
+    rgba(241, 242, 245, 1) 0%,
+    rgba(248, 250, 251, 1) 100%
+  );
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#f1f2f5",endColorstr="#f8fafb",GradientType=1);
   &::after {
     content: '';
     height: 100px; //You can change this if you want smaller/bigger borders

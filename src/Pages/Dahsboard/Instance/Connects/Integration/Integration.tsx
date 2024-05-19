@@ -54,7 +54,7 @@ const Integration: FC<IntegrationProps> = ({
         position="relative"
         cursor="pointer"
         _hover={{
-          background: '#f9f9f9',
+          background: '#f7fbee',
         }}
         borderRadius="5px"
         m={2}
@@ -64,7 +64,8 @@ const Integration: FC<IntegrationProps> = ({
         onClick={() => {
           onOpen();
         }}
-        background="#f4f5f7"
+        boxShadow="sm"
+        background="#FCFFFF"
         className="addInstance"
       >
         {connectModules.map(

@@ -19,7 +19,15 @@ import {
 import { Button as PrimeButton } from 'primereact/button';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import './Chat.scss';
-import { Box, Button, Grid, GridItem, Image, useToast } from '@chakra-ui/react';
+import {
+  Box,
+  Button,
+  Grid,
+  GridItem,
+  Image,
+  useToast,
+  Text,
+} from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
 import { PiMagicWandThin } from 'react-icons/pi';
@@ -550,6 +558,12 @@ const Chat: FC<ChatProps> = ({ instance }) => {
           >
             <CiCircleChevRight style={{ margin: 'auto' }} size={20} />
           </PrimeButton>
+        </Box>
+        <Box width="100%" display="flex" justifyContent="space-around" py={4}>
+          <Text fontSize="0.75rem" color="#656565">
+            AI model may make mistakes. Please double-check important
+            information.
+          </Text>
         </Box>
       </GridItem>
     </Grid>

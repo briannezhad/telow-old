@@ -22,7 +22,6 @@ import Stripe from 'stripe';
 import { ApolloError, useMutation } from '@apollo/client';
 import Lottie from 'lottie-react';
 import { User } from '@authorizerdev/authorizer-js';
-import RobotSwing from '@assets/lotties/robot-swing.json';
 import Rocket from '@assets/lotties/Rocket.json';
 import { CiAirportSign1 } from 'react-icons/ci';
 import { useTour } from '@reactour/tour';
@@ -178,7 +177,6 @@ const Dashboard: FC<DashboardProps> = () => {
             height="100%"
             templateColumns="repeat(24, 1fr)"
             templateRows={{ base: '0fr', md: '1fr' }}
-            p={6}
           >
             <Resizable
               enable={{
@@ -187,43 +185,32 @@ const Dashboard: FC<DashboardProps> = () => {
                 left: false,
                 top: false,
               }}
+              style={{
+                display: instances && instances.length > 0 ? 'initial' : 'none',
+              }}
               className="resizable-instance"
-              minWidth="360px"
+              minWidth="340px"
               maxWidth={window.innerWidth / 3}
               defaultSize={{
-                width: '360px',
+                width: '400px',
                 height: '100%',
               }}
             >
-              <GridItem colSpan={{ base: 24, md: 6 }} className="Instances">
+              <GridItem
+                colSpan={{ base: 24, md: 6 }}
+                className="Instances"
+                p={6}
+              >
                 <Box pt={5} px={3}>
-                  <AddInstance />
+                  <AddInstance text="New Instance" />
                 </Box>
                 <GridItem colSpan={{ base: 6 }} className="Instances">
-                  {instances && instances.length > 0 ? (
+                  {instances && instances.length > 0 && (
                     <>
                       <Divider my={5} />
                       <InstanceCard instances={instances} />
                       <Divider />
                     </>
-                  ) : (
-                    <Box
-                      textAlign="center"
-                      pb={5}
-                      display={{ base: 'none', md: 'block' }}
-                    >
-                      <Lottie
-                        style={{
-                          width: '50%',
-                          zIndex: -1,
-                          overflow: 'hidden',
-                          display: 'inline-block',
-                        }}
-                        animationData={RobotSwing}
-                        loop
-                      />
-                      <Text>Create Instance to get started.</Text>
-                    </Box>
                   )}
                 </GridItem>
                 {instances && instances?.length > 0 && selectedInstance && (
@@ -236,7 +223,7 @@ const Dashboard: FC<DashboardProps> = () => {
             {instances && instances?.length > 0 && selectedInstance ? (
               <GridItem
                 colSpan={{ base: 24, md: selectedInstance ? 23 : 23 }}
-                pl={6}
+                p={6}
               >
                 <Routes>
                   <Route path="*" element={<Instance />} />
@@ -279,7 +266,7 @@ const Dashboard: FC<DashboardProps> = () => {
                       Add your first Telow Instance or start a tour to learn
                       more.
                     </Text>
-                    <AddInstance />
+                    <AddInstance text="Get Started" />
                     <Button
                       ml={2}
                       size="md"
@@ -292,7 +279,7 @@ const Dashboard: FC<DashboardProps> = () => {
                       boxShadow="lg"
                       className="addInstance"
                     >
-                      Start Tour
+                      Tour
                       <Box ml={2}>
                         <CiAirportSign1 />
                       </Box>

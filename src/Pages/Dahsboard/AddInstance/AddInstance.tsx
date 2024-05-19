@@ -28,9 +28,11 @@ import {
 } from '../../../API/GraphQL/InstancesGraphQL';
 import { Instances } from '../../../API/Model/InstancesModel';
 
-interface AddInstanceProps {}
+interface AddInstanceProps {
+  text?: string;
+}
 
-const AddInstance: FC<AddInstanceProps> = () => {
+const AddInstance: FC<AddInstanceProps> = ({ text }) => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [domain, setDomain] = useState<string>('');
   const [createInstance, { loading }] = useMutation(CreateInstanceQuery);
@@ -130,7 +132,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
                             setCurrentStep(3);
                           }, 500);
                           toast({
-                            title: 'Site Added',
+                            title: 'Instance Added',
                             description:
                               'You have successfully added your instance.',
                             status: 'success',
@@ -138,6 +140,7 @@ const AddInstance: FC<AddInstanceProps> = () => {
                             isClosable: true,
                           });
                         }
+                        navigate('/');
                       },
                       onError(error) {
                         console.error(error);
@@ -233,11 +236,11 @@ const AddInstance: FC<AddInstanceProps> = () => {
         }}
         variant="outline"
         background="white"
-        boxShadow="lg"
+        boxShadow="sm"
         className="addInstance"
       >
-        Create New Instance
-        <Box ml={2}>
+        {text}
+        <Box ml={text ? 2 : 0}>
           <CiCirclePlus />
         </Box>
       </Button>

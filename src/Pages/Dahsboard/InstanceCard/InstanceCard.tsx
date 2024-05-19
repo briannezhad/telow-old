@@ -62,6 +62,7 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
           borderRadius="full"
           mb={3}
           value={searchTerm}
+          bg="#FCFFFF"
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </Box>
@@ -86,9 +87,9 @@ const InstanceCard: FC<InstanceCardProps> = ({ instances }) => {
                 background: '#f9f9f9',
               }}
               className="InstanceCards"
-              background="#f4f5f7"
+              background="#FCFFFF"
               minW="min-content"
-              boxShadow="none"
+              boxShadow="sm"
               key={instance.id}
               onClick={() => handleCardClick(instance.id)}
               cursor="pointer"
