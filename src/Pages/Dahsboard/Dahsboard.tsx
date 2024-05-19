@@ -251,7 +251,7 @@ const Dashboard: FC<DashboardProps> = () => {
               </GridItem>
             ) : (
               <GridItem
-                colSpan={{ base: selectedInstance ? 17 : 24, md: 12 }}
+                colSpan={{ base: selectedInstance ? 17 : 24, md: 17 }}
                 px={4}
               >
                 <Box
