@@ -6,13 +6,14 @@ import { FC } from 'react';
 import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
 import WooCommerceIcon from '@assets/thirdparty/WooCommerce.svg';
 import GoogleSearchConsoleIcon from '@assets/thirdparty/google-search-console.svg';
-
+import GoogleSheetsIcon from '@assets/thirdparty/google-sheets.svg';
 /**
  * Importing all the connections for the integrations
  */
 import GAConnect from './Connections/GoogleAnalytics';
 import WooCommerce from './Connections/WooCommerce';
 import GoogleSearchConsole from './Connections/GoogleSearchConsole';
+import GoogleSheet from './Connections/GoogleSheets';
 
 type IntegrationProps = {
   name: string;
@@ -38,6 +39,11 @@ const Integrations: IntegrationProps[] = [
     name: 'Google Search Console',
     svgIcon: GoogleSearchConsoleIcon,
     AuthViewComponent: GoogleSearchConsole,
+  },
+  {
+    name: 'Google Sheets & Drive',
+    svgIcon: GoogleSheetsIcon,
+    AuthViewComponent: GoogleSheet,
   },
 ];
 

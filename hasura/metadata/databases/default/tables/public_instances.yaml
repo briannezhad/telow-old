@@ -5,6 +5,13 @@ object_relationships:
   - name: authorizer_user
     using:
       foreign_key_constraint_on: user_id
+  - name: woocommerce_connect
+    using:
+      foreign_key_constraint_on:
+        column: instance_id
+        table:
+          name: woocommerce_connects
+          schema: public
   - name: ga_connect
     using:
       foreign_key_constraint_on:
@@ -19,27 +26,27 @@ object_relationships:
         table:
           name: google_search_console_connects
           schema: public
-  - name: woocommerce_connect
+  - name: google_sheets_connect
     using:
       foreign_key_constraint_on:
         column: instance_id
         table:
-          name: woocommerce_connects
+          name: google_sheets_connects
           schema: public
 array_relationships:
+  - name: conversations
+    using:
+      foreign_key_constraint_on:
+        column: instance_id
+        table:
+          name: conversations
+          schema: public
   - name: ga_connects
     using:
       foreign_key_constraint_on:
         column: instance_id
         table:
           name: ga_connects
-          schema: public
-  - name: google_search_console_connects
-    using:
-      foreign_key_constraint_on:
-        column: instance_id
-        table:
-          name: google_search_console_connects
           schema: public
   - name: woocommerce_connects
     using:
@@ -48,12 +55,19 @@ array_relationships:
         table:
           name: woocommerce_connects
           schema: public
-  - name: conversations
+  - name: google_search_console_connects
     using:
       foreign_key_constraint_on:
         column: instance_id
         table:
-          name: conversations
+          name: google_search_console_connects
+          schema: public
+  - name: google_sheets_connects
+    using:
+      foreign_key_constraint_on:
+        column: instance_id
+        table:
+          name: google_sheets_connects
           schema: public
 insert_permissions:
   - role: user

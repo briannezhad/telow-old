@@ -18,6 +18,7 @@ import useActiveInstanceStore from '../../../../../States/instancesStore';
 import { useGetWooCommerceConnect } from '../../../../../API/Hooks/Connects/WooCommerceHook';
 import { useGetGoogleSearchConsole } from '../../../../../API/Hooks/Connects/GoogleSearchConsoleHook';
 import { useGetGAConnect } from '../../../../../API/Hooks/Connects/GAHook';
+import { useGetGoogleSheets } from '../../../../../API/Hooks/Connects/GoogleSheetsHook';
 
 interface IntegrationProps {
   name: string;
@@ -40,13 +41,17 @@ const Integration: FC<IntegrationProps> = ({
    * Get Current Active Instance Connected Integration
    */
   const getWooCommerceConnect = useGetWooCommerceConnect(activeInstance!.id);
-  const getGoogleSearchConsole = useGetGoogleSearchConsole(activeInstance!.id);
+  const getGoogleSearchConsoleConnect = useGetGoogleSearchConsole(
+    activeInstance!.id
+  );
   const getGAConnect = useGetGAConnect(activeInstance!.id);
+  const getGoogleSheetsConnect = useGetGoogleSheets(activeInstance!.id);
 
   const connectModules = [
     { name: 'Google Analytics', module: getGAConnect },
-    { name: 'Google Search Console', module: getGoogleSearchConsole },
+    { name: 'Google Search Console', module: getGoogleSearchConsoleConnect },
     { name: 'WooCommerce', module: getWooCommerceConnect },
+    { name: 'Google Sheets & Drive', module: getGoogleSheetsConnect },
   ];
   return (
     <>

@@ -13,3 +13,4 @@
 - '!include public_ga_connects.yaml'
 - '!include public_woocommerce_connects.yaml'
 - '!include public_google_search_console_connects.yaml'
+- '!include public_google_sheets_connects.yaml'

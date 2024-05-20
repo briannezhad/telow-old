@@ -10,6 +10,21 @@ object_relationships:
           name: user_options
           schema: public
 array_relationships:
+  - name: instances
+    using:
+      foreign_key_constraint_on:
+        column: user_id
+        table:
+          name: instances
+          schema: public
+  - name: conversations
+    using:
+      foreign_key_constraint_on:
+        column: user_id
+        table:
+          name: conversations
+          schema: public
+
   - name: ga_connects
     using:
       foreign_key_constraint_on:
@@ -24,17 +39,17 @@ array_relationships:
         table:
           name: woocommerce_connects
           schema: public
-  - name: instances
+  - name: google_search_console_connects
     using:
       foreign_key_constraint_on:
         column: user_id
         table:
-          name: instances
+          name: google_search_console_connects
           schema: public
-  - name: conversations
+  - name: google_sheets_connects
     using:
       foreign_key_constraint_on:
         column: user_id
         table:
-          name: conversations
+          name: google_sheets_connects
           schema: public

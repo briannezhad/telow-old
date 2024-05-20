@@ -50,6 +50,7 @@ import { useMutation } from '@apollo/client';
 import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
 import WooCommerceIcon from '@assets/thirdparty/WooCommerce.svg';
 import GoogleSearchConsoleIcon from '@assets/thirdparty/google-search-console.svg';
+import GoogleSheetsIcon from '@assets/thirdparty/google-sheets.svg';
 import { CiCircleChevRight } from 'react-icons/ci';
 import { Instances } from '../../../../API/Model/InstancesModel';
 import ChatMessageRenderer from './Includes/ChatMessageRenderer/ChatMessageRenderer';
@@ -66,6 +67,7 @@ import WooCommerceTool from './Includes/Tools/WooCommerceTool';
 import { useGetGAConnect } from '../../../../API/Hooks/Connects/GAHook';
 import { useGetWooCommerceConnect } from '../../../../API/Hooks/Connects/WooCommerceHook';
 import { useGetGoogleSearchConsole } from '../../../../API/Hooks/Connects/GoogleSearchConsoleHook';
+import { useGetGoogleSheets } from '../../../../API/Hooks/Connects/GoogleSheetsHook';
 import GoogleSearchConsoleTool from './Includes/Tools/GoogleSearchConsoleTool';
 
 interface ChatProps {
@@ -97,6 +99,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [multipleSuggestions, setMultipleSuggestions] = useState<
     { connect: string; image: string }[]
   >([]);
+  const [googleAccessToken, setGoogleAccessToken] = useState(null);
+  const [googleTokenExpiry, setGoogleTokenExpiry] = useState<number>(0);
 
   const connects = [
     { connect: 'Instance', image: TelowLogoGreen, handler: 'instance' },
@@ -116,6 +120,69 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const gaConnect = useGetGAConnect(instance!.id);
   const wooCommerceConnect = useGetWooCommerceConnect(instance!.id);
   const googleSearchConsoleConnect = useGetGoogleSearchConsole(instance!.id);
+  const googleSheetsConnect = useGetGoogleSheets(instance!.id);
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const googleRefreshToken = async () => {
+    const params = new URLSearchParams({
+      client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
+      client_secret: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_SECRET,
+      grant_type: 'refresh_token',
+      refresh_token: googleSheetsConnect.refresh_token, // Your stored refresh token
+    });
+
+    try {
+      const response = await fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: params.toString(),
+      });
+
+      const data = await response.json();
+      if (data.access_token) {
+        return {
+          accessToken: data.access_token,
+          expiryTime: Date.now() + data.expires_in * 1000, // Calculate expiry time
+        };
+      }
+      throw new Error('Failed to refresh token');
+    } catch (error) {
+      console.error('Error refreshing token:', error);
+      throw error;
+    }
+  };
+
+  useEffect(() => {
+    const initializeToken = async () => {
+      try {
+        const { accessToken, expiryTime } = await googleRefreshToken();
+        setGoogleAccessToken(accessToken);
+        setGoogleTokenExpiry(expiryTime);
+      } catch (error) {
+        console.error('Error initializing token:', error);
+      }
+    };
+
+    initializeToken();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const getValidAccessToken = async () => {
+    if (!googleAccessToken || Date.now() >= googleTokenExpiry) {
+      try {
+        const { accessToken, expiryTime } = await googleRefreshToken();
+        setGoogleAccessToken(accessToken);
+        setGoogleTokenExpiry(expiryTime);
+        return accessToken;
+      } catch (error) {
+        console.error('Error refreshing token:', error);
+        throw error;
+      }
+    }
+    return googleAccessToken;
+  };
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
 
@@ -313,8 +380,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         } else if (eventType === 'on_llm_stream') {
           const content = event.data?.chunk?.message?.content;
           if (content !== undefined && content !== '') {
-            incomingMessage += content; // Append new content chunk to the incoming message
-            setStreamedMessage(incomingMessage); // Update state with the new content
+            incomingMessage += content;
+            setStreamedMessage(incomingMessage);
           }
         } else if (eventType === 'on_tool_start') {
           setAiState(
@@ -327,7 +394,16 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         }
       }
     } catch (error: unknown) {
-      console.error(error);
+      if (error instanceof Error) {
+        toast({
+          position: 'top-right',
+          title: 'Error sending message',
+          description: error.message,
+          status: 'error',
+          duration: 3000,
+          isClosable: true,
+        });
+      }
       setIsTyping(false);
     }
   };
@@ -344,28 +420,69 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   }, [messages]);
 
   /**
-   * Mention
+   * Mention / Suggestion
    */
-  const onMultipleSearch = (event: MentionSearchEvent) => {
+
+  const searchGoogleDriveForFiles = async (query: string, gToken: string) => {
+    const mimeType =
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+    const searchQuery = `name contains '${query}' and mimeType='${mimeType}'`;
+
+    try {
+      const response = await fetch(
+        `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(searchQuery)}&fields=files(id,name)`,
+        {
+          headers: {
+            Authorization: `Bearer ${gToken}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+
+      const data = await response.json();
+      return data.files.map((file: { name: string; id: string }) => {
+        return {
+          connect: file.name,
+          image: GoogleSheetsIcon,
+          id: file.id,
+        };
+      });
+    } catch (error) {
+      console.error('Error searching Google Drive:', error);
+      return [];
+    }
+  };
+
+  const onMultipleSearch = async (event: MentionSearchEvent) => {
     const { trigger } = event;
-    if (trigger === '@') {
-      setTimeout(() => {
+
+    if (trigger === '@' || trigger === '/') {
+      setTimeout(async () => {
         const { query } = event;
         let suggestions;
 
         if (!query.trim().length) {
           suggestions = [...connects];
         } else {
-          suggestions = connects.filter((tag) => {
+          const filteredConnects = connects.filter((tag) => {
             return tag.connect.toLowerCase().startsWith(query.toLowerCase());
           });
+
+          try {
+            const gToken = await getValidAccessToken();
+            const driveFiles = await searchGoogleDriveForFiles(query, gToken);
+            suggestions = [...filteredConnects, ...driveFiles];
+          } catch (error) {
+            console.error('Error during search:', error);
+            suggestions = filteredConnects; // Fallback to filteredConnects on error
+          }
         }
 
         setMultipleSuggestions(
           suggestions.map((suggestion) => {
             return {
               connect: suggestion.connect,
-              image: suggestion.image,
+              image: suggestion.image || '', // Use a default image or handle as needed
             };
           })
         );
