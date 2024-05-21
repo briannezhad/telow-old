@@ -329,7 +329,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     setIsTyping(true);
     const newMessage: MessageModel = {
       position: 'last',
-      message,
+      message: `${message} <<<${JSON.stringify(selectedMentions)}>>>`,
       sender: 'user',
       sentTime: String(Number(Date.now())),
       direction: 'outgoing' as MessageDirection,
@@ -340,7 +340,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     try {
       const stream = await telow.streamEvents(
         {
-          input: message,
+          input: `${message} ${selectedMentions.map((mention) => mention.connect)}`,
           chat_history: chatHistory,
         },
         { version: 'v1' }

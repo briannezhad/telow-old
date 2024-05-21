@@ -1,9 +1,22 @@
 .markdown-body {
-    background: none;
-    color: black;
-    align-content: center;
+  background: none;
+  color: black;
+  align-content: center;
 }
 
-.markdown-body p, .markdown-body blockquote, .markdown-body ul, .markdown-body ol, .markdown-body dl, .markdown-body table, .markdown-body pre, .markdown-body details {
-    margin-bottom: 0;
+.markdown-body p,
+.markdown-body blockquote,
+.markdown-body ul,
+.markdown-body ol,
+.markdown-body dl,
+.markdown-body table,
+.markdown-body pre,
+.markdown-body details {
+  margin-bottom: 0;
+}
+.avatar-tags img {
+  object-fit: contain;
+  border-radius: 0;
+  width: 15px;
+  height: 15px;
 }
