@@ -15,6 +15,7 @@ import {
   MentionSearchEvent,
   MentionItemTemplateOptions,
 } from 'primereact/mention';
+
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { Button as PrimeButton } from 'primereact/button';
 // eslint-disable-next-line import/no-extraneous-dependencies
@@ -27,6 +28,10 @@ import {
   Image,
   useToast,
   Text,
+  Tag,
+  TagLabel,
+  Avatar as ChakraAvatar,
+  TagCloseButton,
 } from '@chakra-ui/react';
 import { useAuthorizer } from '@authorizerdev/authorizer-react';
 import { MessageDirection } from '@chatscope/chat-ui-kit-react/src/types/unions';
@@ -97,8 +102,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [inputMessage, setInputMessage] = useState<string>('');
   const [overlayVisible, setOverlayVisible] = useState(false);
   const [multipleSuggestions, setMultipleSuggestions] = useState<
-    { connect: string; image: string }[]
+    { connect: string; image: string; data?: never }[]
   >([]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [selectedMentions, setSelectedMentions] = useState<any[]>([]);
   const [googleAccessToken, setGoogleAccessToken] = useState(null);
   const [googleTokenExpiry, setGoogleTokenExpiry] = useState<number>(0);
 
@@ -376,6 +383,11 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               refetchQueries: [{ query: GetInstancesQuery }],
             });
             setStreamedMessage('');
+            setSelectedMentions([]);
+            if (messageListRef.current) {
+              const messageListElement = messageListRef.current;
+              messageListElement.scrollTop = messageListElement.scrollHeight;
+            }
           }
         } else if (eventType === 'on_llm_stream') {
           const content = event.data?.chunk?.message?.content;
@@ -404,6 +416,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
           isClosable: true,
         });
       }
+
+      setSelectedMentions([]);
       setIsTyping(false);
     }
   };
@@ -440,11 +454,12 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       );
 
       const data = await response.json();
-      return data.files.map((file: { name: string; id: string }) => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return data.files.map((file: any) => {
         return {
           connect: file.name,
           image: GoogleSheetsIcon,
-          id: file.id,
+          data: file,
         };
       });
     } catch (error) {
@@ -483,6 +498,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             return {
               connect: suggestion.connect,
               image: suggestion.image || '', // Use a default image or handle as needed
+              data: suggestion,
             };
           })
         );
@@ -524,7 +540,12 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   return (
     <Grid templateColumns="repeat(12, 1fr)">
       <GridItem colSpan={12}>
-        <MainContainer className="main-container">
+        <MainContainer
+          className="main-container"
+          style={{
+            height: selectedMentions.length > 0 ? '71vh' : '74vh',
+          }}
+        >
           <ChatContainer>
             <MessageList
               ref={messageListRef}
@@ -593,7 +614,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                     <Avatar size="md" src={TelowLogoGreen} name="Telow" />
                     <ChatMessageRenderer message={streamedMessage} />
                   </Message.CustomContent>
-                  <Message.Footer />
                 </Message>
               )}
             </MessageList>
@@ -627,54 +647,98 @@ const Chat: FC<ChatProps> = ({ instance }) => {
             Chat
           </Button>
         </MainContainer>
-
-        <Box display="flex" alignItems="center">
-          <Mention
-            panelClassName="mentions-panel-custom"
-            onKeyDown={(event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-              if (event.key === 'Enter' && !overlayVisible) {
-                event.preventDefault();
-                handleSend(inputMessage);
+        <Box border="1px solid #e7e7e7" p={3} borderRadius="10px" shadow="md">
+          {selectedMentions.length > 0 && (
+            <Box pb={4} display="flex" gap={3}>
+              {selectedMentions.map((mention) => {
+                return (
+                  <Tag
+                    size="md"
+                    key={mention.connect}
+                    colorScheme="white"
+                    shadow="md"
+                    borderRadius="full"
+                  >
+                    <ChakraAvatar
+                      src={mention.image || ''}
+                      size="xs"
+                      mr={3}
+                      className="avatar-tags"
+                      name={mention.connect}
+                    />
+                    <TagLabel>{mention.connect}</TagLabel>
+                    <TagCloseButton
+                      onClick={() => {
+                        return setSelectedMentions(
+                          selectedMentions.filter(
+                            (rMention) => rMention.connect !== mention.connect
+                          )
+                        );
+                      }}
+                    />
+                  </Tag>
+                );
+              })}
+            </Box>
+          )}
+          <Box display="flex" alignItems="center">
+            <Mention
+              panelClassName="mentions-panel-custom"
+              onKeyDown={(event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+                if (event.key === 'Enter' && !overlayVisible) {
+                  event.preventDefault();
+                  handleSend(inputMessage);
+                }
+              }}
+              style={{ fontFamily: 'graphie', fontWeight: 600 }}
+              className="mentions-input-custom"
+              value={inputMessage}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                setInputMessage(e.target.value)
               }
-            }}
-            style={{ fontFamily: 'graphie', fontWeight: 600 }}
-            className="mentions-input-custom"
-            value={inputMessage}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              setInputMessage(e.target.value)
-            }
-            trigger={['@']}
-            suggestions={multipleSuggestions}
-            onSearch={(e) => {
-              onMultipleSearch(e);
-            }}
-            onShow={() => {
-              setOverlayVisible(true);
-            }}
-            onHide={() => {
-              setOverlayVisible(false);
-            }}
-            field={['connect']}
-            placeholder="Ask or search for anything. Use @ to tag a connect."
-            itemTemplate={multipleItemTemplate}
-          />
-          <PrimeButton
-            icon="pi pi-check"
-            rounded
-            aria-label="Filter"
-            style={{
-              height: '50px',
-              width: '50px',
-              border: '1px solid #ccc',
-              background: !inputMessage ? '#f7f8f9' : '#000',
-              color: !inputMessage ? '#000' : '#fff',
-              transition: 'all 0.3s',
-            }}
-            onClick={() => handleSend(inputMessage)}
-            disabled={!inputMessage}
-          >
-            <CiCircleChevRight style={{ margin: 'auto' }} size={20} />
-          </PrimeButton>
+              trigger={['@']}
+              suggestions={multipleSuggestions}
+              onSearch={(e) => {
+                onMultipleSearch(e);
+              }}
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              onSelect={(e: any) => {
+                const mention = e.suggestion;
+                const cursorPosition = e.cursorPosition || inputMessage.length;
+                const textBefore = inputMessage.substring(0, cursorPosition);
+                const textAfter = inputMessage.substring(cursorPosition);
+                const newText = `${textBefore.slice(0, -mention.connect.length - 1)}${textAfter}`;
+                setInputMessage(newText);
+                setSelectedMentions([...selectedMentions, e.suggestion]);
+              }}
+              onShow={() => {
+                setOverlayVisible(true);
+              }}
+              onHide={() => {
+                setOverlayVisible(false);
+              }}
+              field={['connect']}
+              placeholder="Ask or search for anything. Use @ to tag a connect."
+              itemTemplate={multipleItemTemplate}
+            />
+            <PrimeButton
+              icon="pi pi-check"
+              rounded
+              aria-label="Filter"
+              style={{
+                height: '50px',
+                width: '50px',
+                border: '1px solid #ccc',
+                background: !inputMessage ? '#f7f8f9' : '#000',
+                color: !inputMessage ? '#000' : '#fff',
+                transition: 'all 0.3s',
+              }}
+              onClick={() => handleSend(inputMessage)}
+              disabled={!inputMessage}
+            >
+              <CiCircleChevRight style={{ margin: 'auto' }} size={20} />
+            </PrimeButton>
+          </Box>
         </Box>
         <Box width="100%" display="flex" justifyContent="space-around" py={4}>
           <Text fontSize="0.75rem" color="#656565">

@@ -22,7 +22,7 @@ import { useGetGoogleSheets } from '../../../../../API/Hooks/Connects/GoogleShee
 
 interface IntegrationProps {
   name: string;
-  svgIcon?: string;
+  svgIcon?: string[];
   AuthViewComponent?: FC;
   instance?: Instances;
 }
@@ -98,7 +98,12 @@ const Integration: FC<IntegrationProps> = ({
           lineHeight="20px"
           fontSize="14px"
         >
-          <Image src={svgIcon} width="20px" height="20px" mr={3} />
+          <Box display="flex">
+            {svgIcon?.map((icon) => (
+              <Image src={icon} key={icon} width="20px" height="20px" mr={3} />
+            ))}
+          </Box>
+
           {name}
         </Flex>
       </GridItem>
@@ -110,8 +115,18 @@ const Integration: FC<IntegrationProps> = ({
             display="flex"
             alignItems="center"
           >
-            <Image src={svgIcon} width="20px" height="20px" mr={3} /> {name}{' '}
-            Connection
+            <Box display="flex">
+              {svgIcon?.map((icon) => (
+                <Image
+                  src={icon}
+                  key={icon}
+                  width="20px"
+                  height="20px"
+                  mr={3}
+                />
+              ))}
+            </Box>
+            {name} Connection
           </ModalHeader>
           <ModalBody>
             <Text display="block" fontSize="14px" mb={2} fontWeight={800}>
