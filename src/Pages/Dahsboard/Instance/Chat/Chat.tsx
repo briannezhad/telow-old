@@ -45,12 +45,16 @@ import {
 } from '@langchain/core/prompts';
 import { AIMessage, HumanMessage, BaseMessage } from '@langchain/core/messages';
 import { convertToOpenAIFunction } from '@langchain/core/utils/function_calling';
-import { RunnableSequence } from '@langchain/core/runnables';
+import { RunnableSequence, RunnableMap } from '@langchain/core/runnables';
 import { AgentExecutor, type AgentStep } from 'langchain/agents';
 import { formatToOpenAIFunctionMessages } from 'langchain/agents/format_scratchpad';
 import { OpenAIFunctionsAgentOutputParser } from 'langchain/agents/openai/output_parser';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
 import { Document } from 'langchain/document';
+import { VectorDBQAChain } from 'langchain/chains';
+import { ChainTool } from 'langchain/tools';
+import { OpenAIEmbeddings } from '@langchain/openai';
+import { MemoryVectorStore } from 'langchain/vectorstores/memory';
 /* eslint-enable */
 import { useMutation } from '@apollo/client';
 // eslint-disable-next-line import/no-extraneous-dependencies
@@ -96,7 +100,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [chatHistory, setChatHistory] = useState<BaseMessage[]>([]);
   const [aiState, setAiState] = useState<string>('');
   const [streamedMessage, setStreamedMessage] = useState<string>('');
-  const [isTyping, setIsTyping] = useState(false);
+  const [isAIAction, setIsAIAction] = useState(false);
   const [createNewConversation] = useMutation(CreateConversationQuery);
   const [updateConversation] = useMutation(UpdateConversationMessageQuery);
   const [activeConversation, setActiveConversation] = useState<Conversation>();
@@ -104,6 +108,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const { user, token } = useAuthorizer();
   const messageListRef = useRef<HTMLDivElement>(null);
   const [inputMessage, setInputMessage] = useState<string>('');
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [docLoaders, setDocLoaders] = useState<Document<Record<string, any>>[]>(
+    []
+  );
   const [overlayVisible, setOverlayVisible] = useState(false);
   const [multipleSuggestions, setMultipleSuggestions] = useState<
     { connect: string; image: string; data?: never }[]
@@ -136,9 +144,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   /**
    * OpenAI & Langchain
    */
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const docLoaders: Document<Record<string, any>>[] = [];
 
   const model = new ChatOpenAI({
     openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
@@ -281,13 +286,12 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       chunkOverlap: 0,
     });
 
-    const fileChunk = newBlob
-      .parse({ title: fileName })
-      .then(async (documents) => {
-        return splitter.splitDocuments(documents);
-      });
+    const docs = newBlob.parse({ title: fileName }).then(async (documents) => {
+      setIsAIAction(false);
+      return splitter.splitDocuments(documents);
+    });
 
-    return fileChunk;
+    return docs;
   };
 
   /**
@@ -375,7 +379,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const handleSend = async (message: string) => {
     if (!message) return;
     setInputMessage('');
-    setIsTyping(true);
+    setIsAIAction(true);
     const newMessage: MessageModel = {
       position: 'last',
       message: `${message} <<<${JSON.stringify(selectedMentions)}>>>`,
@@ -390,7 +394,6 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       const stream = await telow.streamEvents(
         {
           input: `${message} ${selectedMentions.map((mention) => mention.connect)}`,
-          context: docLoaders,
           chat_history: chatHistory,
         },
         { version: 'v1' }
@@ -408,7 +411,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         } else if (eventType === 'on_chain_end') {
           if (event.name === 'Telow') {
             setAiState('Done');
-            setIsTyping(false);
+            setIsAIAction(false);
             const newAIMessage: MessageModel = {
               message: incomingMessage,
               sender: 'assistant',
@@ -468,7 +471,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       }
 
       setSelectedMentions([]);
-      setIsTyping(false);
+      setIsAIAction(false);
     }
   };
 
@@ -520,7 +523,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const onMultipleSearch = async (event: MentionSearchEvent) => {
     const { trigger } = event;
 
-    if (trigger === '@' || trigger === '/') {
+    if (trigger === '@') {
       setTimeout(async () => {
         const { query } = event;
         let suggestions;
@@ -588,28 +591,26 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleMentionSelects = async (e: any) => {
+    setIsAIAction(true);
     const mention = e.suggestion;
     const cursorPosition = e.cursorPosition || inputMessage.length;
     const textBefore = inputMessage.substring(0, cursorPosition);
     const textAfter = inputMessage.substring(cursorPosition);
     const newText = `${textBefore.slice(0, -mention.connect.length - 1)}${textAfter}`;
+
     if (
       mention.data.type === 'file' &&
       googleAccessToken &&
       mention.data.data.id
     ) {
-      console.log(mention.data.data.id);
-      console.log(googleAccessToken);
-      console.log(mention.data.type);
-
-      docLoaders.push(
+      setDocLoaders([
+        ...docLoaders,
         ...(await getGoogleDriveFileAsBufferAndReturnChunk(
           googleAccessToken,
           mention.data.data.id,
           mention.data.data.name
-        ))
-      );
-      console.log(docLoaders);
+        )),
+      ]);
     }
 
     setInputMessage(newText);
@@ -634,7 +635,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               className="message-list-custom"
               scrollBehavior="auto"
               typingIndicator={
-                isTyping ? <TypingIndicator content={aiState} /> : null
+                isAIAction ? <TypingIndicator content={aiState} /> : null
               }
             >
               <Message
@@ -793,6 +794,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               field={['connect']}
               placeholder="Ask or search for anything. Use @ to tag a connect."
               itemTemplate={multipleItemTemplate}
+              disabled={isAIAction}
             />
             <PrimeButton
               icon="pi pi-check"
