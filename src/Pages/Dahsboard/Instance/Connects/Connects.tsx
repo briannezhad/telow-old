@@ -11,7 +11,7 @@ interface ConnectsProps {
 
 type IntegrationProps = {
   name: string;
-  svgIcon: string;
+  svgIcon: string[];
   AuthViewComponent?: FC;
 };
 

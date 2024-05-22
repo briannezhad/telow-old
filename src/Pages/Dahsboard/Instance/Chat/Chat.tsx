@@ -51,8 +51,7 @@ import { formatToOpenAIFunctionMessages } from 'langchain/agents/format_scratchp
 import { OpenAIFunctionsAgentOutputParser } from 'langchain/agents/openai/output_parser';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
 import { Document } from 'langchain/document';
-import { VectorDBQAChain } from 'langchain/chains';
-import { ChainTool } from 'langchain/tools';
+import { formatDocumentsAsString } from 'langchain/util/document';
 import { OpenAIEmbeddings } from '@langchain/openai';
 import { MemoryVectorStore } from 'langchain/vectorstores/memory';
 /* eslint-enable */
@@ -112,6 +111,9 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [docLoaders, setDocLoaders] = useState<Document<Record<string, any>>[]>(
     []
   );
+  const [vectorStore, setVectorStore] = useState<MemoryVectorStore | null>(
+    null
+  );
   const [overlayVisible, setOverlayVisible] = useState(false);
   const [multipleSuggestions, setMultipleSuggestions] = useState<
     { connect: string; image: string; data?: never }[]
@@ -152,6 +154,21 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     temperature: 0,
   });
 
+  useEffect(() => {
+    const storeInVector = async () => {
+      const vectorEmbeddings = await MemoryVectorStore.fromDocuments(
+        docLoaders,
+        new OpenAIEmbeddings({
+          stripNewLines: false,
+          openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
+        })
+      );
+      setVectorStore(vectorEmbeddings);
+    };
+    storeInVector();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [docLoaders]);
+
   const tools = [
     InstanceTool(instance?.id as string, token?.id_token as string),
     GoogleAnalyticsTool(gaConnect),
@@ -161,8 +178,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   const prompt = ChatPromptTemplate.fromMessages([
     ['system', Prompts()],
+    ['system', '{context}'],
     new MessagesPlaceholder('chat_history'),
-    ['human', '{context}'],
     ['human', '{input}'],
     new MessagesPlaceholder('agent_scratchpad'),
   ]);
@@ -171,10 +188,15 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     functions: tools.map((tool) => convertToOpenAIFunction(tool)),
   });
 
+  const retriever = vectorStore?.asRetriever();
+
   const runnableAgent = RunnableSequence.from([
     {
       input: (i) => i.input,
-      context: (i) => i.context,
+      context: (i: { input: string }, callbacks) => {
+        const retrieverAndFormatter = retriever?.pipe(formatDocumentsAsString);
+        return retrieverAndFormatter?.invoke(i.input, callbacks);
+      },
       agent_scratchpad: (i) => formatToOpenAIFunctionMessages(i.steps),
       chat_history: (i) => i.chat_history,
     },
@@ -273,24 +295,24 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         params: {
           alt: 'media',
         },
-        responseType: 'arraybuffer', // Ensure we get the file as an array buffer
+        responseType: 'blob',
       }
     );
+    console.log(response.data);
     const blob = new Blob([response.data]);
     const newBlob = new BlobLoader(blob, {
       splitPages: true,
       parsedItemSeparator: '\n\n',
     });
     const splitter = new RecursiveCharacterTextSplitter({
-      chunkSize: 500,
+      chunkSize: 1000,
       chunkOverlap: 0,
     });
 
-    const docs = newBlob.parse({ title: fileName }).then(async (documents) => {
+    const docs = newBlob.parse({ file: fileName }).then(async (documents) => {
       setIsAIAction(false);
       return splitter.splitDocuments(documents);
     });
-
     return docs;
   };
 
@@ -459,6 +481,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         }
       }
     } catch (error: unknown) {
+      console.error('Error sending message:', error);
       if (error instanceof Error) {
         toast({
           position: 'top-right',
@@ -611,6 +634,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
           mention.data.data.name
         )),
       ]);
+    } else {
+      setIsAIAction(false);
     }
 
     setInputMessage(newText);
