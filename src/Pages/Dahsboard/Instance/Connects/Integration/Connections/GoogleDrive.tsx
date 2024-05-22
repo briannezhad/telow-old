@@ -16,7 +16,6 @@ import { useAuthorizer } from '@authorizerdev/authorizer-react';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { gapi } from 'gapi-script';
 import axios, { AxiosResponse } from 'axios';
-import GoogleSheetsIcon from '@assets/thirdparty/google-sheets.svg';
 import GoogleDrivesIcon from '@assets/thirdparty/google-drive.svg';
 import {
   useGetGoogleSheets,
@@ -25,7 +24,7 @@ import {
 } from '../../../../../../API/Hooks/Connects/GoogleSheetsHook';
 import useActiveInstanceStore from '../../../../../../States/instancesStore';
 
-const GoogleSheets: FC = () => {
+const GoogleDrive: FC = () => {
   const activeInstance = useActiveInstanceStore((state) => state.instance);
   const getGoogleSheets = useGetGoogleSheets(activeInstance!.id);
   const createGoogleSheets = useCreateGoogleSheets();
@@ -68,10 +67,7 @@ const GoogleSheets: FC = () => {
   }, [activeInstance?.id, getGoogleSheets]);
 
   const handleGoogleLogin = useGoogleLogin({
-    scope: [
-      'https://www.googleapis.com/auth/spreadsheets',
-      'https://www.googleapis.com/auth/drive.readonly',
-    ].join(' '),
+    scope: ['https://www.googleapis.com/auth/drive.readonly'].join(' '),
     include_granted_scopes: true,
     redirect_uri: import.meta.env.VITE_APP_URL,
     state: 'state_parameter_passthrough_value',
@@ -125,7 +121,7 @@ const GoogleSheets: FC = () => {
         <Alert status="info" mb={3}>
           <AlertIcon />
           <Text>
-            You can now include any Google Sheet in your chat by typing
+            You can now include any Google Drive file in your chat by typing
             <Code px={1}>@</Code> and selecting the file.
           </Text>
         </Alert>
@@ -135,7 +131,6 @@ const GoogleSheets: FC = () => {
         {getGoogleSheets ? (
           <Button color="white" background="black" minWidth="220px">
             <Flex textAlign="left">
-              <Image src={GoogleSheetsIcon} width="20px" height="20px" mr={3} />
               <Image src={GoogleDrivesIcon} width="20px" height="20px" mr={3} />
               You are connected
             </Flex>
@@ -143,9 +138,8 @@ const GoogleSheets: FC = () => {
         ) : (
           <Button onClick={() => handleGoogleLogin()}>
             <Flex textAlign="left">
-              <Image src={GoogleSheetsIcon} width="20px" height="20px" mr={3} />
-              <Image src={GoogleDrivesIcon} width="20px" height="20px" mr={3} />
-              Authenticate Google Sheets
+              <Image src={GoogleDrivesIcon} width="20px" height="20px" />
+              Authenticate Google Drive
             </Flex>
           </Button>
         )}
@@ -154,4 +148,4 @@ const GoogleSheets: FC = () => {
   );
 };
 
-export default GoogleSheets;
+export default GoogleDrive;

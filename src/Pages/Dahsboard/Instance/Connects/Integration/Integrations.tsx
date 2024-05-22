@@ -6,7 +6,6 @@ import { FC } from 'react';
 import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
 import WooCommerceIcon from '@assets/thirdparty/WooCommerce.svg';
 import GoogleSearchConsoleIcon from '@assets/thirdparty/google-search-console.svg';
-import GoogleSheetsIcon from '@assets/thirdparty/google-sheets.svg';
 import GoogleDriveIcon from '@assets/thirdparty/google-drive.svg';
 /**
  * Importing all the connections for the integrations
@@ -14,7 +13,7 @@ import GoogleDriveIcon from '@assets/thirdparty/google-drive.svg';
 import GAConnect from './Connections/GoogleAnalytics';
 import WooCommerce from './Connections/WooCommerce';
 import GoogleSearchConsole from './Connections/GoogleSearchConsole';
-import GoogleSheet from './Connections/GoogleSheets';
+import GoogleSheet from './Connections/GoogleDrive';
 
 type IntegrationProps = {
   name: string;
@@ -42,8 +41,8 @@ const Integrations: IntegrationProps[] = [
     AuthViewComponent: GoogleSearchConsole,
   },
   {
-    name: 'Google Sheets & Drive',
-    svgIcon: [GoogleSheetsIcon, GoogleDriveIcon],
+    name: 'Google Drive',
+    svgIcon: [GoogleDriveIcon],
     AuthViewComponent: GoogleSheet,
   },
 ];

@@ -49,14 +49,17 @@ import { RunnableSequence } from '@langchain/core/runnables';
 import { AgentExecutor, type AgentStep } from 'langchain/agents';
 import { formatToOpenAIFunctionMessages } from 'langchain/agents/format_scratchpad';
 import { OpenAIFunctionsAgentOutputParser } from 'langchain/agents/openai/output_parser';
+import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
+import { Document } from 'langchain/document';
 /* eslint-enable */
 import { useMutation } from '@apollo/client';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
 import WooCommerceIcon from '@assets/thirdparty/WooCommerce.svg';
 import GoogleSearchConsoleIcon from '@assets/thirdparty/google-search-console.svg';
-import GoogleSheetsIcon from '@assets/thirdparty/google-sheets.svg';
+import GoogleDriveIcon from '@assets/thirdparty/google-drive.svg';
 import { CiCircleChevRight } from 'react-icons/ci';
+import axios from 'axios';
 import { Instances } from '../../../../API/Model/InstancesModel';
 import ChatMessageRenderer from './Includes/ChatMessageRenderer/ChatMessageRenderer';
 import { GetInstancesQuery } from '../../../../API/GraphQL/InstancesGraphQL';
@@ -74,6 +77,7 @@ import { useGetWooCommerceConnect } from '../../../../API/Hooks/Connects/WooComm
 import { useGetGoogleSearchConsole } from '../../../../API/Hooks/Connects/GoogleSearchConsoleHook';
 import { useGetGoogleSheets } from '../../../../API/Hooks/Connects/GoogleSheetsHook';
 import GoogleSearchConsoleTool from './Includes/Tools/GoogleSearchConsoleTool';
+import { BlobLoader } from './Includes/BlobLoader';
 
 interface ChatProps {
   instance: Instances | undefined;
@@ -128,6 +132,64 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const wooCommerceConnect = useGetWooCommerceConnect(instance!.id);
   const googleSearchConsoleConnect = useGetGoogleSearchConsole(instance!.id);
   const googleSheetsConnect = useGetGoogleSheets(instance!.id);
+
+  /**
+   * OpenAI & Langchain
+   */
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const docLoaders: Document<Record<string, any>>[] = [];
+
+  const model = new ChatOpenAI({
+    openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
+    model: import.meta.env.VIRE_OPENAI_MODEL as string,
+    streaming: true,
+    temperature: 0,
+  });
+
+  const tools = [
+    InstanceTool(instance?.id as string, token?.id_token as string),
+    GoogleAnalyticsTool(gaConnect),
+    WooCommerceTool(wooCommerceConnect),
+    GoogleSearchConsoleTool(googleSearchConsoleConnect),
+  ];
+
+  const prompt = ChatPromptTemplate.fromMessages([
+    ['system', Prompts()],
+    new MessagesPlaceholder('chat_history'),
+    ['human', '{context}'],
+    ['human', '{input}'],
+    new MessagesPlaceholder('agent_scratchpad'),
+  ]);
+
+  const openAIWithFunction = model.bind({
+    functions: tools.map((tool) => convertToOpenAIFunction(tool)),
+  });
+
+  const runnableAgent = RunnableSequence.from([
+    {
+      input: (i) => i.input,
+      context: (i) => i.context,
+      agent_scratchpad: (i) => formatToOpenAIFunctionMessages(i.steps),
+      chat_history: (i) => i.chat_history,
+    },
+    prompt,
+    openAIWithFunction,
+    new OpenAIFunctionsAgentOutputParser(),
+  ]);
+
+  const telow = AgentExecutor.fromAgentAndTools({
+    returnIntermediateSteps: true,
+    agent: runnableAgent,
+    tools,
+  }).withConfig({
+    runName: 'Telow',
+  });
+
+  /**
+   * Google API
+   * @returns
+   */
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const googleRefreshToken = async () => {
@@ -191,55 +253,42 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     return googleAccessToken;
   };
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const getGoogleDriveFileAsBufferAndReturnChunk = async (
+    accessToken: string,
+    fileId: string,
+    fileName: string
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  ): Promise<Document<Record<string, any>>[]> => {
+    const response = await axios.get(
+      `https://www.googleapis.com/drive/v3/files/${fileId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+        params: {
+          alt: 'media',
+        },
+        responseType: 'arraybuffer', // Ensure we get the file as an array buffer
+      }
+    );
+    const blob = new Blob([response.data]);
+    const newBlob = new BlobLoader(blob, {
+      splitPages: true,
+      parsedItemSeparator: '\n\n',
+    });
+    const splitter = new RecursiveCharacterTextSplitter({
+      chunkSize: 500,
+      chunkOverlap: 0,
+    });
 
-  /**
-   * OpenAI & Langchain
-   */
+    const fileChunk = newBlob
+      .parse({ title: fileName })
+      .then(async (documents) => {
+        return splitter.splitDocuments(documents);
+      });
 
-  const model = new ChatOpenAI({
-    openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
-    model: import.meta.env.VIRE_OPENAI_MODEL as string,
-    streaming: true,
-    temperature: 0,
-  });
-
-  const tools = [
-    InstanceTool(instance?.id as string, token?.id_token as string),
-    GoogleAnalyticsTool(gaConnect),
-    WooCommerceTool(wooCommerceConnect),
-    GoogleSearchConsoleTool(googleSearchConsoleConnect),
-  ];
-
-  const prompt = ChatPromptTemplate.fromMessages([
-    ['system', Prompts()],
-    new MessagesPlaceholder('chat_history'),
-    ['human', '{input}'],
-    new MessagesPlaceholder('agent_scratchpad'),
-  ]);
-
-  const openAIWithFunction = model.bind({
-    functions: tools.map((tool) => convertToOpenAIFunction(tool)),
-  });
-
-  const runnableAgent = RunnableSequence.from([
-    {
-      input: (i) => i.input,
-      agent_scratchpad: (i) => formatToOpenAIFunctionMessages(i.steps),
-      chat_history: (i) => i.chat_history,
-    },
-    prompt,
-    openAIWithFunction,
-    new OpenAIFunctionsAgentOutputParser(),
-  ]);
-
-  const telow = AgentExecutor.fromAgentAndTools({
-    returnIntermediateSteps: true,
-    agent: runnableAgent,
-    tools,
-  }).withConfig({
-    runName: 'Telow',
-  });
+    return fileChunk;
+  };
 
   /**
    * Conversation
@@ -341,6 +390,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       const stream = await telow.streamEvents(
         {
           input: `${message} ${selectedMentions.map((mention) => mention.connect)}`,
+          context: docLoaders,
           chat_history: chatHistory,
         },
         { version: 'v1' }
@@ -438,9 +488,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
    */
 
   const searchGoogleDriveForFiles = async (query: string, gToken: string) => {
-    const mimeType =
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-    const searchQuery = `name contains '${query}' and mimeType='${mimeType}'`;
+    const searchQuery = `name contains '${query}'`;
 
     try {
       const response = await fetch(
@@ -458,8 +506,9 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       return data.files.map((file: any) => {
         return {
           connect: file.name,
-          image: GoogleSheetsIcon,
+          image: GoogleDriveIcon,
           data: file,
+          type: 'file',
         };
       });
     } catch (error) {
@@ -497,7 +546,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
           suggestions.map((suggestion) => {
             return {
               connect: suggestion.connect,
-              image: suggestion.image || '', // Use a default image or handle as needed
+              image: suggestion.image || '',
               data: suggestion,
             };
           })
@@ -535,6 +584,36 @@ const Chat: FC<ChatProps> = ({ instance }) => {
     }
 
     return null;
+  };
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleMentionSelects = async (e: any) => {
+    const mention = e.suggestion;
+    const cursorPosition = e.cursorPosition || inputMessage.length;
+    const textBefore = inputMessage.substring(0, cursorPosition);
+    const textAfter = inputMessage.substring(cursorPosition);
+    const newText = `${textBefore.slice(0, -mention.connect.length - 1)}${textAfter}`;
+    if (
+      mention.data.type === 'file' &&
+      googleAccessToken &&
+      mention.data.data.id
+    ) {
+      console.log(mention.data.data.id);
+      console.log(googleAccessToken);
+      console.log(mention.data.type);
+
+      docLoaders.push(
+        ...(await getGoogleDriveFileAsBufferAndReturnChunk(
+          googleAccessToken,
+          mention.data.data.id,
+          mention.data.data.name
+        ))
+      );
+      console.log(docLoaders);
+    }
+
+    setInputMessage(newText);
+    setSelectedMentions([...selectedMentions, e.suggestion]);
   };
 
   return (
@@ -703,13 +782,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
               }}
               // eslint-disable-next-line @typescript-eslint/no-explicit-any
               onSelect={(e: any) => {
-                const mention = e.suggestion;
-                const cursorPosition = e.cursorPosition || inputMessage.length;
-                const textBefore = inputMessage.substring(0, cursorPosition);
-                const textAfter = inputMessage.substring(cursorPosition);
-                const newText = `${textBefore.slice(0, -mention.connect.length - 1)}${textAfter}`;
-                setInputMessage(newText);
-                setSelectedMentions([...selectedMentions, e.suggestion]);
+                handleMentionSelects(e);
               }}
               onShow={() => {
                 setOverlayVisible(true);
