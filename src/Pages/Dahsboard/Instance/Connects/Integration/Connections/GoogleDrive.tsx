@@ -18,22 +18,22 @@ import { gapi } from 'gapi-script';
 import axios, { AxiosResponse } from 'axios';
 import GoogleDrivesIcon from '@assets/thirdparty/google-drive.svg';
 import {
-  useGetGoogleSheets,
-  useCreateGoogleSheets,
-  useUpdateRefreshTokendGoogleSheets,
-} from '../../../../../../API/Hooks/Connects/GoogleSheetsHook';
+  useGetGoogleDrive,
+  useCreateGoogleDrive,
+  useUpdateRefreshTokendGoogleDrive,
+} from '../../../../../../API/Hooks/Connects/GoogleDriveHook';
 import useActiveInstanceStore from '../../../../../../States/instancesStore';
 
 const GoogleDrive: FC = () => {
   const activeInstance = useActiveInstanceStore((state) => state.instance);
-  const getGoogleSheets = useGetGoogleSheets(activeInstance!.id);
-  const createGoogleSheets = useCreateGoogleSheets();
-  const updateRefreshTokenGoogleSheets = useUpdateRefreshTokendGoogleSheets();
+  const getGoogleDrive = useGetGoogleDrive(activeInstance!.id);
+  const createGoogleDrive = useCreateGoogleDrive();
+  const updateRefreshTokenGoogleDrive = useUpdateRefreshTokendGoogleDrive();
   const toast = useToast();
   const { user } = useAuthorizer();
 
   useEffect(() => {
-    if (!getGoogleSheets) return;
+    if (!getGoogleDrive) return;
     const setAuth = () => {
       const url: string = 'https://oauth2.googleapis.com/token';
       const params = new URLSearchParams({
@@ -41,7 +41,7 @@ const GoogleDrive: FC = () => {
         client_secret: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_SECRET,
         redirect_uri: import.meta.env.VITE_APP_URL,
         grant_type: 'refresh_token',
-        refresh_token: getGoogleSheets.refresh_token,
+        refresh_token: getGoogleDrive.refresh_token,
       });
 
       axios
@@ -64,7 +64,7 @@ const GoogleDrive: FC = () => {
     };
 
     gapi.load('client:auth2', setAuth);
-  }, [activeInstance?.id, getGoogleSheets]);
+  }, [activeInstance?.id, getGoogleDrive]);
 
   const handleGoogleLogin = useGoogleLogin({
     scope: ['https://www.googleapis.com/auth/drive.readonly'].join(' '),
@@ -72,7 +72,7 @@ const GoogleDrive: FC = () => {
     redirect_uri: import.meta.env.VITE_APP_URL,
     state: 'state_parameter_passthrough_value',
     onSuccess: async (credentialResponse) => {
-      await createGoogleSheets(
+      await createGoogleDrive(
         user!.id,
         activeInstance!.id,
         credentialResponse.code
@@ -93,7 +93,7 @@ const GoogleDrive: FC = () => {
           })
           .then(async (response: AxiosResponse) => {
             await (
-              await updateRefreshTokenGoogleSheets
+              await updateRefreshTokenGoogleDrive
             )(activeInstance!.id, response.data.refresh_token);
           })
           .catch((error) => {
@@ -117,7 +117,7 @@ const GoogleDrive: FC = () => {
 
   return (
     <>
-      {getGoogleSheets && (
+      {getGoogleDrive && (
         <Alert status="info" mb={3}>
           <AlertIcon />
           <Text>
@@ -128,7 +128,7 @@ const GoogleDrive: FC = () => {
       )}
 
       <Box display="flex" flexDirection={{ base: 'column', md: 'row' }}>
-        {getGoogleSheets ? (
+        {getGoogleDrive ? (
           <Button color="white" background="black" minWidth="220px">
             <Flex textAlign="left">
               <Image src={GoogleDrivesIcon} width="20px" height="20px" mr={3} />

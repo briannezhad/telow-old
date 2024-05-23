@@ -1,5 +1,5 @@
 table:
-  name: google_sheets_connects
+  name: google_drive_connects
   schema: public
 object_relationships:
   - name: authorizer_user

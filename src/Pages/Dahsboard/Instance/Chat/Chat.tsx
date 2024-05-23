@@ -79,7 +79,7 @@ import WooCommerceTool from './Includes/Tools/WooCommerceTool';
 import { useGetGAConnect } from '../../../../API/Hooks/Connects/GAHook';
 import { useGetWooCommerceConnect } from '../../../../API/Hooks/Connects/WooCommerceHook';
 import { useGetGoogleSearchConsole } from '../../../../API/Hooks/Connects/GoogleSearchConsoleHook';
-import { useGetGoogleSheets } from '../../../../API/Hooks/Connects/GoogleSheetsHook';
+import { useGetGoogleDrive } from '../../../../API/Hooks/Connects/GoogleDriveHook';
 import GoogleSearchConsoleTool from './Includes/Tools/GoogleSearchConsoleTool';
 import { BlobLoader } from './Includes/BlobLoader';
 
@@ -143,7 +143,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const gaConnect = useGetGAConnect(instance!.id);
   const wooCommerceConnect = useGetWooCommerceConnect(instance!.id);
   const googleSearchConsoleConnect = useGetGoogleSearchConsole(instance!.id);
-  const googleSheetsConnect = useGetGoogleSheets(instance!.id);
+  const googleDriveConnect = useGetGoogleDrive(instance!.id);
 
   /**
    * OpenAI & Langchain
@@ -223,7 +223,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const googleRefreshToken = async () => {
-    const refreshToken = googleSheetsConnect?.refresh_token;
+    const refreshToken = googleDriveConnect?.refresh_token;
 
     if (!refreshToken) {
       throw new Error('Refresh token is undefined');
@@ -270,7 +270,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       }
     };
 
-    if (googleSheetsConnect) {
+    if (googleDriveConnect) {
       initializeToken();
     }
 

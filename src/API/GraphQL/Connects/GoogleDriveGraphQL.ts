@@ -4,9 +4,9 @@ import { gql } from '@apollo/client';
  * Queries
  */
 
-export const GetGoogleSheetsQuery = gql`
-  query GetGoogleSheetss($instance_id: uuid!) {
-    google_sheets_connects(where: { instance_id: { _eq: $instance_id } }) {
+export const GetGoogleDriveQuery = gql`
+  query GetGoogleDrive($instance_id: uuid!) {
+    google_drive_connects(where: { instance_id: { _eq: $instance_id } }) {
       id
       created_at
       updated_at
@@ -18,9 +18,9 @@ export const GetGoogleSheetsQuery = gql`
   }
 `;
 
-export const UpdateRefreshTokenGoogleSheetsQuery = gql`
-  mutation UpdateGoogleSheets($instance_id: uuid!, $refresh_token: String!) {
-    update_google_sheets_connects(
+export const UpdateRefreshTokenGoogleDriveQuery = gql`
+  mutation UpdateGoogleDrive($instance_id: uuid!, $refresh_token: String!) {
+    update_google_drive_connects(
       where: { instance_id: { _eq: $instance_id } }
       _set: { refresh_token: $refresh_token }
     ) {
@@ -37,13 +37,13 @@ export const UpdateRefreshTokenGoogleSheetsQuery = gql`
   }
 `;
 
-export const CreateGoogleSheetsQuery = gql`
-  mutation InsertGoogleSheets(
+export const CreateGoogleDriveQuery = gql`
+  mutation InsertGoogleDrive(
     $user_id: String!
     $instance_id: uuid!
     $code: String!
   ) {
-    insert_google_sheets_connects(
+    insert_google_drive_connects(
       objects: { user_id: $user_id, instance_id: $instance_id, code: $code }
     ) {
       returning {
