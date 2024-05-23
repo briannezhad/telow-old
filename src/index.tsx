@@ -6,7 +6,9 @@ import * as Sentry from '@sentry/browser';
 import reportWebVitals from './reportWebVitals';
 import Root from './Root';
 
-Sentry.init({ dsn: import.meta.env.VITE_GLITCHTIP_DSN });
+if (import.meta.env.VITE_GLITCHTIP_DSN)
+  Sentry.init({ dsn: import.meta.env.VITE_GLITCHTIP_DSN });
+
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
 );

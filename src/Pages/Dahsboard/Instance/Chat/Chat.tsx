@@ -63,6 +63,7 @@ import GoogleSearchConsoleIcon from '@assets/thirdparty/google-search-console.sv
 import GoogleDriveIcon from '@assets/thirdparty/google-drive.svg';
 import { CiCircleChevRight } from 'react-icons/ci';
 import axios from 'axios';
+import * as XLSX from 'xlsx';
 import { Instances } from '../../../../API/Model/InstancesModel';
 import ChatMessageRenderer from './Includes/ChatMessageRenderer/ChatMessageRenderer';
 import { GetInstancesQuery } from '../../../../API/GraphQL/InstancesGraphQL';
@@ -114,6 +115,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const [vectorStore, setVectorStore] = useState<MemoryVectorStore | null>(
     null
   );
+  const [fileNames, setFileNames] = useState<string[]>([]);
   const [overlayVisible, setOverlayVisible] = useState(false);
   const [multipleSuggestions, setMultipleSuggestions] = useState<
     { connect: string; image: string; data?: never }[]
@@ -178,9 +180,9 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   const prompt = ChatPromptTemplate.fromMessages([
     ['system', Prompts()],
-    ['system', '{context}'],
     new MessagesPlaceholder('chat_history'),
     ['human', '{input}'],
+    ['human', '{fileNames}{files}'],
     new MessagesPlaceholder('agent_scratchpad'),
   ]);
 
@@ -193,10 +195,11 @@ const Chat: FC<ChatProps> = ({ instance }) => {
   const runnableAgent = RunnableSequence.from([
     {
       input: (i) => i.input,
-      context: (i: { input: string }, callbacks) => {
+      files: (i: { input: string }, callbacks) => {
         const retrieverAndFormatter = retriever?.pipe(formatDocumentsAsString);
         return retrieverAndFormatter?.invoke(i.input, callbacks);
       },
+      fileNames: (i) => i.fileNames,
       agent_scratchpad: (i) => formatToOpenAIFunctionMessages(i.steps),
       chat_history: (i) => i.chat_history,
     },
@@ -220,11 +223,17 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const googleRefreshToken = async () => {
+    const refreshToken = googleSheetsConnect?.refresh_token;
+
+    if (!refreshToken) {
+      throw new Error('Refresh token is undefined');
+    }
+
     const params = new URLSearchParams({
       client_id: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_ID,
       client_secret: import.meta.env.VITE_OAUTH_GOOGLE_CLIENT_SECRET,
       grant_type: 'refresh_token',
-      refresh_token: googleSheetsConnect.refresh_token, // Your stored refresh token
+      refresh_token: refreshToken,
     });
 
     try {
@@ -261,7 +270,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       }
     };
 
-    initializeToken();
+    if (googleSheetsConnect) {
+      initializeToken();
+    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -298,22 +310,40 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         responseType: 'blob',
       }
     );
-    console.log(response.data);
-    const blob = new Blob([response.data]);
-    const newBlob = new BlobLoader(blob, {
-      splitPages: true,
-      parsedItemSeparator: '\n\n',
-    });
-    const splitter = new RecursiveCharacterTextSplitter({
-      chunkSize: 1000,
-      chunkOverlap: 0,
-    });
 
-    const docs = newBlob.parse({ file: fileName }).then(async (documents) => {
-      setIsAIAction(false);
-      return splitter.splitDocuments(documents);
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = new Uint8Array(e.target?.result as ArrayBuffer);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const sheetName = workbook.SheetNames[0];
+          const worksheet = workbook.Sheets[sheetName];
+          const jsonData = XLSX.utils.sheet_to_json(worksheet);
+          const blob = new Blob([JSON.stringify(jsonData)]);
+          const newBlob = new BlobLoader(blob, {
+            splitPages: true,
+            parsedItemSeparator: '\n\n',
+          });
+          const splitter = new RecursiveCharacterTextSplitter({
+            chunkSize: 1000,
+            chunkOverlap: 0,
+          });
+
+          const documents = await newBlob.parse({ file: fileName });
+          const docs = await splitter.splitDocuments(documents);
+          resolve(docs);
+          setIsAIAction(false);
+        } catch (error) {
+          setIsAIAction(false);
+          reject(error);
+        }
+      };
+      reader.onerror = (error) => {
+        reject(error);
+      };
+      reader.readAsArrayBuffer(response.data);
     });
-    return docs;
   };
 
   /**
@@ -417,6 +447,10 @@ const Chat: FC<ChatProps> = ({ instance }) => {
         {
           input: `${message} ${selectedMentions.map((mention) => mention.connect)}`,
           chat_history: chatHistory,
+          fileNames:
+            fileNames.length > 0
+              ? fileNames.map((name) => name).join(' DATA:')
+              : '',
         },
         { version: 'v1' }
       );
@@ -434,6 +468,8 @@ const Chat: FC<ChatProps> = ({ instance }) => {
           if (event.name === 'Telow') {
             setAiState('Done');
             setIsAIAction(false);
+            setVectorStore(null);
+            setFileNames([]);
             const newAIMessage: MessageModel = {
               message: incomingMessage,
               sender: 'assistant',
@@ -514,7 +550,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
    */
 
   const searchGoogleDriveForFiles = async (query: string, gToken: string) => {
-    const searchQuery = `name contains '${query}'`;
+    const searchQuery = `name contains '${query}' and (mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' or mimeType = 'application/vnd.ms-excel')`;
 
     try {
       const response = await fetch(
@@ -626,6 +662,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
       googleAccessToken &&
       mention.data.data.id
     ) {
+      setFileNames([...fileNames, mention.data.data.name]);
       setDocLoaders([
         ...docLoaders,
         ...(await getGoogleDriveFileAsBufferAndReturnChunk(

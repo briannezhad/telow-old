@@ -7,6 +7,7 @@ import GoogleAnalyticsIcon from '@assets/thirdparty/google-analytics.svg';
 import WooCommerceIcon from '@assets/thirdparty/WooCommerce.svg';
 import GoogleSearchConsoleIcon from '@assets/thirdparty/google-search-console.svg';
 import GoogleDriveIcon from '@assets/thirdparty/google-drive.svg';
+import GooglSheetsIcon from '@assets/thirdparty/google-sheets.svg';
 /**
  * Importing all the connections for the integrations
  */
@@ -41,8 +42,8 @@ const Integrations: IntegrationProps[] = [
     AuthViewComponent: GoogleSearchConsole,
   },
   {
-    name: 'Google Drive',
-    svgIcon: [GoogleDriveIcon],
+    name: 'Google Drive (Sheets)',
+    svgIcon: [GoogleDriveIcon, GooglSheetsIcon],
     AuthViewComponent: GoogleSheet,
   },
 ];

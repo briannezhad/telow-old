@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import { Tag, TagLabel, Avatar as ChakraAvatar } from '@chakra-ui/react';
 import 'github-markdown-css/github-markdown-light.css';
 import './ChatMessageRenderer.scss';
+import DangerouslySetHtmlMarkdown from './DangerouslySetHtmlMarkdown';
 
 interface ChatMessageRendererProps {
   message: string;
@@ -84,13 +85,16 @@ const ChatMessageRenderer: React.FC<ChatMessageRendererProps> = ({
           ));
         }
         return (
-          <ReactMarkdown
-            key={part}
-            remarkPlugins={[remarkGfm]}
-            rehypePlugins={[rehypeRaw]}
-          >
-            {part}
-          </ReactMarkdown>
+          <>
+            <ReactMarkdown
+              key={part}
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeRaw]}
+            >
+              {part}
+            </ReactMarkdown>
+            <DangerouslySetHtmlMarkdown html={part} allowRerender />
+          </>
         );
       })}
     </div>
