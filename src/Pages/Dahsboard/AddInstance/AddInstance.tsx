@@ -88,113 +88,93 @@ const AddInstance: FC<AddInstanceProps> = ({ text }) => {
       }
       await stripe?.customers
         .retrieve(stripeCustomer)
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .then(async (response: unknown) => {
-          const customer = response as Stripe.Customer;
-          if (
-            customer.invoice_settings.default_payment_method ||
-            customer.balance < -4999 ||
-            (customer.discount?.coupon?.amount_off ?? 0) >= 5000
-          ) {
-            if (stripe && domain) {
-              await stripe.subscriptions
-                .create({
-                  customer: stripeCustomer,
-                  items: [
-                    {
-                      price: import.meta.env
-                        .VITE_STRIPE_CURRENT_PRICE as string,
+          if (stripe && domain) {
+            await stripe.subscriptions
+              .create({
+                customer: stripeCustomer,
+                items: [
+                  {
+                    price: import.meta.env.VITE_STRIPE_CURRENT_PRICE as string,
+                  },
+                ],
+                payment_settings: {
+                  save_default_payment_method: 'on_subscription',
+                  payment_method_types: ['card'],
+                },
+                proration_behavior: 'create_prorations',
+                trial_period_days: 14,
+                metadata: {
+                  domain,
+                },
+              })
+              .then(async (data: Stripe.Subscription) => {
+                try {
+                  createInstance({
+                    variables: {
+                      domain,
+                      user_id: user?.id,
+                      subscription_id: data.id,
                     },
-                  ],
-                  payment_settings: {
-                    save_default_payment_method: 'on_subscription',
-                    payment_method_types: ['card'],
-                  },
-                  proration_behavior: 'create_prorations',
-                  trial_period_days: 14,
-                  metadata: {
-                    domain,
-                  },
-                })
-                .then(async (data: Stripe.Subscription) => {
-                  try {
-                    createInstance({
-                      variables: {
-                        domain,
-                        user_id: user?.id,
-                        subscription_id: data.id,
+                    async onCompleted(instance: Instances) {
+                      if (instance) {
+                        onClose();
+                        setDomain('');
+                        setFormSubmitted(false);
+                        setTimeout(() => {
+                          setCurrentStep(3);
+                        }, 500);
+                        toast({
+                          title: 'Instance Added',
+                          description:
+                            'You have successfully added your instance.',
+                          status: 'success',
+                          duration: 9000,
+                          isClosable: true,
+                        });
+                      }
+                      navigate('/');
+                    },
+                    onError(error) {
+                      console.error(error);
+                    },
+                    refetchQueries: [
+                      {
+                        query: GetInstancesQuery,
                       },
-                      async onCompleted(instance: Instances) {
-                        if (instance) {
-                          onClose();
-                          setDomain('');
-                          setFormSubmitted(false);
-                          setTimeout(() => {
-                            setCurrentStep(3);
-                          }, 500);
-                          toast({
-                            title: 'Instance Added',
-                            description:
-                              'You have successfully added your instance.',
-                            status: 'success',
-                            duration: 9000,
-                            isClosable: true,
-                          });
-                        }
-                        navigate('/');
-                      },
-                      onError(error) {
-                        console.error(error);
-                      },
-                      refetchQueries: [
-                        {
-                          query: GetInstancesQuery,
-                        },
-                      ],
-                    });
-                  } catch (error: unknown) {
-                    onClose();
-                    setDomain('');
-                    setFormSubmitted(false);
-                    await stripe.subscriptions.cancel(data.id);
-                    toast({
-                      title: 'Failed to Add Instance.',
-                      description: error as string,
-                      status: 'error',
-                      duration: 9000,
-                      isClosable: true,
-                    });
-                  }
-                })
-                .catch((error: StripeError) => {
+                    ],
+                  });
+                } catch (error: unknown) {
                   onClose();
                   setDomain('');
                   setFormSubmitted(false);
-                  if (error.code === 'resource_missing') {
-                    toast({
-                      title: 'Payment Issue',
-                      description: error.message,
-                      status: 'error',
-                      duration: 9000,
-                      isClosable: true,
-                    });
-                  }
-                });
-            } else {
-              return null;
-            }
+                  await stripe.subscriptions.cancel(data.id);
+                  toast({
+                    title: 'Failed to Add Instance.',
+                    description: error as string,
+                    status: 'error',
+                    duration: 9000,
+                    isClosable: true,
+                  });
+                }
+              })
+              .catch((error: StripeError) => {
+                onClose();
+                setDomain('');
+                setFormSubmitted(false);
+                if (error.code === 'resource_missing') {
+                  toast({
+                    title: 'Payment Issue',
+                    description: error.message,
+                    status: 'error',
+                    duration: 9000,
+                    isClosable: true,
+                  });
+                }
+              });
           } else {
-            onClose();
-            setDomain('');
-            setFormSubmitted(false);
-            navigate('/settings/billing');
-            toast({
-              title: 'Apply Balance Credit / Set Default Payment',
-              description:
-                'Balance credit or default payment require in order to create a new instance.',
-              status: 'error',
-              duration: 9000,
-              isClosable: true,
-            });
+            return null;
           }
           return null;
         });
