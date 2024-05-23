@@ -151,7 +151,7 @@ const Chat: FC<ChatProps> = ({ instance }) => {
 
   const model = new ChatOpenAI({
     openAIApiKey: import.meta.env.VITE_OPENAI_API_KEY as string,
-    model: import.meta.env.VIRE_OPENAI_MODEL as string,
+    model: import.meta.env.VITE_OPENAI_MODEL as string,
     streaming: true,
     temperature: 0,
   });
