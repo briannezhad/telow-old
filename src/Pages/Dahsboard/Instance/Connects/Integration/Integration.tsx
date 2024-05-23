@@ -51,7 +51,7 @@ const Integration: FC<IntegrationProps> = ({
     { name: 'Google Analytics', module: getGAConnect },
     { name: 'Google Search Console', module: getGoogleSearchConsoleConnect },
     { name: 'WooCommerce', module: getWooCommerceConnect },
-    { name: 'Google Drive', module: getGoogleSheetsConnect },
+    { name: 'Google Drive (Sheets)', module: getGoogleSheetsConnect },
   ];
   return (
     <>
