@@ -730,10 +730,14 @@ const Chat: FC<ChatProps> = ({ instance }) => {
                     {message.direction === 'incoming' ? (
                       <Avatar size="md" src={TelowLogoGreen} name="Telow" />
                     ) : (
-                      <Avatar
+                      <ChakraAvatar
                         size="md"
                         src={user?.picture ? user?.picture : ''}
-                        name={user?.given_name ? user?.given_name : ''}
+                        name={
+                          user?.given_name
+                            ? `${user?.given_name} ${user?.family_name}`
+                            : ''
+                        }
                       />
                     )}
                     <ChatMessageRenderer message={message.message || ''} />
