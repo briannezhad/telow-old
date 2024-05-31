@@ -87,9 +87,9 @@ const SideNav: FC<SideNavProps> = ({ children }) => {
       handler: () => {},
     },
     {
-      name: 'Feedback',
+      name: 'Community',
       icon: CiVolumeHigh,
-      route: 'https://feedback.telow.com',
+      route: 'https://community.telow.com',
       handler: () => {},
       external: true,
       position: 'bottom',
