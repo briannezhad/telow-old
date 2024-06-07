@@ -1,9 +1,65 @@
-
-
 .default_styled-form-group__ZR0-U {
-    background: none !important;
+  background: none !important;
 }
 
-.chakra-card__body  div {
-    min-width: initial !important;
+.chakra-card__body div {
+  min-width: initial !important;
+}
+
+.gardient_background_features {
+  ox-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  -webkit-box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 12px;
+  background: linear-gradient(221deg, #ebfec5, #e491b6, #a8a8a8);
+  background-size: 600% 600%;
+
+  -webkit-animation: gardient_background_features 5s ease infinite;
+  -moz-animation: gardient_background_features 5s ease infinite;
+  -o-animation: gardient_background_features 5s ease infinite;
+  animation: gardient_background_features 5s ease infinite;
+}
+
+@-webkit-keyframes gardient_background_features {
+  0% {
+    background-position: 0% 78%;
+  }
+  50% {
+    background-position: 100% 23%;
+  }
+  100% {
+    background-position: 0% 78%;
+  }
+}
+@-moz-keyframes gardient_background_features {
+  0% {
+    background-position: 0% 78%;
+  }
+  50% {
+    background-position: 100% 23%;
+  }
+  100% {
+    background-position: 0% 78%;
+  }
+}
+@-o-keyframes gardient_background_features {
+  0% {
+    background-position: 0% 78%;
+  }
+  50% {
+    background-position: 100% 23%;
+  }
+  100% {
+    background-position: 0% 78%;
+  }
+}
+@keyframes gardient_background_features {
+  0% {
+    background-position: 0% 78%;
+  }
+  50% {
+    background-position: 100% 23%;
+  }
+  100% {
+    background-position: 0% 78%;
+  }
 }

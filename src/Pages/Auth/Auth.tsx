@@ -11,7 +11,6 @@ import {
   GridItem,
   Heading,
   Image,
-  Button,
   List,
   ListItem,
 } from '@chakra-ui/react';
@@ -26,7 +25,12 @@ interface AuthProps {}
 const Auth: FC<AuthProps> = () => {
   document.title = 'Login | Telow';
   return (
-    <Box fontWeight={500} bg="white">
+    <Box
+      fontWeight={500}
+      className="gardient_background_features"
+      height="100%"
+      minHeight="100vh"
+    >
       <Grid templateColumns="repeat(13, 1fr)" gap={5}>
         <GridItem
           colSpan={{ base: 13, md: 1 }}
@@ -52,100 +56,23 @@ const Auth: FC<AuthProps> = () => {
             bottomIcons={[]}
           />
         </GridItem>
-        <GridItem
-          p="25px"
-          colSpan={{ base: 12, lg: 5, xl: 6 }}
-          backgroundPosition="55%"
-          backgroundSize="cover"
-          position="relative"
-          alignContent="center"
-        >
-          <Flex>
-            <Link to="https://telow.com">
-              <Image maxWidth="150px" src={Logo} />
-            </Link>
-          </Flex>
-          <Box
-            zIndex={1}
-            position="relative"
-            display={{ base: 'none', lg: 'initial' }}
-          >
-            <Box mt={40} pl={30}>
-              <Text
-                fontSize="xl"
-                fontWeight="bold"
-                display="flex"
-                alignItems="center"
-                zIndex={2}
-                position="relative"
-              >
-                <Box as="span" height="2px" width="8" bg="black" mr="2" />
-                Artificial Intelligence
-              </Text>
-              <Heading
-                fontSize="5rem"
-                lineHeight="4rem"
-                position="relative"
-                zIndex={2}
-              >
-                Business Intelligence for Everyone
-              </Heading>
-              <Link to="https://telow.com/features/" target="_blank">
-                <Button
-                  zIndex={2}
-                  mt={10}
-                  colorScheme="blackAlpha"
-                  bg="black"
-                  color="white"
-                  px="10"
-                  py="6"
-                  borderRadius="5px" // Fully rounded corners
-                  _hover={{ bg: 'blackAlpha.800' }} // Adjust hover state color
-                  rightIcon={
-                    <Box as="span" height="1px" width="8" bg="white" />
-                  } // Right icon as a custom component
-                >
-                  Learn Now
-                </Button>
-              </Link>
-            </Box>
-            <Box
-              marginLeft="-200px"
-              top={-40}
-              transform="rotate(-30deg)"
-              position="absolute"
-              zIndex={0}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="873.984"
-                height="706.607"
-                viewBox="0 0 873.984 706.607"
-              >
-                <path
-                  id="Path_2"
-                  data-name="Path 2"
-                  d="M618,0c341.312,0,618,263.955,618,589.56s-276.688-131.45-618-131.45S276.688,0,618,0Z"
-                  transform="translate(-362.016)"
-                  fill="#e8ffbe"
-                />
-              </svg>
-            </Box>
-          </Box>
-        </GridItem>
-        <GridItem
-          colSpan={{ base: 13, md: 13, lg: 7, xl: 6 }}
-          alignContent="center"
-          p="25px"
-        >
+        <GridItem colSpan={13} alignContent="center" p="25px">
           <Box
             m="auto"
             position="relative"
             zIndex={2}
             maxWidth="500px"
-            mt={{ base: 0, md: '1%', lg: '15%' }}
+            border="1px solid #000"
+            bg="white"
+            borderRadius={12}
+            boxShadow="0 25px 50px -12px rgba(0, 0, 0, .25) !important"
           >
-            <Card shadow="xl" borderRadius="20px" p={5}>
+            <Flex p={10} justifyContent="center">
+              <Link to="https://telow.com">
+                <Image maxWidth="150px" src={Logo} />
+              </Link>
+            </Flex>
+            <Card shadow="none" borderRadius="20px" p={5}>
               <CardBody>
                 <Heading size="lg">Login Now</Heading>
                 <Text mt={2} color="#7c7c7c">
