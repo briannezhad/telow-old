@@ -95,7 +95,7 @@ jobs:
         uses: docker/build-push-action@v3
         with:
           context: .
-          file: ./dockerfile/Authorizer/Dockerfile
+          file: ./Docker/Authorizer/Dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/authorizer:latest
