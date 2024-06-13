@@ -11,6 +11,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      has_auth: ${{ steps.check_auth.outputs.has_auth }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
@@ -63,18 +65,18 @@ jobs:
         id: check_auth
         run: |
           if echo "${{ github.event.head_commit.message }}" | grep -q -- '--Auth'; then
-            echo "has_auth=true" >> $GITHUB_ENV
+            echo "::set-output name=has_auth::true"
           else
-            echo "has_auth=false" >> $GITHUB_ENV
+            echo "::set-output name=has_auth::false"
           fi
 
       - name: Debug has_auth value
-        run: echo "has_auth=${{ env.has_auth }}"
+        run: echo "has_auth=${{ steps.check_auth.outputs.has_auth }}"
 
   Authorizer:
     needs: APP
     runs-on: ubuntu-latest
-    if: env.has_auth == 'true'
+    if: needs.APP.outputs.has_auth == 'true'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
