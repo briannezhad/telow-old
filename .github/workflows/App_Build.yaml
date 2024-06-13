@@ -61,7 +61,15 @@ jobs:
 
       - name: Check for Auth in commit message
         id: check_auth
-        run: echo "::set-output name=has_auth::$(echo ${{ github.event.head_commit.message }} | grep -q -- '--Auth' && echo 'true' || echo 'false')"
+        run: |
+          if echo "${{ github.event.head_commit.message }}" | grep -q -- '--Auth'; then
+            echo "::set-output name=has_auth::true"
+          else
+            echo "::set-output name=has_auth::false"
+          fi
+
+      - name: Debug has_auth value
+        run: echo "has_auth=${{ steps.check_auth.outputs.has_auth }}"
 
   Authorizer:
     needs: APP
