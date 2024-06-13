@@ -1,4 +1,4 @@
-name: APP
+name: APP Build
 
 on:
   push:
@@ -29,6 +29,8 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v3
         with:
+          context: ./dockerfile/APP
+          file: ./dockerfile/APP/Dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/your-repo-name:latest
