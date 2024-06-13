@@ -1,4 +1,4 @@
-name: Telow App
+name: App
 on:
   push:
     branches:
