@@ -11,13 +11,13 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
       - name: Publish to GitHub Package Registry
-        uses: docker/build-push-action@v2
+        uses: docker/build-push-action@v5
         with:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
           registry: docker.pkg.github.com
           repository: ${{ github.repository }}/app
           tag_with_ref: true
-          context: ./docker/
-          file: ./APP/Dockerfile
+          context: .
+          file: ./docker/APP/Dockerfile
           tag: latest, ${{ github.run_number }}
