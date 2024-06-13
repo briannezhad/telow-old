@@ -9,7 +9,7 @@ on:
       - main
 
 jobs:
-  build:
+  APP:
     runs-on: ubuntu-latest
 
     steps:
@@ -29,7 +29,8 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v3
         with:
-          file: ./Dockerfile/APP/Dockerfile
+          context: .
+          file: ./Docker/APP/Dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/your-repo-name:latest

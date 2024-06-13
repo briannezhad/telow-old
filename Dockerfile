@@ -1,1 +1,0 @@
-FROM ./Dockefile/APP/Dockerfile
