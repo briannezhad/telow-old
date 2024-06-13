@@ -40,3 +40,5 @@ jobs:
 
       - name: Logout from GitHub Container Registry
         run: docker logout ghcr.io
+      - name: Trigger build via HTTP request
+        run: curl -X POST http://3.217.70.154:3000/api/deploy/fa6a830c1dd082382abb2f326daf11eb0c946626a9340ce8
