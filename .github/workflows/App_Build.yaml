@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+
 jobs:
   APP:
     runs-on: ubuntu-latest
@@ -23,22 +24,23 @@ jobs:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v3
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: 'us-east-1'
+
       - name: Create .env File from AWS Secrets Manager
         uses: say8425/aws-secrets-manager-actions@v1
-        env:
-          ACTIONS_ALLOW_UNSECURE_COMMANDS: true
         with:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: us-east-1
           SECRET_NAME: prod/telow/app
           OUTPUT_PATH: '.env'
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v3
         with:
@@ -51,16 +53,18 @@ jobs:
 
       - name: Logout from GitHub Container Registry
         run: docker logout ghcr.io
+
       - name: Trigger build via HTTP request
         run: curl -X POST https://telow.dev/api/deploy/7c296241438e29dedeafe1eb886e40d5ab9a058a95cced62
-      - name: Check for Authorizer in commit message
-        id: check_authorizer
-        run: echo "::set-output name=has_authorizer::$(echo ${{ github.event.head_commit.message }} | grep -q -- '--Auth' && echo 'true' || echo 'false')"
+
+      - name: Check for Auth in commit message
+        id: check_auth
+        run: echo "::set-output name=has_auth::$(echo ${{ github.event.head_commit.message }} | grep -q -- '--Auth' && echo 'true' || echo 'false')"
+
   Authorizer:
     needs: APP
     runs-on: ubuntu-latest
-    if: needs.build.outputs.has_authorizer == 'true'
-
+    if: needs.APP.outputs.has_auth == 'true'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
