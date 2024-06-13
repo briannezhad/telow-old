@@ -4,10 +4,6 @@ on:
   push:
     branches:
       - main
-  pull_request:
-    branches:
-      - main
-
 jobs:
   APP:
     runs-on: ubuntu-latest
@@ -41,4 +37,4 @@ jobs:
       - name: Logout from GitHub Container Registry
         run: docker logout ghcr.io
       - name: Trigger build via HTTP request
-        run: curl -X POST http://3.217.70.154:3000/api/deploy/fa6a830c1dd082382abb2f326daf11eb0c946626a9340ce8
+        run: curl -X POST https://telow.dev/api/deploy/7c296241438e29dedeafe1eb886e40d5ab9a058a95cced62
