@@ -18,4 +18,5 @@ jobs:
           registry: docker.pkg.github.com
           repository: ${{ github.repository }}/app
           tag_with_ref: true
+          file: docker/APP/Dockerfile
           tag: latest, ${{ github.run_number }}
