@@ -1,9 +1,8 @@
 name: Telow App
-
 on:
-  release:
-    types: [created]
-
+  push:
+    branches:
+      - main
 jobs:
   build:
     name: Build Docker Container Image
