@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch: # Allows manual triggering of the workflow from the GitHub Actions tab
 
 jobs:
   APP:
@@ -12,8 +13,8 @@ jobs:
       contents: read
       packages: write
     outputs:
-      has_auth: ${{ steps.set_auth_output.outputs.has_auth }}
-      has_db: ${{ steps.set_db_output.outputs.has_db }}
+      has_auth: ${{ steps.check_auth.outputs.has_auth }}
+      has_db: ${{ steps.check_db.outputs.has_db }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
@@ -82,13 +83,13 @@ jobs:
 
       - name: Set has_auth output
         id: set_auth_output
-        run: echo "has_auth=${{ env.has_auth }}" >> $GITHUB_ENV
+        run: echo "has_auth=${{ env.has_auth }}"
         env:
           has_auth: ${{ steps.check_auth.outputs.has_auth }}
 
       - name: Set has_db output
         id: set_db_output
-        run: echo "has_db=${{ env.has_db }}" >> $GITHUB_ENV
+        run: echo "has_db=${{ env.has_db }}"
         env:
           has_db: ${{ steps.check_db.outputs.has_db }}
 
@@ -100,7 +101,7 @@ jobs:
   DB:
     needs: APP
     runs-on: ubuntu-latest
-    if: ${{ needs.APP.outputs.has_db == 'true' }}
+    if: needs.APP.outputs.has_db == 'true'
     steps:
       - name: Check out code
         uses: actions/checkout@v3
@@ -126,7 +127,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    if: ${{ needs.APP.outputs.has_auth == 'true' }}
+    if: needs.APP.outputs.has_auth == 'true'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
