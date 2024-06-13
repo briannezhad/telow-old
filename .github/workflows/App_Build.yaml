@@ -3,9 +3,6 @@ on:
   push:
     branches:
       - main
-defaults:
-  run:
-    working-directory: ./app
 jobs:
   build:
     name: Build Docker Container Image
@@ -21,6 +18,5 @@ jobs:
           registry: docker.pkg.github.com
           repository: ${{ github.repository }}/app
           tag_with_ref: true
-          context: ./app
-          file: app/docker/APP/Dockerfile
+          file: ./docker/APP/Dockerfile
           tag: latest, ${{ github.run_number }}
