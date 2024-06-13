@@ -38,7 +38,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: us-east-1
           SECRET_NAME: prod/telow/app
-          OUTPUT_PATH: '.env'
+          OUTPUT_PATH: '.dockerenv'
       - name: Build and push Docker image
         uses: docker/build-push-action@v3
         with:
