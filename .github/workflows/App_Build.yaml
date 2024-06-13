@@ -34,7 +34,7 @@ jobs:
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/app:latest
-            ghcr.io/${{ github.repository_owner }}/app:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/app:${{ github.run_number }}
 
       - name: Logout from GitHub Container Registry
         run: docker logout ghcr.io
