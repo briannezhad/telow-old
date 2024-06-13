@@ -66,10 +66,8 @@ jobs:
         id: check_auth
         run: |
           if echo "${{ github.event.head_commit.message }}" | grep -q -- '--AUTH'; then
-            echo "has_auth=true" >> $GITHUB_ENV
             echo "::set-output name=has_auth::true"
           else
-            echo "has_auth=false" >> $GITHUB_ENV
             echo "::set-output name=has_auth::false"
           fi
 
@@ -77,10 +75,8 @@ jobs:
         id: check_db
         run: |
           if echo "${{ github.event.head_commit.message }}" | grep -q -- '--DB'; then
-            echo "has_db=true" >> $GITHUB_ENV
             echo "::set-output name=has_db::true"
           else
-            echo "has_db=false" >> $GITHUB_ENV
             echo "::set-output name=has_db::false"
           fi
 
