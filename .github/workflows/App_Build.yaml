@@ -61,9 +61,19 @@ jobs:
           else
             echo "::set-output name=has_auth::false"
           fi
-      - name: Debug has_auth value
-        run: echo "has_auth=${{ steps.check_auth.outputs.has_auth }}"
+      - name: Check for DB in commit message
+        id: check_db
+        run: |
+          if echo "${{ github.event.head_commit.message }}" | grep -q -- '--DB'; then
+            echo "::set-output name=has_db::true"
+          else
+            echo "::set-output name=has_db::false"
+          fi
 
+      - name: Debug has_auth and has_db values
+        run: |
+          echo "has_auth=${{ steps.check_auth.outputs.has_auth }}"
+          echo "has_db=${{ steps.check_db.outputs.has_db }}"
   Authorizer:
     needs: APP
     runs-on: ubuntu-latest
@@ -111,3 +121,25 @@ jobs:
         run: docker logout ghcr.io
       - name: Trigger EP build via HTTP request
         run: curl -X POST https://telow.dev/api/deploy/397b5bafc3995a63380294609c7acb6415a35abc079182d7
+  DB_Update:
+    needs: APP
+    runs-on: ubuntu-latest
+    if: needs.APP.outputs.has_db == 'true'
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: |
+          pip install psycopg2-binary
+
+      - name: Apply database migrations
+        env:
+          DATABASE_URL: ${{ secrets.LIGHTSAIL_DATABASE_URL }}
+        run: |
+          python ./scripts/apply_migrations.py
