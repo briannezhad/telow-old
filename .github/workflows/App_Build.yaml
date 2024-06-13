@@ -113,7 +113,7 @@ jobs:
         run: |
           python ./scripts/apply_migrations.py
 
-  Authorizer:
+  AUTH:
     needs: APP
     runs-on: ubuntu-latest
     permissions:
@@ -141,8 +141,8 @@ jobs:
           file: ./Docker/Authorizer/Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/authorizer:latest
-            ghcr.io/${{ github.repository_owner }}/authorizer:${{ github.run_number }}
+            ghcr.io/${{ github.repository_owner }}/auth:latest
+            ghcr.io/${{ github.repository_owner }}/auth:${{ github.run_number }}
 
       - name: Logout from GitHub Container Registry
         run: docker logout ghcr.io
