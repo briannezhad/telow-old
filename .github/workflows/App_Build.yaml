@@ -55,7 +55,7 @@ jobs:
         run: curl -X POST https://telow.dev/api/deploy/7c296241438e29dedeafe1eb886e40d5ab9a058a95cced62
       - name: Check for Authorizer in commit message
         id: check_authorizer
-        run: echo "::set-output name=has_authorizer::$(echo ${{ github.event.head_commit.message }} | grep -q -- '--Authorizer' && echo 'true' || echo 'false')"
+        run: echo "::set-output name=has_authorizer::$(echo ${{ github.event.head_commit.message }} | grep -q -- '--Auth' && echo 'true' || echo 'false')"
   Authorizer:
     needs: APP
     runs-on: ubuntu-latest
