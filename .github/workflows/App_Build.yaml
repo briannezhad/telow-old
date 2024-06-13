@@ -153,7 +153,7 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: us-east-1
-          SECRET_NAME: prod/telow/authorizer
+          SECRET_NAME: prod/telow/app
           OUTPUT_PATH: '.env'
 
       - name: Build and push Authorizer Docker image
@@ -207,7 +207,7 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: us-east-1
-          SECRET_NAME: prod/telow/authorizer
+          SECRET_NAME: prod/telow/app
           OUTPUT_PATH: '.env'
 
       - name: Build and push API Docker image
