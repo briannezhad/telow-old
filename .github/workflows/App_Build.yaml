@@ -67,8 +67,10 @@ jobs:
         run: |
           if echo "${{ github.event.head_commit.message }}" | grep -q -- '--AUTH'; then
             echo "has_auth=true" >> $GITHUB_ENV
+            echo "::set-output name=has_auth::true"
           else
             echo "has_auth=false" >> $GITHUB_ENV
+            echo "::set-output name=has_auth::false"
           fi
 
       - name: Check for DB in commit message
@@ -76,8 +78,10 @@ jobs:
         run: |
           if echo "${{ github.event.head_commit.message }}" | grep -q -- '--DB'; then
             echo "has_db=true" >> $GITHUB_ENV
+            echo "::set-output name=has_db::true"
           else
             echo "has_db=false" >> $GITHUB_ENV
+            echo "::set-output name=has_db::false"
           fi
 
       - name: Debug has_auth and has_db values
@@ -85,10 +89,10 @@ jobs:
           echo "has_auth=${{ steps.check_auth.outputs.has_auth }}"
           echo "has_db=${{ steps.check_db.outputs.has_db }}"
 
-  DB_Update:
+  DB:
     needs: APP
     runs-on: ubuntu-latest
-    if: env.has_db == 'true'
+    if: needs.APP.outputs.has_db == 'true'
     steps:
       - name: Check out code
         uses: actions/checkout@v3
@@ -114,7 +118,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    if: env.has_auth == 'true'
+    if: needs.APP.outputs.has_auth == 'true'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
@@ -163,8 +167,8 @@ jobs:
       - name: Trigger EP build via HTTP request
         run: curl -X POST https://telow.dev/api/deploy/397b5bafc3995a63380294609c7acb6415a35abc079182d7
 
-  Hasura:
-    needs: DB_Update
+  API:
+    needs: [APP, DB]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -201,7 +205,7 @@ jobs:
           SECRET_NAME: prod/telow/app
           OUTPUT_PATH: '.env'
 
-      - name: Build and push API Docker image
+      - name: Build and push Hasura Docker image
         uses: docker/build-push-action@v3
         with:
           context: .
