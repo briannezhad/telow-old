@@ -14,6 +14,7 @@ jobs:
     outputs:
       has_auth: ${{ steps.check_auth.outputs.has_auth }}
       has_db: ${{ steps.check_db.outputs.has_db }}
+      has_api: ${{ steps.check_api.outputs.has_api }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
@@ -80,11 +81,42 @@ jobs:
             echo "::set-output name=has_db::false"
           fi
 
-      - name: Debug has_auth and has_db values
+      - name: Check for API in commit message
+        id: check_api
+        run: |
+          if echo "${{ github.event.head_commit.message }}" | grep -q -- '--API'; then
+            echo "::set-output name=has_api::true"
+          else
+            echo "::set-output name=has_api::false"
+          fi
+
+      - name: Debug has_auth, has_db, and has_api values
         run: |
           echo "has_auth=${{ steps.check_auth.outputs.has_auth }}"
           echo "has_db=${{ steps.check_db.outputs.has_db }}"
+          echo "has_api=${{ steps.check_api.outputs.has_api }}"
+  DB_Update:
+    needs: APP
+    runs-on: ubuntu-latest
+    if: needs.APP.outputs.has_db == 'true'
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v3
 
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: |
+          pip install psycopg2-binary
+
+      - name: Apply database migrations
+        env:
+          DATABASE_URL: ${{ secrets.LIGHTSAIL_DATABASE_URL }}
+        run: |
+          python ./scripts/apply_migrations.py
   Authorizer:
     needs: APP
     runs-on: ubuntu-latest
@@ -139,26 +171,54 @@ jobs:
 
       - name: Trigger EP build via HTTP request
         run: curl -X POST https://telow.dev/api/deploy/397b5bafc3995a63380294609c7acb6415a35abc079182d7
-
-  DB_Update:
+  Hasura:
     needs: APP
     runs-on: ubuntu-latest
-    if: needs.APP.outputs.has_db == 'true'
+    permissions:
+      contents: read
+      packages: write
+    if: needs.APP.outputs.has_api == 'true'
     steps:
-      - name: Check out code
-        uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v2
 
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v2
         with:
-          python-version: '3.9'
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install dependencies
-        run: |
-          pip install psycopg2-binary
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: 'us-east-1'
 
-      - name: Apply database migrations
+      - name: Create .env File from AWS Secrets Manager
+        uses: say8425/aws-secrets-manager-actions@v1
         env:
-          DATABASE_URL: ${{ secrets.LIGHTSAIL_DATABASE_URL }}
-        run: |
-          python ./scripts/apply_migrations.py
+          ACTIONS_ALLOW_UNSECURE_COMMANDS: true
+        with:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+          SECRET_NAME: prod/telow/authorizer
+          OUTPUT_PATH: '.env'
+
+      - name: Build and push API Docker image
+        uses: docker/build-push-action@v3
+        with:
+          context: .
+          file: ./Docker/Hasura/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/api:latest
+            ghcr.io/${{ github.repository_owner }}/api:${{ github.run_number }}
+
+      - name: Logout from GitHub Container Registry
+        run: docker logout ghcr.io
