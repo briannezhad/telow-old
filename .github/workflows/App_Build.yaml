@@ -14,7 +14,6 @@ jobs:
     outputs:
       has_auth: ${{ steps.check_auth.outputs.has_auth }}
       has_db: ${{ steps.check_db.outputs.has_db }}
-      has_api: ${{ steps.check_api.outputs.has_api }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
@@ -67,8 +66,10 @@ jobs:
         id: check_auth
         run: |
           if echo "${{ github.event.head_commit.message }}" | grep -q -- '--AUTH'; then
+            echo "has_auth=true" >> $GITHUB_ENV
             echo "::set-output name=has_auth::true"
           else
+            echo "has_auth=false" >> $GITHUB_ENV
             echo "::set-output name=has_auth::false"
           fi
 
@@ -76,25 +77,18 @@ jobs:
         id: check_db
         run: |
           if echo "${{ github.event.head_commit.message }}" | grep -q -- '--DB'; then
+            echo "has_db=true" >> $GITHUB_ENV
             echo "::set-output name=has_db::true"
           else
+            echo "has_db=false" >> $GITHUB_ENV
             echo "::set-output name=has_db::false"
           fi
 
-      - name: Check for API in commit message
-        id: check_api
-        run: |
-          if echo "${{ github.event.head_commit.message }}" | grep -q -- '--API'; then
-            echo "::set-output name=has_api::true"
-          else
-            echo "::set-output name=has_api::false"
-          fi
-
-      - name: Debug has_auth, has_db, and has_api values
+      - name: Debug has_auth and has_db values
         run: |
           echo "has_auth=${{ steps.check_auth.outputs.has_auth }}"
           echo "has_db=${{ steps.check_db.outputs.has_db }}"
-          echo "has_api=${{ steps.check_api.outputs.has_api }}"
+
   DB_Update:
     needs: APP
     runs-on: ubuntu-latest
@@ -117,6 +111,7 @@ jobs:
           DATABASE_URL: ${{ secrets.LIGHTSAIL_DATABASE_URL }}
         run: |
           python ./scripts/apply_migrations.py
+
   Authorizer:
     needs: APP
     runs-on: ubuntu-latest
@@ -171,13 +166,13 @@ jobs:
 
       - name: Trigger EP build via HTTP request
         run: curl -X POST https://telow.dev/api/deploy/397b5bafc3995a63380294609c7acb6415a35abc079182d7
+
   Hasura:
-    needs: APP
+    needs: DB_Update
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-    if: needs.APP.outputs.has_api == 'true'
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v2
