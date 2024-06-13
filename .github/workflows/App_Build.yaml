@@ -12,8 +12,8 @@ jobs:
       contents: read
       packages: write
     outputs:
-      has_auth: ${{ steps.check_auth.outputs.has_auth }}
-      has_db: ${{ steps.check_db.outputs.has_db }}
+      has_auth: ${{ steps.set_auth_output.outputs.has_auth }}
+      has_db: ${{ steps.set_db_output.outputs.has_db }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
