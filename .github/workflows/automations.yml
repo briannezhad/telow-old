@@ -1,0 +1,22 @@
+name: Telow App
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    name: Build Docker Container Image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Publish to GitHub Package Registry
+        uses: docker/build-push-action@v2
+        with:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+          registry: docker.pkg.github.com
+          repository: ${{ github.repository }}/app
+          tag_with_ref: true
+          tag: latest, ${{ github.run_number }}
