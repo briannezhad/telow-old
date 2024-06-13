@@ -68,8 +68,10 @@ jobs:
         run: |
           if echo "${{ github.event.head_commit.message }}" | grep -q -- '--AUTH'; then
             echo "has_auth=true" >> $GITHUB_ENV
+            echo "::set-output name=has_auth::true"
           else
             echo "has_auth=false" >> $GITHUB_ENV
+            echo "::set-output name=has_auth::false"
           fi
 
       - name: Check for DB in commit message
@@ -77,21 +79,11 @@ jobs:
         run: |
           if echo "${{ github.event.head_commit.message }}" | grep -q -- '--DB'; then
             echo "has_db=true" >> $GITHUB_ENV
+            echo "::set-output name=has_db::true"
           else
             echo "has_db=false" >> $GITHUB_ENV
+            echo "::set-output name=has_db::false"
           fi
-
-      - name: Set has_auth output
-        id: set_auth_output
-        run: echo "has_auth=${{ env.has_auth }}"
-        env:
-          has_auth: ${{ steps.check_auth.outputs.has_auth }}
-
-      - name: Set has_db output
-        id: set_db_output
-        run: echo "has_db=${{ env.has_db }}"
-        env:
-          has_db: ${{ steps.check_db.outputs.has_db }}
 
       - name: Debug has_auth and has_db values
         run: |
