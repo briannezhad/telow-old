@@ -20,5 +20,18 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", ".eslintrc.js", "declarations.d.ts", "vendors/**/*"]
+  "include": [
+    "src",
+    ".eslintrc.js",
+    "declarations.d.ts",
+    "vendors/**/*",
+    "src/**/*",
+    "src/assets/styles/**/*.css",
+    "vite.config.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "**/*.css" // Exclude CSS files from TypeScript parsing
+  ],
+  "references": [{ "path": "./tsconfig.node.json" }]
 }

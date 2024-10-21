@@ -1,0 +1,298 @@
+import { FC, useEffect, useState } from 'react';
+import './Dashboard.scss';
+import {
+  Grid,
+  GridItem,
+  Heading,
+  Divider,
+  useToast,
+  Box,
+  Text,
+  Button,
+} from '@chakra-ui/react';
+import {
+  Navigate,
+  Route,
+  Routes,
+  useNavigate,
+  useParams,
+} from 'react-router-dom';
+import { useAuthorizer } from '@authorizerdev/authorizer-react';
+import Stripe from 'stripe';
+import { ApolloError, useMutation } from '@apollo/client';
+import Lottie from 'lottie-react';
+import { User } from '@authorizerdev/authorizer-js';
+import Rocket from '@assets/lotties/Rocket.json';
+import { CiAirportSign1 } from 'react-icons/ci';
+import { useTour } from '@reactour/tour';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { Resizable } from 're-resizable';
+import Header from '../../components/shared/Header/Header';
+import AddInstance from './AddInstance/AddInstance';
+import { useGetInstances } from '../../API/Hooks/InstancesHook';
+import { Instances } from '../../API/Model/InstancesModel';
+import useActiveInstanceStore from '../../states/instancesStore';
+import {
+  GetUserOptionsQuery,
+  CreateUserOptionsWithStripeIdQuery,
+} from '../../API/GraphQL/UserOptionsGraphQL';
+import Instance from './Instance/Instance';
+import InstanceSettings from './Instance/InstanceSettings/InstanceSettings';
+import Connects from './Instance/Connects/Connects';
+import Chat from './Instance/Chat/Chat';
+import InstanceCard from './InstanceCard/InstanceCard';
+import SideNav from '../../components/shared/SideNav/SideNav';
+
+interface DashboardProps {}
+
+const Dashboard: FC<DashboardProps> = () => {
+  const { user } = useAuthorizer();
+  const instances = useGetInstances();
+  const { setIsOpen } = useTour();
+  const addActiveInstance = useActiveInstanceStore(
+    (state) => state.addInstance
+  );
+  const [updateUserOptionsStripeID] = useMutation(
+    CreateUserOptionsWithStripeIdQuery
+  );
+  const [, setStripe] = useState<Stripe | null>(null);
+  const [delinquent, setDelinquent] = useState<boolean>(false);
+  const toast = useToast();
+  const navigate = useNavigate();
+  const [, setSelectedInstanceId] = useState<string>('');
+  const [selectedInstance, setSelectedInstance] = useState<
+    Instances | undefined
+  >(undefined);
+  const { id: instanceIdFromUrl } = useParams<{ id: string }>();
+
+  useEffect(() => {
+    const createStripeCustomer = async (
+      user_data: User,
+      stripeInstance: Stripe
+    ) => {
+      try {
+        const params: Stripe.CustomerCreateParams = {
+          metadata: {
+            user_id: user_data!.id,
+            phone: user_data!.phone_number as string,
+            user_method: user_data!.signup_methods,
+          },
+          name: `${user_data!.given_name} ${user_data.family_name}`,
+          email: user_data.email,
+        };
+
+        const createdCustomer = await stripeInstance.customers.create(params);
+        if (createdCustomer) {
+          updateUserOptionsStripeID({
+            variables: {
+              stripeId: createdCustomer.id,
+              user_id: user!.id,
+            },
+            onCompleted() {
+              toast({
+                title: 'Welcome to Telow!',
+                status: 'success',
+                duration: 9000,
+                isClosable: true,
+              });
+            },
+            onError(error: ApolloError) {
+              console.error(error);
+            },
+            refetchQueries: [{ query: GetUserOptionsQuery }],
+          });
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    const initializeStripeCustomer = async (
+      user_data: User,
+      stripeInstance: Stripe
+    ) => {
+      try {
+        const list = await stripeInstance.customers.list({
+          email: user_data!.email,
+        });
+        if (list.data.length === 0) {
+          createStripeCustomer(user_data, stripeInstance);
+        } else {
+          setDelinquent(list.data[0].delinquent as boolean);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    if (user && import.meta.env.VITE_STRIPE_SECRET_KEY) {
+      const stripeInstance = new Stripe(
+        import.meta.env.VITE_STRIPE_SECRET_KEY,
+        {
+          apiVersion: '2023-08-16',
+        }
+      );
+      setStripe(stripeInstance);
+      initializeStripeCustomer(user, stripeInstance);
+    }
+  }, [toast, updateUserOptionsStripeID, user]);
+
+  useEffect(() => {
+    if (instances) {
+      if (instanceIdFromUrl) {
+        const instanceToSelect = instances.find(
+          (instance) => instance.id === instanceIdFromUrl
+        );
+        setSelectedInstance(instanceToSelect);
+        if (instanceToSelect) {
+          setSelectedInstanceId(instanceToSelect.id);
+          addActiveInstance(instanceToSelect);
+        }
+      } else if (instances.length > 0) {
+        const firstInstanceId = instances[0].id;
+        setSelectedInstanceId(firstInstanceId);
+        addActiveInstance(instances[0]);
+        navigate(`instance/${firstInstanceId}/chat`, { replace: true });
+      }
+    }
+  }, [instances, instanceIdFromUrl, addActiveInstance, navigate]);
+
+  return (
+    <SideNav>
+      <Box
+        fontWeight={500}
+        bg="white"
+        m={7}
+        ml={0}
+        position="absolute"
+        height="96%"
+        width="92.5%"
+        overflow="hidden"
+        borderRadius={20}
+      >
+        <Header title="Dashboard | Telow" />
+
+        {!delinquent ? (
+          <Grid
+            className="ActiveInstance"
+            height="100%"
+            templateColumns="repeat(24, 1fr)"
+            templateRows={{ base: '0fr', md: '1fr' }}
+          >
+            {instances && instances.length > 0 && (
+              <Resizable
+                enable={{
+                  right: true,
+                  bottom: false,
+                  left: false,
+                  top: false,
+                }}
+                className="resizable-instance"
+                minWidth="340px"
+                maxWidth={window.innerWidth / 3}
+                defaultSize={{
+                  width: '400px',
+                  height: '100%',
+                }}
+              >
+                <GridItem
+                  colSpan={{ base: 24, md: 6 }}
+                  className="Instances"
+                  p={6}
+                >
+                  <Box pt={5} px={3}>
+                    <AddInstance text="New Instance" />
+                  </Box>
+                  <GridItem colSpan={{ base: 6 }} className="Instances">
+                    {instances && instances.length > 0 && (
+                      <>
+                        <Divider my={5} />
+                        <InstanceCard instances={instances} />
+                        <Divider />
+                      </>
+                    )}
+                  </GridItem>
+                  {instances && instances?.length > 0 && selectedInstance && (
+                    <Box my={5}>
+                      <Connects instance={selectedInstance} />
+                    </Box>
+                  )}
+                </GridItem>
+              </Resizable>
+            )}
+            {instances && instances?.length > 0 && selectedInstance ? (
+              <GridItem
+                colSpan={{ base: 24, md: selectedInstance ? 23 : 23 }}
+                p={6}
+              >
+                <Routes>
+                  <Route path="*" element={<Instance />} />
+                  <Route path="instance/:id/*" element={<Instance />}>
+                    <Route
+                      path="chat"
+                      element={<Chat instance={selectedInstance} />}
+                    />
+                    <Route path="settings" element={<InstanceSettings />} />
+                  </Route>
+                </Routes>
+              </GridItem>
+            ) : (
+              <GridItem
+                colSpan={{ base: selectedInstance ? 17 : 24, md: 17 }}
+                px={4}
+              >
+                <Box
+                  style={{
+                    textAlign: 'center',
+                    display: 'inline-block',
+                    width: '100%',
+                  }}
+                >
+                  <Box height="100%" display="inline-block" mt={0} mb={20}>
+                    <Lottie
+                      loop
+                      style={{
+                        width: '30%',
+                        zIndex: -1,
+                        display: 'inline-block',
+                      }}
+                      animationData={Rocket}
+                    />
+                    <Heading fontSize="xl" fontWeight="600">
+                      Set up your initial Instance and begin your journey with
+                      Telow AI.
+                    </Heading>
+                    <Text mb={7} mt={2}>
+                      Add your first Telow Instance or start a tour to learn
+                      more.
+                    </Text>
+                    <AddInstance text="Get Started" />
+                    <Button
+                      ml={2}
+                      size="md"
+                      zIndex={0}
+                      variant="outline"
+                      background="#E8FFBE"
+                      boxShadow="lg"
+                      onClick={() => {
+                        setIsOpen(true);
+                      }}
+                    >
+                      Tour
+                      <Box ml={2}>
+                        <CiAirportSign1 />
+                      </Box>
+                    </Button>
+                  </Box>
+                </Box>
+              </GridItem>
+            )}
+          </Grid>
+        ) : (
+          <Navigate to="settings/billing" />
+        )}
+      </Box>
+    </SideNav>
+  );
+};
+
+export default Dashboard;

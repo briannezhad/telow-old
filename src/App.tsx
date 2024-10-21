@@ -6,12 +6,12 @@ import { ApolloProvider } from '@apollo/client';
 import { TourProvider } from '@reactour/tour';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import Lottie from 'lottie-react';
-import LiveSupport from './Shared/SupportChat/SupportChat';
-import AuthRouter from './Routers/Auth';
-import MainRouter from './Routers/Main';
-import { OpenAIProvider } from './Contexts/OpenAIContext';
-import getApolloClient from './Service/Apollo';
-import MobileToDesktop from './assets/lotties/MobileToDesktop.json';
+import LiveSupport from '@/components/shared/SupportChat/SupportChat';
+import AuthRouter from '@/routers/Auth';
+import MainRouter from '@/routers/Main';
+import { OpenAIProvider } from '@/contexts/OpenAIContext';
+import getApolloClient from '@/service/Apollo';
+import MobileToDesktop from '@/assets/lotties/MobileToDesktop.json';
 
 const steps = [
   {
@@ -95,7 +95,7 @@ const App = () => {
                 textAlign="center"
               >
                 <Box maxW="400px" margin="auto">
-                  <Lottie animationData={MobileToDesktop} loop />
+                  <Lottie loop animationData={MobileToDesktop} />
                   <Text>
                     Telow is currently not available on mobile devices. Please
                     use a desktop or laptop to access the platform.

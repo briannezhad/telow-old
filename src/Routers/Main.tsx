@@ -1,12 +1,12 @@
 import { createBrowserRouter } from 'react-router-dom';
-import Dahsboard from '../Pages/Dahsboard/Dahsboard';
-import Instance from '../Pages/Dahsboard/Instance/Instance';
-import InstanceSettings from '../Pages/Dahsboard/Instance/InstanceSettings/InstanceSettings';
-import Settings from '../Pages/Settings/Settings';
-import Profile from '../Pages/Settings/Profile/Profile';
-import Billing from '../Pages/Settings/Billing/Billing';
-import NotFound from '../Pages/NotFound/NotFound';
-import Chat from '../Pages/Dahsboard/Instance/Chat/Chat';
+import Dahsboard from '../views/Dahsboard/Dahsboard';
+import Instance from '../views/Dahsboard/Instance/Instance';
+import InstanceSettings from '../views/Dahsboard/Instance/InstanceSettings/InstanceSettings';
+import Settings from '../views/Settings/Settings';
+import Profile from '../views/Settings/Profile/Profile';
+import Billing from '../views/Settings/Billing/Billing';
+import NotFound from '../views/NotFound/NotFound';
+import Chat from '../views/Dahsboard/Instance/Chat/Chat';
 
 const MainRouter = createBrowserRouter([
   {
